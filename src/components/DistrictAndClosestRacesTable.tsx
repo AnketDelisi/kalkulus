@@ -9,6 +9,10 @@ import {
   Table2,
   ZoomIn,
 } from 'lucide-react';
+import {
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../data/archiveRegistry';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { getContrastTextColor } from '../utils/color';
@@ -26,6 +30,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
 }) => {
   const {
     lang,
+    activeArchiveId,
     parties,
     projection,
     ilceOverrides,
@@ -34,8 +39,15 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
     setZoomedProvinceId,
   } = useElectionStore();
 
+  const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
+
   const [tab, setTab] = useState<ActiveTab>('districts');
   const [search, setSearch] = useState('');
+  const effectiveTab: ActiveTab =
+    (tab === 'ilceler' && !ilceDrilldownEnabled) || (tab === 'abroad' && !abroadUiEnabled)
+      ? 'districts'
+      : tab;
 
   const t = translations[lang];
 
@@ -92,7 +104,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
           <button
             onClick={() => setTab('districts')}
             className={`flex items-center gap-1.5 px-3.5 py-2 border-r-[1.5px] border-[#090A0F] transition-colors ${
-              tab === 'districts'
+              effectiveTab === 'districts'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-white'
             }`}
@@ -103,8 +115,10 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
 
           <button
             onClick={() => setTab('closest')}
-            className={`flex items-center gap-1.5 px-3.5 py-2 border-r-[1.5px] border-[#090A0F] transition-colors ${
-              tab === 'closest'
+            className={`flex items-center gap-1.5 px-3.5 py-2 ${
+              ilceDrilldownEnabled || abroadUiEnabled ? 'border-r-[1.5px] border-[#090A0F] ' : ''
+            }transition-colors ${
+              effectiveTab === 'closest'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-white'
             }`}
@@ -113,29 +127,35 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
             <span>{t.tabClosestRaces}</span>
           </button>
 
-          <button
-            onClick={() => setTab('ilceler')}
-            className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 border-r-[1.5px] border-[#090A0F] transition-colors ${
-              tab === 'ilceler'
-                ? 'bg-[#090A0F] text-white'
-                : 'text-[#090A0F] hover:bg-white'
-            }`}
-          >
-            <Building2 className="w-3.5 h-3.5" />
-            <span>{t.tabAllIlceler}</span>
-          </button>
+          {ilceDrilldownEnabled && (
+            <button
+              onClick={() => setTab('ilceler')}
+              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 ${
+                abroadUiEnabled ? 'border-r-[1.5px] border-[#090A0F] ' : ''
+              }transition-colors ${
+                effectiveTab === 'ilceler'
+                  ? 'bg-[#090A0F] text-white'
+                  : 'text-[#090A0F] hover:bg-white'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>{t.tabAllIlceler}</span>
+            </button>
+          )}
 
-          <button
-            onClick={() => setTab('abroad')}
-            className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 transition-colors ${
-              tab === 'abroad'
-                ? 'bg-[#090A0F] text-white'
-                : 'text-[#090A0F] hover:bg-white'
-            }`}
-          >
-            <Globe2 className="w-3.5 h-3.5" />
-            <span>{lang === 'tr' ? 'Yurt Dışı (74)' : 'Abroad (74)'}</span>
-          </button>
+          {abroadUiEnabled && (
+            <button
+              onClick={() => setTab('abroad')}
+              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 transition-colors ${
+                effectiveTab === 'abroad'
+                  ? 'bg-[#090A0F] text-white'
+                  : 'text-[#090A0F] hover:bg-white'
+              }`}
+            >
+              <Globe2 className="w-3.5 h-3.5" />
+              <span>{lang === 'tr' ? 'Yurt Dışı (74)' : 'Abroad (74)'}</span>
+            </button>
+          )}
         </div>
 
         {/* Search Input */}
@@ -151,8 +171,8 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
         </div>
       </div>
 
-      {/* TAB 1: 87 Electoral Districts Breakdown */}
-      {tab === 'districts' && (
+      {/* TAB 1: Electoral Districts Breakdown */}
+      {effectiveTab === 'districts' && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
             <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
@@ -181,17 +201,29 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
                     key={d.id}
                     onClick={() => {
                       setActiveScope({ type: 'district', districtId: d.id });
-                      setZoomedProvinceId(d.ilId);
+                      if (ilceDrilldownEnabled) setZoomedProvinceId(d.ilId);
                       onSelectAndGoToMap?.();
                       window.dispatchEvent(new CustomEvent('kalkulus:focus-map'));
                     }}
                     className="hover:bg-[#F4F5F7] cursor-pointer transition-colors"
                   >
-                    <td className="py-2 px-3 font-bold text-[#090A0F] flex items-center gap-2">
+                    <td className="py-2 px-3 font-bold text-[#090A0F] flex items-center gap-2 flex-wrap">
                       <span className="font-mono text-micro px-1.5 py-0.5 bg-[#090A0F] text-white font-bold">
                         {d.id}
                       </span>
                       <span>{d.name}</span>
+                      {d.activeJointListPairs && d.activeJointListPairs.length > 0 && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-slate-100 border border-[#090A0F]/30 text-[#090A0F]">
+                          {d.activeJointListPairs
+                            .map(
+                              (pr) =>
+                                `${partyMap[pr.sourcePartyId]?.shortName || pr.sourcePartyId}→${
+                                  partyMap[pr.targetPartyId]?.shortName || pr.targetPartyId
+                                }`
+                            )
+                            .join(', ')}
+                        </span>
+                      )}
                       {isLocked && <Lock className="w-3.5 h-3.5 text-amber-600" />}
                     </td>
                     <td className="py-2 px-3 text-right font-bold text-[#090A0F]">
@@ -227,13 +259,27 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          setZoomedProvinceId(d.ilId);
+                          if (ilceDrilldownEnabled) {
+                            setZoomedProvinceId(d.ilId);
+                          } else {
+                            setActiveScope({ type: 'district', districtId: d.id });
+                            setZoomedProvinceId(null);
+                          }
                           onSelectAndGoToMap?.();
+                          window.dispatchEvent(new CustomEvent('kalkulus:focus-map'));
                         }}
                         className="studio-btn px-2 py-0.5 text-micro"
                       >
                         <ZoomIn className="w-3 h-3" />
-                        <span>{lang === 'tr' ? 'İlçeler' : 'Districts'}</span>
+                        <span>
+                          {ilceDrilldownEnabled
+                            ? lang === 'tr'
+                              ? 'İlçeler'
+                              : 'Districts'
+                            : lang === 'tr'
+                            ? 'Harita'
+                            : 'Map'}
+                        </span>
                       </button>
                     </td>
                   </tr>
@@ -244,8 +290,8 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
         </div>
       )}
 
-      {/* TAB 2: Closest Races (Last Seat Flip Analyzer across 87 Districts) */}
-      {tab === 'closest' && (
+      {/* TAB 2: Closest Races (Last Seat Flip Analyzer across Districts) */}
+      {effectiveTab === 'closest' && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
             <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
@@ -268,7 +314,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
                     key={d.id}
                     onClick={() => {
                       setActiveScope({ type: 'district', districtId: d.id });
-                      setZoomedProvinceId(d.ilId);
+                      if (ilceDrilldownEnabled) setZoomedProvinceId(d.ilId);
                       onSelectAndGoToMap?.();
                       window.dispatchEvent(new CustomEvent('kalkulus:focus-map'));
                     }}
@@ -324,8 +370,8 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
         </div>
       )}
 
-      {/* TAB 3: 973 İlçe Database */}
-      {tab === 'ilceler' && (
+      {/* TAB 3: İlçe Database */}
+      {effectiveTab === 'ilceler' && ilceDrilldownEnabled && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
             <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
@@ -401,7 +447,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
         </div>
       )}
 
-      {tab === 'abroad' && (
+      {effectiveTab === 'abroad' && abroadUiEnabled && (
         <AbroadRacesTable
           mode="parliamentary"
           searchQuery={search}

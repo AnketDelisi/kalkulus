@@ -14,7 +14,11 @@ import {
   Users,
 } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
-import { ARCHIVE_ELECTIONS, ARCHIVE_ELECTION_LIST } from '../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTIONS,
+  ARCHIVE_ELECTION_LIST,
+  isArchiveAbroadUiEnabled,
+} from '../data/archiveRegistry';
 import { getCachedBaseline, getCachedLocalBaseline } from '../data/baselineCache';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
@@ -27,6 +31,7 @@ import {
 } from '../types/election';
 import { formatInt, formatPct } from '../utils/format';
 import { LocationSearchCombobox } from './LocationSearchCombobox';
+import { PartyLogo } from './PartyLogo';
 import { PollQuickEntryModal } from './PollQuickEntryModal';
 import { TurnoutMobilizationDrawer } from './TurnoutMobilizationDrawer';
 import { UnitBuffDrawer } from './UnitBuffDrawer';
@@ -628,7 +633,14 @@ export const InputEditorPanel: React.FC = () => {
           </button>
 
           <button
-            disabled={Boolean(activeArchiveId && !ARCHIVE_ELECTIONS[activeArchiveId]?.abroadEnabled)}
+            disabled={!isArchiveAbroadUiEnabled(activeArchiveId)}
+            title={
+              !isArchiveAbroadUiEnabled(activeArchiveId)
+                ? lang === 'tr'
+                  ? 'Bu seçimde yurt dışı temsilcilik verisi bulunmuyor'
+                  : 'Abroad country data unavailable for this election'
+                : undefined
+            }
             onClick={() => {
               setZoomedProvinceId(null);
               setActiveScope({ type: 'abroad' });
@@ -823,29 +835,14 @@ export const InputEditorPanel: React.FC = () => {
             >
               {/* Party Logo (tinted with party color) + Party Code */}
               <div className="flex items-center gap-2 w-24 shrink-0">
-                {party.logoUrl ? (
-                  <span
-                    role="img"
-                    aria-label={party.shortName}
-                    className="w-5 h-5 shrink-0 inline-block"
-                    style={{
-                      backgroundColor: party.color,
-                      WebkitMaskImage: `url(${party.logoUrl})`,
-                      maskImage: `url(${party.logoUrl})`,
-                      WebkitMaskSize: 'contain',
-                      maskSize: 'contain',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskPosition: 'center',
-                      maskPosition: 'center',
-                    }}
-                  />
-                ) : (
-                  <span
-                    className="w-3.5 h-3.5 shrink-0 border border-[#090A0F]"
-                    style={{ backgroundColor: party.color }}
-                  />
-                )}
+                <PartyLogo
+                  logoUrl={party.logoUrl}
+                  color={party.color}
+                  preserveColors={party.logoPreserveColors}
+                  alt={party.shortName}
+                  className="w-5 h-5"
+                  fallbackSwatch
+                />
                 <span
                   className="font-bold text-body text-[#090A0F] truncate"
                   title={party.fullName}
@@ -912,13 +909,14 @@ export const InputEditorPanel: React.FC = () => {
           );
         };
 
-        const majorParties = parties.filter(
+        const visibleParties = isLocal ? parties : parties.filter((p) => !p.isHidden);
+        const majorParties = visibleParties.filter(
           (p) => !p.isOther && (scopeData.shares[p.id] ?? 0) >= 1.0
         );
-        const minorParties = parties.filter(
+        const minorParties = visibleParties.filter(
           (p) => !p.isOther && (scopeData.shares[p.id] ?? 0) < 1.0
         );
-        const otherParties = parties.filter((p) => p.isOther);
+        const otherParties = visibleParties.filter((p) => p.isOther);
         const minorSum = minorParties.reduce(
           (acc, p) => acc + (scopeData.shares[p.id] ?? 0),
           0

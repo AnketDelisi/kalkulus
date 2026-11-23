@@ -292,8 +292,8 @@ export const ArchiveBanner: React.FC = () => {
           <div className="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-200">
             <div className="eyebrow">
               {lang === 'tr'
-                ? 'Seçim Arşivi (1987–2024)'
-                : 'Election Archive (1987–2024)'}
+                ? 'Seçim Arşivi (1961–2024)'
+                : 'Election Archive (1961–2024)'}
             </div>
             <button
               type="button"
@@ -314,7 +314,7 @@ export const ArchiveBanner: React.FC = () => {
                     <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1">
                       {lang === 'tr' ? col.titleTr : col.titleEn}
                     </div>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1 max-h-[420px] overflow-y-auto pr-0.5">
                       {items.map((opt) => {
                         const active = activeArchiveId === opt.id;
                         return (

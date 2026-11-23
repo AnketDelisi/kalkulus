@@ -4,10 +4,12 @@ export const SEAT_OFFSETS_87: Record<string, [number, number]> = {
   '34-3': [-4, -44],
   '34-2': [16, -48],
   '34-1': [40, -50],
+  '34': [16, -48],
   '16-1': [-6, 4],
   '16-2': [6, -3],
   '35-1': [-14, 10],
   '35-2': [-12, -10],
+  '35': [-14, 0],
   '06-2': [4, -4],
   '06-3': [-6, 0],
 };
@@ -535,6 +537,7 @@ export function computeMapSeatLayouts(params: {
   viewportBox: { x: number; y: number; w: number; h: number };
   partyColorMap: Record<string, string>;
   isDistrictLayer: boolean;
+  dotScale?: number;
 }): MapSeatLayoutResult {
   const { units, projection, viewportBox, partyColorMap, isDistrictLayer } = params;
   if (units.length === 0) {
@@ -595,7 +598,8 @@ export function computeMapSeatLayouts(params: {
 
   const densityScale =
     isDistrictLayer && units.length > 87 ? Math.max(0.78, Math.sqrt(87 / units.length)) : 1;
-  const baseScale = Math.max(0.42, (viewportBox.w / 980) * densityScale);
+  const unitScale = params.dotScale ?? (units.length <= 12 ? 2.0 : 1);
+  const baseScale = Math.max(0.42, (viewportBox.w / 980) * densityScale * unitScale);
   const step = 5.5 * baseScale;
   const dotR = 2.35 * baseScale;
   const gap = 2.4 * baseScale;

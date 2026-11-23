@@ -3,6 +3,8 @@ import path from 'node:path';
 import { geoContains, geoMercator, geoPath } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
 import type { GeoCollection } from '../../data/geoCache';
+import baseline1965 from '../../data/baseline1965.json';
+import baseline1983 from '../../data/baseline1983.json';
 import baseline1987 from '../../data/baseline1987.json';
 import baseline1991 from '../../data/baseline1991.json';
 import baseline2023 from '../../data/baseline2023.json';
@@ -20,10 +22,15 @@ const ilcelerGeo = JSON.parse(
   fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
 ) as GeoCollection;
 
-const BASELINE_DIST_MPS: Record<'2023_general' | '1991_general' | '1987_general', Record<string, number>> = {
+const BASELINE_DIST_MPS: Record<
+  '2023_general' | '1991_general' | '1987_general' | '1983_general' | '1965_general',
+  Record<string, number>
+> = {
   '2023_general': Object.fromEntries(baseline2023.districts.map((d) => [d.id, d.mpCount])),
   '1991_general': Object.fromEntries(baseline1991.districts.map((d) => [d.id, d.mpCount])),
   '1987_general': Object.fromEntries(baseline1987.districts.map((d) => [d.id, d.mpCount])),
+  '1983_general': Object.fromEntries(baseline1983.districts.map((d) => [d.id, d.mpCount])),
+  '1965_general': Object.fromEntries(baseline1965.districts.map((d) => [d.id, d.mpCount])),
 };
 
 describe('Polylabel & Collision-Free Seat Circle Layout Engine', () => {
@@ -55,7 +62,13 @@ describe('Polylabel & Collision-Free Seat Circle Layout Engine', () => {
       },
     ];
 
-    for (const archiveId of ['2023_general', '1991_general', '1987_general'] as const) {
+    for (const archiveId of [
+      '2023_general',
+      '1991_general',
+      '1987_general',
+      '1983_general',
+      '1965_general',
+    ] as const) {
       const dyn = buildDynamicArchiveGeo({
         archiveId: archiveId as ArchiveElectionId,
         provincesGeo,
@@ -111,13 +124,14 @@ describe('Polylabel & Collision-Free Seat Circle Layout Engine', () => {
         }
 
         // 3. Istanbul editorial callout panel appears strictly iff Istanbul has > 3 regions
-        if (archiveId === '2023_general') {
+        if (archiveId === '2023_general' || archiveId === '1965_general') {
           expect(layout.istanbulPanel).toBeNull();
-          expect(layout.clusters.length).toBe(87);
+          expect(layout.clusters.length).toBe(fc.features.length);
         } else {
           expect(layout.istanbulPanel).not.toBeNull();
           const panel = layout.istanbulPanel!;
-          const expIstCount = archiveId === '1987_general' ? 8 : 9;
+          const expIstCount =
+            archiveId === '1987_general' ? 8 : archiveId === '1983_general' ? 6 : 9;
           expect(panel.districtCount).toBe(expIstCount);
           expect(panel.cells.length).toBe(expIstCount);
           expect(layout.clusters.length).toBe(fc.features.length - expIstCount);

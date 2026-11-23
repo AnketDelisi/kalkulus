@@ -19,6 +19,8 @@ import {
   ARCHIVE_ELECTION_LIST,
   ArchiveElectionConfig,
   BUYUKSEHIR_2009_IDS,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
 } from '../data/archiveRegistry';
 import {
   alignParliamentaryComparison,
@@ -78,6 +80,7 @@ import {
   LocalIncumbencyConfig,
   LocalProvinceMode,
   LocalReferenceBaseline,
+  MajorityBonusConfig,
   MapColorMode,
   MapLayerMode,
   PartyConfig,
@@ -106,6 +109,7 @@ interface ElectionStoreState {
   swingMode: SwingMode;
   dhondtMode: DHondtMode;
   thresholdPct: number;
+  majorityBonus: MajorityBonusConfig;
 
   // National & Abroad user inputs
   nationalTargetShares: Record<string, number>;
@@ -196,6 +200,7 @@ interface ElectionStoreState {
   setSwingMode: (mode: SwingMode) => void;
   setDHondtMode: (mode: DHondtMode) => void;
   setThresholdPct: (pct: number) => void;
+  setMajorityBonus: (partial: Partial<MajorityBonusConfig>) => void;
   setMapLayer: (layer: MapLayerMode) => void;
   setMapColorMode: (mode: MapColorMode) => void;
   setMapFocusEntityId: (entityId: string | null) => void;
@@ -260,11 +265,16 @@ interface ElectionStoreState {
     fullName: string,
     color: string,
     allianceId: string | null,
-    proxyWeights?: Record<string, number>
+    proxyWeights?: Record<string, number>,
+    options?: { logoUrl?: string; logoPreserveColors?: boolean; thresholdExempt?: boolean }
   ) => void;
   updatePartyConfig: (partyId: string, partial: Partial<PartyConfig>) => void;
+  removeCustomParty: (partyId: string) => void;
+  togglePartyHidden: (partyId: string) => void;
   resetPartyColors: () => void;
   addAlliance: (name: string, shortName: string, color: string) => void;
+  updateAlliance: (id: string, partial: Partial<Omit<AllianceConfig, 'id'>>) => void;
+  removeAlliance: (id: string) => void;
   addJointListRule: (rule: Omit<JointListRule, 'id'>) => void;
   updateJointListRule: (id: string, partial: Partial<JointListRule>) => void;
   removeJointListRule: (id: string) => void;
@@ -289,7 +299,12 @@ interface ElectionStoreState {
   setPresTurnout: (turnout: number) => void;
   setPresRegisteredVoters: (totalVoters: number) => void;
   updatePresAbroadConfig: (partial: Partial<AbroadVoteConfig>) => void;
-  addPresCandidate: (name: string, shortName: string, color: string) => void;
+  addPresCandidate: (
+    name: string,
+    shortName: string,
+    color: string,
+    options?: { logoUrl?: string; logoPreserveColors?: boolean }
+  ) => void;
   updatePresCandidate: (candidateId: string, partial: Partial<PresidentialCandidateConfig>) => void;
   removePresCandidate: (candidateId: string) => void;
   assignPartyToCandidate: (partyId: string, targetCandidateId: string) => void;
@@ -360,6 +375,7 @@ function recompute(state: {
   swingMode: SwingMode;
   dhondtMode: DHondtMode;
   thresholdPct: number;
+  majorityBonus: MajorityBonusConfig;
   nationalTargetShares: Record<string, number>;
   nationalTargetTurnout: number;
   nationalVoterScaleFactor: number;
@@ -393,6 +409,7 @@ function recompute(state: {
     partyTurnoutMultipliers: state.partyTurnoutMultipliers,
     provinceTurnoutMultipliers: state.provinceTurnoutMultipliers,
     jointListRules: state.jointListRules,
+    majorityBonus: state.majorityBonus,
   });
 }
 
@@ -638,6 +655,8 @@ function remapArchiveScopeAndZoom(
   targetRaw: BaselineDataset,
   targetMode: ElectionMode
 ): { activeScope: ActiveEditorScope; zoomedProvinceId: string | null } {
+  const allowIlce = targetCfg.hasIlceData !== false;
+  const allowAbroadUi = targetCfg.abroadEnabled && targetCfg.hasAbroadUiData !== false;
   const provSet = new Set(targetRaw.provinces.map((p) => p.id));
   const distSet = new Set(targetRaw.districts.map((d) => d.id));
   const ilceMap = new Map(targetRaw.ilceler.map((i) => [i.id, i]));
@@ -648,7 +667,7 @@ function remapArchiveScopeAndZoom(
     return provSet.has(mapped) ? mapped : null;
   };
 
-  const zoomedProvinceId = remapProv(prevZoom);
+  const zoomedProvinceId = allowIlce ? remapProv(prevZoom) : null;
 
   if (prevScope.type === 'province') {
     const p = remapProv(prevScope.ilId);
@@ -679,7 +698,7 @@ function remapArchiveScopeAndZoom(
           const matchedIlId = targetRaw.districts.find((d) => d.id === matchedCustom)?.ilId ?? zoomedProvinceId;
           return {
             activeScope: { type: 'district', districtId: matchedCustom },
-            zoomedProvinceId: remapProv(matchedIlId),
+            zoomedProvinceId: allowIlce ? remapProv(matchedIlId) : null,
           };
         }
       }
@@ -694,10 +713,17 @@ function remapArchiveScopeAndZoom(
   if (prevScope.type === 'ilce') {
     const mappedIlceId = targetCfg.ilceMergeMap?.[prevScope.ilceId] ?? prevScope.ilceId;
     const targetIlce = ilceMap.get(mappedIlceId);
-    if (targetIlce) {
+    if (targetIlce && allowIlce) {
       return {
         activeScope: { type: 'ilce', ilceId: mappedIlceId },
         zoomedProvinceId: remapProv(targetIlce.ilId) ?? zoomedProvinceId,
+      };
+    }
+    if (targetIlce) {
+      const p = remapProv(targetIlce.ilId);
+      return {
+        activeScope: p ? { type: 'province', ilId: p } : { type: 'national' },
+        zoomedProvinceId: null,
       };
     }
     const rawIlId = mappedIlceId.split('-')[0];
@@ -705,10 +731,10 @@ function remapArchiveScopeAndZoom(
     const p = remapProv(overrideIl || rawIlId);
     return {
       activeScope: p ? { type: 'province', ilId: p } : { type: 'national' },
-      zoomedProvinceId: p ?? zoomedProvinceId,
+      zoomedProvinceId: allowIlce ? p ?? zoomedProvinceId : null,
     };
   }
-  if ((prevScope.type === 'abroad' || prevScope.type === 'abroadCountry') && !targetCfg.abroadEnabled) {
+  if ((prevScope.type === 'abroad' || prevScope.type === 'abroadCountry') && !allowAbroadUi) {
     return { activeScope: { type: 'national' }, zoomedProvinceId };
   }
   return { activeScope: prevScope, zoomedProvinceId };
@@ -863,6 +889,7 @@ const initialBaselineProjection = runMultiLayerProjection({
   swingMode: 'proportional',
   dhondtMode: '2022_separate',
   thresholdPct: 7.0,
+  majorityBonus: { mode: 'fixed_seats', bonusSeats: 50, minSharePct: 25 },
   nationalTargetShares: { ...initialRaw2023.nationalBaseShares },
   nationalTargetTurnout: initialRaw2023.nationalBaseTurnout,
   nationalVoterScaleFactor: 1.0,
@@ -881,6 +908,7 @@ const initialProjection = runMultiLayerProjection({
   swingMode: 'proportional',
   dhondtMode: '2022_separate',
   thresholdPct: 7.0,
+  majorityBonus: { mode: 'fixed_seats', bonusSeats: 50, minSharePct: 25 },
   nationalTargetShares: { ...DEFAULT_TARGET_SHARES },
   nationalTargetTurnout: initialBaseline.nationalBaseTurnout,
   nationalVoterScaleFactor: 1.0,
@@ -935,6 +963,7 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
   swingMode: 'proportional',
   dhondtMode: '2022_separate',
   thresholdPct: 7.0,
+  majorityBonus: { mode: 'fixed_seats', bonusSeats: 50, minSharePct: 25 },
 
   nationalTargetShares: { ...DEFAULT_TARGET_SHARES },
   nationalTargetTurnout: initialBaseline.nationalBaseTurnout,
@@ -1231,7 +1260,16 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
       return { thresholdPct: clamped, projection: recompute(next), ...revert };
     }),
 
-  setMapLayer: (mapLayer) => set({ mapLayer }),
+  setMapLayer: (mapLayer) =>
+    set((state) => {
+      if (mapLayer === '973_ilce' && !isArchiveIlceDrilldownEnabled(state.activeArchiveId)) {
+        return state;
+      }
+      if (mapLayer === 'abroad_world' && !isArchiveAbroadUiEnabled(state.activeArchiveId)) {
+        return state;
+      }
+      return { mapLayer };
+    }),
   setMapColorMode: (mapColorMode) => set({ mapColorMode }),
   setMapFocusEntityId: (mapFocusEntityId) => set({ mapFocusEntityId }),
 
@@ -1239,6 +1277,8 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
     set({ archiveLoading: true });
     try {
       const cfg = ARCHIVE_ELECTIONS[id];
+      const allowIlce = cfg.hasIlceData !== false;
+      const allowAbroadUi = cfg.abroadEnabled && cfg.hasAbroadUiData !== false;
       const rawBase = await loadRawBaseline(cfg.baselineKey);
       const raw = prepareArchiveRaw(cfg, rawBase);
       const hasSpatialOverrides = raw !== rawBase;
@@ -1366,7 +1406,9 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
           const sanitizedMapLayer =
             state.mapLayer === '87_district'
               ? ('81_il' as const)
-              : state.mapLayer === 'abroad_world' && !cfg.abroadEnabled
+              : state.mapLayer === 'abroad_world' && !allowAbroadUi
+              ? ('81_il' as const)
+              : state.mapLayer === '973_ilce' && !allowIlce
               ? ('81_il' as const)
               : state.mapLayer;
           const sanitizedColorMode =
@@ -1430,8 +1472,10 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
           nationalTargetShares[p.id] = parlRaw.nationalBaseShares[p.id] ?? 0;
         }
         const sanitizedMapLayer =
-          state.mapLayer === 'abroad_world' && !cfg.abroadEnabled
-            ? ('81_il' as const)
+          state.mapLayer === 'abroad_world' && !allowAbroadUi
+            ? ('87_district' as const)
+            : state.mapLayer === '973_ilce' && !allowIlce
+            ? ('87_district' as const)
             : state.mapLayer;
         const sanitizedColorMode = state.mapColorMode;
 
@@ -1629,8 +1673,26 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
         localProjection: recomputeLocal(next),
       };
     }),
-  setZoomedProvinceId: (zoomedProvinceId) => set({ zoomedProvinceId }),
-  setActiveScope: (activeScope) => set({ activeScope }),
+  setZoomedProvinceId: (zoomedProvinceId) =>
+    set((state) => ({
+      zoomedProvinceId:
+        zoomedProvinceId && !isArchiveIlceDrilldownEnabled(state.activeArchiveId)
+          ? null
+          : zoomedProvinceId,
+    })),
+  setActiveScope: (activeScope) =>
+    set((state) => {
+      if (activeScope.type === 'ilce' && !isArchiveIlceDrilldownEnabled(state.activeArchiveId)) {
+        return state;
+      }
+      if (
+        (activeScope.type === 'abroad' || activeScope.type === 'abroadCountry') &&
+        !isArchiveAbroadUiEnabled(state.activeArchiveId)
+      ) {
+        return state;
+      }
+      return { activeScope };
+    }),
 
   updateNationalPartyShare: (partyId, share) =>
     commit((state) => {
@@ -2250,8 +2312,20 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
     });
   },
 
-  addCustomParty: (shortName, fullName, color, allianceId, proxyWeights) =>
-    set((state) => {
+  setMajorityBonus: (partial) =>
+    commit((state) => {
+      const majorityBonus: MajorityBonusConfig = {
+        ...state.majorityBonus,
+        ...partial,
+        bonusSeats: Math.max(0, Math.min(300, Math.round(partial.bonusSeats ?? state.majorityBonus.bonusSeats))),
+        minSharePct: Math.max(0, Math.min(60, Number(partial.minSharePct ?? state.majorityBonus.minSharePct) || 0)),
+      };
+      const next = { ...state, majorityBonus };
+      return { majorityBonus, projection: recompute(next) };
+    }),
+
+  addCustomParty: (shortName, fullName, color, allianceId, proxyWeights, options) =>
+    commit((state) => {
       const id = shortName.toUpperCase().replace(/[^A-Z0-9ĞÜŞİÖÇ]/g, '').slice(0, 8) || `P${Date.now()}`;
       if (state.parties.some((p) => p.id === id)) return state;
       const newParty: PartyConfig = {
@@ -2260,7 +2334,10 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
         fullName,
         color,
         allianceId,
-        ...(proxyWeights ? { proxyWeights } : {}),
+        ...(proxyWeights && Object.keys(proxyWeights).length > 0 ? { proxyWeights } : {}),
+        ...(options?.logoUrl ? { logoUrl: options.logoUrl } : {}),
+        ...(options?.logoPreserveColors ? { logoPreserveColors: true } : {}),
+        ...(options?.thresholdExempt ? { thresholdExempt: true } : {}),
         isCustom: true,
       };
       // Insert right before OTHER
@@ -2272,15 +2349,102 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
         parties.push(newParty);
       }
       const nationalTargetShares = { ...state.nationalTargetShares, [id]: 0 };
-      const next = { ...state, parties, nationalTargetShares };
-      return { parties, nationalTargetShares, projection: recompute(next) };
+      const localTargetShares = { ...state.localTargetShares, [id]: 0 };
+      const next = { ...state, parties, nationalTargetShares, localTargetShares };
+      return {
+        parties,
+        nationalTargetShares,
+        localTargetShares,
+        projection: recompute(next),
+        localProjection: recomputeLocal(next),
+      };
     }),
 
   updatePartyConfig: (partyId, partial) =>
-    set((state) => {
+    commit((state) => {
       const parties = state.parties.map((p) => (p.id === partyId ? { ...p, ...partial } : p));
       const next = { ...state, parties };
-      return { parties, projection: recompute(next) };
+      return {
+        parties,
+        projection: recompute(next),
+        localProjection: recomputeLocal(next),
+      };
+    }),
+
+  removeCustomParty: (partyId) =>
+    commit((state) => {
+      const target = state.parties.find((p) => p.id === partyId);
+      if (!target || !target.isCustom) return state;
+      const parties = state.parties.filter((p) => p.id !== partyId);
+      const otherId = parties.find((p) => p.isOther)?.id || 'OTHER';
+      const freedNat = state.nationalTargetShares[partyId] || 0;
+      const nationalTargetShares = { ...state.nationalTargetShares };
+      delete nationalTargetShares[partyId];
+      if (freedNat > 0) {
+        nationalTargetShares[otherId] = Number(((nationalTargetShares[otherId] || 0) + freedNat).toFixed(2));
+      }
+      const freedLoc = state.localTargetShares[partyId] || 0;
+      const localTargetShares = { ...state.localTargetShares };
+      delete localTargetShares[partyId];
+      if (freedLoc > 0) {
+        localTargetShares[otherId] = Number(((localTargetShares[otherId] || 0) + freedLoc).toFixed(2));
+      }
+      const jointListRules = state.jointListRules.filter(
+        (r) => r.sourcePartyId !== partyId && r.targetPartyId !== partyId
+      );
+      const localBuffs = state.localBuffs.filter((b) => b.targetId !== partyId && b.sourceId !== partyId);
+      const presCandidates = state.presCandidates.map((c) => ({
+        ...c,
+        backingPartyIds: c.backingPartyIds.filter((pid) => pid !== partyId),
+      }));
+      const next = {
+        ...state,
+        parties,
+        nationalTargetShares,
+        localTargetShares,
+        jointListRules,
+        localBuffs,
+        presCandidates,
+      };
+      return {
+        parties,
+        nationalTargetShares,
+        localTargetShares,
+        jointListRules,
+        localBuffs,
+        presCandidates,
+        projection: recompute(next),
+        localProjection: recomputeLocal(next),
+        presidentialProjection: recomputePresidential(next),
+      };
+    }),
+
+  togglePartyHidden: (partyId) =>
+    commit((state) => {
+      const target = state.parties.find((p) => p.id === partyId);
+      if (!target || target.isOther || target.isCustom) return state;
+      const nextHidden = !target.isHidden;
+      const otherId = state.parties.find((p) => p.isOther)?.id || 'OTHER';
+      const parties = state.parties.map((p) =>
+        p.id === partyId
+          ? { ...p, isHidden: nextHidden, ...(nextHidden ? { allianceId: null } : {}) }
+          : p
+      );
+      const nationalTargetShares = { ...state.nationalTargetShares };
+      if (nextHidden) {
+        const freed = nationalTargetShares[partyId] || 0;
+        nationalTargetShares[partyId] = 0;
+        if (freed > 0) {
+          nationalTargetShares[otherId] = Number(((nationalTargetShares[otherId] || 0) + freed).toFixed(2));
+        }
+      }
+      const next = { ...state, parties, nationalTargetShares };
+      return {
+        parties,
+        nationalTargetShares,
+        projection: recompute(next),
+        localProjection: recomputeLocal(next),
+      };
     }),
 
   resetPartyColors: () =>
@@ -2300,7 +2464,7 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
     }),
 
   addAlliance: (name, shortName, color) =>
-    set((state) => {
+    commit((state) => {
       const id = shortName.toLowerCase().replace(/[^a-z0-9]/g, '') || `alliance_${Date.now()}`;
       if (state.alliances.some((a) => a.id === id)) return state;
       const alliances = [...state.alliances, { id, name, shortName, color }];
@@ -2308,8 +2472,23 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
       return { alliances, projection: recompute(next) };
     }),
 
+  updateAlliance: (id, partial) =>
+    commit((state) => {
+      const alliances = state.alliances.map((a) => (a.id === id ? { ...a, ...partial } : a));
+      const next = { ...state, alliances };
+      return { alliances, projection: recompute(next) };
+    }),
+
+  removeAlliance: (id) =>
+    commit((state) => {
+      const alliances = state.alliances.filter((a) => a.id !== id);
+      const parties = state.parties.map((p) => (p.allianceId === id ? { ...p, allianceId: null } : p));
+      const next = { ...state, alliances, parties };
+      return { alliances, parties, projection: recompute(next) };
+    }),
+
   addJointListRule: (rule) =>
-    set((state) => {
+    commit((state) => {
       const jointListRules = [
         ...state.jointListRules,
         { ...rule, id: `jl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}` },
@@ -2319,14 +2498,14 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
     }),
 
   updateJointListRule: (id, partial) =>
-    set((state) => {
+    commit((state) => {
       const jointListRules = state.jointListRules.map((r) => (r.id === id ? { ...r, ...partial } : r));
       const next = { ...state, jointListRules };
       return { jointListRules, projection: recompute(next) };
     }),
 
   removeJointListRule: (id) =>
-    set((state) => {
+    commit((state) => {
       const jointListRules = state.jointListRules.filter((r) => r.id !== id);
       const next = { ...state, jointListRules };
       return { jointListRules, projection: recompute(next) };
@@ -2426,6 +2605,7 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
         swingMode: s.swingMode,
         dhondtMode: s.dhondtMode,
         thresholdPct: s.thresholdPct,
+        majorityBonus: s.majorityBonus,
         nationalTargetShares: s.nationalTargetShares,
         nationalTargetTurnout: s.nationalTargetTurnout,
         nationalVoterScaleFactor: s.nationalVoterScaleFactor,
@@ -2493,6 +2673,7 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
           swingMode: parsed.swingMode || state.swingMode,
           dhondtMode: parsed.dhondtMode || state.dhondtMode,
           thresholdPct: parsed.thresholdPct ?? state.thresholdPct,
+          majorityBonus: parsed.majorityBonus || state.majorityBonus,
           nationalTargetShares: parsed.nationalTargetShares,
           nationalTargetTurnout: parsed.nationalTargetTurnout ?? state.nationalTargetTurnout,
           nationalVoterScaleFactor: parsed.nationalVoterScaleFactor ?? 1.0,
@@ -2694,7 +2875,7 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
       return { ...next, presAbroadConfig, presidentialProjection: recomputePresidential(next) };
     }),
 
-  addPresCandidate: (name, shortName, color) =>
+  addPresCandidate: (name, shortName, color, options) =>
     set((state) => {
       if (state.presCandidates.length >= 9) return state;
       const id =
@@ -2708,6 +2889,8 @@ export const useElectionStore = create<ElectionStoreState>((rawSet, get) => {
         name: name.trim() || shortName,
         shortName: shortName.trim().toUpperCase(),
         color,
+        ...(options?.logoUrl ? { logoUrl: options.logoUrl } : {}),
+        ...(options?.logoPreserveColors ? { logoPreserveColors: true } : {}),
         backingPartyIds: [],
       };
       const otherIdx = state.presCandidates.findIndex((c) => c.isOther);

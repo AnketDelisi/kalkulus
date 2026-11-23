@@ -65,6 +65,41 @@ export function dealias2023IlceShares(ilce: IlceData): Record<string, number> {
   return ilce.partyShares;
 }
 
+function foldShareRecordIntoOther(
+  rec: Record<string, number>,
+  partyId: string
+): Record<string, number> {
+  if (!(partyId in rec)) return rec;
+  const val = rec[partyId] ?? 0;
+  const next: Record<string, number> = { ...rec };
+  next.OTHER = Number(((next.OTHER ?? 0) + val).toFixed(2));
+  delete next[partyId];
+  return next;
+}
+
+/**
+ * Folds a party's share back into OTHER across ilceler, abroad, and national base shares
+ * without altering any other party's shares.
+ */
+export function foldPartyIntoOther(ds: BaselineDataset, partyId: string): BaselineDataset {
+  const hasTop = partyId in ds.nationalBaseShares || partyId in ds.abroad.partyShares;
+  if (!hasTop && !ds.ilceler.some((i) => partyId in i.partyShares)) {
+    return ds;
+  }
+  return {
+    ...ds,
+    ilceler: ds.ilceler.map((i) => ({
+      ...i,
+      partyShares: foldShareRecordIntoOther(i.partyShares, partyId),
+    })),
+    abroad: {
+      ...ds.abroad,
+      partyShares: foldShareRecordIntoOther(ds.abroad.partyShares, partyId),
+    },
+    nationalBaseShares: foldShareRecordIntoOther(ds.nationalBaseShares, partyId),
+  };
+}
+
 export function summarizeNationalFromIlceler(
   ilceler: IlceData[],
   abroad?: AbroadVoteConfig

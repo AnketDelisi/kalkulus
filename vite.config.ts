@@ -1,13 +1,34 @@
+import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'kktc-trailing-slash',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url === '/kktc' || req.url === '/kalkulus/kktc') {
+            res.statusCode = 302;
+            res.setHeader('Location', `${req.url}/`);
+            res.end();
+            return;
+          }
+          next();
+        });
+      },
+    },
+  ],
   base: './',
   build: {
     outDir: 'dist',
     sourcemap: false,
     rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        kktc: resolve(__dirname, 'kktc/index.html'),
+      },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {

@@ -26,7 +26,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 15036
+      "OTHER": 11444,
+      "MP": 3592
     },
     "partyShares": {
       "AKP": 50.529,
@@ -41,7 +42,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.079
+      "OTHER": 1.582,
+      "MP": 0.497
     }
   },
   {
@@ -71,7 +73,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3420
+      "OTHER": 2722,
+      "MP": 698
     },
     "partyShares": {
       "AKP": 48.227,
@@ -86,7 +89,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.762
+      "OTHER": 1.402,
+      "MP": 0.36
     }
   },
   {
@@ -116,7 +120,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 192
+      "OTHER": 0,
+      "MP": 192
     },
     "partyShares": {
       "AKP": 42.854,
@@ -131,7 +136,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 0.132
+      "OTHER": 0,
+      "MP": 0.132
     }
   },
   {
@@ -161,7 +167,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2583
+      "OTHER": 1767,
+      "MP": 816
     },
     "partyShares": {
       "AKP": 53.367,
@@ -176,7 +183,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.802
+      "OTHER": 1.233,
+      "MP": 0.569
     }
   },
   {
@@ -206,7 +214,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1990
+      "OTHER": 1393,
+      "MP": 597
     },
     "partyShares": {
       "AKP": 55.44,
@@ -221,7 +230,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.351
+      "OTHER": 1.646,
+      "MP": 0.705
     }
   },
   {
@@ -251,7 +261,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4197
+      "OTHER": 1826,
+      "MP": 2371
     },
     "partyShares": {
       "AKP": 30.089,
@@ -266,7 +277,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 5.165
+      "OTHER": 2.247,
+      "MP": 2.918
     }
   },
   {
@@ -296,7 +308,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1380
+      "OTHER": 998,
+      "MP": 382
     },
     "partyShares": {
       "AKP": 14.047,
@@ -311,7 +324,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.175
+      "OTHER": 1.573,
+      "MP": 0.602
     }
   },
   {
@@ -341,7 +355,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1326
+      "OTHER": 1009,
+      "MP": 317
     },
     "partyShares": {
       "AKP": 54.752,
@@ -356,7 +371,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.154
+      "OTHER": 1.639,
+      "MP": 0.515
     }
   },
   {
@@ -386,7 +402,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1139
+      "OTHER": 814,
+      "MP": 325
     },
     "partyShares": {
       "AKP": 30.17,
@@ -401,7 +418,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.923
+      "OTHER": 1.374,
+      "MP": 0.549
     }
   },
   {
@@ -431,7 +449,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1316
+      "OTHER": 698,
+      "MP": 618
     },
     "partyShares": {
       "AKP": 13.14,
@@ -446,7 +465,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.554
+      "OTHER": 1.355,
+      "MP": 1.199
     }
   },
   {
@@ -476,7 +496,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 550
+      "OTHER": 367,
+      "MP": 183
     },
     "partyShares": {
       "AKP": 14.348,
@@ -491,7 +512,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.583
+      "OTHER": 1.724,
+      "MP": 0.859
     }
   },
   {
@@ -521,7 +543,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 544
+      "OTHER": 370,
+      "MP": 174
     },
     "partyShares": {
       "AKP": 37.413,
@@ -536,7 +559,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.905
+      "OTHER": 1.976,
+      "MP": 0.929
     }
   },
   {
@@ -566,7 +590,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 312
+      "OTHER": 247,
+      "MP": 65
     },
     "partyShares": {
       "AKP": 46.967,
@@ -581,7 +606,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.018
+      "OTHER": 1.598,
+      "MP": 0.42
     }
   },
   {
@@ -611,7 +637,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 224
+      "OTHER": 165,
+      "MP": 59
     },
     "partyShares": {
       "AKP": 44.975,
@@ -626,7 +653,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.457
+      "OTHER": 1.073,
+      "MP": 0.384
     }
   },
   {
@@ -656,7 +684,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 253
+      "OTHER": 174,
+      "MP": 79
     },
     "partyShares": {
       "AKP": 32.475,
@@ -671,7 +700,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.868
+      "OTHER": 1.285,
+      "MP": 0.583
     }
   },
   {
@@ -701,7 +731,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 179
+      "OTHER": 115,
+      "MP": 64
     },
     "partyShares": {
       "AKP": 18.021,
@@ -716,7 +747,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.773
+      "OTHER": 1.139,
+      "MP": 0.634
     }
   },
   {
@@ -746,7 +778,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 245
+      "OTHER": 223,
+      "MP": 22
     },
     "partyShares": {
       "AKP": 67.264,
@@ -761,7 +794,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.509
+      "OTHER": 2.284,
+      "MP": 0.225
     }
   },
   {
@@ -791,7 +825,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 193
+      "OTHER": 128,
+      "MP": 65
     },
     "partyShares": {
       "AKP": 26.05,
@@ -806,7 +841,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.624
+      "OTHER": 1.74,
+      "MP": 0.884
     }
   },
   {
@@ -836,7 +872,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 207
+      "OTHER": 119,
+      "MP": 88
     },
     "partyShares": {
       "AKP": 54.671,
@@ -851,7 +888,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.109
+      "OTHER": 1.787,
+      "MP": 1.322
     }
   },
   {
@@ -881,7 +919,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 223
+      "OTHER": 98,
+      "MP": 125
     },
     "partyShares": {
       "AKP": 35.1,
@@ -896,7 +935,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.387
+      "OTHER": 1.488,
+      "MP": 1.899
     }
   },
   {
@@ -926,7 +966,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 167
+      "OTHER": 54,
+      "MP": 113
     },
     "partyShares": {
       "AKP": 6.688,
@@ -941,7 +982,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.295
+      "OTHER": 1.066,
+      "MP": 2.229
     }
   },
   {
@@ -971,7 +1013,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 110
+      "OTHER": 69,
+      "MP": 41
     },
     "partyShares": {
       "AKP": 43.188,
@@ -986,7 +1029,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.214
+      "OTHER": 1.389,
+      "MP": 0.825
     }
   },
   {
@@ -1016,7 +1060,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 204
+      "OTHER": 78,
+      "MP": 126
     },
     "partyShares": {
       "AKP": 28.287,
@@ -1031,7 +1076,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.237
+      "OTHER": 1.62,
+      "MP": 2.617
     }
   },
   {
@@ -1061,7 +1107,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 132
+      "OTHER": 55,
+      "MP": 77
     },
     "partyShares": {
       "AKP": 5.569,
@@ -1076,7 +1123,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.806
+      "OTHER": 1.169,
+      "MP": 1.637
     }
   },
   {
@@ -1106,7 +1154,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 118
+      "OTHER": 54,
+      "MP": 64
     },
     "partyShares": {
       "AKP": 28.383,
@@ -1121,7 +1170,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.643
+      "OTHER": 1.209,
+      "MP": 1.434
     }
   },
   {
@@ -1151,7 +1201,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 63
+      "OTHER": 45,
+      "MP": 18
     },
     "partyShares": {
       "AKP": 11.766,
@@ -1166,7 +1217,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.795
+      "OTHER": 1.282,
+      "MP": 0.513
     }
   },
   {
@@ -1196,7 +1248,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 88
+      "OTHER": 50,
+      "MP": 38
     },
     "partyShares": {
       "AKP": 18.195,
@@ -1211,7 +1264,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.629
+      "OTHER": 1.494,
+      "MP": 1.135
     }
   },
   {
@@ -1241,7 +1295,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 84
+      "OTHER": 67,
+      "MP": 17
     },
     "partyShares": {
       "AKP": 52.311,
@@ -1256,7 +1311,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.753
+      "OTHER": 2.196,
+      "MP": 0.557
     }
   },
   {
@@ -1286,7 +1342,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 35
+      "OTHER": 35,
+      "MP": 0
     },
     "partyShares": {
       "AKP": 93.363,
@@ -1301,7 +1358,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.197
+      "OTHER": 1.197,
+      "MP": 0
     }
   },
   {
@@ -1331,7 +1389,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 82
+      "OTHER": 34,
+      "MP": 48
     },
     "partyShares": {
       "AKP": 26.706,
@@ -1346,7 +1405,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.811
+      "OTHER": 1.165,
+      "MP": 1.646
     }
   },
   {
@@ -1376,7 +1436,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 65
+      "OTHER": 29,
+      "MP": 36
     },
     "partyShares": {
       "AKP": 14.697,
@@ -1391,7 +1452,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.714
+      "OTHER": 1.211,
+      "MP": 1.503
     }
   },
   {
@@ -1421,7 +1483,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 74
+      "OTHER": 36,
+      "MP": 38
     },
     "partyShares": {
       "AKP": 31.539,
@@ -1436,7 +1499,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.264
+      "OTHER": 1.588,
+      "MP": 1.676
     }
   },
   {
@@ -1466,7 +1530,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 101
+      "OTHER": 26,
+      "MP": 75
     },
     "partyShares": {
       "AKP": 37.936,
@@ -1481,7 +1546,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.893
+      "OTHER": 1.259,
+      "MP": 3.634
     }
   },
   {
@@ -1511,7 +1577,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 51
+      "OTHER": 19,
+      "MP": 32
     },
     "partyShares": {
       "AKP": 6.154,
@@ -1526,7 +1593,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.531
+      "OTHER": 0.943,
+      "MP": 1.588
     }
   },
   {
@@ -1556,7 +1624,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 74
+      "OTHER": 28,
+      "MP": 46
     },
     "partyShares": {
       "AKP": 18.456,
@@ -1571,7 +1640,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.783
+      "OTHER": 1.431,
+      "MP": 2.352
     }
   },
   {
@@ -1601,7 +1671,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 40
+      "OTHER": 27,
+      "MP": 13
     },
     "partyShares": {
       "AKP": 36.982,
@@ -1616,7 +1687,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.269
+      "OTHER": 1.532,
+      "MP": 0.737
     }
   },
   {
@@ -1646,7 +1718,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 86
+      "OTHER": 34,
+      "MP": 52
     },
     "partyShares": {
       "AKP": 28.391,
@@ -1661,7 +1734,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.943
+      "OTHER": 1.954,
+      "MP": 2.989
     }
   },
   {
@@ -1691,7 +1765,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 0
+      "OTHER": 0,
+      "MP": 0
     },
     "partyShares": {
       "AKP": 14.588,
@@ -1706,7 +1781,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 0
+      "OTHER": 0,
+      "MP": 0
     }
   },
   {
@@ -1736,7 +1812,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 40
+      "OTHER": 24,
+      "MP": 16
     },
     "partyShares": {
       "AKP": 51.249,
@@ -1751,7 +1828,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.562
+      "OTHER": 1.537,
+      "MP": 1.025
     }
   },
   {
@@ -1781,7 +1859,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 35
+      "OTHER": 22,
+      "MP": 13
     },
     "partyShares": {
       "AKP": 44.623,
@@ -1796,7 +1875,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.338
+      "OTHER": 1.47,
+      "MP": 0.868
     }
   },
   {
@@ -1826,7 +1906,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 74
+      "OTHER": 56,
+      "MP": 18
     },
     "partyShares": {
       "AKP": 11.945,
@@ -1841,7 +1922,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 5.051
+      "OTHER": 3.822,
+      "MP": 1.229
     }
   },
   {
@@ -1871,7 +1953,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 51
+      "OTHER": 17,
+      "MP": 34
     },
     "partyShares": {
       "AKP": 32.899,
@@ -1886,7 +1969,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.496
+      "OTHER": 1.166,
+      "MP": 2.33
     }
   },
   {
@@ -1916,7 +2000,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 48
+      "OTHER": 46,
+      "MP": 2
     },
     "partyShares": {
       "AKP": 80.475,
@@ -1931,7 +2016,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.563
+      "OTHER": 3.415,
+      "MP": 0.148
     }
   },
   {
@@ -1961,7 +2047,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 28
+      "OTHER": 19,
+      "MP": 9
     },
     "partyShares": {
       "AKP": 30.491,
@@ -1976,7 +2063,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.253
+      "OTHER": 1.529,
+      "MP": 0.724
     }
   },
   {
@@ -2006,7 +2094,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 40
+      "OTHER": 16,
+      "MP": 24
     },
     "partyShares": {
       "AKP": 9.202,
@@ -2021,7 +2110,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.756
+      "OTHER": 1.502,
+      "MP": 2.254
     }
   },
   {
@@ -2051,7 +2141,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 40
+      "OTHER": 30,
+      "MP": 10
     },
     "partyShares": {
       "AKP": 18.809,
@@ -2066,7 +2157,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.781
+      "OTHER": 2.836,
+      "MP": 0.945
     }
   },
   {
@@ -2096,7 +2188,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 45
+      "OTHER": 20,
+      "MP": 25
     },
     "partyShares": {
       "AKP": 36.772,
@@ -2111,7 +2204,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.298
+      "OTHER": 1.91,
+      "MP": 2.388
     }
   },
   {
@@ -2141,7 +2235,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 29
+      "OTHER": 16,
+      "MP": 13
     },
     "partyShares": {
       "AKP": 22.233,
@@ -2156,7 +2251,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.891
+      "OTHER": 1.595,
+      "MP": 1.296
     }
   },
   {
@@ -2186,7 +2282,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 35
+      "OTHER": 26,
+      "MP": 9
     },
     "partyShares": {
       "AKP": 18.574,
@@ -2201,7 +2298,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.514
+      "OTHER": 2.61,
+      "MP": 0.904
     }
   },
   {
@@ -2231,7 +2329,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 23
+      "OTHER": 17,
+      "MP": 6
     },
     "partyShares": {
       "AKP": 39.594,
@@ -2246,7 +2345,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.455
+      "OTHER": 1.815,
+      "MP": 0.64
     }
   },
   {
@@ -2276,7 +2376,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 19
+      "OTHER": 18,
+      "MP": 1
     },
     "partyShares": {
       "AKP": 19.955,
@@ -2291,7 +2392,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.142
+      "OTHER": 2.029,
+      "MP": 0.113
     }
   },
   {
@@ -2321,7 +2423,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 28
+      "OTHER": 16,
+      "MP": 12
     },
     "partyShares": {
       "AKP": 2.91,
@@ -2336,7 +2439,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.26
+      "OTHER": 1.863,
+      "MP": 1.397
     }
   },
   {
@@ -2366,7 +2470,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 32
+      "OTHER": 26,
+      "MP": 6
     },
     "partyShares": {
       "AKP": 65.955,
@@ -2381,7 +2486,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.02
+      "OTHER": 3.266,
+      "MP": 0.754
     }
   },
   {
@@ -2411,7 +2517,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 22
+      "OTHER": 16,
+      "MP": 6
     },
     "partyShares": {
       "AKP": 19.881,
@@ -2426,7 +2533,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.264
+      "OTHER": 2.374,
+      "MP": 0.89
     }
   },
   {
@@ -2456,7 +2564,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 15
+      "OTHER": 5,
+      "MP": 10
     },
     "partyShares": {
       "AKP": 3.017,
@@ -2471,7 +2580,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.262
+      "OTHER": 0.754,
+      "MP": 1.508
     }
   },
   {
@@ -2501,7 +2611,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 14
+      "OTHER": 7,
+      "MP": 7
     },
     "partyShares": {
       "AKP": 26.582,
@@ -2516,7 +2627,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.215
+      "OTHER": 1.107,
+      "MP": 1.108
     }
   },
   {
@@ -2546,7 +2658,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 18
+      "OTHER": 9,
+      "MP": 9
     },
     "partyShares": {
       "AKP": 25.801,
@@ -2561,7 +2674,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.885
+      "OTHER": 1.443,
+      "MP": 1.442
     }
   },
   {
@@ -2591,7 +2705,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 24
+      "OTHER": 7,
+      "MP": 17
     },
     "partyShares": {
       "AKP": 8.981,
@@ -2606,7 +2721,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.145
+      "OTHER": 1.209,
+      "MP": 2.936
     }
   },
   {
@@ -2636,7 +2752,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 17
+      "OTHER": 11,
+      "MP": 6
     },
     "partyShares": {
       "AKP": 9.107,
@@ -2651,7 +2768,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.977
+      "OTHER": 1.926,
+      "MP": 1.051
     }
   },
   {
@@ -2681,7 +2799,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 25
+      "OTHER": 11,
+      "MP": 14
     },
     "partyShares": {
       "AKP": 14.421,
@@ -2696,7 +2815,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 4.744
+      "OTHER": 2.087,
+      "MP": 2.657
     }
   },
   {
@@ -2726,7 +2846,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 24
+      "OTHER": 11,
+      "MP": 13
     },
     "partyShares": {
       "AKP": 7.595,
@@ -2741,7 +2862,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 5.063
+      "OTHER": 2.32,
+      "MP": 2.743
     }
   },
   {
@@ -2771,7 +2893,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 47
+      "OTHER": 43,
+      "MP": 4
     },
     "partyShares": {
       "AKP": 35.142,
@@ -2786,7 +2909,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 11.085
+      "OTHER": 10.142,
+      "MP": 0.943
     }
   },
   {
@@ -2816,7 +2940,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 14
+      "OTHER": 7,
+      "MP": 7
     },
     "partyShares": {
       "AKP": 11.429,
@@ -2831,7 +2956,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.636
+      "OTHER": 1.818,
+      "MP": 1.818
     }
   },
   {
@@ -2861,7 +2987,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 9
+      "OTHER": 6,
+      "MP": 3
     },
     "partyShares": {
       "AKP": 45.17,
@@ -2876,7 +3003,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.35
+      "OTHER": 1.567,
+      "MP": 0.783
     }
   },
   {
@@ -2906,7 +3034,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 11
+      "OTHER": 8,
+      "MP": 3
     },
     "partyShares": {
       "AKP": 56.397,
@@ -2921,7 +3050,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.872
+      "OTHER": 2.089,
+      "MP": 0.783
     }
   },
   {
@@ -2951,7 +3081,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 14
+      "OTHER": 4,
+      "MP": 10
     },
     "partyShares": {
       "AKP": 30.749,
@@ -2966,7 +3097,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.743
+      "OTHER": 1.069,
+      "MP": 2.674
     }
   },
   {
@@ -2996,7 +3128,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 8
+      "OTHER": 3,
+      "MP": 5
     },
     "partyShares": {
       "AKP": 23.035,
@@ -3011,7 +3144,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.168
+      "OTHER": 0.813,
+      "MP": 1.355
     }
   },
   {
@@ -3041,7 +3175,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 11
+      "OTHER": 5,
+      "MP": 6
     },
     "partyShares": {
       "AKP": 27.988,
@@ -3056,7 +3191,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 3.207
+      "OTHER": 1.458,
+      "MP": 1.749
     }
   },
   {
@@ -3086,7 +3222,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 10
+      "OTHER": 3,
+      "MP": 7
     },
     "partyShares": {
       "AKP": 33.828,
@@ -3101,7 +3238,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 2.967
+      "OTHER": 0.89,
+      "MP": 2.077
     }
   },
   {
@@ -3131,7 +3269,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 6
+      "OTHER": 5,
+      "MP": 1
     },
     "partyShares": {
       "AKP": 10.095,
@@ -3146,7 +3285,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.893
+      "OTHER": 1.578,
+      "MP": 0.315
     }
   },
   {
@@ -3176,7 +3316,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 5
+      "OTHER": 1,
+      "MP": 4
     },
     "partyShares": {
       "AKP": 48.951,
@@ -3191,7 +3332,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.748
+      "OTHER": 0.349,
+      "MP": 1.399
     }
   },
   {
@@ -3221,7 +3363,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 15
+      "OTHER": 8,
+      "MP": 7
     },
     "partyShares": {
       "AKP": 16.863,
@@ -3236,7 +3379,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 5.882
+      "OTHER": 3.137,
+      "MP": 2.745
     }
   },
   {
@@ -3266,7 +3410,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 0
+      "OTHER": 0,
+      "MP": 0
     },
     "partyShares": {
       "AKP": 19.186,
@@ -3281,7 +3426,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 0
+      "OTHER": 0,
+      "MP": 0
     }
   },
   {
@@ -3311,7 +3457,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1
+      "OTHER": 0,
+      "MP": 1
     },
     "partyShares": {
       "AKP": 40.476,
@@ -3326,7 +3473,8 @@
       "A": 0,
       "YENI": 0,
       "SAADET": 0,
-      "OTHER": 1.19
+      "OTHER": 0,
+      "MP": 1.19
     }
   }
 ]

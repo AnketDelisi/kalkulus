@@ -10,13 +10,20 @@ import {
   ElectoralDistrictConfig,
   IlceData,
   JointListRule,
+  JointListTransferRecord,
   LocalBuffRule,
+  MajorityBonusConfig,
   PartyConfig,
   SwingMode,
 } from '../types/election';
 import { computeAndDistributeAbroadVotes, getProxyShare } from './abroad';
 import { applyLocalBuffsToShares, resolveMatchingBuffs } from './buffs';
-import { allocateDistrictSeatsDHondt, evaluateNationalThreshold } from './dhondt';
+import {
+  allocateDistrictSeatsDHondt,
+  DistrictVoteBundle,
+  evaluateNationalThreshold,
+  runNationalSystemAllocation,
+} from './dhondt';
 
 export { getProxyShare };
 
@@ -61,6 +68,7 @@ export interface ProjectionEngineInput {
   partyTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   jointListRules: JointListRule[];
+  majorityBonus?: MajorityBonusConfig;
 }
 
 /**
@@ -178,16 +186,20 @@ export function swingShareVector(
     const pTarget = parentTargetShares[p.id] ?? pBase;
     const delta = pTarget - pBase;
 
-    if (Math.abs(delta) < 1e-6) {
+    if (Math.abs(delta) < 1e-6 && !p.useProxyOverride) {
       raw[p.id] = uBase;
       continue;
     }
 
-    if (uBase <= 0.1 && pBase <= 0.1 && p.proxyWeights) {
+    if (
+      p.proxyWeights &&
+      Object.keys(p.proxyWeights).length > 0 &&
+      (p.useProxyOverride || (uBase <= 0.1 && pBase <= 0.1))
+    ) {
       const uProxy = getProxyShare(unitBaseShares, p);
       const pProxy = getProxyShare(parentBaseShares, p);
       if (pProxy > 0.1) {
-        // Non-uniform proxy geography projection for 0%-baseline parties
+        // Non-uniform proxy geography projection for 0%-baseline or proxy-overridden parties
         raw[p.id] = Math.max(0, pTarget * (uProxy / pProxy));
         continue;
       }
@@ -329,6 +341,22 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     jointListRules,
   } = input;
   const partyIds = parties.map((p) => p.id);
+  const partyIdSet = new Set(partyIds);
+  const shouldFold2023Mp =
+    baseline.id === '2023_general' && !partyIdSet.has('MP') && partyIdSet.has('OTHER');
+  const foldMpIfNeeded = (shares: Record<string, number>): Record<string, number> => {
+    if (!shouldFold2023Mp || (shares.MP ?? 0) <= 0) return shares;
+    return {
+      ...shares,
+      MP: 0,
+      OTHER: Number(((shares.OTHER ?? 0) + (shares.MP ?? 0)).toFixed(4)),
+    };
+  };
+  const effectiveNationalBaseShares = foldMpIfNeeded(baseline.nationalBaseShares);
+  const effectiveBaseAbroadShares = foldMpIfNeeded(baseline.abroad.partyShares);
+  const effectiveAbroadConfig = shouldFold2023Mp
+    ? { ...abroadConfig, partyShares: foldMpIfNeeded(abroadConfig.partyShares) }
+    : abroadConfig;
 
   const applyJoint2023Dealiasing =
     baseline.id === '2023_general' && isProjectionModifiedFromBaseline(input);
@@ -346,7 +374,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
   > = {};
 
   for (const ilce of baseline.ilceler) {
-    const ilceBaseShares = getEffectiveIlceBaseShares(ilce, applyJoint2023Dealiasing);
+    const ilceBaseShares = foldMpIfNeeded(getEffectiveIlceBaseShares(ilce, applyJoint2023Dealiasing));
     ilceBaseSharesById[ilce.id] = ilceBaseShares;
 
     const cast = Math.round(ilce.registeredVoters * (ilce.turnout / 100));
@@ -391,7 +419,10 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
   }
 
   const turnoutSwingDelta = nationalTargetTurnout - baseline.nationalBaseTurnout;
-  const normalizedNationalTarget = normalizeSharesTo100(nationalTargetShares, parties);
+  const normalizedNationalTarget = normalizeSharesTo100(
+    foldMpIfNeeded(nationalTargetShares),
+    parties
+  );
 
   // Step 1: Resolve all 973 İlçeler
   const ilceResults: Record<string, ComputedIlceResult> = {};
@@ -439,7 +470,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
         : dBase.shares;
       effectiveShares = swingShareVector(
         ilceBaseShares,
-        dBase ? dBase.shares : baseline.nationalBaseShares,
+        dBase ? dBase.shares : effectiveNationalBaseShares,
         targetDistShares,
         swingMode,
         parties,
@@ -461,7 +492,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
         : pBase.shares;
       effectiveShares = swingShareVector(
         ilceBaseShares,
-        pBase ? pBase.shares : baseline.nationalBaseShares,
+        pBase ? pBase.shares : effectiveNationalBaseShares,
         targetProvShares,
         swingMode,
         parties,
@@ -471,7 +502,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
       // Layer 1 (Unlocked): Swing from National Baseline to National Target
       effectiveShares = swingShareVector(
         ilceBaseShares,
-        baseline.nationalBaseShares,
+        effectiveNationalBaseShares,
         normalizedNationalTarget,
         swingMode,
         parties,
@@ -522,7 +553,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
       partyVotes[p.id] = votes;
       domesticPartyVotes[p.id] = (domesticPartyVotes[p.id] || 0) + votes;
 
-      if (!p.isOther) {
+      if (!p.isOther && !p.isHidden) {
         if (votes > maxVotes) {
           secondVotes = maxVotes;
           runnerUpPartyId = leadingPartyId;
@@ -565,9 +596,9 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
 
   // Step 2: Compute Yurt Dışı & Gümrük votes and distribute across the 87 electoral districts
   const abroadResult = computeAndDistributeAbroadVotes(
-    abroadConfig,
-    baseline.abroad.partyShares,
-    baseline.nationalBaseShares,
+    effectiveAbroadConfig,
+    effectiveBaseAbroadShares,
+    effectiveNationalBaseShares,
     normalizedNationalTarget,
     swingMode,
     districtDomesticValidVotes,
@@ -575,6 +606,197 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     parties,
     abroadCountryOverrides
   );
+
+  // Step 2.5: Apply enabled Joint Lists directly to district/ilçe/abroad ballots so
+  // ballot totals, map colors, hover cards, threshold evaluation & tables stay unified.
+  const enabledJointRules = jointListRules.filter(
+    (r) => r.enabled && r.sourcePartyId && r.targetPartyId && r.sourcePartyId !== r.targetPartyId
+  );
+  const activePairsByDist: Record<string, JointListTransferRecord[]> = {};
+  const jointListSummary: {
+    sourcePartyId: string;
+    targetPartyId: string;
+    districtCount: number;
+    transferredVotes: number;
+  }[] = [];
+
+  if (enabledJointRules.length > 0) {
+    const distMpById: Record<string, number> = {};
+    for (const d of baseline.districts) {
+      distMpById[d.id] =
+        districtOverrides[d.id]?.mpCount !== undefined
+          ? districtOverrides[d.id].mpCount!
+          : d.mpCount;
+    }
+
+    const rulesByDistrict: Record<string, JointListRule[]> = {};
+    for (const d of baseline.districts) {
+      const mp = distMpById[d.id];
+      const matching = enabledJointRules.filter(
+        (rule) =>
+          rule.districtIds.includes('ALL') ||
+          rule.districtIds.includes(d.id) ||
+          (rule.maxDistrictMpThreshold !== undefined &&
+            rule.maxDistrictMpThreshold > 0 &&
+            mp <= rule.maxDistrictMpThreshold)
+      );
+      if (matching.length > 0) {
+        rulesByDistrict[d.id] = matching;
+      }
+    }
+
+    const transferredVotesByDistPair: Record<string, Record<string, number>> = {};
+
+    for (const ilceRes of Object.values(ilceResults)) {
+      const distRules = rulesByDistrict[ilceRes.districtId];
+      if (!distRules || distRules.length === 0) continue;
+
+      const votes = { ...ilceRes.partyVotes };
+      for (const rule of distRules) {
+        const srcV = votes[rule.sourcePartyId] || 0;
+        if (srcV > 0) {
+          const moved = Math.round(srcV * (rule.transferEfficiency / 100));
+          votes[rule.targetPartyId] = (votes[rule.targetPartyId] || 0) + moved;
+          votes[rule.sourcePartyId] = 0;
+
+          if (!transferredVotesByDistPair[ilceRes.districtId]) {
+            transferredVotesByDistPair[ilceRes.districtId] = {};
+          }
+          const pk = `${rule.sourcePartyId}::${rule.targetPartyId}`;
+          transferredVotesByDistPair[ilceRes.districtId][pk] =
+            (transferredVotesByDistPair[ilceRes.districtId][pk] || 0) + moved;
+        } else {
+          votes[rule.sourcePartyId] = 0;
+        }
+      }
+
+      let newValid = 0;
+      for (const p of parties) newValid += votes[p.id] || 0;
+
+      const newShares: Record<string, number> = {};
+      let leadId = parties[0]?.id || '';
+      let runId = parties[1]?.id || '';
+      let maxV = -1;
+      let secV = -1;
+
+      for (const p of parties) {
+        const v = votes[p.id] || 0;
+        newShares[p.id] = newValid > 0 ? (v / newValid) * 100 : 0;
+        if (!p.isOther && !p.isHidden) {
+          if (v > maxV) {
+            secV = maxV;
+            runId = leadId;
+            maxV = v;
+            leadId = p.id;
+          } else if (v > secV) {
+            secV = v;
+            runId = p.id;
+          }
+        }
+      }
+
+      ilceRes.partyVotes = votes;
+      ilceRes.validVotes = newValid;
+      ilceRes.partyShares = newShares;
+      ilceRes.leadingPartyId = leadId;
+      ilceRes.runnerUpPartyId = runId;
+      ilceRes.marginVotes = Math.max(0, maxV - Math.max(0, secV));
+      ilceRes.marginPct = newValid > 0 ? (ilceRes.marginVotes / newValid) * 100 : 0;
+    }
+
+    // Also transfer matching districts' abroad vote allocations
+    for (const [dId, distRules] of Object.entries(rulesByDistrict)) {
+      const abrVotes = abroadResult.districtAbroadPartyVotes[dId];
+      if (abrVotes) {
+        for (const rule of distRules) {
+          const srcV = abrVotes[rule.sourcePartyId] || 0;
+          if (srcV > 0) {
+            const moved = Math.round(srcV * (rule.transferEfficiency / 100));
+            abrVotes[rule.targetPartyId] = (abrVotes[rule.targetPartyId] || 0) + moved;
+            abrVotes[rule.sourcePartyId] = 0;
+
+            if (!transferredVotesByDistPair[dId]) transferredVotesByDistPair[dId] = {};
+            const pk = `${rule.sourcePartyId}::${rule.targetPartyId}`;
+            transferredVotesByDistPair[dId][pk] =
+              (transferredVotesByDistPair[dId][pk] || 0) + moved;
+          } else {
+            abrVotes[rule.sourcePartyId] = 0;
+          }
+        }
+        let abrSum = 0;
+        for (const p of parties) abrSum += abrVotes[p.id] || 0;
+        abroadResult.districtAbroadTotalVotes[dId] = abrSum;
+      }
+
+      const seenPair = new Set<string>();
+      const pairs: JointListTransferRecord[] = [];
+      for (const rule of distRules) {
+        const pk = `${rule.sourcePartyId}::${rule.targetPartyId}`;
+        if (seenPair.has(pk)) continue;
+        seenPair.add(pk);
+        pairs.push({
+          sourcePartyId: rule.sourcePartyId,
+          targetPartyId: rule.targetPartyId,
+          transferredVotes: transferredVotesByDistPair[dId]?.[pk] || 0,
+        });
+      }
+      activePairsByDist[dId] = pairs;
+    }
+
+    // Recompute domestic, abroad, and national vote totals after ballot transfers
+    domesticValidVotes = 0;
+    for (const p of parties) domesticPartyVotes[p.id] = 0;
+    for (const dId of Object.keys(districtDomesticValidVotes)) {
+      districtDomesticValidVotes[dId] = 0;
+    }
+    for (const ilceRes of Object.values(ilceResults)) {
+      domesticValidVotes += ilceRes.validVotes;
+      districtDomesticValidVotes[ilceRes.districtId] =
+        (districtDomesticValidVotes[ilceRes.districtId] || 0) + ilceRes.validVotes;
+      for (const p of parties) {
+        domesticPartyVotes[p.id] += ilceRes.partyVotes[p.id] || 0;
+      }
+    }
+
+    if (abroadConfig.enabled && abroadResult.abroadValidVotes > 0) {
+      let newAbrTotal = 0;
+      const newAbrPartyVotes: Record<string, number> = {};
+      for (const p of parties) newAbrPartyVotes[p.id] = 0;
+      for (const [dId, abrMap] of Object.entries(abroadResult.districtAbroadPartyVotes)) {
+        newAbrTotal += abroadResult.districtAbroadTotalVotes[dId] || 0;
+        for (const p of parties) {
+          newAbrPartyVotes[p.id] += abrMap[p.id] || 0;
+        }
+      }
+      abroadResult.abroadValidVotes = newAbrTotal;
+      abroadResult.abroadPartyVotes = newAbrPartyVotes;
+      for (const p of parties) {
+        abroadResult.abroadPartyShares[p.id] =
+          newAbrTotal > 0 ? ((newAbrPartyVotes[p.id] || 0) / newAbrTotal) * 100 : 0;
+      }
+    }
+
+    const natAgg: Record<
+      string,
+      { sourcePartyId: string; targetPartyId: string; districtCount: number; transferredVotes: number }
+    > = {};
+    for (const pairs of Object.values(activePairsByDist)) {
+      for (const pair of pairs) {
+        const pk = `${pair.sourcePartyId}::${pair.targetPartyId}`;
+        if (!natAgg[pk]) {
+          natAgg[pk] = {
+            sourcePartyId: pair.sourcePartyId,
+            targetPartyId: pair.targetPartyId,
+            districtCount: 0,
+            transferredVotes: 0,
+          };
+        }
+        natAgg[pk].districtCount += 1;
+        natAgg[pk].transferredVotes += pair.transferredVotes;
+      }
+    }
+    jointListSummary.push(...Object.values(natAgg));
+  }
 
   const totalRegisteredVoters = domesticRegisteredVoters + abroadResult.abroadRegisteredVoters;
   const totalValidVotes = domesticValidVotes + abroadResult.abroadValidVotes;
@@ -621,6 +843,31 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     ilcesByDistrict[ilceRes.districtId].push(ilceRes);
   }
 
+  const isNationalPoolMode =
+    dhondtMode === 'hare_milli_bakiye' ||
+    dhondtMode === 'national_pr' ||
+    dhondtMode === 'majority_bonus';
+
+  const preparedDistricts: Array<{
+    distConfig: ElectoralDistrictConfig;
+    dOvr: DistrictOverride | undefined;
+    pOvr: ProvinceOverride | undefined;
+    mpCount: number;
+    dRegVoters: number;
+    dVotesCast: number;
+    dDomValidVotes: number;
+    dAbroadTotal: number;
+    dTotalValidVotes: number;
+    dDomPartyVotes: Record<string, number>;
+    dAbroadPartyVotes: Record<string, number>;
+    dTotalPartyVotes: Record<string, number>;
+    dPartyShares: Record<string, number>;
+    dDomPartyShares: Record<string, number>;
+    leadingPartyId: string;
+    runnerUpPartyId: string;
+    marginPct: number;
+  }> = [];
+
   for (const distConfig of baseline.districts) {
     const dOvr = districtOverrides[distConfig.id];
     const pOvr = provinceOverrides[distConfig.ilId];
@@ -661,7 +908,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
       dPartyShares[p.id] = dTotalValidVotes > 0 ? (totV / dTotalValidVotes) * 100 : 0;
       dDomPartyShares[p.id] = dDomValidVotes > 0 ? ((dDomPartyVotes[p.id] || 0) / dDomValidVotes) * 100 : 0;
 
-      if (!p.isOther) {
+      if (!p.isOther && !p.isHidden) {
         if (totV > maxV) {
           secondV = maxV;
           runnerUpPartyId = leadingPartyId;
@@ -677,19 +924,82 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     const marginPct =
       dTotalValidVotes > 0 ? (Math.max(0, maxV - Math.max(0, secondV)) / dTotalValidVotes) * 100 : 0;
 
-    const dhondtOut = allocateDistrictSeatsDHondt({
-      districtId: distConfig.id,
+    preparedDistricts.push({
+      distConfig,
+      dOvr,
+      pOvr,
       mpCount,
-      partyVotes: dTotalPartyVotes,
-      eligiblePartyIds: thresholdEval.eligiblePartyIds,
-      parties,
-      dhondtMode,
-      jointListRules,
-      independentSplitWeights: distConfig.independentSplitWeights,
-      kontenjanSeats: distConfig.kontenjanSeats,
-      constituencyThresholdPct: distConfig.constituencyThresholdPct,
-      subCircles: distConfig.subCircles,
+      dRegVoters,
+      dVotesCast,
+      dDomValidVotes,
+      dAbroadTotal,
+      dTotalValidVotes,
+      dDomPartyVotes,
+      dAbroadPartyVotes,
+      dTotalPartyVotes,
+      dPartyShares,
+      dDomPartyShares,
+      leadingPartyId,
+      runnerUpPartyId,
+      marginPct,
     });
+  }
+
+  const nationalAlloc = isNationalPoolMode
+    ? runNationalSystemAllocation({
+        bundles: preparedDistricts.map(
+          (pd): DistrictVoteBundle => ({
+            districtId: pd.distConfig.id,
+            mpCount: pd.mpCount,
+            partyVotes: pd.dTotalPartyVotes,
+            independentSplitWeights: pd.distConfig.independentSplitWeights,
+          })
+        ),
+        eligiblePartyIds: thresholdEval.eligiblePartyIds,
+        parties,
+        dhondtMode: dhondtMode as 'hare_milli_bakiye' | 'national_pr' | 'majority_bonus',
+        jointListRules,
+        totalValidVotes,
+        majorityBonus: input.majorityBonus,
+      })
+    : null;
+
+  for (const pd of preparedDistricts) {
+    const {
+      distConfig,
+      dOvr,
+      pOvr,
+      mpCount,
+      dRegVoters,
+      dVotesCast,
+      dDomValidVotes,
+      dAbroadTotal,
+      dTotalValidVotes,
+      dDomPartyVotes,
+      dAbroadPartyVotes,
+      dTotalPartyVotes,
+      dPartyShares,
+      dDomPartyShares,
+      leadingPartyId,
+      runnerUpPartyId,
+      marginPct,
+    } = pd;
+
+    const dhondtOut = nationalAlloc
+      ? nationalAlloc.districtOutputs[distConfig.id]
+      : allocateDistrictSeatsDHondt({
+          districtId: distConfig.id,
+          mpCount,
+          partyVotes: dTotalPartyVotes,
+          eligiblePartyIds: thresholdEval.eligiblePartyIds,
+          parties,
+          dhondtMode,
+          jointListRules,
+          independentSplitWeights: distConfig.independentSplitWeights,
+          kontenjanSeats: distConfig.kontenjanSeats,
+          constituencyThresholdPct: distConfig.constituencyThresholdPct,
+          subCircles: distConfig.subCircles,
+        });
 
     for (const p of parties) {
       const seatsWon = dhondtOut.partySeats[p.id] || 0;
@@ -730,6 +1040,9 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
       votesToFlipLastSeat: dhondtOut.votesToFlipLastSeat,
       pctToFlipLastSeat,
       isLocked: Boolean(dOvr?.isLocked || pOvr?.isLocked),
+      ...(activePairsByDist[distConfig.id]?.length
+        ? { activeJointListPairs: activePairsByDist[distConfig.id] }
+        : {}),
     };
   }
 
@@ -773,7 +1086,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     for (const p of parties) {
       const v = pPartyVotes[p.id] || 0;
       pPartyShares[p.id] = pTotValid > 0 ? (v / pTotValid) * 100 : 0;
-      if (!p.isOther) {
+      if (!p.isOther && !p.isHidden) {
         if (v > maxV) {
           secondV = maxV;
           runnerUpPartyId = leadingPartyId;
@@ -787,6 +1100,24 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     }
 
     const marginPct = pTotValid > 0 ? (Math.max(0, maxV - Math.max(0, secondV)) / pTotValid) * 100 : 0;
+
+    const provPairAgg: Record<string, JointListTransferRecord> = {};
+    for (const dId of prov.districtIds) {
+      const pairs = activePairsByDist[dId];
+      if (!pairs) continue;
+      for (const pair of pairs) {
+        const pk = `${pair.sourcePartyId}::${pair.targetPartyId}`;
+        if (!provPairAgg[pk]) {
+          provPairAgg[pk] = {
+            sourcePartyId: pair.sourcePartyId,
+            targetPartyId: pair.targetPartyId,
+            transferredVotes: 0,
+          };
+        }
+        provPairAgg[pk].transferredVotes += pair.transferredVotes;
+      }
+    }
+    const provPairs = Object.values(provPairAgg);
 
     provinceResults[prov.id] = {
       id: prov.id,
@@ -805,6 +1136,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
       runnerUpPartyId,
       marginPct,
       districtIds: prov.districtIds,
+      ...(provPairs.length > 0 ? { activeJointListPairs: provPairs } : {}),
     };
   }
 
@@ -841,5 +1173,12 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     provinceResults,
     abroadCountryResults: abroadResult.abroadCountryResults,
     closestDistrictRaces,
+    ...(nationalAlloc?.majorityBonusAwarded
+      ? { majorityBonusAwarded: nationalAlloc.majorityBonusAwarded }
+      : {}),
+    ...(nationalAlloc?.milliBakiyeSeats
+      ? { milliBakiyeSeats: nationalAlloc.milliBakiyeSeats }
+      : {}),
+    ...(jointListSummary.length > 0 ? { jointListSummary } : {}),
   };
 }

@@ -14,13 +14,20 @@ import {
   Users,
 } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
-import { ARCHIVE_ELECTION_LIST } from '../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTION_LIST,
+  isArchiveAbroadUiEnabled,
+} from '../data/archiveRegistry';
 import { getCachedBaseline } from '../data/baselineCache';
+import { resolveCandidateLogo } from '../data/presidentialDefaults';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { ArchiveElectionId, BaselineId, SwingMode } from '../types/election';
 import { formatInt, formatPct } from '../utils/format';
+import { ColorPicker } from './ColorPicker';
 import { LocationSearchCombobox } from './LocationSearchCombobox';
+import { LogoPicker } from './LogoPicker';
+import { PartyLogo } from './PartyLogo';
 import { PollQuickEntryModal } from './PollQuickEntryModal';
 import { TurnoutMobilizationDrawer } from './TurnoutMobilizationDrawer';
 import { UnitBuffDrawer } from './UnitBuffDrawer';
@@ -80,7 +87,10 @@ export const PresidentialInputPanel: React.FC = () => {
   const [newName, setNewName] = useState('');
   const [newShort, setNewShort] = useState('');
   const [newColor, setNewColor] = useState('#2563eb');
+  const [newLogoUrl, setNewLogoUrl] = useState<string | undefined>(undefined);
+  const [newLogoPreserveColors, setNewLogoPreserveColors] = useState(false);
   const [editingCoalitionId, setEditingCoalitionId] = useState<string | null>(null);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
 
   const t = translations[lang];
   const r1 = presidentialProjection.round1;
@@ -89,6 +99,10 @@ export const PresidentialInputPanel: React.FC = () => {
     for (const p of parties) m[p.id] = p;
     return m;
   }, [parties]);
+  const existingCandColors = useMemo(
+    () => presCandidates.map((c) => ({ id: c.id, label: c.shortName, color: c.color })),
+    [presCandidates]
+  );
 
   const scopeInfo = useMemo(() => {
     if (activeScope.type === 'province') {
@@ -214,9 +228,14 @@ export const PresidentialInputPanel: React.FC = () => {
   const handleAddCandidate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !newShort.trim()) return;
-    addPresCandidate(newName.trim(), newShort.trim(), newColor);
+    addPresCandidate(newName.trim(), newShort.trim(), newColor, {
+      ...(newLogoUrl ? { logoUrl: newLogoUrl } : {}),
+      ...(newLogoUrl && newLogoPreserveColors ? { logoPreserveColors: true } : {}),
+    });
     setNewName('');
     setNewShort('');
+    setNewLogoUrl(undefined);
+    setNewLogoPreserveColors(false);
     setShowAddForm(false);
   };
 
@@ -371,12 +390,20 @@ export const PresidentialInputPanel: React.FC = () => {
 
           <button
             type="button"
+            disabled={!abroadUiEnabled}
+            title={
+              !abroadUiEnabled
+                ? lang === 'tr'
+                  ? 'Bu seçimde yurt dışı temsilcilik verisi bulunmuyor'
+                  : 'Abroad country data unavailable for this election'
+                : undefined
+            }
             onClick={() => {
               setZoomedProvinceId(null);
               setActiveScope({ type: 'abroad' });
               setMapLayer('abroad_world');
             }}
-            className={`flex items-center justify-center gap-1.5 py-1.5 px-2 transition-colors ${
+            className={`flex items-center justify-center gap-1.5 py-1.5 px-2 transition-colors disabled:opacity-40 disabled:pointer-events-none ${
               activeScope.type === 'abroad' || activeScope.type === 'abroadCountry'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-slate-100'
@@ -408,7 +435,15 @@ export const PresidentialInputPanel: React.FC = () => {
             className="inline-flex items-center gap-1 text-micro font-medium text-[#090A0F] hover:underline"
           >
             <Users className="w-3 h-3" />
-            <span>{lang === 'tr' ? 'Katılım / Yurt dışı' : 'Turnout / Abroad'}</span>
+            <span>
+              {abroadUiEnabled
+                ? lang === 'tr'
+                  ? 'Katılım / Yurt dışı'
+                  : 'Turnout / Abroad'
+                : lang === 'tr'
+                ? 'Katılım'
+                : 'Turnout'}
+            </span>
             {showVoterDetails ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
         </div>
@@ -437,21 +472,23 @@ export const PresidentialInputPanel: React.FC = () => {
                 className="w-full px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
               />
             </div>
-            <div className="col-span-2 flex items-center justify-between pt-1">
-              <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={presAbroadConfig.enabled}
-                  onChange={(e) => updatePresAbroadConfig({ enabled: e.target.checked })}
-                  className="accent-[#090A0F]"
-                />
-                <Globe2 className="w-3.5 h-3.5" />
-                <span>{t.abroadEnabledLabel}</span>
-              </label>
-              <span className="font-mono text-slate-500 tabular-nums">
-                {formatInt(r1.abroadValidVotes, lang)} {lang === 'tr' ? 'oy' : 'votes'}
-              </span>
-            </div>
+            {abroadUiEnabled && (
+              <div className="col-span-2 flex items-center justify-between pt-1">
+                <label className="inline-flex items-center gap-1.5 cursor-pointer text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={presAbroadConfig.enabled}
+                    onChange={(e) => updatePresAbroadConfig({ enabled: e.target.checked })}
+                    className="accent-[#090A0F]"
+                  />
+                  <Globe2 className="w-3.5 h-3.5" />
+                  <span>{t.abroadEnabledLabel}</span>
+                </label>
+                <span className="font-mono text-slate-500 tabular-nums">
+                  {formatInt(r1.abroadValidVotes, lang)} {lang === 'tr' ? 'oy' : 'votes'}
+                </span>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -461,32 +498,29 @@ export const PresidentialInputPanel: React.FC = () => {
         {presCandidates.map((cand) => {
           const val = scopeInfo.shares[cand.id] ?? 0;
           const isEditingCoalition = editingCoalitionId === cand.id;
+          const resolvedLogo = resolveCandidateLogo(cand, partyById);
           return (
             <div key={cand.id} className="py-2.5 group">
               <div className="flex items-center gap-2">
-                <input
-                  type="color"
+                <ColorPicker
                   value={cand.color}
-                  onChange={(e) => updatePresCandidate(cand.id, { color: e.target.value })}
-                  className="w-4 h-4 p-0 border border-[#090A0F] cursor-pointer shrink-0 bg-transparent"
+                  onChange={(color) => updatePresCandidate(cand.id, { color })}
+                  lang={lang}
+                  size="xs"
+                  label={cand.shortName}
+                  logoUrl={resolvedLogo.logoUrl}
+                  logoPreserveColors={resolvedLogo.logoPreserveColors}
+                  existingColors={existingCandColors}
+                  excludeId={cand.id}
                   title={lang === 'tr' ? 'Aday rengi' : 'Candidate color'}
                 />
-                {cand.logoUrl && (
-                  <span
-                    role="img"
-                    aria-label={cand.shortName}
-                    className="w-4 h-4 shrink-0"
-                    style={{
-                      backgroundColor: cand.color,
-                      WebkitMaskImage: `url(${import.meta.env.BASE_URL}${cand.logoUrl})`,
-                      maskImage: `url(${import.meta.env.BASE_URL}${cand.logoUrl})`,
-                      WebkitMaskSize: 'contain',
-                      maskSize: 'contain',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskPosition: 'center',
-                      maskPosition: 'center',
-                    }}
+                {resolvedLogo.logoUrl && (
+                  <PartyLogo
+                    logoUrl={resolvedLogo.logoUrl}
+                    color={cand.color}
+                    preserveColors={resolvedLogo.logoPreserveColors}
+                    alt={cand.shortName}
+                    className="w-4 h-4"
                   />
                 )}
 
@@ -555,18 +589,29 @@ export const PresidentialInputPanel: React.FC = () => {
                   );
                 })}
                 {!cand.isOther && (
-                  <button
-                    onClick={() => setEditingCoalitionId(isEditingCoalition ? null : cand.id)}
-                    className="px-1.5 py-0.5 text-micro font-medium text-slate-500 hover:text-[#090A0F] border border-dashed border-slate-300 hover:border-[#090A0F]"
-                  >
-                    {isEditingCoalition
-                      ? lang === 'tr'
-                        ? 'Kapat'
-                        : 'Done'
-                      : lang === 'tr'
-                      ? 'Parti seç'
-                      : 'Edit bloc'}
-                  </button>
+                  <>
+                    <button
+                      onClick={() => setEditingCoalitionId(isEditingCoalition ? null : cand.id)}
+                      className="px-1.5 py-0.5 text-micro font-medium text-slate-500 hover:text-[#090A0F] border border-dashed border-slate-300 hover:border-[#090A0F]"
+                    >
+                      {isEditingCoalition
+                        ? lang === 'tr'
+                          ? 'Kapat'
+                          : 'Done'
+                        : lang === 'tr'
+                        ? 'Parti seç'
+                        : 'Edit bloc'}
+                    </button>
+                    <LogoPicker
+                      compact
+                      logoUrl={cand.logoUrl}
+                      logoPreserveColors={cand.logoPreserveColors}
+                      color={cand.color}
+                      lang={lang}
+                      clearLabel={lang === 'tr' ? 'Varsayılana dön' : 'Reset logo'}
+                      onChange={(next) => updatePresCandidate(cand.id, next)}
+                    />
+                  </>
                 )}
               </div>
 
@@ -617,15 +662,29 @@ export const PresidentialInputPanel: React.FC = () => {
                 className="px-2 py-1 text-micro font-mono uppercase border border-slate-300 focus:border-[#090A0F] focus:outline-none"
               />
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-micro">
-                <input
-                  type="color"
+                <ColorPicker
                   value={newColor}
-                  onChange={(e) => setNewColor(e.target.value)}
-                  className="w-5 h-5 border border-[#090A0F]"
+                  onChange={setNewColor}
+                  lang={lang}
+                  size="sm"
+                  label={newShort.trim() || (lang === 'tr' ? 'ADAY' : 'CAND')}
+                  logoUrl={newLogoUrl}
+                  logoPreserveColors={newLogoPreserveColors}
+                  existingColors={existingCandColors}
                 />
-                <span className="text-slate-600">{lang === 'tr' ? 'Renk' : 'Color'}</span>
+                <LogoPicker
+                  compact
+                  logoUrl={newLogoUrl}
+                  logoPreserveColors={newLogoPreserveColors}
+                  color={newColor}
+                  lang={lang}
+                  onChange={(next) => {
+                    setNewLogoUrl(next.logoUrl);
+                    setNewLogoPreserveColors(Boolean(next.logoPreserveColors));
+                  }}
+                />
               </div>
               <div className="flex items-center gap-1.5">
                 <button

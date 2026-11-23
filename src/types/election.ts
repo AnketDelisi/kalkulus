@@ -21,14 +21,36 @@ export type ArchiveElectionId =
   | '1999_general'
   | '1995_general'
   | '1991_general'
-  | '1987_general';
+  | '1987_general'
+  | '1983_general'
+  | '1977_general'
+  | '1973_general'
+  | '1969_general'
+  | '1965_general'
+  | '1961_general';
 export type ArchiveComparisonRef = ArchiveElectionId | 'self';
 export type BaselineId = 'blended_90_10' | '2023_general' | 'custom';
 export type LocalBaselineId = '2024_local' | 'local_50_30_20' | 'local_50_50';
 export type LocalProvinceMode = 'merkez_ilce' | 'province_wide';
 export type PresidentialRoundView = 'round1' | 'round2';
 export type SwingMode = 'proportional' | 'uniform';
-export type DHondtMode = '2022_separate' | '2018_alliance' | '1987_kontenjan';
+export type DHondtMode =
+  | '2022_separate'
+  | '2018_alliance'
+  | '1987_kontenjan'
+  | 'constituency_baraj'
+  | 'sainte_lague'
+  | 'modified_sainte_lague'
+  | 'hare_milli_bakiye'
+  | 'national_pr'
+  | 'fptp_district'
+  | 'majority_bonus';
+
+export interface MajorityBonusConfig {
+  mode: 'fixed_seats' | 'guarantee_majority';
+  bonusSeats: number;
+  minSharePct: number;
+}
 export type MapLayerMode = '81_il' | '87_district' | '973_ilce' | 'abroad_world';
 export type MapColorMode =
   | 'leader'
@@ -47,10 +69,13 @@ export interface PartyConfig {
   fullName: string;
   color: string;
   logoUrl?: string;
+  logoPreserveColors?: boolean;
   allianceId: string | null;
   proxyWeights?: Record<string, number>;
+  useProxyOverride?: boolean;
   isCustom?: boolean;
   isOther?: boolean;
+  isHidden?: boolean;
   thresholdExempt?: boolean;
 }
 
@@ -229,6 +254,12 @@ export interface DHondtQuotientEntry {
   wonSeat: boolean;
 }
 
+export interface JointListTransferRecord {
+  sourcePartyId: string;
+  targetPartyId: string;
+  transferredVotes: number;
+}
+
 export interface ComputedDistrictResult {
   id: string;
   ilId: string;
@@ -256,6 +287,7 @@ export interface ComputedDistrictResult {
   votesToFlipLastSeat: number;
   pctToFlipLastSeat: number;
   isLocked: boolean;
+  activeJointListPairs?: JointListTransferRecord[];
 }
 
 export interface ComputedProvinceResult {
@@ -275,6 +307,7 @@ export interface ComputedProvinceResult {
   runnerUpPartyId: string;
   marginPct: number;
   districtIds: string[];
+  activeJointListPairs?: JointListTransferRecord[];
 }
 
 export interface ComputedElectionProjection {
@@ -305,6 +338,14 @@ export interface ComputedElectionProjection {
   provinceResults: Record<string, ComputedProvinceResult>;
   abroadCountryResults: Record<string, AbroadCountryResult>;
   closestDistrictRaces: ComputedDistrictResult[];
+  majorityBonusAwarded?: { partyId: string; seats: number };
+  milliBakiyeSeats?: Record<string, number>;
+  jointListSummary?: {
+    sourcePartyId: string;
+    targetPartyId: string;
+    districtCount: number;
+    transferredVotes: number;
+  }[];
 }
 
 // ================================
@@ -317,6 +358,7 @@ export interface PresidentialCandidateConfig {
   shortName: string;
   color: string;
   logoUrl?: string;
+  logoPreserveColors?: boolean;
   backingPartyIds: string[];
   isOther?: boolean;
 }

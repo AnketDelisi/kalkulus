@@ -1,3 +1,11 @@
+import { isDataImageUrl, resolveAssetUrl } from '../utils/assetUrl';
+import {
+  decodeSvgDataUri,
+  encodeSvgToDataUri,
+  isSvgDataUrl,
+  recolorSvgXml,
+} from '../utils/svgLogoUtils';
+
 const rawSvgTextCache: Partial<Record<string, string>> = {};
 const logoPromiseCache: Partial<Record<string, Promise<string | null>>> = {};
 const coloredDataUriCache: Partial<Record<string, string>> = {};
@@ -19,12 +27,12 @@ function encodeSvgBase64(svgXml: string): string {
 }
 
 export async function loadPartyLogoRaw(logoUrl: string): Promise<string | null> {
+  if (isDataImageUrl(logoUrl)) return null;
   if (rawSvgTextCache[logoUrl]) return rawSvgTextCache[logoUrl]!;
   const existing = logoPromiseCache[logoUrl];
   if (existing) return existing;
 
-  const baseUrl = import.meta.env?.BASE_URL ?? './';
-  const promise = fetch(`${baseUrl}${logoUrl}`)
+  const promise = fetch(resolveAssetUrl(logoUrl))
     .then((r) => {
       if (!r.ok) return null;
       return r.text();
@@ -46,8 +54,7 @@ export function loadKalkulusLogo(): Promise<void> {
   if (kalkulusLogoLightDataUri) return Promise.resolve();
   if (kalkulusLogoPromise) return kalkulusLogoPromise;
 
-  const baseUrl = import.meta.env?.BASE_URL ?? './';
-  kalkulusLogoPromise = fetch(`${baseUrl}kalkulus-logo.png`)
+  kalkulusLogoPromise = fetch(resolveAssetUrl('kalkulus-logo.png'))
     .then((r) => (r.ok ? r.blob() : null))
     .then(
       (blob) =>
@@ -111,19 +118,40 @@ export function getKalkulusLogoDataUri(isDark: boolean): string | null {
 export async function preloadAllPartyLogos(items: Array<{ logoUrl?: string }>): Promise<void> {
   await Promise.all([
     loadKalkulusLogo(),
-    ...items.filter((p) => Boolean(p.logoUrl)).map((p) => loadPartyLogoRaw(p.logoUrl!)),
+    ...items.filter((p) => Boolean(p.logoUrl) && !isDataImageUrl(p.logoUrl)).map((p) => loadPartyLogoRaw(p.logoUrl!)),
   ]);
 }
 
+function hashString(str: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
 /**
- * Recolors a cached monochrome party SVG (`#ffffff`) into `targetColor` and returns
- * a self-contained data URI suitable for embedded `<svg><image>` and `<canvas>` PNG export.
+ * Recolors a cached monochrome party SVG (`#ffffff`) or uploaded SVG data URI into `targetColor`
+ * and returns a self-contained data URI suitable for embedded `<svg><image>` and `<canvas>` PNG export.
  */
 export function getColoredPartyLogoDataUri(
   logoUrl: string | undefined,
-  targetColor: string
+  targetColor: string,
+  preserveColors = false
 ): string | null {
   if (!logoUrl) return null;
+  if (isDataImageUrl(logoUrl)) {
+    if (preserveColors || !isSvgDataUrl(logoUrl)) return logoUrl;
+    const cacheKey = `data:${logoUrl.length}:${hashString(logoUrl)}::${targetColor}`;
+    if (coloredDataUriCache[cacheKey]) return coloredDataUriCache[cacheKey];
+    const svg = decodeSvgDataUri(logoUrl);
+    if (!svg) return logoUrl;
+    const recolored = recolorSvgXml(svg, targetColor);
+    const dataUri = encodeSvgToDataUri(recolored);
+    coloredDataUriCache[cacheKey] = dataUri;
+    return dataUri;
+  }
   const raw = rawSvgTextCache[logoUrl];
   if (!raw) return null;
 

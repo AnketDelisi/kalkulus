@@ -102,34 +102,40 @@ function assertCleanD3GeoFeature(feat: GeoFeature, label: string) {
   }
 }
 
-const EXPECTED_COUNTS: Record<ArchiveElectionId, { provs: number; dists: number }> = {
-  '2024_local': { provs: 81, dists: 87 },
-  '2023_pres_r2': { provs: 81, dists: 87 },
-  '2023_pres_r1': { provs: 81, dists: 87 },
-  '2023_general': { provs: 81, dists: 87 },
-  '2019_local': { provs: 81, dists: 87 },
-  '2018_pres': { provs: 81, dists: 87 },
-  '2018_general': { provs: 81, dists: 87 },
-  '2017_ref': { provs: 81, dists: 85 },
-  '2015_nov': { provs: 81, dists: 85 },
-  '2015_june': { provs: 81, dists: 85 },
-  '2014_pres': { provs: 81, dists: 85 },
-  '2014_local': { provs: 81, dists: 85 },
-  '2011_general': { provs: 81, dists: 85 },
-  '2010_ref': { provs: 81, dists: 85 },
-  '2009_local': { provs: 81, dists: 85 },
-  '2007_general': { provs: 81, dists: 85 },
-  '2002_general': { provs: 81, dists: 85 },
-  '1999_general': { provs: 80, dists: 84 },
-  '1995_general': { provs: 79, dists: 83 },
-  '1991_general': { provs: 74, dists: 107 },
-  '1987_general': { provs: 67, dists: 104 },
+const EXPECTED_COUNTS: Record<ArchiveElectionId, { provs: number; dists: number; ilces: number }> = {
+  '2024_local': { provs: 81, dists: 87, ilces: 973 },
+  '2023_pres_r2': { provs: 81, dists: 87, ilces: 973 },
+  '2023_pres_r1': { provs: 81, dists: 87, ilces: 973 },
+  '2023_general': { provs: 81, dists: 87, ilces: 973 },
+  '2019_local': { provs: 81, dists: 87, ilces: 973 },
+  '2018_pres': { provs: 81, dists: 87, ilces: 972 },
+  '2018_general': { provs: 81, dists: 87, ilces: 972 },
+  '2017_ref': { provs: 81, dists: 85, ilces: 970 },
+  '2015_nov': { provs: 81, dists: 85, ilces: 970 },
+  '2015_june': { provs: 81, dists: 85, ilces: 970 },
+  '2014_pres': { provs: 81, dists: 85, ilces: 970 },
+  '2014_local': { provs: 81, dists: 85, ilces: 970 },
+  '2011_general': { provs: 81, dists: 85, ilces: 955 },
+  '2010_ref': { provs: 81, dists: 85, ilces: 955 },
+  '2009_local': { provs: 81, dists: 85, ilces: 955 },
+  '2007_general': { provs: 81, dists: 85, ilces: 919 },
+  '2002_general': { provs: 81, dists: 85, ilces: 919 },
+  '1999_general': { provs: 80, dists: 84, ilces: 917 },
+  '1995_general': { provs: 79, dists: 83, ilces: 914 },
+  '1991_general': { provs: 74, dists: 107, ilces: 891 },
+  '1987_general': { provs: 67, dists: 104, ilces: 646 },
+  '1983_general': { provs: 67, dists: 83, ilces: 639 },
+  '1977_general': { provs: 67, dists: 67, ilces: 637 },
+  '1973_general': { provs: 67, dists: 67, ilces: 637 },
+  '1969_general': { provs: 67, dists: 67, ilces: 637 },
+  '1965_general': { provs: 67, dists: 67, ilces: 636 },
+  '1961_general': { provs: 67, dists: 67, ilces: 635 },
 };
 
-describe('Zero-noise polygon-clipping geoDissolve across all 21 archives', () => {
-  it('validates counts, d3-geo winding, zero self-intersections, and clean holes on all 21 archives', () => {
+describe('Zero-noise polygon-clipping geoDissolve across all 27 archives', () => {
+  it('validates counts, d3-geo winding, zero self-intersections, zero Merkez collisions, and clean holes on all 27 archives', () => {
     const allIds = Object.keys(ARCHIVE_ELECTIONS) as ArchiveElectionId[];
-    expect(allIds.length).toBe(21);
+    expect(allIds.length).toBe(27);
 
     for (const id of allIds) {
       const dyn = buildDynamicArchiveGeo({
@@ -145,6 +151,7 @@ describe('Zero-noise polygon-clipping geoDissolve across all 21 archives', () =>
       const exp = EXPECTED_COUNTS[id];
       expect(dyn.provincesGeo!.features.length, `${id} provinces count`).toBe(exp.provs);
       expect(dyn.districts87Geo!.features.length, `${id} districts count`).toBe(exp.dists);
+      expect(dyn.ilcelerGeo!.features.length, `${id} ilceler count`).toBe(exp.ilces);
 
       for (const f of dyn.provincesGeo!.features) {
         assertCleanD3GeoFeature(f, `${id}:prov:${f.properties.id}`);
@@ -154,6 +161,11 @@ describe('Zero-noise polygon-clipping geoDissolve across all 21 archives', () =>
       }
       for (const f of dyn.ilcelerGeo!.features) {
         assertCleanD3GeoFeature(f, `${id}:ilce:${f.properties.id}`);
+        const isMerkezCollision =
+          f.properties.name === 'Merkez' && f.properties.id.split('-')[0] !== f.properties.ilId;
+        expect(isMerkezCollision, `${id}:ilce:${f.properties.id} Merkez collision in il ${f.properties.ilId}`).toBe(
+          false
+        );
       }
     }
   });
@@ -240,15 +252,20 @@ describe('Zero-noise polygon-clipping geoDissolve across all 21 archives', () =>
     }
   });
 
-  it('places historical split ilçeler into exact Resmî Gazete provinces and electoral regions', () => {
-    const getIlce = (id: ArchiveElectionId, ilceId: string) => {
+  it('places historical split and dissolved ilçeler into exact Resmî Gazete provinces, circles, and names', () => {
+    const findIlce = (id: ArchiveElectionId, ilceId: string) => {
       const dyn = buildDynamicArchiveGeo({
         archiveId: id,
         provincesGeo,
         districts87Geo,
         ilcelerGeo,
       });
-      return dyn.ilcelerGeo!.features.find((f) => f.properties.id === ilceId)!;
+      return dyn.ilcelerGeo!.features.find((f) => f.properties.id === ilceId);
+    };
+    const getIlce = (id: ArchiveElectionId, ilceId: string) => {
+      const feat = findIlce(id, ilceId);
+      expect(feat, `expected ${ilceId} in ${id}`).toBeDefined();
+      return feat!;
     };
 
     // Post-2002 Ankara split updates
@@ -257,33 +274,73 @@ describe('Zero-noise polygon-clipping geoDissolve across all 21 archives', () =>
     expect(getIlce('2011_general', '06-elmadag').properties.districtId).toBe('06-2');
     expect(getIlce('2014_local', '06-akyurt').properties.districtId).toBe('06-1');
 
-    // 1995 & 1999 historical region membership
+    // 1995 & 1999 historical region membership and Law 4200 / KHK 584 dissolves
     for (const id of ['1995_general', '1999_general'] as ArchiveElectionId[]) {
       expect(getIlce(id, '06-elmadag').properties.districtId).toBe('06-1');
       expect(getIlce(id, '34-zeytinburnu').properties.districtId).toBe('34-3');
       expect(getIlce(id, '35-kemalpasa').properties.districtId).toBe('35-1');
+      expect(findIlce(id, '41-derince')).toBeUndefined();
+      expect(findIlce(id, '81-kaynasli')).toBeUndefined();
     }
+    expect(findIlce('1995_general', '80-hasanbeyli')).toBeUndefined();
+    expect(findIlce('1995_general', '80-sumbas')).toBeUndefined();
+    expect(findIlce('1995_general', '80-toprakkale')).toBeUndefined();
 
-    // 1987 cross-province & split-circle transfers
-    expect(getIlce('1987_general', '68-agacoren').properties.ilId).toBe('06');
-    expect(getIlce('1987_general', '68-agacoren').properties.districtId).toBe('06-1');
-    expect(getIlce('1987_general', '68-sariyahsi').properties.districtId).toBe('06-1');
+    // 1987 (pre-Law 3392 per Gecici Madde 3): post-1987 splits dissolved into historical parents within exact circles
+    expect(findIlce('1987_general', '68-agacoren')).toBeUndefined();
+    expect(findIlce('1987_general', '68-sariyahsi')).toBeUndefined();
+    expect(findIlce('1987_general', '71-karakecili')).toBeUndefined();
+    expect(findIlce('1987_general', '77-altinova')).toBeUndefined();
+    expect(findIlce('1987_general', '77-armutlu')).toBeUndefined();
+    expect(findIlce('1987_general', '35-karabaglar')).toBeUndefined();
+    expect(findIlce('1987_general', '34-bagcilar')).toBeUndefined();
+
+    const serefOrig = ilcelerGeo.features.find((f) => f.properties.id === '06-sereflikochisar')!;
+    const seref87 = getIlce('1987_general', '06-sereflikochisar');
+    expect(seref87.properties.ilId).toBe('06');
+    expect(seref87.properties.districtId).toBe('06-1');
+    expect(geoArea(seref87 as any)).toBeGreaterThan(geoArea(serefOrig as any));
+
+    expect(getIlce('1987_general', '06-bala').properties.districtId).toBe('06-1');
     expect(getIlce('1987_general', '71-merkez').properties.districtId).toBe('06-2');
+    expect(getIlce('1987_general', '71-merkez').properties.name).toBe('Kırıkkale');
     expect(getIlce('1987_general', '71-keskin').properties.districtId).toBe('06-4');
-    expect(getIlce('1987_general', '71-karakecili').properties.districtId).toBe('06-1');
     expect(getIlce('1987_general', '74-merkez').properties.districtId).toBe('67-1');
+    expect(getIlce('1987_general', '74-merkez').properties.name).toBe('Bartın');
     expect(getIlce('1987_general', '74-ulus').properties.districtId).toBe('67-2');
-    expect(getIlce('1987_general', '77-altinova').properties.ilId).toBe('41');
-    expect(getIlce('1987_general', '77-altinova').properties.districtId).toBe('41-2');
-    expect(getIlce('1987_general', '77-armutlu').properties.ilId).toBe('16');
-    expect(getIlce('1987_general', '77-armutlu').properties.districtId).toBe('16-2');
+    expect(getIlce('1987_general', '41-karamursel').properties.ilId).toBe('41');
+    expect(getIlce('1987_general', '41-karamursel').properties.districtId).toBe('41-2');
+    expect(getIlce('1987_general', '16-gemlik').properties.ilId).toBe('16');
+    expect(getIlce('1987_general', '16-gemlik').properties.districtId).toBe('16-2');
+    expect(getIlce('1987_general', '77-merkez').properties.ilId).toBe('34');
+    expect(getIlce('1987_general', '77-merkez').properties.districtId).toBe('34-3');
+    expect(getIlce('1987_general', '77-merkez').properties.name).toBe('Yalova');
     expect(getIlce('1987_general', '72-gercus').properties.ilId).toBe('47');
+    expect(getIlce('1987_general', '34-kucukcekmece').properties.districtId).toBe('34-7');
+    expect(getIlce('1987_general', '34-kucukcekmece').properties.name).toBe('Bakırköy (7. Bölge)');
+    expect(getIlce('1987_general', '34-bakirkoy').properties.districtId).toBe('34-8');
+    expect(getIlce('1987_general', '34-bakirkoy').properties.name).toBe('Bakırköy (8. Bölge)');
+    expect(getIlce('1987_general', '35-konak').properties.districtId).toBe('35-1');
+    expect(getIlce('1987_general', '35-menderes').properties.districtId).toBe('35-2');
 
-    // 1991 Bartın separates while Altınova/Armutlu/Eskipazar remain in historical parents
+    // 1991: pre-Law 3806 / 3949 / KHK 550 splits dissolved while Bartin separates cleanly
+    expect(findIlce('1991_general', '77-altinova')).toBeUndefined();
+    expect(findIlce('1991_general', '77-armutlu')).toBeUndefined();
+    expect(findIlce('1991_general', '79-elbeyli')).toBeUndefined();
+    expect(findIlce('1991_general', '34-bagcilar')).toBeUndefined();
+    expect(findIlce('1991_general', '34-esenler')).toBeUndefined();
     expect(getIlce('1991_general', '74-merkez').properties.ilId).toBe('74');
     expect(getIlce('1991_general', '74-ulus').properties.districtId).toBe('74');
-    expect(getIlce('1991_general', '77-altinova').properties.districtId).toBe('41-2');
-    expect(getIlce('1991_general', '77-armutlu').properties.districtId).toBe('16-2');
+    expect(getIlce('1991_general', '41-karamursel').properties.districtId).toBe('41-2');
+    expect(getIlce('1991_general', '16-gemlik').properties.districtId).toBe('16-2');
     expect(getIlce('1991_general', '78-eskipazar').properties.districtId).toBe('18');
+    expect(getIlce('1991_general', '77-merkez').properties.districtId).toBe('34-1');
+    expect(getIlce('1991_general', '77-merkez').properties.name).toBe('Yalova');
+    expect(getIlce('1991_general', '79-merkez').properties.districtId).toBe('27-2');
+    expect(getIlce('1991_general', '79-merkez').properties.name).toBe('Kilis');
+    expect(getIlce('1991_general', '34-bakirkoy').properties.districtId).toBe('34-8');
+    expect(getIlce('1991_general', '34-bakirkoy').properties.name).toBe('Bakırköy (8. Bölge)');
+    expect(getIlce('1991_general', '34-bahcelievler').properties.districtId).toBe('34-9');
+    expect(getIlce('1991_general', '34-bahcelievler').properties.name).toBe('Bakırköy (9. Bölge)');
   });
 });

@@ -6,6 +6,7 @@ export type InfographicTemplate =
 export type InfographicTheme = 'wiki_light' | 'kalkulus_dark';
 export type InfographicAspect = '16:10' | '16:9' | '4:5' | '1:1';
 export type InfographicGrouping = 'party' | 'alliance';
+export type InfographicPresRoundMode = 'round1' | 'round2' | 'combined';
 export type InfographicMapLayer =
   | '81_il'
   | '87_district'
@@ -19,6 +20,7 @@ export interface InfographicConfig {
   theme: InfographicTheme;
   aspect: InfographicAspect;
   grouping: InfographicGrouping;
+  presRoundMode?: InfographicPresRoundMode;
   mapLayer: InfographicMapLayer;
   mapColorMode: InfographicMapColor;
   spotlightProvinceId: string;
@@ -42,15 +44,46 @@ export interface InfographicRow {
   fullName: string;
   color: string;
   logoUrl?: string;
+  logoPreserveColors?: boolean;
+  backingPartyLabels?: string[];
   allianceId?: string | null;
   allianceName?: string;
   votes: number;
   share: number;
   primaryStat?: number; // MPs (parl), Provinces won (pres), Total provinces won (local)
-  secondaryStat?: number; // İlçeler won (local), etc.
-  deltaShare?: number; // pp delta vs baseline
-  deltaPrimary?: number; // seat or province delta vs baseline
+  secondaryStat?: number; // İlçeler won (local / pres), etc.
+  r2Votes?: number;
+  r2Share?: number;
+  r2ProvincesWon?: number;
+  r2IlcelerWon?: number;
+  presStatus?: 'won_r1' | 'won_r2' | 'finalist' | 'eliminated';
+  deltaShare?: number; // pp delta vs baseline / R1
+  deltaPrimary?: number; // seat or province delta vs baseline / R1
   isWinner?: boolean;
+}
+
+export interface InfographicPresSummary {
+  decidedInRound: 1 | 2;
+  canHaveRunoff: boolean;
+  isReferendum: boolean;
+  winnerId: string;
+  winnerShortName: string;
+  winnerFullName: string;
+  winnerColor: string;
+  winnerLogoUrl?: string;
+  winnerLogoPreserveColors?: boolean;
+  winnerShare: number;
+  winnerVotes: number;
+  marginPct: number;
+  marginVotes: number;
+  r1Turnout: number;
+  r1ValidVotes: number;
+  r2Turnout?: number;
+  r2ValidVotes?: number;
+  r1Rows: InfographicRow[];
+  r2Rows?: InfographicRow[];
+  finalistIds?: [string, string];
+  deltaRefLabel?: string;
 }
 
 export interface InfographicDataModel {
@@ -59,7 +92,12 @@ export interface InfographicDataModel {
   turnoutPct: number;
   totalValidVotes: number;
   majorityTarget?: number; // e.g., 301 for TBMM
+  parliamentLabel?: string;
   decidedLabel?: string;
+  presRoundMode?: InfographicPresRoundMode;
+  isReferendum?: boolean;
+  deltaRefLabel?: string;
+  presSummary?: InfographicPresSummary;
   rows: InfographicRow[];
   totalPrimaryCount: number;
   // Color resolution keyed by entity id (ilId, districtId, ilceId)

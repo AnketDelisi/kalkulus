@@ -1,6 +1,7 @@
 import {
   EMPTY_BASELINE_STUB,
   buildBlendedBaseline,
+  foldPartyIntoOther,
   buildLocal5050Blend,
   buildThreeWayLocalBlend,
   split2024ChpForYeni,
@@ -8,6 +9,12 @@ import {
 import { BaselineDataset, BaselineId, LocalBaselineId } from '../types/election';
 
 export type RawBaselineKey =
+  | 1961
+  | 1965
+  | 1969
+  | 1973
+  | 1977
+  | 1983
   | 1987
   | 1991
   | 1995
@@ -30,7 +37,7 @@ export type RawBaselineKey =
   | '2017_ref'
   | '2010_ref';
 const ALL_RAW_KEYS: RawBaselineKey[] = [
-  1987, 1991, 1995, 1999, 2002, 2007, 2009, 2011, 2014, '2015_june', '2015_nov', 2018, 2019, 2023, 2024,
+  1961, 1965, 1969, 1973, 1977, 1983, 1987, 1991, 1995, 1999, 2002, 2007, 2009, 2011, 2014, '2015_june', '2015_nov', 2018, 2019, 2023, 2024,
   '2023_pres_r1', '2023_pres_r2', '2018_pres', '2014_pres', '2017_ref', '2010_ref',
 ];
 type ParlKey = Exclude<BaselineId, 'custom'>;
@@ -80,6 +87,18 @@ export function loadRawBaseline(key: RawBaselineKey): Promise<BaselineDataset> {
       ? import('./baseline1991.json').then((m) => m.default as unknown as BaselineDataset)
       : key === 1987
       ? import('./baseline1987.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1983
+      ? import('./baseline1983.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1977
+      ? import('./baseline1977.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1973
+      ? import('./baseline1973.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1969
+      ? import('./baseline1969.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1965
+      ? import('./baseline1965.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1961
+      ? import('./baseline1961.json').then((m) => m.default as unknown as BaselineDataset)
       : key === '2023_pres_r1'
       ? import('./baseline2023PresR1.json').then((m) => m.default as unknown as BaselineDataset)
       : key === '2023_pres_r2'
@@ -116,12 +135,13 @@ export function initCoreBaselines(): Promise<void> {
 
   coreInitPromise = Promise.all([loadRawBaseline(2023), loadRawBaseline(2024)])
     .then(([b23, b24]) => {
-      parlValueCache['2023_general'] = b23;
-      parlValueCache['blended_90_10'] = buildBlendedBaseline(b23, b24, 0.9, 0.1);
+      const b23Live = foldPartyIntoOther(b23, 'MP');
+      parlValueCache['2023_general'] = b23Live;
+      parlValueCache['blended_90_10'] = buildBlendedBaseline(b23Live, b24, 0.9, 0.1);
 
       const loc24 = split2024ChpForYeni(b24);
       localValueCache['2024_local'] = loc24;
-      localValueCache['local_50_50'] = buildLocal5050Blend(b23, loc24);
+      localValueCache['local_50_50'] = buildLocal5050Blend(b23Live, loc24);
     })
     .catch((err) => {
       coreInitPromise = null;
@@ -163,8 +183,9 @@ export async function loadLocalBaseline(id: LocalBaselineId): Promise<BaselineDa
 
   if (id === 'local_50_30_20') {
     const [b23, b19] = await Promise.all([loadRawBaseline(2023), loadRawBaseline(2019)]);
+    const b23Live = foldPartyIntoOther(b23, 'MP');
     const loc24 = localValueCache['2024_local']!;
-    const blend = buildThreeWayLocalBlend(loc24, b23, b19, 0.5, 0.3, 0.2);
+    const blend = buildThreeWayLocalBlend(loc24, b23Live, b19, 0.5, 0.3, 0.2);
     localValueCache['local_50_30_20'] = blend;
     return blend;
   }
@@ -203,7 +224,10 @@ export function getCachedLocalBaseline(id: LocalBaselineId): BaselineDataset {
 }
 
 export function getCachedRaw2023(): BaselineDataset {
-  return rawValueCache[2023] || EMPTY_BASELINE_STUB;
+  return (
+    parlValueCache['2023_general'] ||
+    (rawValueCache[2023] ? foldPartyIntoOther(rawValueCache[2023]!, 'MP') : EMPTY_BASELINE_STUB)
+  );
 }
 
 export { EMPTY_BASELINE_STUB };

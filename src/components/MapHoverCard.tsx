@@ -53,6 +53,12 @@ export interface HoverTelemetryData {
     kind: 'kayyim' | 'defection';
     label: string;
   };
+  jointListBadges?: {
+    sourceShort: string;
+    sourceColor: string;
+    targetShort: string;
+    targetColor: string;
+  }[];
 }
 
 export interface ClampedCardCoords {
@@ -205,6 +211,25 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
               />
               {data.localWinnerShort}
             </span>
+          </div>
+        )}
+        {data.jointListBadges && data.jointListBadges.length > 0 && (
+          <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+            <span className="px-1.5 py-0.5 bg-slate-200 text-[#090A0F] font-bold uppercase">
+              {lang === 'tr' ? 'Ortak Liste' : 'Joint List'}
+            </span>
+            {data.jointListBadges.map((jb, idx) => (
+              <span
+                key={`${jb.sourceShort}-${jb.targetShort}-${idx}`}
+                className="inline-flex items-center gap-1 font-bold text-slate-200"
+              >
+                <span className="w-2 h-2 inline-block" style={{ backgroundColor: jb.sourceColor }} />
+                {jb.sourceShort}
+                <span className="text-slate-500">→</span>
+                <span className="w-2 h-2 inline-block" style={{ backgroundColor: jb.targetColor }} />
+                {jb.targetShort}
+              </span>
+            ))}
           </div>
         )}
       </div>

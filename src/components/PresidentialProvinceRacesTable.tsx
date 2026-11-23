@@ -1,6 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Globe2, MapPin, Search, Table2, ZoomIn } from 'lucide-react';
-import { ARCHIVE_ELECTIONS } from '../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTIONS,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../data/archiveRegistry';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
 import { AbroadRacesTable } from './AbroadRacesTable';
@@ -44,6 +48,12 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
 
   const [tab, setTab] = useState<Tab>('provinces');
   const [search, setSearch] = useState('');
+  const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
+  const effectiveTab: Tab =
+    (tab === 'ilceler' && !ilceDrilldownEnabled) || (tab === 'abroad' && !abroadUiEnabled)
+      ? 'provinces'
+      : tab;
 
   const candById = useMemo(() => {
     const m: Record<string, (typeof presCandidates)[0]> = {};
@@ -84,7 +94,7 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
           <button
             onClick={() => setTab('provinces')}
             className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
-              tab === 'provinces' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
+              effectiveTab === 'provinces' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
             }`}
           >
             <Table2 className="w-3.5 h-3.5 inline mr-1.5" />
@@ -94,31 +104,35 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
           <button
             onClick={() => setTab('closest')}
             className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
-              tab === 'closest' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
+              effectiveTab === 'closest' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
             }`}
           >
             {lang === 'tr' ? 'En başa baş iller' : 'Closest provinces'}
           </button>
 
-          <button
-            onClick={() => setTab('ilceler')}
-            className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
-              tab === 'ilceler' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
-            }`}
-          >
-            <MapPin className="w-3.5 h-3.5 inline mr-1.5" />
-            {lang === 'tr' ? '973 İlçe' : '973 Districts'}
-          </button>
+          {ilceDrilldownEnabled && (
+            <button
+              onClick={() => setTab('ilceler')}
+              className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
+                effectiveTab === 'ilceler' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
+              }`}
+            >
+              <MapPin className="w-3.5 h-3.5 inline mr-1.5" />
+              {lang === 'tr' ? '973 İlçe' : '973 Districts'}
+            </button>
+          )}
 
-          <button
-            onClick={() => setTab('abroad')}
-            className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
-              tab === 'abroad' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
-            }`}
-          >
-            <Globe2 className="w-3.5 h-3.5 inline mr-1.5" />
-            {lang === 'tr' ? 'Yurt Dışı (74)' : 'Abroad (74)'}
-          </button>
+          {abroadUiEnabled && (
+            <button
+              onClick={() => setTab('abroad')}
+              className={`px-3 py-1.5 text-body font-medium border border-[#090A0F] transition-colors ${
+                effectiveTab === 'abroad' ? 'bg-[#090A0F] text-white' : 'bg-white hover:bg-slate-100'
+              }`}
+            >
+              <Globe2 className="w-3.5 h-3.5 inline mr-1.5" />
+              {lang === 'tr' ? 'Yurt Dışı (74)' : 'Abroad (74)'}
+            </button>
+          )}
         </div>
 
         <div className="relative w-64">
@@ -134,14 +148,14 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
       </div>
 
       <div className="overflow-x-auto">
-        {tab === 'abroad' && (
+        {effectiveTab === 'abroad' && abroadUiEnabled && (
           <AbroadRacesTable
             mode="presidential"
             searchQuery={search}
             onSelectAndGoToMap={onSelectAndGoToMap}
           />
         )}
-        {tab === 'provinces' && (
+        {effectiveTab === 'provinces' && (
           <table className="w-full text-body">
             <thead>
               <tr className="border-b border-slate-300 bg-slate-50 text-micro text-slate-600 uppercase">
@@ -199,7 +213,7 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
                     <td className="py-2 px-3 text-right">
                       <button
                         onClick={() => {
-                          setZoomedProvinceId(p.id);
+                          if (ilceDrilldownEnabled) setZoomedProvinceId(p.id);
                           setActiveScope({ type: 'province', ilId: p.id });
                           onSelectAndGoToMap?.();
                           window.dispatchEvent(new CustomEvent('kalkulus:focus-map'));
@@ -217,7 +231,7 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
           </table>
         )}
 
-        {tab === 'closest' && (
+        {effectiveTab === 'closest' && (
           <table className="w-full text-body">
             <thead>
               <tr className="border-b border-slate-300 bg-slate-50 text-micro text-slate-600 uppercase">
@@ -260,7 +274,7 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
           </table>
         )}
 
-        {tab === 'ilceler' && (
+        {effectiveTab === 'ilceler' && ilceDrilldownEnabled && (
           <table className="w-full text-body">
             <thead>
               <tr className="border-b border-slate-300 bg-slate-50 text-micro text-slate-600 uppercase">

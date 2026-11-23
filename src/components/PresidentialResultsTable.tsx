@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ARCHIVE_ELECTIONS, getArchiveComparisonLabel } from '../data/archiveRegistry';
+import { resolveCandidateLogo } from '../data/presidentialDefaults';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
+import { PartyLogo } from './PartyLogo';
 
 export const PresidentialResultsTable: React.FC = () => {
   const {
@@ -292,24 +294,18 @@ export const PresidentialResultsTable: React.FC = () => {
                         className="w-2.5 h-4 shrink-0 border border-[#090A0F]"
                         style={{ backgroundColor: cand.color }}
                       />
-                      {cand.logoUrl && (
-                        <span
-                          role="img"
-                          aria-label={cand.shortName}
-                          className="w-4 h-4 shrink-0"
-                          style={{
-                            backgroundColor: cand.color,
-                            WebkitMaskImage: `url(${import.meta.env.BASE_URL}${cand.logoUrl})`,
-                            maskImage: `url(${import.meta.env.BASE_URL}${cand.logoUrl})`,
-                            WebkitMaskSize: 'contain',
-                            maskSize: 'contain',
-                            WebkitMaskRepeat: 'no-repeat',
-                            maskRepeat: 'no-repeat',
-                            WebkitMaskPosition: 'center',
-                            maskPosition: 'center',
-                          }}
-                        />
-                      )}
+                      {(() => {
+                        const resolvedLogo = resolveCandidateLogo(cand, partyById);
+                        return resolvedLogo.logoUrl ? (
+                          <PartyLogo
+                            logoUrl={resolvedLogo.logoUrl}
+                            color={cand.color}
+                            preserveColors={resolvedLogo.logoPreserveColors}
+                            alt={cand.shortName}
+                            className="w-4 h-4"
+                          />
+                        ) : null;
+                      })()}
                       <div>
                         <div className="font-semibold text-[#090A0F]">{cand.shortName}</div>
                         <div className="text-micro text-slate-500">{cand.name}</div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
+import { PartyLogo } from './PartyLogo';
 
 export const LocalResultsTable: React.FC = () => {
   const { lang, parties, activeScope, localProjection, localProvinceMode } = useElectionStore();
@@ -204,27 +205,14 @@ export const LocalResultsTable: React.FC = () => {
                   <tr key={p.id} className={isWinner ? 'bg-slate-50/80' : 'hover:bg-slate-50/70'}>
                     <td className="py-2 px-4">
                       <div className="flex items-center gap-2">
-                        {p.logoUrl ? (
-                          <div
-                            className="w-4 h-4 shrink-0"
-                            style={{
-                              backgroundColor: p.color,
-                              WebkitMaskImage: `url(${import.meta.env.BASE_URL}${p.logoUrl})`,
-                              maskImage: `url(${import.meta.env.BASE_URL}${p.logoUrl})`,
-                              WebkitMaskSize: 'contain',
-                              maskSize: 'contain',
-                              WebkitMaskRepeat: 'no-repeat',
-                              maskRepeat: 'no-repeat',
-                              WebkitMaskPosition: 'center',
-                              maskPosition: 'center',
-                            }}
-                          />
-                        ) : (
-                          <span
-                            className="w-2.5 h-2.5 shrink-0 border border-[#090A0F]"
-                            style={{ backgroundColor: p.color }}
-                          />
-                        )}
+                        <PartyLogo
+                          logoUrl={p.logoUrl}
+                          color={p.color}
+                          preserveColors={p.logoPreserveColors}
+                          alt={p.shortName}
+                          className="w-4 h-4"
+                          fallbackSwatch
+                        />
                         <span className="font-semibold text-[#090A0F]">{p.shortName}</span>
                         <span className="text-micro text-slate-500 hidden md:inline truncate max-w-[170px]">
                           {p.fullName}
@@ -260,27 +248,14 @@ export const LocalResultsTable: React.FC = () => {
                 <tr key={p.id} className="hover:bg-slate-50/70">
                   <td className="py-2 px-4">
                     <div className="flex items-center gap-2">
-                      {p.logoUrl ? (
-                        <div
-                          className="w-4 h-4 shrink-0"
-                          style={{
-                            backgroundColor: p.color,
-                            WebkitMaskImage: `url(${import.meta.env.BASE_URL}${p.logoUrl})`,
-                            maskImage: `url(${import.meta.env.BASE_URL}${p.logoUrl})`,
-                            WebkitMaskSize: 'contain',
-                            maskSize: 'contain',
-                            WebkitMaskRepeat: 'no-repeat',
-                            maskRepeat: 'no-repeat',
-                            WebkitMaskPosition: 'center',
-                            maskPosition: 'center',
-                          }}
-                        />
-                      ) : (
-                        <span
-                          className="w-2.5 h-2.5 shrink-0 border border-[#090A0F]"
-                          style={{ backgroundColor: p.color }}
-                        />
-                      )}
+                      <PartyLogo
+                        logoUrl={p.logoUrl}
+                        color={p.color}
+                        preserveColors={p.logoPreserveColors}
+                        alt={p.shortName}
+                        className="w-4 h-4"
+                        fallbackSwatch
+                      />
                       <span className="font-semibold text-[#090A0F]">{p.shortName}</span>
                       <span className="text-micro text-slate-500 hidden md:inline truncate max-w-[170px]">
                         {p.fullName}

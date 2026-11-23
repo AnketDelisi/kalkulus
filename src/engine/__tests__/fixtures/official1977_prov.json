@@ -1,0 +1,1562 @@
+{
+  "10": {
+    "id": "10",
+    "name": "Balıkesir",
+    "mpCount": 9,
+    "reg": 469592,
+    "cast": 376259,
+    "totValid": 364157,
+    "votes": {
+      "DP": 188145,
+      "CHP": 136448,
+      "SAADET": 17451,
+      "MHP": 10093,
+      "CGP": 6091,
+      "DEMP": 5597,
+      "IND": 332,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 5,
+      "CHP": 4
+    }
+  },
+  "11": {
+    "id": "11",
+    "name": "Bilecik",
+    "mpCount": 2,
+    "reg": 76444,
+    "cast": 61814,
+    "totValid": 59306,
+    "votes": {
+      "DP": 29042,
+      "CHP": 23258,
+      "SAADET": 3806,
+      "MHP": 1689,
+      "CGP": 923,
+      "DEMP": 569,
+      "IND": 19
+    },
+    "officialSeats": {
+      "DP": 1,
+      "CHP": 1
+    }
+  },
+  "12": {
+    "id": "12",
+    "name": "Bingöl",
+    "mpCount": 2,
+    "reg": 87753,
+    "cast": 64901,
+    "totValid": 62752,
+    "votes": {
+      "DP": 18593,
+      "CHP": 15966,
+      "SAADET": 15922,
+      "IND": 10049,
+      "CGP": 1263,
+      "MHP": 674,
+      "DEMP": 285,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 1,
+      "CHP": 1
+    }
+  },
+  "13": {
+    "id": "13",
+    "name": "Bitlis",
+    "mpCount": 2,
+    "reg": 77317,
+    "cast": 65012,
+    "totValid": 62417,
+    "votes": {
+      "DP": 21378,
+      "SAADET": 17013,
+      "IND": 12440,
+      "CHP": 10665,
+      "CGP": 462,
+      "DEMP": 275,
+      "MHP": 184,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 1,
+      "SAADET": 1
+    }
+  },
+  "14": {
+    "id": "14",
+    "name": "Bolu",
+    "mpCount": 5,
+    "reg": 234488,
+    "cast": 179804,
+    "totValid": 172262,
+    "votes": {
+      "DP": 95491,
+      "CHP": 48712,
+      "SAADET": 16371,
+      "MHP": 5907,
+      "CGP": 5700,
+      "IND": 81,
+      "TBP": 0,
+      "TIP": 0,
+      "DEMP": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2
+    }
+  },
+  "15": {
+    "id": "15",
+    "name": "Burdur",
+    "mpCount": 2,
+    "reg": 118399,
+    "cast": 90427,
+    "totValid": 86322,
+    "votes": {
+      "DP": 37316,
+      "CHP": 34383,
+      "SAADET": 5897,
+      "MHP": 5754,
+      "CGP": 1541,
+      "DEMP": 1431,
+      "IND": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 1,
+      "CHP": 1
+    }
+  },
+  "16": {
+    "id": "16",
+    "name": "Bursa",
+    "mpCount": 11,
+    "reg": 596667,
+    "cast": 443892,
+    "totValid": 431418,
+    "votes": {
+      "DP": 223157,
+      "CHP": 158364,
+      "SAADET": 23640,
+      "MHP": 12660,
+      "DEMP": 6560,
+      "CGP": 5740,
+      "TIP": 1109,
+      "IND": 188,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 7,
+      "CHP": 4
+    }
+  },
+  "17": {
+    "id": "17",
+    "name": "Çanakkale",
+    "mpCount": 4,
+    "reg": 216744,
+    "cast": 180645,
+    "totValid": 175641,
+    "votes": {
+      "DP": 88138,
+      "CHP": 68048,
+      "SAADET": 8564,
+      "MHP": 3857,
+      "DEMP": 3420,
+      "CGP": 2868,
+      "TBP": 585,
+      "IND": 161,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 2
+    }
+  },
+  "18": {
+    "id": "18",
+    "name": "Çankırı",
+    "mpCount": 3,
+    "reg": 122935,
+    "cast": 91587,
+    "totValid": 87259,
+    "votes": {
+      "DP": 40816,
+      "CHP": 19664,
+      "MHP": 14807,
+      "SAADET": 8697,
+      "CGP": 1791,
+      "DEMP": 1484,
+      "TBP": 0,
+      "IND": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 1
+    }
+  },
+  "19": {
+    "id": "19",
+    "name": "Çorum",
+    "mpCount": 6,
+    "reg": 278754,
+    "cast": 217091,
+    "totValid": 207219,
+    "votes": {
+      "DP": 77754,
+      "CHP": 74884,
+      "MHP": 26414,
+      "SAADET": 17120,
+      "CGP": 4192,
+      "DEMP": 3831,
+      "TBP": 1622,
+      "IND": 1402,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2,
+      "MHP": 1
+    }
+  },
+  "20": {
+    "id": "20",
+    "name": "Denizli",
+    "mpCount": 6,
+    "reg": 305078,
+    "cast": 235144,
+    "totValid": 226508,
+    "votes": {
+      "DP": 99428,
+      "CHP": 98491,
+      "DEMP": 10302,
+      "MHP": 8379,
+      "SAADET": 7358,
+      "CGP": 2550,
+      "TBP": 0,
+      "IND": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 3
+    }
+  },
+  "21": {
+    "id": "21",
+    "name": "Diyarbakır",
+    "mpCount": 7,
+    "reg": 290056,
+    "cast": 192885,
+    "totValid": 186651,
+    "votes": {
+      "CHP": 64991,
+      "DP": 48694,
+      "SAADET": 33324,
+      "IND": 31824,
+      "TIP": 2805,
+      "DEMP": 2102,
+      "MHP": 2035,
+      "CGP": 876,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "CHP": 3,
+      "DP": 2,
+      "SAADET": 1,
+      "IND": 1
+    }
+  },
+  "22": {
+    "id": "22",
+    "name": "Edirne",
+    "mpCount": 4,
+    "reg": 186570,
+    "cast": 143648,
+    "totValid": 138809,
+    "votes": {
+      "CHP": 74727,
+      "DP": 54795,
+      "SAADET": 3005,
+      "DEMP": 2517,
+      "MHP": 1916,
+      "CGP": 1772,
+      "IND": 77,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 2
+    }
+  },
+  "23": {
+    "id": "23",
+    "name": "Elazığ",
+    "mpCount": 5,
+    "reg": 208038,
+    "cast": 142939,
+    "totValid": 138332,
+    "votes": {
+      "CHP": 39847,
+      "DP": 27751,
+      "MHP": 25881,
+      "IND": 23276,
+      "SAADET": 19423,
+      "DEMP": 1321,
+      "CGP": 833,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1,
+      "MHP": 1,
+      "IND": 1
+    }
+  },
+  "24": {
+    "id": "24",
+    "name": "Erzincan",
+    "mpCount": 3,
+    "reg": 138646,
+    "cast": 98870,
+    "totValid": 96518,
+    "votes": {
+      "CHP": 43812,
+      "DP": 26918,
+      "MHP": 18180,
+      "SAADET": 5662,
+      "CGP": 981,
+      "DEMP": 629,
+      "TBP": 336,
+      "IND": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "25": {
+    "id": "25",
+    "name": "Erzurum",
+    "mpCount": 8,
+    "reg": 325100,
+    "cast": 260209,
+    "totValid": 249596,
+    "votes": {
+      "DP": 107589,
+      "CHP": 54078,
+      "SAADET": 38670,
+      "MHP": 32074,
+      "IND": 10814,
+      "CGP": 3734,
+      "DEMP": 2637,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 4,
+      "CHP": 2,
+      "SAADET": 1,
+      "MHP": 1
+    }
+  },
+  "26": {
+    "id": "26",
+    "name": "Eskişehir",
+    "mpCount": 5,
+    "reg": 276608,
+    "cast": 207457,
+    "totValid": 200779,
+    "votes": {
+      "DP": 92525,
+      "CHP": 83497,
+      "MHP": 10218,
+      "SAADET": 8451,
+      "DEMP": 3077,
+      "CGP": 2787,
+      "IND": 224
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2
+    }
+  },
+  "27": {
+    "id": "27",
+    "name": "Gaziantep",
+    "mpCount": 8,
+    "reg": 367858,
+    "cast": 253592,
+    "totValid": 244424,
+    "votes": {
+      "CHP": 109225,
+      "DP": 79306,
+      "MHP": 27172,
+      "SAADET": 20870,
+      "CGP": 2901,
+      "DEMP": 2868,
+      "IND": 2082,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 3,
+      "MHP": 1
+    }
+  },
+  "28": {
+    "id": "28",
+    "name": "Giresun",
+    "mpCount": 5,
+    "reg": 237224,
+    "cast": 158587,
+    "totValid": 153498,
+    "votes": {
+      "DP": 61819,
+      "CHP": 56732,
+      "MHP": 14177,
+      "SAADET": 13629,
+      "CGP": 3934,
+      "DEMP": 3063,
+      "IND": 144
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2
+    }
+  },
+  "29": {
+    "id": "29",
+    "name": "Gümüşhane",
+    "mpCount": 3,
+    "reg": 143689,
+    "cast": 96263,
+    "totValid": 93045,
+    "votes": {
+      "DP": 37591,
+      "CHP": 26535,
+      "MHP": 13867,
+      "SAADET": 13824,
+      "DEMP": 1228,
+      "CGP": 0,
+      "IND": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 1
+    }
+  },
+  "30": {
+    "id": "30",
+    "name": "Hakkari",
+    "mpCount": 1,
+    "reg": 51432,
+    "cast": 41132,
+    "totValid": 39941,
+    "votes": {
+      "DP": 17336,
+      "CHP": 14577,
+      "SAADET": 7372,
+      "DEMP": 346,
+      "CGP": 261,
+      "IND": 49,
+      "MHP": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 1
+    }
+  },
+  "31": {
+    "id": "31",
+    "name": "Hatay",
+    "mpCount": 8,
+    "reg": 368454,
+    "cast": 276821,
+    "totValid": 270582,
+    "votes": {
+      "CHP": 148967,
+      "DP": 77395,
+      "MHP": 24444,
+      "SAADET": 13853,
+      "CGP": 2423,
+      "DEMP": 1834,
+      "TBP": 1170,
+      "TIP": 490,
+      "IND": 6
+    },
+    "officialSeats": {
+      "CHP": 5,
+      "DP": 3
+    }
+  },
+  "32": {
+    "id": "32",
+    "name": "Isparta",
+    "mpCount": 4,
+    "reg": 161731,
+    "cast": 125827,
+    "totValid": 120870,
+    "votes": {
+      "DP": 84133,
+      "CHP": 25711,
+      "SAADET": 4629,
+      "MHP": 3743,
+      "CGP": 1533,
+      "DEMP": 1121,
+      "IND": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 1
+    }
+  },
+  "33": {
+    "id": "33",
+    "name": "Mersin",
+    "mpCount": 8,
+    "reg": 408732,
+    "cast": 269902,
+    "totValid": 261536,
+    "votes": {
+      "CHP": 117080,
+      "DP": 101462,
+      "MHP": 23897,
+      "SAADET": 6910,
+      "DEMP": 5793,
+      "TBP": 3350,
+      "CGP": 3020,
+      "IND": 24,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 4
+    }
+  },
+  "34": {
+    "id": "34",
+    "name": "İstanbul",
+    "mpCount": 44,
+    "reg": 2518737,
+    "cast": 1572729,
+    "totValid": 1531811,
+    "votes": {
+      "CHP": 891772,
+      "DP": 434879,
+      "SAADET": 101078,
+      "MHP": 41261,
+      "TBP": 21521,
+      "DEMP": 18246,
+      "CGP": 15342,
+      "TIP": 4817,
+      "IND": 2895
+    },
+    "officialSeats": {
+      "CHP": 27,
+      "DP": 13,
+      "SAADET": 3,
+      "MHP": 1
+    }
+  },
+  "35": {
+    "id": "35",
+    "name": "İzmir",
+    "mpCount": 19,
+    "reg": 957630,
+    "cast": 751509,
+    "totValid": 727826,
+    "votes": {
+      "CHP": 383333,
+      "DP": 288645,
+      "SAADET": 21389,
+      "MHP": 12042,
+      "DEMP": 10304,
+      "CGP": 7603,
+      "TBP": 2309,
+      "TIP": 1710,
+      "IND": 491
+    },
+    "officialSeats": {
+      "CHP": 11,
+      "DP": 8
+    }
+  },
+  "36": {
+    "id": "36",
+    "name": "Kars",
+    "mpCount": 8,
+    "reg": 296428,
+    "cast": 218206,
+    "totValid": 209417,
+    "votes": {
+      "CHP": 110826,
+      "DP": 38848,
+      "SAADET": 20831,
+      "MHP": 17470,
+      "IND": 10161,
+      "DEMP": 7821,
+      "CGP": 2509,
+      "TIP": 951,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "CHP": 5,
+      "DP": 2,
+      "SAADET": 1
+    }
+  },
+  "37": {
+    "id": "37",
+    "name": "Kastamonu",
+    "mpCount": 5,
+    "reg": 241385,
+    "cast": 178418,
+    "totValid": 166936,
+    "votes": {
+      "DP": 80748,
+      "CHP": 52614,
+      "MHP": 13277,
+      "CGP": 8549,
+      "SAADET": 7748,
+      "DEMP": 4000,
+      "IND": 0,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2
+    }
+  },
+  "38": {
+    "id": "38",
+    "name": "Kayseri",
+    "mpCount": 8,
+    "reg": 355486,
+    "cast": 250448,
+    "totValid": 240281,
+    "votes": {
+      "DP": 76448,
+      "CHP": 75204,
+      "MHP": 31744,
+      "CGP": 31155,
+      "SAADET": 21672,
+      "DEMP": 2113,
+      "TBP": 859,
+      "IND": 672,
+      "TIP": 414
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 3,
+      "MHP": 1,
+      "CGP": 1
+    }
+  },
+  "39": {
+    "id": "39",
+    "name": "Kırklareli",
+    "mpCount": 3,
+    "reg": 143157,
+    "cast": 116540,
+    "totValid": 113607,
+    "votes": {
+      "CHP": 55127,
+      "DP": 52747,
+      "DEMP": 1758,
+      "SAADET": 1662,
+      "MHP": 1157,
+      "CGP": 1146,
+      "IND": 10,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "40": {
+    "id": "40",
+    "name": "Kırşehir",
+    "mpCount": 3,
+    "reg": 112796,
+    "cast": 74442,
+    "totValid": 71028,
+    "votes": {
+      "CHP": 32320,
+      "DP": 14527,
+      "MHP": 10120,
+      "SAADET": 8468,
+      "DEMP": 4584,
+      "CGP": 1009,
+      "IND": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "41": {
+    "id": "41",
+    "name": "Kocaeli",
+    "mpCount": 5,
+    "reg": 282508,
+    "cast": 193436,
+    "totValid": 187884,
+    "votes": {
+      "CHP": 82278,
+      "DP": 75193,
+      "SAADET": 19951,
+      "DEMP": 4082,
+      "MHP": 3387,
+      "CGP": 2021,
+      "TBP": 538,
+      "TIP": 434,
+      "IND": 0
+    },
+    "officialSeats": {
+      "CHP": 3,
+      "DP": 2
+    }
+  },
+  "42": {
+    "id": "42",
+    "name": "Konya",
+    "mpCount": 16,
+    "reg": 706590,
+    "cast": 489018,
+    "totValid": 469368,
+    "votes": {
+      "CHP": 147126,
+      "DP": 132232,
+      "SAADET": 92694,
+      "MHP": 50056,
+      "DEMP": 27002,
+      "CGP": 19896,
+      "IND": 362,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 5,
+      "DP": 5,
+      "SAADET": 3,
+      "MHP": 2,
+      "DEMP": 1
+    }
+  },
+  "43": {
+    "id": "43",
+    "name": "Kütahya",
+    "mpCount": 5,
+    "reg": 252124,
+    "cast": 201731,
+    "totValid": 192490,
+    "votes": {
+      "DP": 117478,
+      "CHP": 44827,
+      "SAADET": 13491,
+      "MHP": 9498,
+      "CGP": 3683,
+      "DEMP": 3076,
+      "IND": 437,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 4,
+      "CHP": 1
+    }
+  },
+  "44": {
+    "id": "44",
+    "name": "Malatya",
+    "mpCount": 6,
+    "reg": 286630,
+    "cast": 195836,
+    "totValid": 189434,
+    "votes": {
+      "CHP": 99107,
+      "SAADET": 38516,
+      "DP": 32247,
+      "MHP": 17371,
+      "DEMP": 2117,
+      "IND": 76,
+      "CGP": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "SAADET": 1,
+      "DP": 1
+    }
+  },
+  "45": {
+    "id": "45",
+    "name": "Manisa",
+    "mpCount": 10,
+    "reg": 465400,
+    "cast": 378349,
+    "totValid": 363838,
+    "votes": {
+      "DP": 176967,
+      "CHP": 140668,
+      "SAADET": 18840,
+      "MHP": 13605,
+      "DEMP": 8373,
+      "CGP": 3843,
+      "TIP": 1293,
+      "IND": 249,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 6,
+      "CHP": 4
+    }
+  },
+  "46": {
+    "id": "46",
+    "name": "Kahramanmaraş",
+    "mpCount": 7,
+    "reg": 300701,
+    "cast": 222589,
+    "totValid": 216000,
+    "votes": {
+      "CHP": 74283,
+      "DP": 57250,
+      "SAADET": 33772,
+      "MHP": 33470,
+      "IND": 10171,
+      "DEMP": 5397,
+      "CGP": 1657,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 3,
+      "DP": 2,
+      "SAADET": 1,
+      "MHP": 1
+    }
+  },
+  "47": {
+    "id": "47",
+    "name": "Mardin",
+    "mpCount": 6,
+    "reg": 239624,
+    "cast": 187248,
+    "totValid": 183958,
+    "votes": {
+      "IND": 56908,
+      "SAADET": 42751,
+      "CHP": 39008,
+      "DP": 30385,
+      "CGP": 13643,
+      "DEMP": 1011,
+      "MHP": 252,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "IND": 1,
+      "SAADET": 2,
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "48": {
+    "id": "48",
+    "name": "Muğla",
+    "mpCount": 4,
+    "reg": 221973,
+    "cast": 178186,
+    "totValid": 172421,
+    "votes": {
+      "DP": 86667,
+      "CHP": 73105,
+      "SAADET": 3849,
+      "DEMP": 3380,
+      "MHP": 2908,
+      "CGP": 2023,
+      "TIP": 489,
+      "IND": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 2
+    }
+  },
+  "49": {
+    "id": "49",
+    "name": "Muş",
+    "mpCount": 3,
+    "reg": 107085,
+    "cast": 87376,
+    "totValid": 84074,
+    "votes": {
+      "IND": 39080,
+      "DP": 15115,
+      "SAADET": 15079,
+      "CHP": 13776,
+      "DEMP": 548,
+      "CGP": 286,
+      "MHP": 190,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 1,
+      "SAADET": 1,
+      "CHP": 1
+    }
+  },
+  "50": {
+    "id": "50",
+    "name": "Nevşehir",
+    "mpCount": 3,
+    "reg": 124307,
+    "cast": 88281,
+    "totValid": 84202,
+    "votes": {
+      "DP": 34841,
+      "CHP": 29074,
+      "MHP": 9291,
+      "SAADET": 8344,
+      "DEMP": 1320,
+      "CGP": 1278,
+      "IND": 54
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 1
+    }
+  },
+  "51": {
+    "id": "51",
+    "name": "Niğde",
+    "mpCount": 5,
+    "reg": 227191,
+    "cast": 152909,
+    "totValid": 145139,
+    "votes": {
+      "DP": 54801,
+      "CHP": 50932,
+      "MHP": 18928,
+      "SAADET": 13546,
+      "DEMP": 4520,
+      "CGP": 2412,
+      "IND": 0,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 2,
+      "MHP": 1
+    }
+  },
+  "52": {
+    "id": "52",
+    "name": "Ordu",
+    "mpCount": 7,
+    "reg": 329292,
+    "cast": 227956,
+    "totValid": 217097,
+    "votes": {
+      "CHP": 102929,
+      "DP": 64352,
+      "MHP": 20877,
+      "SAADET": 17226,
+      "DEMP": 6193,
+      "CGP": 3887,
+      "IND": 1633,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 3
+    }
+  },
+  "53": {
+    "id": "53",
+    "name": "Rize",
+    "mpCount": 4,
+    "reg": 180722,
+    "cast": 125964,
+    "totValid": 122118,
+    "votes": {
+      "DP": 55865,
+      "CHP": 39111,
+      "SAADET": 15095,
+      "MHP": 7374,
+      "DEMP": 2404,
+      "CGP": 2148,
+      "IND": 121,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 2
+    }
+  },
+  "54": {
+    "id": "54",
+    "name": "Sakarya",
+    "mpCount": 5,
+    "reg": 263060,
+    "cast": 201204,
+    "totValid": 194390,
+    "votes": {
+      "DP": 86124,
+      "CHP": 70233,
+      "SAADET": 20689,
+      "MHP": 8082,
+      "DEMP": 6255,
+      "CGP": 2655,
+      "IND": 352,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "DP": 3,
+      "CHP": 2
+    }
+  },
+  "55": {
+    "id": "55",
+    "name": "Samsun",
+    "mpCount": 10,
+    "reg": 463541,
+    "cast": 336559,
+    "totValid": 322534,
+    "votes": {
+      "DP": 142106,
+      "CHP": 132905,
+      "SAADET": 19955,
+      "MHP": 12068,
+      "DEMP": 5841,
+      "CGP": 5567,
+      "IND": 2059,
+      "TBP": 1159,
+      "TIP": 874
+    },
+    "officialSeats": {
+      "DP": 5,
+      "CHP": 5
+    }
+  },
+  "56": {
+    "id": "56",
+    "name": "Siirt",
+    "mpCount": 4,
+    "reg": 163508,
+    "cast": 121894,
+    "totValid": 118612,
+    "votes": {
+      "IND": 51474,
+      "SAADET": 26074,
+      "DP": 20422,
+      "CHP": 18907,
+      "MHP": 709,
+      "CGP": 572,
+      "DEMP": 454,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "IND": 1,
+      "SAADET": 1,
+      "DP": 1,
+      "CHP": 1
+    }
+  },
+  "57": {
+    "id": "57",
+    "name": "Sinop",
+    "mpCount": 3,
+    "reg": 140470,
+    "cast": 100548,
+    "totValid": 95038,
+    "votes": {
+      "CHP": 41989,
+      "DP": 36187,
+      "SAADET": 7344,
+      "MHP": 3903,
+      "DEMP": 2980,
+      "CGP": 2635,
+      "IND": 0,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "58": {
+    "id": "58",
+    "name": "Sivas",
+    "mpCount": 8,
+    "reg": 346706,
+    "cast": 257759,
+    "totValid": 247113,
+    "votes": {
+      "CHP": 106082,
+      "DP": 58044,
+      "SAADET": 34701,
+      "MHP": 32539,
+      "TBP": 8962,
+      "CGP": 3423,
+      "DEMP": 3353,
+      "IND": 9
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 2,
+      "SAADET": 1,
+      "MHP": 1
+    }
+  },
+  "59": {
+    "id": "59",
+    "name": "Tekirdağ",
+    "mpCount": 4,
+    "reg": 169093,
+    "cast": 134431,
+    "totValid": 130742,
+    "votes": {
+      "CHP": 61468,
+      "DP": 57551,
+      "CGP": 4097,
+      "SAADET": 3269,
+      "DEMP": 2184,
+      "MHP": 1713,
+      "TBP": 329,
+      "IND": 131,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 2
+    }
+  },
+  "60": {
+    "id": "60",
+    "name": "Tokat",
+    "mpCount": 7,
+    "reg": 290625,
+    "cast": 232053,
+    "totValid": 222686,
+    "votes": {
+      "CHP": 93940,
+      "DP": 69429,
+      "MHP": 23678,
+      "SAADET": 23167,
+      "CGP": 5371,
+      "DEMP": 3470,
+      "TBP": 2346,
+      "IND": 1285,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 2,
+      "MHP": 1
+    }
+  },
+  "61": {
+    "id": "61",
+    "name": "Trabzon",
+    "mpCount": 8,
+    "reg": 381348,
+    "cast": 243966,
+    "totValid": 238298,
+    "votes": {
+      "CHP": 95188,
+      "DP": 92979,
+      "SAADET": 23942,
+      "MHP": 14906,
+      "DEMP": 7393,
+      "CGP": 3751,
+      "IND": 139,
+      "TIP": 0,
+      "TBP": 0
+    },
+    "officialSeats": {
+      "CHP": 4,
+      "DP": 3,
+      "SAADET": 1
+    }
+  },
+  "62": {
+    "id": "62",
+    "name": "Tunceli",
+    "mpCount": 2,
+    "reg": 71227,
+    "cast": 49007,
+    "totValid": 48141,
+    "votes": {
+      "CHP": 31958,
+      "IND": 8539,
+      "DP": 3938,
+      "MHP": 2271,
+      "SAADET": 498,
+      "TBP": 359,
+      "CGP": 215,
+      "DEMP": 193,
+      "TIP": 170
+    },
+    "officialSeats": {
+      "CHP": 2
+    }
+  },
+  "63": {
+    "id": "63",
+    "name": "Şanlıurfa",
+    "mpCount": 7,
+    "reg": 292408,
+    "cast": 202902,
+    "totValid": 196964,
+    "votes": {
+      "CHP": 65910,
+      "DP": 64785,
+      "SAADET": 38432,
+      "MHP": 11876,
+      "IND": 10437,
+      "DEMP": 3301,
+      "CGP": 2223,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 3,
+      "DP": 3,
+      "SAADET": 1
+    }
+  },
+  "64": {
+    "id": "64",
+    "name": "Uşak",
+    "mpCount": 3,
+    "reg": 130679,
+    "cast": 96253,
+    "totValid": 92490,
+    "votes": {
+      "CHP": 43849,
+      "DP": 37538,
+      "SAADET": 5431,
+      "MHP": 2859,
+      "DEMP": 1472,
+      "CGP": 1196,
+      "IND": 145,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1
+    }
+  },
+  "65": {
+    "id": "65",
+    "name": "Van",
+    "mpCount": 4,
+    "reg": 151349,
+    "cast": 121488,
+    "totValid": 116448,
+    "votes": {
+      "IND": 33677,
+      "SAADET": 23798,
+      "CHP": 22569,
+      "DP": 17943,
+      "CGP": 13776,
+      "MHP": 3282,
+      "DEMP": 1403,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "SAADET": 1,
+      "CHP": 1,
+      "DP": 1,
+      "CGP": 1
+    }
+  },
+  "66": {
+    "id": "66",
+    "name": "Yozgat",
+    "mpCount": 6,
+    "reg": 241407,
+    "cast": 172195,
+    "totValid": 164693,
+    "votes": {
+      "CHP": 49532,
+      "DP": 48285,
+      "MHP": 37750,
+      "SAADET": 21347,
+      "CGP": 3380,
+      "DEMP": 2657,
+      "TBP": 965,
+      "IND": 777,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 2,
+      "MHP": 1,
+      "SAADET": 1
+    }
+  },
+  "67": {
+    "id": "67",
+    "name": "Zonguldak",
+    "mpCount": 9,
+    "reg": 472806,
+    "cast": 339924,
+    "totValid": 326112,
+    "votes": {
+      "CHP": 149111,
+      "DP": 139983,
+      "SAADET": 16149,
+      "MHP": 7831,
+      "CGP": 6466,
+      "DEMP": 6430,
+      "IND": 142
+    },
+    "officialSeats": {
+      "CHP": 5,
+      "DP": 4
+    }
+  },
+  "01": {
+    "id": "01",
+    "name": "Adana",
+    "mpCount": 14,
+    "reg": 673430,
+    "cast": 462806,
+    "totValid": 452072,
+    "votes": {
+      "CHP": 210026,
+      "DP": 144709,
+      "MHP": 51146,
+      "SAADET": 28490,
+      "DEMP": 8932,
+      "CGP": 4965,
+      "TBP": 2554,
+      "TIP": 816,
+      "IND": 434
+    },
+    "officialSeats": {
+      "CHP": 7,
+      "DP": 5,
+      "MHP": 1,
+      "SAADET": 1
+    }
+  },
+  "02": {
+    "id": "02",
+    "name": "Adıyaman",
+    "mpCount": 4,
+    "reg": 160938,
+    "cast": 121400,
+    "totValid": 117647,
+    "votes": {
+      "CHP": 49243,
+      "DP": 33807,
+      "SAADET": 22625,
+      "MHP": 6028,
+      "DEMP": 4450,
+      "CGP": 806,
+      "IND": 688,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 1,
+      "SAADET": 1
+    }
+  },
+  "03": {
+    "id": "03",
+    "name": "Afyonkarahisar",
+    "mpCount": 6,
+    "reg": 280994,
+    "cast": 205141,
+    "totValid": 196658,
+    "votes": {
+      "DP": 102785,
+      "CHP": 53674,
+      "MHP": 17043,
+      "SAADET": 16042,
+      "CGP": 3718,
+      "DEMP": 3386,
+      "IND": 10
+    },
+    "officialSeats": {
+      "DP": 4,
+      "CHP": 2
+    }
+  },
+  "04": {
+    "id": "04",
+    "name": "Ağrı",
+    "mpCount": 4,
+    "reg": 129893,
+    "cast": 99291,
+    "totValid": 95362,
+    "votes": {
+      "IND": 40176,
+      "DP": 20051,
+      "CHP": 11769,
+      "CGP": 9692,
+      "MHP": 6149,
+      "SAADET": 6047,
+      "DEMP": 1478,
+      "TBP": 0,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 1,
+      "CGP": 1
+    }
+  },
+  "05": {
+    "id": "05",
+    "name": "Amasya",
+    "mpCount": 4,
+    "reg": 163292,
+    "cast": 132475,
+    "totValid": 127557,
+    "votes": {
+      "CHP": 57594,
+      "DP": 48026,
+      "SAADET": 9305,
+      "MHP": 8091,
+      "CGP": 1723,
+      "DEMP": 1482,
+      "TBP": 945,
+      "TIP": 391,
+      "IND": 0
+    },
+    "officialSeats": {
+      "CHP": 2,
+      "DP": 2
+    }
+  },
+  "06": {
+    "id": "06",
+    "name": "Ankara",
+    "mpCount": 29,
+    "reg": 1328719,
+    "cast": 938868,
+    "totValid": 908226,
+    "votes": {
+      "CHP": 460509,
+      "DP": 277130,
+      "MHP": 77178,
+      "SAADET": 55223,
+      "DEMP": 13241,
+      "CGP": 11700,
+      "TBP": 6841,
+      "TIP": 3544,
+      "IND": 2860
+    },
+    "officialSeats": {
+      "CHP": 16,
+      "DP": 10,
+      "MHP": 2,
+      "SAADET": 1
+    }
+  },
+  "07": {
+    "id": "07",
+    "name": "Antalya",
+    "mpCount": 7,
+    "reg": 337740,
+    "cast": 268450,
+    "totValid": 257532,
+    "votes": {
+      "DP": 139354,
+      "CHP": 87944,
+      "MHP": 10898,
+      "SAADET": 7962,
+      "DEMP": 6032,
+      "CGP": 4280,
+      "TBP": 933,
+      "IND": 129,
+      "TIP": 0
+    },
+    "officialSeats": {
+      "DP": 4,
+      "CHP": 3
+    }
+  },
+  "08": {
+    "id": "08",
+    "name": "Artvin",
+    "mpCount": 3,
+    "reg": 119383,
+    "cast": 87808,
+    "totValid": 85145,
+    "votes": {
+      "DP": 39021,
+      "CHP": 37841,
+      "SAADET": 4912,
+      "MHP": 1959,
+      "DEMP": 1256,
+      "IND": 156
+    },
+    "officialSeats": {
+      "DP": 2,
+      "CHP": 1
+    }
+  },
+  "09": {
+    "id": "09",
+    "name": "Aydın",
+    "mpCount": 7,
+    "reg": 336157,
+    "cast": 266409,
+    "totValid": 253902,
+    "votes": {
+      "DP": 131198,
+      "CHP": 97818,
+      "MHP": 7285,
+      "SAADET": 7053,
+      "DEMP": 6302,
+      "CGP": 3236,
+      "TBP": 857,
+      "IND": 153
+    },
+    "officialSeats": {
+      "DP": 4,
+      "CHP": 3
+    }
+  }
+}

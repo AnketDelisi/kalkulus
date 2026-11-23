@@ -15,6 +15,7 @@ import {
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { ElectionMode } from '../types/election';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export type WorkspaceTab = 'studio' | 'tables' | 'infographic';
 
@@ -112,10 +113,30 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         <div className="flex items-center justify-between gap-2 w-full md:w-auto">
           <div className="flex items-center gap-2 shrink-0">
             <img
-              src={`${import.meta.env.BASE_URL}kalkulus-logo.png`}
+              src={resolveAssetUrl('kalkulus-logo.png')}
               alt="Kalkülüs"
               className="h-6 sm:h-7 w-auto object-contain select-none shrink-0"
             />
+
+            <div
+              className="flex items-center border-[1.5px] border-[#090A0F] bg-white text-[11px] font-mono font-bold shrink-0"
+              aria-label={lang === 'tr' ? 'Bölge seçimi' : 'Region switcher'}
+            >
+              <span className="px-2 py-1 bg-[#090A0F] text-white whitespace-nowrap">
+                TR
+              </span>
+              <a
+                href={resolveAssetUrl('kktc/')}
+                className="px-2 py-1 border-l border-[#090A0F] text-[#090A0F] hover:bg-slate-100 whitespace-nowrap transition-colors"
+                title={
+                  lang === 'tr'
+                    ? 'KKTC Cumhuriyet Meclisi Simülatörüne Git'
+                    : 'Switch to TRNC (KKTC) Simulator'
+                }
+              >
+                KKTC
+              </a>
+            </div>
 
             <div
               className="flex items-center border-[1.5px] border-[#090A0F] bg-white text-micro font-semibold"

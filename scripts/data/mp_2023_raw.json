@@ -1,0 +1,5975 @@
+{
+  "fetchedAt": "2026-11-23T17:23:23.684Z",
+  "national": {
+    "foundMp": true,
+    "domesticMpVotes": 487910,
+    "abroadMpVotes": 14759,
+    "mpVotes": 502669,
+    "validVotes": 54442588,
+    "mpShare": 0.92
+  },
+  "abroadTotalMpVotes": 14819,
+  "abroadCountries": {
+    "DEU": {
+      "foundMp": true,
+      "mpVotes": 3592,
+      "validVotes": 723240,
+      "mpShare": 0.4967
+    },
+    "USA": {
+      "foundMp": true,
+      "mpVotes": 618,
+      "validVotes": 51522,
+      "mpShare": 1.1995
+    },
+    "ALB": {
+      "foundMp": true,
+      "mpVotes": 9,
+      "validVotes": 624,
+      "mpShare": 1.4423
+    },
+    "AUS": {
+      "foundMp": true,
+      "mpVotes": 174,
+      "validVotes": 18726,
+      "mpShare": 0.9292
+    },
+    "AUT": {
+      "foundMp": true,
+      "mpVotes": 317,
+      "validVotes": 61554,
+      "mpShare": 0.515
+    },
+    "AZE": {
+      "foundMp": true,
+      "mpVotes": 125,
+      "validVotes": 6584,
+      "mpShare": 1.8985
+    },
+    "BHR": {
+      "foundMp": true,
+      "mpVotes": 1,
+      "validVotes": 887,
+      "mpShare": 0.1127
+    },
+    "BLR": {
+      "foundMp": true,
+      "mpVotes": 7,
+      "validVotes": 255,
+      "mpShare": 2.7451
+    },
+    "BEL": {
+      "foundMp": true,
+      "mpVotes": 597,
+      "validVotes": 84637,
+      "mpShare": 0.7054
+    },
+    "ARE": {
+      "foundMp": true,
+      "mpVotes": 65,
+      "validVotes": 7355,
+      "mpShare": 0.8838
+    },
+    "GBR": {
+      "foundMp": true,
+      "mpVotes": 382,
+      "validVotes": 63442,
+      "mpShare": 0.6021
+    },
+    "BIH": {
+      "foundMp": true,
+      "mpVotes": 34,
+      "validVotes": 1459,
+      "mpShare": 2.3304
+    },
+    "BRA": {
+      "foundMp": true,
+      "mpVotes": 2,
+      "validVotes": 170,
+      "mpShare": 1.1765
+    },
+    "BGR": {
+      "foundMp": true,
+      "mpVotes": 46,
+      "validVotes": 1956,
+      "mpShare": 2.3517
+    },
+    "DZA": {
+      "foundMp": true,
+      "mpVotes": 6,
+      "validVotes": 937,
+      "mpShare": 0.6403
+    },
+    "CZE": {
+      "foundMp": true,
+      "mpVotes": 32,
+      "validVotes": 2015,
+      "mpShare": 1.5881
+    },
+    "CHN": {
+      "foundMp": true,
+      "mpVotes": 10,
+      "validVotes": 1058,
+      "mpShare": 0.9452
+    },
+    "DNK": {
+      "foundMp": true,
+      "mpVotes": 65,
+      "validVotes": 15464,
+      "mpShare": 0.4203
+    },
+    "EST": {
+      "foundMp": true,
+      "mpVotes": 10,
+      "validVotes": 663,
+      "mpShare": 1.5083
+    },
+    "MAR": {
+      "foundMp": true,
+      "mpVotes": 4,
+      "validVotes": 286,
+      "mpShare": 1.3986
+    },
+    "FIN": {
+      "foundMp": true,
+      "mpVotes": 38,
+      "validVotes": 3347,
+      "mpShare": 1.1353
+    },
+    "FRA": {
+      "foundMp": true,
+      "mpVotes": 698,
+      "validVotes": 194071,
+      "mpShare": 0.3597
+    },
+    "ZAF": {
+      "foundMp": true,
+      "mpVotes": 6,
+      "validVotes": 674,
+      "mpShare": 0.8902
+    },
+    "KOR": {
+      "foundMp": true,
+      "mpVotes": 14,
+      "validVotes": 527,
+      "mpShare": 2.6565
+    },
+    "GEO": {
+      "foundMp": true,
+      "mpVotes": 13,
+      "validVotes": 1003,
+      "mpShare": 1.2961
+    },
+    "NLD": {
+      "foundMp": true,
+      "mpVotes": 816,
+      "validVotes": 143331,
+      "mpShare": 0.5693
+    },
+    "IRQ": {
+      "foundMp": true,
+      "mpVotes": 13,
+      "validVotes": 1497,
+      "mpShare": 0.8684
+    },
+    "IRN": {
+      "foundMp": true,
+      "mpVotes": 4,
+      "validVotes": 424,
+      "mpShare": 0.9434
+    },
+    "IRL": {
+      "foundMp": true,
+      "mpVotes": 77,
+      "validVotes": 4705,
+      "mpShare": 1.6366
+    },
+    "ESP": {
+      "foundMp": true,
+      "mpVotes": 18,
+      "validVotes": 3510,
+      "mpShare": 0.5128
+    },
+    "ISR": {
+      "foundMp": true,
+      "mpVotes": 9,
+      "validVotes": 996,
+      "mpShare": 0.9036
+    },
+    "SWE": {
+      "foundMp": true,
+      "mpVotes": 79,
+      "validVotes": 13546,
+      "mpShare": 0.5832
+    },
+    "CHE": {
+      "foundMp": true,
+      "mpVotes": 325,
+      "validVotes": 59234,
+      "mpShare": 0.5487
+    },
+    "ITA": {
+      "foundMp": true,
+      "mpVotes": 64,
+      "validVotes": 10094,
+      "mpShare": 0.634
+    },
+    "JPN": {
+      "foundMp": true,
+      "mpVotes": 48,
+      "validVotes": 2917,
+      "mpShare": 1.6455
+    },
+    "CAN": {
+      "foundMp": true,
+      "mpVotes": 183,
+      "validVotes": 21292,
+      "mpShare": 0.8595
+    },
+    "MNE": {
+      "foundMp": true,
+      "mpVotes": 24,
+      "validVotes": 1065,
+      "mpShare": 2.2535
+    },
+    "QAT": {
+      "foundMp": true,
+      "mpVotes": 88,
+      "validVotes": 6658,
+      "mpShare": 1.3217
+    },
+    "KAZ": {
+      "foundMp": true,
+      "mpVotes": 38,
+      "validVotes": 2267,
+      "mpShare": 1.6762
+    },
+    "KGZ": {
+      "foundMp": true,
+      "mpVotes": 16,
+      "validVotes": 1561,
+      "mpShare": 1.025
+    },
+    "XKX": {
+      "foundMp": true,
+      "mpVotes": 25,
+      "validVotes": 1047,
+      "mpShare": 2.3878
+    },
+    "KWT": {
+      "foundMp": true,
+      "mpVotes": 17,
+      "validVotes": 3051,
+      "mpShare": 0.5572
+    },
+    "KKTC": {
+      "foundMp": true,
+      "mpVotes": 2371,
+      "validVotes": 81259,
+      "mpShare": 2.9178
+    },
+    "MKD": {
+      "foundMp": true,
+      "mpVotes": 52,
+      "validVotes": 1740,
+      "mpShare": 2.9885
+    },
+    "LBY": {
+      "foundMp": true,
+      "mpVotes": 75,
+      "validVotes": 2064,
+      "mpShare": 3.6337
+    },
+    "LTU": {
+      "foundMp": true,
+      "mpVotes": 17,
+      "validVotes": 579,
+      "mpShare": 2.9361
+    },
+    "LBN": {
+      "foundMp": true,
+      "mpVotes": 0,
+      "validVotes": 2923,
+      "mpShare": 0
+    },
+    "LUX": {
+      "foundMp": true,
+      "mpVotes": 59,
+      "validVotes": 15373,
+      "mpShare": 0.3838
+    },
+    "HUN": {
+      "foundMp": true,
+      "mpVotes": 36,
+      "validVotes": 2395,
+      "mpShare": 1.5031
+    },
+    "MYS": {
+      "foundMp": true,
+      "mpVotes": 3,
+      "validVotes": 383,
+      "mpShare": 0.7833
+    },
+    "MLT": {
+      "foundMp": true,
+      "mpVotes": 24,
+      "validVotes": 1617,
+      "mpShare": 1.4842
+    },
+    "EGY": {
+      "foundMp": true,
+      "mpVotes": 6,
+      "validVotes": 796,
+      "mpShare": 0.7538
+    },
+    "MDA": {
+      "foundMp": true,
+      "mpVotes": 10,
+      "validVotes": 374,
+      "mpShare": 2.6738
+    },
+    "NGA": {
+      "foundMp": true,
+      "mpVotes": 1,
+      "validVotes": 84,
+      "mpShare": 1.1905
+    },
+    "NOR": {
+      "foundMp": true,
+      "mpVotes": 41,
+      "validVotes": 4969,
+      "mpShare": 0.8251
+    },
+    "UZB": {
+      "foundMp": true,
+      "mpVotes": 13,
+      "validVotes": 1763,
+      "mpShare": 0.7374
+    },
+    "PAK": {
+      "foundMp": true,
+      "mpVotes": 3,
+      "validVotes": 383,
+      "mpShare": 0.7833
+    },
+    "POL": {
+      "foundMp": true,
+      "mpVotes": 113,
+      "validVotes": 5069,
+      "mpShare": 2.2292
+    },
+    "PRT": {
+      "foundMp": true,
+      "mpVotes": 12,
+      "validVotes": 859,
+      "mpShare": 1.397
+    },
+    "ROU": {
+      "foundMp": true,
+      "mpVotes": 64,
+      "validVotes": 4464,
+      "mpShare": 1.4337
+    },
+    "RUS": {
+      "foundMp": true,
+      "mpVotes": 126,
+      "validVotes": 4815,
+      "mpShare": 2.6168
+    },
+    "SRB": {
+      "foundMp": true,
+      "mpVotes": 9,
+      "validVotes": 1243,
+      "mpShare": 0.7241
+    },
+    "SGP": {
+      "foundMp": true,
+      "mpVotes": 6,
+      "validVotes": 571,
+      "mpShare": 1.0508
+    },
+    "SVK": {
+      "foundMp": true,
+      "mpVotes": 7,
+      "validVotes": 385,
+      "mpShare": 1.8182
+    },
+    "SAU": {
+      "foundMp": true,
+      "mpVotes": 22,
+      "validVotes": 9766,
+      "mpShare": 0.2253
+    },
+    "TZA": {
+      "foundMp": true,
+      "mpVotes": 7,
+      "validVotes": 337,
+      "mpShare": 2.0772
+    },
+    "THA": {
+      "foundMp": true,
+      "mpVotes": 13,
+      "validVotes": 474,
+      "mpShare": 2.7426
+    },
+    "TKM": {
+      "foundMp": true,
+      "mpVotes": 6,
+      "validVotes": 343,
+      "mpShare": 1.7493
+    },
+    "UKR": {
+      "foundMp": true,
+      "mpVotes": 5,
+      "validVotes": 369,
+      "mpShare": 1.355
+    },
+    "OMN": {
+      "foundMp": true,
+      "mpVotes": 7,
+      "validVotes": 632,
+      "mpShare": 1.1076
+    },
+    "JOR": {
+      "foundMp": true,
+      "mpVotes": 2,
+      "validVotes": 1347,
+      "mpShare": 0.1485
+    },
+    "NZL": {
+      "foundMp": true,
+      "mpVotes": 1,
+      "validVotes": 317,
+      "mpShare": 0.3155
+    },
+    "GRC": {
+      "foundMp": true,
+      "mpVotes": 18,
+      "validVotes": 1465,
+      "mpShare": 1.2287
+    }
+  },
+  "customs": {
+    "foundMp": true,
+    "mpVotes": 2981,
+    "validVotes": 145597,
+    "mpShare": 2.0474
+  },
+  "provinces": {
+    "10": {
+      "title": "Balıkesir'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 10794,
+      "validVotes": 881676,
+      "mpShare": 1.2243,
+      "matchedIlces": 20,
+      "totalIlces": 20
+    },
+    "11": {
+      "title": "Bilecik'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1858,
+      "validVotes": 149866,
+      "mpShare": 1.2398,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "12": {
+      "title": "Bingöl'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 525,
+      "validVotes": 144717,
+      "mpShare": 0.3628,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "13": {
+      "title": "Bitlis'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1046,
+      "validVotes": 173436,
+      "mpShare": 0.6031,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "14": {
+      "title": "Bolu'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2101,
+      "validVotes": 210825,
+      "mpShare": 0.9966,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "15": {
+      "title": "Burdur'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1354,
+      "validVotes": 178884,
+      "mpShare": 0.7569,
+      "matchedIlces": 11,
+      "totalIlces": 11
+    },
+    "16": {
+      "title": "Bursa'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 28242,
+      "validVotes": 2105687,
+      "mpShare": 1.3412,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    },
+    "17": {
+      "title": "Çanakkale'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 4111,
+      "validVotes": 390896,
+      "mpShare": 1.0517,
+      "matchedIlces": 12,
+      "totalIlces": 12
+    },
+    "18": {
+      "title": "Çankırı'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 571,
+      "validVotes": 123191,
+      "mpShare": 0.4635,
+      "matchedIlces": 12,
+      "totalIlces": 12
+    },
+    "19": {
+      "title": "Çorum'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1964,
+      "validVotes": 354060,
+      "mpShare": 0.5547,
+      "matchedIlces": 14,
+      "totalIlces": 14
+    },
+    "20": {
+      "title": "Denizli'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 9892,
+      "validVotes": 709052,
+      "mpShare": 1.3951,
+      "matchedIlces": 19,
+      "totalIlces": 19
+    },
+    "21": {
+      "title": "Diyarbakır'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 3835,
+      "validVotes": 896596,
+      "mpShare": 0.4277,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    },
+    "22": {
+      "title": "Edirne'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2501,
+      "validVotes": 281477,
+      "mpShare": 0.8885,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "23": {
+      "title": "Elazığ'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 785,
+      "validVotes": 356398,
+      "mpShare": 0.2203,
+      "matchedIlces": 11,
+      "totalIlces": 11
+    },
+    "24": {
+      "title": "Erzincan'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 430,
+      "validVotes": 151143,
+      "mpShare": 0.2845,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "25": {
+      "title": "Erzurum'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2148,
+      "validVotes": 429394,
+      "mpShare": 0.5002,
+      "matchedIlces": 20,
+      "totalIlces": 20
+    },
+    "26": {
+      "title": "Eskişehir'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 7892,
+      "validVotes": 614299,
+      "mpShare": 1.2847,
+      "matchedIlces": 14,
+      "totalIlces": 14
+    },
+    "27": {
+      "title": "Gaziantep'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 8454,
+      "validVotes": 1133176,
+      "mpShare": 0.746,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "28": {
+      "title": "Giresun'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2399,
+      "validVotes": 299850,
+      "mpShare": 0.8001,
+      "matchedIlces": 16,
+      "totalIlces": 16
+    },
+    "29": {
+      "title": "Gümüşhane'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 405,
+      "validVotes": 78192,
+      "mpShare": 0.518,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "30": {
+      "title": "Hakkâri'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1128,
+      "validVotes": 148685,
+      "mpShare": 0.7587,
+      "matchedIlces": 5,
+      "totalIlces": 5
+    },
+    "31": {
+      "title": "Hatay'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 4342,
+      "validVotes": 864726,
+      "mpShare": 0.5021,
+      "matchedIlces": 15,
+      "totalIlces": 15
+    },
+    "32": {
+      "title": "Isparta'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2481,
+      "validVotes": 285725,
+      "mpShare": 0.8683,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "33": {
+      "title": "Mersin'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 8571,
+      "validVotes": 1206319,
+      "mpShare": 0.7105,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "34": {
+      "title": "İstanbul'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 101189,
+      "validVotes": 10075874,
+      "mpShare": 1.0043,
+      "matchedIlces": 39,
+      "totalIlces": 39
+    },
+    "35": {
+      "title": "İzmir'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 36204,
+      "validVotes": 3039270,
+      "mpShare": 1.1912,
+      "matchedIlces": 30,
+      "totalIlces": 30
+    },
+    "36": {
+      "title": "Kars'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 753,
+      "validVotes": 141217,
+      "mpShare": 0.5332,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "37": {
+      "title": "Kastamonu'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1937,
+      "validVotes": 251359,
+      "mpShare": 0.7706,
+      "matchedIlces": 20,
+      "totalIlces": 20
+    },
+    "38": {
+      "title": "Kayseri'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 8335,
+      "validVotes": 915750,
+      "mpShare": 0.9102,
+      "matchedIlces": 16,
+      "totalIlces": 16
+    },
+    "39": {
+      "title": "Kırklareli'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2363,
+      "validVotes": 260359,
+      "mpShare": 0.9076,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "40": {
+      "title": "Kırşehir'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1114,
+      "validVotes": 148589,
+      "mpShare": 0.7497,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "41": {
+      "title": "Kocaeli'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 16826,
+      "validVotes": 1359568,
+      "mpShare": 1.2376,
+      "matchedIlces": 12,
+      "totalIlces": 12
+    },
+    "42": {
+      "title": "Konya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 12574,
+      "validVotes": 1415892,
+      "mpShare": 0.8881,
+      "matchedIlces": 31,
+      "totalIlces": 31
+    },
+    "43": {
+      "title": "Kütahya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2947,
+      "validVotes": 385562,
+      "mpShare": 0.7643,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "44": {
+      "title": "Malatya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1918,
+      "validVotes": 425215,
+      "mpShare": 0.4511,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "45": {
+      "title": "Manisa'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 9915,
+      "validVotes": 987647,
+      "mpShare": 1.0039,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    },
+    "46": {
+      "title": "Kahramanmaraş'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 4527,
+      "validVotes": 627604,
+      "mpShare": 0.7213,
+      "matchedIlces": 11,
+      "totalIlces": 11
+    },
+    "47": {
+      "title": "Mardin'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1127,
+      "validVotes": 432253,
+      "mpShare": 0.2607,
+      "matchedIlces": 10,
+      "totalIlces": 10
+    },
+    "48": {
+      "title": "Muğla'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 8736,
+      "validVotes": 708773,
+      "mpShare": 1.2326,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "49": {
+      "title": "Muş'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 658,
+      "validVotes": 183792,
+      "mpShare": 0.358,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "50": {
+      "title": "Nevşehir'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1005,
+      "validVotes": 199220,
+      "mpShare": 0.5045,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "51": {
+      "title": "Niğde'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1394,
+      "validVotes": 222259,
+      "mpShare": 0.6272,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "52": {
+      "title": "Ordu'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 3884,
+      "validVotes": 500069,
+      "mpShare": 0.7767,
+      "matchedIlces": 19,
+      "totalIlces": 19
+    },
+    "53": {
+      "title": "Rize'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2386,
+      "validVotes": 231469,
+      "mpShare": 1.0308,
+      "matchedIlces": 12,
+      "totalIlces": 12
+    },
+    "54": {
+      "title": "Sakarya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 7141,
+      "validVotes": 704094,
+      "mpShare": 1.0142,
+      "matchedIlces": 16,
+      "totalIlces": 16
+    },
+    "55": {
+      "title": "Samsun'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 9599,
+      "validVotes": 891297,
+      "mpShare": 1.077,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    },
+    "56": {
+      "title": "Siirt'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 739,
+      "validVotes": 160199,
+      "mpShare": 0.4613,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "57": {
+      "title": "Sinop'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1367,
+      "validVotes": 144801,
+      "mpShare": 0.9441,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "58": {
+      "title": "Sivas'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2075,
+      "validVotes": 403906,
+      "mpShare": 0.5137,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    },
+    "59": {
+      "title": "Tekirdağ'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 9732,
+      "validVotes": 758560,
+      "mpShare": 1.283,
+      "matchedIlces": 11,
+      "totalIlces": 11
+    },
+    "60": {
+      "title": "Tokat'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2081,
+      "validVotes": 390636,
+      "mpShare": 0.5327,
+      "matchedIlces": 12,
+      "totalIlces": 12
+    },
+    "61": {
+      "title": "Trabzon'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 4576,
+      "validVotes": 533167,
+      "mpShare": 0.8583,
+      "matchedIlces": 18,
+      "totalIlces": 18
+    },
+    "62": {
+      "title": "Tunceli'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 263,
+      "validVotes": 56010,
+      "mpShare": 0.4696,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "63": {
+      "title": "Şanlıurfa'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 3712,
+      "validVotes": 956187,
+      "mpShare": 0.3882,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "64": {
+      "title": "Uşak'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2172,
+      "validVotes": 247618,
+      "mpShare": 0.8772,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "65": {
+      "title": "Van'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2553,
+      "validVotes": 529624,
+      "mpShare": 0.482,
+      "matchedIlces": 13,
+      "totalIlces": 13
+    },
+    "66": {
+      "title": "Yozgat'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1286,
+      "validVotes": 255131,
+      "mpShare": 0.5041,
+      "matchedIlces": 14,
+      "totalIlces": 14
+    },
+    "67": {
+      "title": "Zonguldak'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 3530,
+      "validVotes": 392013,
+      "mpShare": 0.9005,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "68": {
+      "title": "Aksaray'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1727,
+      "validVotes": 250917,
+      "mpShare": 0.6883,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "69": {
+      "title": "Bayburt'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 192,
+      "validVotes": 49046,
+      "mpShare": 0.3915,
+      "matchedIlces": 3,
+      "totalIlces": 3
+    },
+    "70": {
+      "title": "Karaman'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1519,
+      "validVotes": 163674,
+      "mpShare": 0.9281,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "71": {
+      "title": "Kırıkkale'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 829,
+      "validVotes": 176696,
+      "mpShare": 0.4692,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "72": {
+      "title": "Batman'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1110,
+      "validVotes": 325582,
+      "mpShare": 0.3409,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "73": {
+      "title": "Şırnak'ta 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 943,
+      "validVotes": 264922,
+      "mpShare": 0.356,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "74": {
+      "title": "Bartın'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1184,
+      "validVotes": 131686,
+      "mpShare": 0.8991,
+      "matchedIlces": 4,
+      "totalIlces": 4
+    },
+    "75": {
+      "title": "Ardahan'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 243,
+      "validVotes": 53898,
+      "mpShare": 0.4509,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "76": {
+      "title": "Iğdır'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 414,
+      "validVotes": 101639,
+      "mpShare": 0.4073,
+      "matchedIlces": 4,
+      "totalIlces": 4
+    },
+    "77": {
+      "title": "Yalova'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 4914,
+      "validVotes": 174301,
+      "mpShare": 2.8193,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "78": {
+      "title": "Karabük'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1646,
+      "validVotes": 158127,
+      "mpShare": 1.0409,
+      "matchedIlces": 6,
+      "totalIlces": 6
+    },
+    "79": {
+      "title": "Kilis'te 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 582,
+      "validVotes": 84073,
+      "mpShare": 0.6923,
+      "matchedIlces": 4,
+      "totalIlces": 4
+    },
+    "80": {
+      "title": "Osmaniye'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2047,
+      "validVotes": 331910,
+      "mpShare": 0.6167,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "81": {
+      "title": "Düzce'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 2955,
+      "validVotes": 265570,
+      "mpShare": 1.1127,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "01": {
+      "title": "Adana'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 10733,
+      "validVotes": 1378331,
+      "mpShare": 0.7787,
+      "matchedIlces": 15,
+      "totalIlces": 15
+    },
+    "02": {
+      "title": "Adıyaman'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1401,
+      "validVotes": 314939,
+      "mpShare": 0.4448,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "03": {
+      "title": "Afyonkarahisar'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 3716,
+      "validVotes": 471248,
+      "mpShare": 0.7885,
+      "matchedIlces": 18,
+      "totalIlces": 18
+    },
+    "04": {
+      "title": "Ağrı'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1557,
+      "validVotes": 212257,
+      "mpShare": 0.7335,
+      "matchedIlces": 8,
+      "totalIlces": 8
+    },
+    "05": {
+      "title": "Amasya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1289,
+      "validVotes": 230956,
+      "mpShare": 0.5581,
+      "matchedIlces": 7,
+      "totalIlces": 7
+    },
+    "06": {
+      "title": "Ankara'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 38007,
+      "validVotes": 3841560,
+      "mpShare": 0.9894,
+      "matchedIlces": 25,
+      "totalIlces": 25
+    },
+    "07": {
+      "title": "Antalya'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 22265,
+      "validVotes": 1661284,
+      "mpShare": 1.3402,
+      "matchedIlces": 19,
+      "totalIlces": 19
+    },
+    "08": {
+      "title": "Artvin'de 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 1320,
+      "validVotes": 114073,
+      "mpShare": 1.1572,
+      "matchedIlces": 9,
+      "totalIlces": 9
+    },
+    "09": {
+      "title": "Aydın'da 2023 Türkiye cumhurbaşkanlığı ve genel seçimleri",
+      "mpVotes": 8870,
+      "validVotes": 768239,
+      "mpShare": 1.1546,
+      "matchedIlces": 17,
+      "totalIlces": 17
+    }
+  },
+  "ilceler": {
+    "10-altieylul": {
+      "mpVotes": 1861,
+      "validVotes": 126484,
+      "mpShare": 1.4713
+    },
+    "10-ayvalik": {
+      "mpVotes": 476,
+      "validVotes": 52372,
+      "mpShare": 0.9089
+    },
+    "10-balya": {
+      "mpVotes": 95,
+      "validVotes": 9761,
+      "mpShare": 0.9733
+    },
+    "10-bandirma": {
+      "mpVotes": 1412,
+      "validVotes": 109905,
+      "mpShare": 1.2847
+    },
+    "10-bigadic": {
+      "mpVotes": 404,
+      "validVotes": 33391,
+      "mpShare": 1.2099
+    },
+    "10-burhaniye": {
+      "mpVotes": 609,
+      "validVotes": 44940,
+      "mpShare": 1.3551
+    },
+    "10-dursunbey": {
+      "mpVotes": 201,
+      "validVotes": 24290,
+      "mpShare": 0.8275
+    },
+    "10-edremit": {
+      "mpVotes": 1240,
+      "validVotes": 117796,
+      "mpShare": 1.0527
+    },
+    "10-erdek": {
+      "mpVotes": 221,
+      "validVotes": 23203,
+      "mpShare": 0.9525
+    },
+    "10-gomec": {
+      "mpVotes": 102,
+      "validVotes": 11993,
+      "mpShare": 0.8505
+    },
+    "10-gonen": {
+      "mpVotes": 704,
+      "validVotes": 54495,
+      "mpShare": 1.2919
+    },
+    "10-havran": {
+      "mpVotes": 148,
+      "validVotes": 19292,
+      "mpShare": 0.7672
+    },
+    "10-i-vrindi": {
+      "mpVotes": 224,
+      "validVotes": 23584,
+      "mpShare": 0.9498
+    },
+    "10-karesi": {
+      "mpVotes": 2025,
+      "validVotes": 129804,
+      "mpShare": 1.56
+    },
+    "10-kepsut": {
+      "mpVotes": 152,
+      "validVotes": 15337,
+      "mpShare": 0.9911
+    },
+    "10-manyas": {
+      "mpVotes": 108,
+      "validVotes": 13398,
+      "mpShare": 0.8061
+    },
+    "10-marmara": {
+      "mpVotes": 74,
+      "validVotes": 7503,
+      "mpShare": 0.9863
+    },
+    "10-savastepe": {
+      "mpVotes": 111,
+      "validVotes": 12190,
+      "mpShare": 0.9106
+    },
+    "10-sindirgi": {
+      "mpVotes": 258,
+      "validVotes": 24474,
+      "mpShare": 1.0542
+    },
+    "10-susurluk": {
+      "mpVotes": 369,
+      "validVotes": 27464,
+      "mpShare": 1.3436
+    },
+    "11-merkez": {
+      "mpVotes": 788,
+      "validVotes": 49823,
+      "mpShare": 1.5816
+    },
+    "11-bozuyuk": {
+      "mpVotes": 677,
+      "validVotes": 54913,
+      "mpShare": 1.2329
+    },
+    "11-golpazari": {
+      "mpVotes": 40,
+      "validVotes": 6479,
+      "mpShare": 0.6174
+    },
+    "11-i-nhisar": {
+      "mpVotes": 12,
+      "validVotes": 1636,
+      "mpShare": 0.7335
+    },
+    "11-osmaneli": {
+      "mpVotes": 135,
+      "validVotes": 15021,
+      "mpShare": 0.8987
+    },
+    "11-pazaryeri": {
+      "mpVotes": 72,
+      "validVotes": 7009,
+      "mpShare": 1.0273
+    },
+    "11-sogut": {
+      "mpVotes": 123,
+      "validVotes": 12797,
+      "mpShare": 0.9612
+    },
+    "11-yenipazar": {
+      "mpVotes": 11,
+      "validVotes": 2188,
+      "mpShare": 0.5027
+    },
+    "12-adakli": {
+      "mpVotes": 40,
+      "validVotes": 4536,
+      "mpShare": 0.8818
+    },
+    "12-merkez": {
+      "mpVotes": 260,
+      "validVotes": 86964,
+      "mpShare": 0.299
+    },
+    "12-genc": {
+      "mpVotes": 45,
+      "validVotes": 18015,
+      "mpShare": 0.2498
+    },
+    "12-karliova": {
+      "mpVotes": 38,
+      "validVotes": 11884,
+      "mpShare": 0.3198
+    },
+    "12-kigi": {
+      "mpVotes": 58,
+      "validVotes": 2842,
+      "mpShare": 2.0408
+    },
+    "12-solhan": {
+      "mpVotes": 60,
+      "validVotes": 17266,
+      "mpShare": 0.3475
+    },
+    "12-yayladere": {
+      "mpVotes": 11,
+      "validVotes": 1310,
+      "mpShare": 0.8397
+    },
+    "12-yedisu": {
+      "mpVotes": 13,
+      "validVotes": 1900,
+      "mpShare": 0.6842
+    },
+    "13-adilcevaz": {
+      "mpVotes": 82,
+      "validVotes": 13246,
+      "mpShare": 0.6191
+    },
+    "13-ahlat": {
+      "mpVotes": 100,
+      "validVotes": 21249,
+      "mpShare": 0.4706
+    },
+    "13-merkez": {
+      "mpVotes": 294,
+      "validVotes": 35939,
+      "mpShare": 0.8181
+    },
+    "13-guroymak": {
+      "mpVotes": 108,
+      "validVotes": 21715,
+      "mpShare": 0.4974
+    },
+    "13-hizan": {
+      "mpVotes": 61,
+      "validVotes": 15380,
+      "mpShare": 0.3966
+    },
+    "13-mutki": {
+      "mpVotes": 53,
+      "validVotes": 13659,
+      "mpShare": 0.388
+    },
+    "13-tatvan": {
+      "mpVotes": 348,
+      "validVotes": 52248,
+      "mpShare": 0.6661
+    },
+    "14-merkez": {
+      "mpVotes": 1594,
+      "validVotes": 138201,
+      "mpShare": 1.1534
+    },
+    "14-dortdivan": {
+      "mpVotes": 20,
+      "validVotes": 4987,
+      "mpShare": 0.401
+    },
+    "14-gerede": {
+      "mpVotes": 85,
+      "validVotes": 24340,
+      "mpShare": 0.3492
+    },
+    "14-goynuk": {
+      "mpVotes": 106,
+      "validVotes": 10334,
+      "mpShare": 1.0257
+    },
+    "14-kibriscik": {
+      "mpVotes": 17,
+      "validVotes": 2149,
+      "mpShare": 0.7911
+    },
+    "14-mengen": {
+      "mpVotes": 76,
+      "validVotes": 9496,
+      "mpShare": 0.8003
+    },
+    "14-mudurnu": {
+      "mpVotes": 153,
+      "validVotes": 13078,
+      "mpShare": 1.1699
+    },
+    "14-seben": {
+      "mpVotes": 24,
+      "validVotes": 3412,
+      "mpShare": 0.7034
+    },
+    "14-yenicaga": {
+      "mpVotes": 26,
+      "validVotes": 4828,
+      "mpShare": 0.5385
+    },
+    "15-aglasun": {
+      "mpVotes": 21,
+      "validVotes": 5417,
+      "mpShare": 0.3877
+    },
+    "15-altinyayla": {
+      "mpVotes": 20,
+      "validVotes": 3571,
+      "mpShare": 0.5601
+    },
+    "15-bucak": {
+      "mpVotes": 290,
+      "validVotes": 44955,
+      "mpShare": 0.6451
+    },
+    "15-merkez": {
+      "mpVotes": 642,
+      "validVotes": 72519,
+      "mpShare": 0.8853
+    },
+    "15-cavdir": {
+      "mpVotes": 67,
+      "validVotes": 8492,
+      "mpShare": 0.789
+    },
+    "15-celtikci": {
+      "mpVotes": 23,
+      "validVotes": 3661,
+      "mpShare": 0.6282
+    },
+    "15-golhisar": {
+      "mpVotes": 115,
+      "validVotes": 14898,
+      "mpShare": 0.7719
+    },
+    "15-karamanli": {
+      "mpVotes": 47,
+      "validVotes": 5727,
+      "mpShare": 0.8207
+    },
+    "15-kemer": {
+      "mpVotes": 12,
+      "validVotes": 2168,
+      "mpShare": 0.5535
+    },
+    "15-tefenni": {
+      "mpVotes": 46,
+      "validVotes": 7114,
+      "mpShare": 0.6466
+    },
+    "15-yesilova": {
+      "mpVotes": 71,
+      "validVotes": 10362,
+      "mpShare": 0.6852
+    },
+    "16-buyukorhan": {
+      "mpVotes": 38,
+      "validVotes": 6733,
+      "mpShare": 0.5644
+    },
+    "16-karacabey": {
+      "mpVotes": 789,
+      "validVotes": 57884,
+      "mpShare": 1.3631
+    },
+    "16-mustafakemalpasa": {
+      "mpVotes": 780,
+      "validVotes": 72954,
+      "mpShare": 1.0692
+    },
+    "16-nilufer": {
+      "mpVotes": 4988,
+      "validVotes": 350944,
+      "mpShare": 1.4213
+    },
+    "16-orhaneli": {
+      "mpVotes": 122,
+      "validVotes": 14015,
+      "mpShare": 0.8705
+    },
+    "16-osmangazi": {
+      "mpVotes": 8569,
+      "validVotes": 589845,
+      "mpShare": 1.4528
+    },
+    "16-gemlik": {
+      "mpVotes": 1068,
+      "validVotes": 81515,
+      "mpShare": 1.3102
+    },
+    "16-gursu": {
+      "mpVotes": 724,
+      "validVotes": 60414,
+      "mpShare": 1.1984
+    },
+    "16-harmancik": {
+      "mpVotes": 37,
+      "validVotes": 4457,
+      "mpShare": 0.8302
+    },
+    "16-i-negol": {
+      "mpVotes": 2216,
+      "validVotes": 186387,
+      "mpShare": 1.1889
+    },
+    "16-i-znik": {
+      "mpVotes": 349,
+      "validVotes": 32268,
+      "mpShare": 1.0816
+    },
+    "16-keles": {
+      "mpVotes": 54,
+      "validVotes": 8485,
+      "mpShare": 0.6364
+    },
+    "16-kestel": {
+      "mpVotes": 511,
+      "validVotes": 49111,
+      "mpShare": 1.0405
+    },
+    "16-mudanya": {
+      "mpVotes": 1150,
+      "validVotes": 78379,
+      "mpShare": 1.4672
+    },
+    "16-orhangazi": {
+      "mpVotes": 828,
+      "validVotes": 56266,
+      "mpShare": 1.4716
+    },
+    "16-yenisehir": {
+      "mpVotes": 537,
+      "validVotes": 38383,
+      "mpShare": 1.3991
+    },
+    "16-yildirim": {
+      "mpVotes": 5482,
+      "validVotes": 417647,
+      "mpShare": 1.3126
+    },
+    "17-ayvacik": {
+      "mpVotes": 251,
+      "validVotes": 25102,
+      "mpShare": 0.9999
+    },
+    "17-bayramic": {
+      "mpVotes": 156,
+      "validVotes": 21606,
+      "mpShare": 0.722
+    },
+    "17-biga": {
+      "mpVotes": 709,
+      "validVotes": 65573,
+      "mpShare": 1.0812
+    },
+    "17-bozcaada": {
+      "mpVotes": 22,
+      "validVotes": 2344,
+      "mpShare": 0.9386
+    },
+    "17-can": {
+      "mpVotes": 359,
+      "validVotes": 35198,
+      "mpShare": 1.0199
+    },
+    "17-merkez": {
+      "mpVotes": 1460,
+      "validVotes": 131091,
+      "mpShare": 1.1137
+    },
+    "17-eceabat": {
+      "mpVotes": 55,
+      "validVotes": 6571,
+      "mpShare": 0.837
+    },
+    "17-ezine": {
+      "mpVotes": 193,
+      "validVotes": 22334,
+      "mpShare": 0.8642
+    },
+    "17-gelibolu": {
+      "mpVotes": 313,
+      "validVotes": 30235,
+      "mpShare": 1.0352
+    },
+    "17-gokceada": {
+      "mpVotes": 80,
+      "validVotes": 6393,
+      "mpShare": 1.2514
+    },
+    "17-lapseki": {
+      "mpVotes": 210,
+      "validVotes": 21232,
+      "mpShare": 0.9891
+    },
+    "17-yenice": {
+      "mpVotes": 303,
+      "validVotes": 23217,
+      "mpShare": 1.3051
+    },
+    "18-atkaracalar": {
+      "mpVotes": 11,
+      "validVotes": 2753,
+      "mpShare": 0.3996
+    },
+    "18-bayramoren": {
+      "mpVotes": 5,
+      "validVotes": 1826,
+      "mpShare": 0.2738
+    },
+    "18-merkez": {
+      "mpVotes": 286,
+      "validVotes": 57961,
+      "mpShare": 0.4934
+    },
+    "18-cerkes": {
+      "mpVotes": 60,
+      "validVotes": 10649,
+      "mpShare": 0.5634
+    },
+    "18-eldivan": {
+      "mpVotes": 21,
+      "validVotes": 4409,
+      "mpShare": 0.4763
+    },
+    "18-ilgaz": {
+      "mpVotes": 51,
+      "validVotes": 9728,
+      "mpShare": 0.5243
+    },
+    "18-kizilirmak": {
+      "mpVotes": 19,
+      "validVotes": 5169,
+      "mpShare": 0.3676
+    },
+    "18-korgun": {
+      "mpVotes": 15,
+      "validVotes": 2913,
+      "mpShare": 0.5149
+    },
+    "18-kursunlu": {
+      "mpVotes": 24,
+      "validVotes": 5846,
+      "mpShare": 0.4105
+    },
+    "18-orta": {
+      "mpVotes": 12,
+      "validVotes": 8273,
+      "mpShare": 0.1451
+    },
+    "18-sabanozu": {
+      "mpVotes": 58,
+      "validVotes": 8091,
+      "mpShare": 0.7168
+    },
+    "18-yaprakli": {
+      "mpVotes": 9,
+      "validVotes": 5573,
+      "mpShare": 0.1615
+    },
+    "19-alaca": {
+      "mpVotes": 75,
+      "validVotes": 20358,
+      "mpShare": 0.3684
+    },
+    "19-bayat": {
+      "mpVotes": 57,
+      "validVotes": 10173,
+      "mpShare": 0.5603
+    },
+    "19-bogazkale": {
+      "mpVotes": 8,
+      "validVotes": 2650,
+      "mpShare": 0.3019
+    },
+    "19-merkez": {
+      "mpVotes": 1162,
+      "validVotes": 196273,
+      "mpShare": 0.592
+    },
+    "19-dodurga": {
+      "mpVotes": 37,
+      "validVotes": 3920,
+      "mpShare": 0.9439
+    },
+    "19-i-skilip": {
+      "mpVotes": 127,
+      "validVotes": 20610,
+      "mpShare": 0.6162
+    },
+    "19-kargi": {
+      "mpVotes": 85,
+      "validVotes": 11249,
+      "mpShare": 0.7556
+    },
+    "19-lacin": {
+      "mpVotes": 14,
+      "validVotes": 3078,
+      "mpShare": 0.4548
+    },
+    "19-mecitozu": {
+      "mpVotes": 32,
+      "validVotes": 10749,
+      "mpShare": 0.2977
+    },
+    "19-oguzlar": {
+      "mpVotes": 15,
+      "validVotes": 3705,
+      "mpShare": 0.4049
+    },
+    "19-ortakoy": {
+      "mpVotes": 24,
+      "validVotes": 4603,
+      "mpShare": 0.5214
+    },
+    "19-osmancik": {
+      "mpVotes": 188,
+      "validVotes": 29649,
+      "mpShare": 0.6341
+    },
+    "19-sungurlu": {
+      "mpVotes": 122,
+      "validVotes": 32551,
+      "mpShare": 0.3748
+    },
+    "19-ugurludag": {
+      "mpVotes": 18,
+      "validVotes": 4492,
+      "mpShare": 0.4007
+    },
+    "20-acipayam": {
+      "mpVotes": 430,
+      "validVotes": 38077,
+      "mpShare": 1.1293
+    },
+    "20-babadag": {
+      "mpVotes": 75,
+      "validVotes": 4420,
+      "mpShare": 1.6968
+    },
+    "20-baklan": {
+      "mpVotes": 30,
+      "validVotes": 3895,
+      "mpShare": 0.7702
+    },
+    "20-bekilli": {
+      "mpVotes": 44,
+      "validVotes": 4732,
+      "mpShare": 0.9298
+    },
+    "20-beyagac": {
+      "mpVotes": 16,
+      "validVotes": 4463,
+      "mpShare": 0.3585
+    },
+    "20-bozkurt": {
+      "mpVotes": 85,
+      "validVotes": 7465,
+      "mpShare": 1.1386
+    },
+    "20-buldan": {
+      "mpVotes": 272,
+      "validVotes": 18415,
+      "mpShare": 1.4771
+    },
+    "20-cal": {
+      "mpVotes": 134,
+      "validVotes": 13047,
+      "mpShare": 1.0271
+    },
+    "20-cameli": {
+      "mpVotes": 159,
+      "validVotes": 12533,
+      "mpShare": 1.2687
+    },
+    "20-cardak": {
+      "mpVotes": 59,
+      "validVotes": 5828,
+      "mpShare": 1.0124
+    },
+    "20-civril": {
+      "mpVotes": 406,
+      "validVotes": 39344,
+      "mpShare": 1.0319
+    },
+    "20-guney": {
+      "mpVotes": 63,
+      "validVotes": 6901,
+      "mpShare": 0.9129
+    },
+    "20-honaz": {
+      "mpVotes": 305,
+      "validVotes": 20069,
+      "mpShare": 1.5198
+    },
+    "20-kale": {
+      "mpVotes": 162,
+      "validVotes": 13201,
+      "mpShare": 1.2272
+    },
+    "20-merkezefendi": {
+      "mpVotes": 3223,
+      "validVotes": 226685,
+      "mpShare": 1.4218
+    },
+    "20-pamukkale": {
+      "mpVotes": 3858,
+      "validVotes": 225507,
+      "mpShare": 1.7108
+    },
+    "20-saraykoy": {
+      "mpVotes": 222,
+      "validVotes": 21113,
+      "mpShare": 1.0515
+    },
+    "20-serinhisar": {
+      "mpVotes": 94,
+      "validVotes": 10170,
+      "mpShare": 0.9243
+    },
+    "20-tavas": {
+      "mpVotes": 255,
+      "validVotes": 29406,
+      "mpShare": 0.8672
+    },
+    "21-baglar": {
+      "mpVotes": 893,
+      "validVotes": 198548,
+      "mpShare": 0.4498
+    },
+    "21-bismil": {
+      "mpVotes": 146,
+      "validVotes": 60724,
+      "mpShare": 0.2404
+    },
+    "21-cermik": {
+      "mpVotes": 130,
+      "validVotes": 22934,
+      "mpShare": 0.5668
+    },
+    "21-cinar": {
+      "mpVotes": 95,
+      "validVotes": 34075,
+      "mpShare": 0.2788
+    },
+    "21-cungus": {
+      "mpVotes": 39,
+      "validVotes": 5364,
+      "mpShare": 0.7271
+    },
+    "21-dicle": {
+      "mpVotes": 63,
+      "validVotes": 16659,
+      "mpShare": 0.3782
+    },
+    "21-egil": {
+      "mpVotes": 48,
+      "validVotes": 9653,
+      "mpShare": 0.4973
+    },
+    "21-ergani": {
+      "mpVotes": 283,
+      "validVotes": 66605,
+      "mpShare": 0.4249
+    },
+    "21-hani": {
+      "mpVotes": 55,
+      "validVotes": 12790,
+      "mpShare": 0.43
+    },
+    "21-hazro": {
+      "mpVotes": 36,
+      "validVotes": 7318,
+      "mpShare": 0.4919
+    },
+    "21-kayapinar": {
+      "mpVotes": 959,
+      "validVotes": 221930,
+      "mpShare": 0.4321
+    },
+    "21-kocakoy": {
+      "mpVotes": 24,
+      "validVotes": 7884,
+      "mpShare": 0.3044
+    },
+    "21-kulp": {
+      "mpVotes": 71,
+      "validVotes": 16957,
+      "mpShare": 0.4187
+    },
+    "21-lice": {
+      "mpVotes": 91,
+      "validVotes": 14246,
+      "mpShare": 0.6388
+    },
+    "21-silvan": {
+      "mpVotes": 167,
+      "validVotes": 43158,
+      "mpShare": 0.387
+    },
+    "21-sur": {
+      "mpVotes": 115,
+      "validVotes": 46183,
+      "mpShare": 0.249
+    },
+    "21-yenisehir": {
+      "mpVotes": 620,
+      "validVotes": 111568,
+      "mpShare": 0.5557
+    },
+    "22-merkez": {
+      "mpVotes": 1096,
+      "validVotes": 122408,
+      "mpShare": 0.8954
+    },
+    "22-enez": {
+      "mpVotes": 90,
+      "validVotes": 7884,
+      "mpShare": 1.1416
+    },
+    "22-havsa": {
+      "mpVotes": 101,
+      "validVotes": 13667,
+      "mpShare": 0.739
+    },
+    "22-i-psala": {
+      "mpVotes": 182,
+      "validVotes": 18453,
+      "mpShare": 0.9863
+    },
+    "22-kesan": {
+      "mpVotes": 568,
+      "validVotes": 58220,
+      "mpShare": 0.9756
+    },
+    "22-lalapasa": {
+      "mpVotes": 50,
+      "validVotes": 4717,
+      "mpShare": 1.06
+    },
+    "22-meric": {
+      "mpVotes": 60,
+      "validVotes": 9427,
+      "mpShare": 0.6365
+    },
+    "22-suloglu": {
+      "mpVotes": 68,
+      "validVotes": 4436,
+      "mpShare": 1.5329
+    },
+    "22-uzunkopru": {
+      "mpVotes": 286,
+      "validVotes": 42265,
+      "mpShare": 0.6767
+    },
+    "23-agin": {
+      "mpVotes": 4,
+      "validVotes": 1860,
+      "mpShare": 0.2151
+    },
+    "23-alacakaya": {
+      "mpVotes": 7,
+      "validVotes": 3773,
+      "mpShare": 0.1855
+    },
+    "23-aricak": {
+      "mpVotes": 13,
+      "validVotes": 6903,
+      "mpShare": 0.1883
+    },
+    "23-baskil": {
+      "mpVotes": 17,
+      "validVotes": 8832,
+      "mpShare": 0.1925
+    },
+    "23-merkez": {
+      "mpVotes": 580,
+      "validVotes": 271962,
+      "mpShare": 0.2133
+    },
+    "23-karakocan": {
+      "mpVotes": 38,
+      "validVotes": 15615,
+      "mpShare": 0.2434
+    },
+    "23-keban": {
+      "mpVotes": 15,
+      "validVotes": 4425,
+      "mpShare": 0.339
+    },
+    "23-kovancilar": {
+      "mpVotes": 35,
+      "validVotes": 21176,
+      "mpShare": 0.1653
+    },
+    "23-maden": {
+      "mpVotes": 45,
+      "validVotes": 5996,
+      "mpShare": 0.7505
+    },
+    "23-palu": {
+      "mpVotes": 26,
+      "validVotes": 10851,
+      "mpShare": 0.2396
+    },
+    "23-sivrice": {
+      "mpVotes": 5,
+      "validVotes": 5005,
+      "mpShare": 0.0999
+    },
+    "24-cayirli": {
+      "mpVotes": 4,
+      "validVotes": 5536,
+      "mpShare": 0.0723
+    },
+    "24-merkez": {
+      "mpVotes": 335,
+      "validVotes": 104156,
+      "mpShare": 0.3216
+    },
+    "24-i-lic": {
+      "mpVotes": 16,
+      "validVotes": 6044,
+      "mpShare": 0.2647
+    },
+    "24-kemah": {
+      "mpVotes": 12,
+      "validVotes": 4732,
+      "mpShare": 0.2536
+    },
+    "24-kemaliye": {
+      "mpVotes": 10,
+      "validVotes": 3000,
+      "mpShare": 0.3333
+    },
+    "24-otlukbeli": {
+      "mpVotes": 4,
+      "validVotes": 1498,
+      "mpShare": 0.267
+    },
+    "24-refahiye": {
+      "mpVotes": 22,
+      "validVotes": 7516,
+      "mpShare": 0.2927
+    },
+    "24-tercan": {
+      "mpVotes": 19,
+      "validVotes": 9765,
+      "mpShare": 0.1946
+    },
+    "24-uzumlu": {
+      "mpVotes": 8,
+      "validVotes": 8896,
+      "mpShare": 0.0899
+    },
+    "25-askale": {
+      "mpVotes": 39,
+      "validVotes": 13369,
+      "mpShare": 0.2917
+    },
+    "25-aziziye": {
+      "mpVotes": 207,
+      "validVotes": 38948,
+      "mpShare": 0.5315
+    },
+    "25-cat": {
+      "mpVotes": 30,
+      "validVotes": 8446,
+      "mpShare": 0.3552
+    },
+    "25-hinis": {
+      "mpVotes": 61,
+      "validVotes": 11967,
+      "mpShare": 0.5097
+    },
+    "25-horasan": {
+      "mpVotes": 71,
+      "validVotes": 18568,
+      "mpShare": 0.3824
+    },
+    "25-i-spir": {
+      "mpVotes": 47,
+      "validVotes": 9863,
+      "mpShare": 0.4765
+    },
+    "25-karacoban": {
+      "mpVotes": 44,
+      "validVotes": 8974,
+      "mpShare": 0.4903
+    },
+    "25-karayazi": {
+      "mpVotes": 48,
+      "validVotes": 11675,
+      "mpShare": 0.4111
+    },
+    "25-koprukoy": {
+      "mpVotes": 29,
+      "validVotes": 7150,
+      "mpShare": 0.4056
+    },
+    "25-narman": {
+      "mpVotes": 16,
+      "validVotes": 7410,
+      "mpShare": 0.2159
+    },
+    "25-oltu": {
+      "mpVotes": 92,
+      "validVotes": 19202,
+      "mpShare": 0.4791
+    },
+    "25-olur": {
+      "mpVotes": 15,
+      "validVotes": 4339,
+      "mpShare": 0.3457
+    },
+    "25-palandoken": {
+      "mpVotes": 637,
+      "validVotes": 106774,
+      "mpShare": 0.5966
+    },
+    "25-pasinler": {
+      "mpVotes": 57,
+      "validVotes": 15733,
+      "mpShare": 0.3623
+    },
+    "25-pazaryolu": {
+      "mpVotes": 8,
+      "validVotes": 2568,
+      "mpShare": 0.3115
+    },
+    "25-senkaya": {
+      "mpVotes": 25,
+      "validVotes": 9944,
+      "mpShare": 0.2514
+    },
+    "25-tekman": {
+      "mpVotes": 38,
+      "validVotes": 10240,
+      "mpShare": 0.3711
+    },
+    "25-tortum": {
+      "mpVotes": 27,
+      "validVotes": 10598,
+      "mpShare": 0.2548
+    },
+    "25-uzundere": {
+      "mpVotes": 17,
+      "validVotes": 5314,
+      "mpShare": 0.3199
+    },
+    "25-yakutiye": {
+      "mpVotes": 640,
+      "validVotes": 108312,
+      "mpShare": 0.5909
+    },
+    "26-alpu": {
+      "mpVotes": 49,
+      "validVotes": 7179,
+      "mpShare": 0.6825
+    },
+    "26-beylikova": {
+      "mpVotes": 36,
+      "validVotes": 4206,
+      "mpShare": 0.8559
+    },
+    "26-cifteler": {
+      "mpVotes": 77,
+      "validVotes": 9601,
+      "mpShare": 0.802
+    },
+    "26-gunyuzu": {
+      "mpVotes": 22,
+      "validVotes": 3895,
+      "mpShare": 0.5648
+    },
+    "26-han": {
+      "mpVotes": 5,
+      "validVotes": 1543,
+      "mpShare": 0.324
+    },
+    "26-i-nonu": {
+      "mpVotes": 67,
+      "validVotes": 4779,
+      "mpShare": 1.402
+    },
+    "26-mahmudiye": {
+      "mpVotes": 47,
+      "validVotes": 5030,
+      "mpShare": 0.9344
+    },
+    "26-mihalgazi": {
+      "mpVotes": 10,
+      "validVotes": 2324,
+      "mpShare": 0.4303
+    },
+    "26-mihaliccik": {
+      "mpVotes": 54,
+      "validVotes": 5671,
+      "mpShare": 0.9522
+    },
+    "26-odunpazari": {
+      "mpVotes": 3535,
+      "validVotes": 282424,
+      "mpShare": 1.2517
+    },
+    "26-saricakaya": {
+      "mpVotes": 26,
+      "validVotes": 3438,
+      "mpShare": 0.7563
+    },
+    "26-seyitgazi": {
+      "mpVotes": 70,
+      "validVotes": 9750,
+      "mpShare": 0.7179
+    },
+    "26-sivrihisar": {
+      "mpVotes": 119,
+      "validVotes": 13739,
+      "mpShare": 0.8661
+    },
+    "26-tepebasi": {
+      "mpVotes": 3775,
+      "validVotes": 260720,
+      "mpShare": 1.4479
+    },
+    "27-araban": {
+      "mpVotes": 81,
+      "validVotes": 17842,
+      "mpShare": 0.454
+    },
+    "27-i-slahiye": {
+      "mpVotes": 276,
+      "validVotes": 35146,
+      "mpShare": 0.7853
+    },
+    "27-karkamis": {
+      "mpVotes": 32,
+      "validVotes": 6354,
+      "mpShare": 0.5036
+    },
+    "27-nizip": {
+      "mpVotes": 359,
+      "validVotes": 78899,
+      "mpShare": 0.455
+    },
+    "27-nurdagi": {
+      "mpVotes": 87,
+      "validVotes": 20886,
+      "mpShare": 0.4165
+    },
+    "27-oguzeli": {
+      "mpVotes": 130,
+      "validVotes": 19943,
+      "mpShare": 0.6519
+    },
+    "27-sahinbey": {
+      "mpVotes": 4202,
+      "validVotes": 501359,
+      "mpShare": 0.8381
+    },
+    "27-sehitkamil": {
+      "mpVotes": 3239,
+      "validVotes": 440554,
+      "mpShare": 0.7352
+    },
+    "27-yavuzeli": {
+      "mpVotes": 48,
+      "validVotes": 12193,
+      "mpShare": 0.3937
+    },
+    "28-alucra": {
+      "mpVotes": 19,
+      "validVotes": 5299,
+      "mpShare": 0.3586
+    },
+    "28-bulancak": {
+      "mpVotes": 413,
+      "validVotes": 47719,
+      "mpShare": 0.8655
+    },
+    "28-camoluk": {
+      "mpVotes": 16,
+      "validVotes": 4113,
+      "mpShare": 0.389
+    },
+    "28-canakci": {
+      "mpVotes": 20,
+      "validVotes": 4150,
+      "mpShare": 0.4819
+    },
+    "28-dereli": {
+      "mpVotes": 69,
+      "validVotes": 13383,
+      "mpShare": 0.5156
+    },
+    "28-dogankent": {
+      "mpVotes": 44,
+      "validVotes": 4199,
+      "mpShare": 1.0479
+    },
+    "28-espiye": {
+      "mpVotes": 262,
+      "validVotes": 23195,
+      "mpShare": 1.1296
+    },
+    "28-eynesil": {
+      "mpVotes": 55,
+      "validVotes": 8725,
+      "mpShare": 0.6304
+    },
+    "28-merkez": {
+      "mpVotes": 855,
+      "validVotes": 93157,
+      "mpShare": 0.9178
+    },
+    "28-gorele": {
+      "mpVotes": 106,
+      "validVotes": 20912,
+      "mpShare": 0.5069
+    },
+    "28-guce": {
+      "mpVotes": 24,
+      "validVotes": 5480,
+      "mpShare": 0.438
+    },
+    "28-kesap": {
+      "mpVotes": 82,
+      "validVotes": 14109,
+      "mpShare": 0.5812
+    },
+    "28-piraziz": {
+      "mpVotes": 96,
+      "validVotes": 9922,
+      "mpShare": 0.9675
+    },
+    "28-sebinkarahisar": {
+      "mpVotes": 78,
+      "validVotes": 13069,
+      "mpShare": 0.5968
+    },
+    "28-tirebolu": {
+      "mpVotes": 209,
+      "validVotes": 22312,
+      "mpShare": 0.9367
+    },
+    "28-yaglidere": {
+      "mpVotes": 51,
+      "validVotes": 10106,
+      "mpShare": 0.5047
+    },
+    "29-merkez": {
+      "mpVotes": 204,
+      "validVotes": 29386,
+      "mpShare": 0.6942
+    },
+    "29-kelkit": {
+      "mpVotes": 58,
+      "validVotes": 20319,
+      "mpShare": 0.2854
+    },
+    "29-kose": {
+      "mpVotes": 9,
+      "validVotes": 3913,
+      "mpShare": 0.23
+    },
+    "29-kurtun": {
+      "mpVotes": 60,
+      "validVotes": 7634,
+      "mpShare": 0.786
+    },
+    "29-siran": {
+      "mpVotes": 41,
+      "validVotes": 10261,
+      "mpShare": 0.3996
+    },
+    "29-torul": {
+      "mpVotes": 33,
+      "validVotes": 6880,
+      "mpShare": 0.4797
+    },
+    "30-cukurca": {
+      "mpVotes": 218,
+      "validVotes": 8749,
+      "mpShare": 2.4917
+    },
+    "30-derecik": {
+      "mpVotes": 130,
+      "validVotes": 11295,
+      "mpShare": 1.151
+    },
+    "30-merkez": {
+      "mpVotes": 274,
+      "validVotes": 44078,
+      "mpShare": 0.6216
+    },
+    "30-semdinli": {
+      "mpVotes": 120,
+      "validVotes": 20884,
+      "mpShare": 0.5746
+    },
+    "30-yuksekova": {
+      "mpVotes": 386,
+      "validVotes": 63671,
+      "mpShare": 0.6062
+    },
+    "31-altinozu": {
+      "mpVotes": 172,
+      "validVotes": 32382,
+      "mpShare": 0.5312
+    },
+    "31-antakya": {
+      "mpVotes": 637,
+      "validVotes": 160518,
+      "mpShare": 0.3968
+    },
+    "31-arsuz": {
+      "mpVotes": 200,
+      "validVotes": 62382,
+      "mpShare": 0.3206
+    },
+    "31-belen": {
+      "mpVotes": 119,
+      "validVotes": 20048,
+      "mpShare": 0.5936
+    },
+    "31-defne": {
+      "mpVotes": 155,
+      "validVotes": 87953,
+      "mpShare": 0.1762
+    },
+    "31-dortyol": {
+      "mpVotes": 848,
+      "validVotes": 76040,
+      "mpShare": 1.1152
+    },
+    "31-erzin": {
+      "mpVotes": 205,
+      "validVotes": 25596,
+      "mpShare": 0.8009
+    },
+    "31-hassa": {
+      "mpVotes": 139,
+      "validVotes": 31068,
+      "mpShare": 0.4474
+    },
+    "31-i-skenderun": {
+      "mpVotes": 943,
+      "validVotes": 136098,
+      "mpShare": 0.6929
+    },
+    "31-kirikhan": {
+      "mpVotes": 244,
+      "validVotes": 56561,
+      "mpShare": 0.4314
+    },
+    "31-kumlu": {
+      "mpVotes": 31,
+      "validVotes": 7577,
+      "mpShare": 0.4091
+    },
+    "31-payas": {
+      "mpVotes": 222,
+      "validVotes": 25956,
+      "mpShare": 0.8553
+    },
+    "31-reyhanli": {
+      "mpVotes": 196,
+      "validVotes": 51329,
+      "mpShare": 0.3819
+    },
+    "31-samandag": {
+      "mpVotes": 157,
+      "validVotes": 69522,
+      "mpShare": 0.2258
+    },
+    "31-yayladagi": {
+      "mpVotes": 74,
+      "validVotes": 21696,
+      "mpShare": 0.3411
+    },
+    "32-aksu": {
+      "mpVotes": 19,
+      "validVotes": 2840,
+      "mpShare": 0.669
+    },
+    "32-atabey": {
+      "mpVotes": 30,
+      "validVotes": 4191,
+      "mpShare": 0.7158
+    },
+    "32-egirdir": {
+      "mpVotes": 164,
+      "validVotes": 20413,
+      "mpShare": 0.8034
+    },
+    "32-gelendost": {
+      "mpVotes": 76,
+      "validVotes": 9820,
+      "mpShare": 0.7739
+    },
+    "32-gonen": {
+      "mpVotes": 33,
+      "validVotes": 5043,
+      "mpShare": 0.6544
+    },
+    "32-merkez": {
+      "mpVotes": 1600,
+      "validVotes": 169452,
+      "mpShare": 0.9442
+    },
+    "32-keciborlu": {
+      "mpVotes": 81,
+      "validVotes": 9890,
+      "mpShare": 0.819
+    },
+    "32-senirkent": {
+      "mpVotes": 48,
+      "validVotes": 7275,
+      "mpShare": 0.6598
+    },
+    "32-sutculer": {
+      "mpVotes": 53,
+      "validVotes": 7018,
+      "mpShare": 0.7552
+    },
+    "32-sarkikaraagac": {
+      "mpVotes": 133,
+      "validVotes": 16312,
+      "mpShare": 0.8154
+    },
+    "32-uluborlu": {
+      "mpVotes": 31,
+      "validVotes": 3891,
+      "mpShare": 0.7967
+    },
+    "32-yalvac": {
+      "mpVotes": 194,
+      "validVotes": 27955,
+      "mpShare": 0.694
+    },
+    "32-yenisarbademli": {
+      "mpVotes": 19,
+      "validVotes": 1625,
+      "mpShare": 1.1692
+    },
+    "33-akdeniz": {
+      "mpVotes": 797,
+      "validVotes": 152831,
+      "mpShare": 0.5215
+    },
+    "33-anamur": {
+      "mpVotes": 462,
+      "validVotes": 46669,
+      "mpShare": 0.99
+    },
+    "33-aydincik": {
+      "mpVotes": 67,
+      "validVotes": 7891,
+      "mpShare": 0.8491
+    },
+    "33-bozyazi": {
+      "mpVotes": 145,
+      "validVotes": 18691,
+      "mpShare": 0.7758
+    },
+    "33-camliyayla": {
+      "mpVotes": 31,
+      "validVotes": 6252,
+      "mpShare": 0.4958
+    },
+    "33-erdemli": {
+      "mpVotes": 736,
+      "validVotes": 99586,
+      "mpShare": 0.7391
+    },
+    "33-gulnar": {
+      "mpVotes": 129,
+      "validVotes": 18032,
+      "mpShare": 0.7154
+    },
+    "33-mezitli": {
+      "mpVotes": 1097,
+      "validVotes": 138045,
+      "mpShare": 0.7947
+    },
+    "33-mut": {
+      "mpVotes": 372,
+      "validVotes": 42837,
+      "mpShare": 0.8684
+    },
+    "33-silifke": {
+      "mpVotes": 829,
+      "validVotes": 86254,
+      "mpShare": 0.9611
+    },
+    "33-tarsus": {
+      "mpVotes": 1450,
+      "validVotes": 217877,
+      "mpShare": 0.6655
+    },
+    "33-toroslar": {
+      "mpVotes": 1296,
+      "validVotes": 195998,
+      "mpShare": 0.6612
+    },
+    "33-yenisehir": {
+      "mpVotes": 1160,
+      "validVotes": 175356,
+      "mpShare": 0.6615
+    },
+    "34-adalar": {
+      "mpVotes": 80,
+      "validVotes": 11600,
+      "mpShare": 0.6897
+    },
+    "34-atasehir": {
+      "mpVotes": 2848,
+      "validVotes": 285750,
+      "mpShare": 0.9967
+    },
+    "34-beykoz": {
+      "mpVotes": 1979,
+      "validVotes": 167738,
+      "mpShare": 1.1798
+    },
+    "34-cekmekoy": {
+      "mpVotes": 2053,
+      "validVotes": 191127,
+      "mpShare": 1.0742
+    },
+    "34-kadikoy": {
+      "mpVotes": 2441,
+      "validVotes": 351214,
+      "mpShare": 0.695
+    },
+    "34-kartal": {
+      "mpVotes": 3460,
+      "validVotes": 332370,
+      "mpShare": 1.041
+    },
+    "34-maltepe": {
+      "mpVotes": 3643,
+      "validVotes": 358936,
+      "mpShare": 1.0149
+    },
+    "34-pendik": {
+      "mpVotes": 5653,
+      "validVotes": 490440,
+      "mpShare": 1.1526
+    },
+    "34-sancaktepe": {
+      "mpVotes": 2865,
+      "validVotes": 307292,
+      "mpShare": 0.9323
+    },
+    "34-sultanbeyli": {
+      "mpVotes": 1751,
+      "validVotes": 216030,
+      "mpShare": 0.8105
+    },
+    "34-sile": {
+      "mpVotes": 299,
+      "validVotes": 30938,
+      "mpShare": 0.9664
+    },
+    "34-tuzla": {
+      "mpVotes": 2113,
+      "validVotes": 187326,
+      "mpShare": 1.128
+    },
+    "34-umraniye": {
+      "mpVotes": 5223,
+      "validVotes": 479616,
+      "mpShare": 1.089
+    },
+    "34-uskudar": {
+      "mpVotes": 3750,
+      "validVotes": 359615,
+      "mpShare": 1.0428
+    },
+    "34-bayrampasa": {
+      "mpVotes": 2381,
+      "validVotes": 180228,
+      "mpShare": 1.3211
+    },
+    "34-besiktas": {
+      "mpVotes": 887,
+      "validVotes": 120363,
+      "mpShare": 0.7369
+    },
+    "34-beyoglu": {
+      "mpVotes": 1231,
+      "validVotes": 144963,
+      "mpShare": 0.8492
+    },
+    "34-esenler": {
+      "mpVotes": 3101,
+      "validVotes": 283192,
+      "mpShare": 1.095
+    },
+    "34-eyupsultan": {
+      "mpVotes": 2798,
+      "validVotes": 276742,
+      "mpShare": 1.0111
+    },
+    "34-fatih": {
+      "mpVotes": 2008,
+      "validVotes": 225949,
+      "mpShare": 0.8887
+    },
+    "34-gaziosmanpasa": {
+      "mpVotes": 3525,
+      "validVotes": 315984,
+      "mpShare": 1.1156
+    },
+    "34-kagithane": {
+      "mpVotes": 3338,
+      "validVotes": 295860,
+      "mpShare": 1.1282
+    },
+    "34-sariyer": {
+      "mpVotes": 2225,
+      "validVotes": 231117,
+      "mpShare": 0.9627
+    },
+    "34-sultangazi": {
+      "mpVotes": 2738,
+      "validVotes": 336025,
+      "mpShare": 0.8148
+    },
+    "34-sisli": {
+      "mpVotes": 1478,
+      "validVotes": 175375,
+      "mpShare": 0.8428
+    },
+    "34-zeytinburnu": {
+      "mpVotes": 1683,
+      "validVotes": 163500,
+      "mpShare": 1.0294
+    },
+    "34-arnavutkoy": {
+      "mpVotes": 1794,
+      "validVotes": 192257,
+      "mpShare": 0.9331
+    },
+    "34-avcilar": {
+      "mpVotes": 2462,
+      "validVotes": 263878,
+      "mpShare": 0.933
+    },
+    "34-bagcilar": {
+      "mpVotes": 4624,
+      "validVotes": 455467,
+      "mpShare": 1.0152
+    },
+    "34-bahcelievler": {
+      "mpVotes": 3726,
+      "validVotes": 375221,
+      "mpShare": 0.993
+    },
+    "34-bakirkoy": {
+      "mpVotes": 1241,
+      "validVotes": 149513,
+      "mpShare": 0.83
+    },
+    "34-basaksehir": {
+      "mpVotes": 2665,
+      "validVotes": 282801,
+      "mpShare": 0.9424
+    },
+    "34-beylikduzu": {
+      "mpVotes": 2536,
+      "validVotes": 239841,
+      "mpShare": 1.0574
+    },
+    "34-buyukcekmece": {
+      "mpVotes": 1946,
+      "validVotes": 174351,
+      "mpShare": 1.1161
+    },
+    "34-catalca": {
+      "mpVotes": 650,
+      "validVotes": 54527,
+      "mpShare": 1.1921
+    },
+    "34-esenyurt": {
+      "mpVotes": 5258,
+      "validVotes": 554587,
+      "mpShare": 0.9481
+    },
+    "34-gungoren": {
+      "mpVotes": 1851,
+      "validVotes": 176498,
+      "mpShare": 1.0487
+    },
+    "34-kucukcekmece": {
+      "mpVotes": 5512,
+      "validVotes": 504230,
+      "mpShare": 1.0932
+    },
+    "34-silivri": {
+      "mpVotes": 1373,
+      "validVotes": 133374,
+      "mpShare": 1.0294
+    },
+    "35-balcova": {
+      "mpVotes": 643,
+      "validVotes": 55021,
+      "mpShare": 1.1686
+    },
+    "35-buca": {
+      "mpVotes": 4648,
+      "validVotes": 345015,
+      "mpShare": 1.3472
+    },
+    "35-cesme": {
+      "mpVotes": 403,
+      "validVotes": 33982,
+      "mpShare": 1.1859
+    },
+    "35-gaziemir": {
+      "mpVotes": 1509,
+      "validVotes": 92290,
+      "mpShare": 1.6351
+    },
+    "35-guzelbahce": {
+      "mpVotes": 248,
+      "validVotes": 25821,
+      "mpShare": 0.9605
+    },
+    "35-karabaglar": {
+      "mpVotes": 3803,
+      "validVotes": 326944,
+      "mpShare": 1.1632
+    },
+    "35-karaburun": {
+      "mpVotes": 80,
+      "validVotes": 9299,
+      "mpShare": 0.8603
+    },
+    "35-konak": {
+      "mpVotes": 2270,
+      "validVotes": 227326,
+      "mpShare": 0.9986
+    },
+    "35-menderes": {
+      "mpVotes": 978,
+      "validVotes": 71832,
+      "mpShare": 1.3615
+    },
+    "35-narlidere": {
+      "mpVotes": 368,
+      "validVotes": 45084,
+      "mpShare": 0.8163
+    },
+    "35-seferihisar": {
+      "mpVotes": 470,
+      "validVotes": 39470,
+      "mpShare": 1.1908
+    },
+    "35-selcuk": {
+      "mpVotes": 337,
+      "validVotes": 26526,
+      "mpShare": 1.2705
+    },
+    "35-torbali": {
+      "mpVotes": 1749,
+      "validVotes": 134891,
+      "mpShare": 1.2966
+    },
+    "35-urla": {
+      "mpVotes": 554,
+      "validVotes": 52586,
+      "mpShare": 1.0535
+    },
+    "35-aliaga": {
+      "mpVotes": 876,
+      "validVotes": 66599,
+      "mpShare": 1.3153
+    },
+    "35-bayindir": {
+      "mpVotes": 322,
+      "validVotes": 27175,
+      "mpShare": 1.1849
+    },
+    "35-bayrakli": {
+      "mpVotes": 2144,
+      "validVotes": 206477,
+      "mpShare": 1.0384
+    },
+    "35-bergama": {
+      "mpVotes": 1159,
+      "validVotes": 74139,
+      "mpShare": 1.5633
+    },
+    "35-beydag": {
+      "mpVotes": 109,
+      "validVotes": 8422,
+      "mpShare": 1.2942
+    },
+    "35-bornova": {
+      "mpVotes": 3724,
+      "validVotes": 303717,
+      "mpShare": 1.2261
+    },
+    "35-cigli": {
+      "mpVotes": 1609,
+      "validVotes": 149048,
+      "mpShare": 1.0795
+    },
+    "35-dikili": {
+      "mpVotes": 406,
+      "validVotes": 35455,
+      "mpShare": 1.1451
+    },
+    "35-foca": {
+      "mpVotes": 314,
+      "validVotes": 24153,
+      "mpShare": 1.3
+    },
+    "35-karsiyaka": {
+      "mpVotes": 2325,
+      "validVotes": 254079,
+      "mpShare": 0.9151
+    },
+    "35-kemalpasa": {
+      "mpVotes": 880,
+      "validVotes": 77624,
+      "mpShare": 1.1337
+    },
+    "35-kinik": {
+      "mpVotes": 194,
+      "validVotes": 19518,
+      "mpShare": 0.994
+    },
+    "35-kiraz": {
+      "mpVotes": 377,
+      "validVotes": 28190,
+      "mpShare": 1.3374
+    },
+    "35-menemen": {
+      "mpVotes": 1811,
+      "validVotes": 129510,
+      "mpShare": 1.3983
+    },
+    "35-odemis": {
+      "mpVotes": 1116,
+      "validVotes": 89207,
+      "mpShare": 1.251
+    },
+    "35-tire": {
+      "mpVotes": 778,
+      "validVotes": 59866,
+      "mpShare": 1.2996
+    },
+    "36-akyaka": {
+      "mpVotes": 42,
+      "validVotes": 5386,
+      "mpShare": 0.7798
+    },
+    "36-arpacay": {
+      "mpVotes": 49,
+      "validVotes": 8524,
+      "mpShare": 0.5748
+    },
+    "36-digor": {
+      "mpVotes": 22,
+      "validVotes": 9243,
+      "mpShare": 0.238
+    },
+    "36-kagizman": {
+      "mpVotes": 104,
+      "validVotes": 21075,
+      "mpShare": 0.4935
+    },
+    "36-merkez": {
+      "mpVotes": 376,
+      "validVotes": 62910,
+      "mpShare": 0.5977
+    },
+    "36-sarikamis": {
+      "mpVotes": 87,
+      "validVotes": 17756,
+      "mpShare": 0.49
+    },
+    "36-selim": {
+      "mpVotes": 45,
+      "validVotes": 11301,
+      "mpShare": 0.3982
+    },
+    "36-susuz": {
+      "mpVotes": 28,
+      "validVotes": 5033,
+      "mpShare": 0.5563
+    },
+    "37-abana": {
+      "mpVotes": 33,
+      "validVotes": 2924,
+      "mpShare": 1.1286
+    },
+    "37-agli": {
+      "mpVotes": 15,
+      "validVotes": 2151,
+      "mpShare": 0.6974
+    },
+    "37-arac": {
+      "mpVotes": 108,
+      "validVotes": 12622,
+      "mpShare": 0.8556
+    },
+    "37-azdavay": {
+      "mpVotes": 27,
+      "validVotes": 4896,
+      "mpShare": 0.5515
+    },
+    "37-bozkurt": {
+      "mpVotes": 44,
+      "validVotes": 6318,
+      "mpShare": 0.6964
+    },
+    "37-cide": {
+      "mpVotes": 130,
+      "validVotes": 14928,
+      "mpShare": 0.8708
+    },
+    "37-catalzeytin": {
+      "mpVotes": 23,
+      "validVotes": 4604,
+      "mpShare": 0.4996
+    },
+    "37-daday": {
+      "mpVotes": 69,
+      "validVotes": 5936,
+      "mpShare": 1.1624
+    },
+    "37-devrekani": {
+      "mpVotes": 64,
+      "validVotes": 8615,
+      "mpShare": 0.7429
+    },
+    "37-doganyurt": {
+      "mpVotes": 21,
+      "validVotes": 3410,
+      "mpShare": 0.6158
+    },
+    "37-hanonu": {
+      "mpVotes": 15,
+      "validVotes": 2941,
+      "mpShare": 0.51
+    },
+    "37-i-hsangazi": {
+      "mpVotes": 30,
+      "validVotes": 3738,
+      "mpShare": 0.8026
+    },
+    "37-i-nebolu": {
+      "mpVotes": 113,
+      "validVotes": 13332,
+      "mpShare": 0.8476
+    },
+    "37-merkez": {
+      "mpVotes": 771,
+      "validVotes": 97544,
+      "mpShare": 0.7904
+    },
+    "37-kure": {
+      "mpVotes": 30,
+      "validVotes": 3515,
+      "mpShare": 0.8535
+    },
+    "37-pinarbasi": {
+      "mpVotes": 17,
+      "validVotes": 3926,
+      "mpShare": 0.433
+    },
+    "37-seydiler": {
+      "mpVotes": 23,
+      "validVotes": 3087,
+      "mpShare": 0.7451
+    },
+    "37-senpazar": {
+      "mpVotes": 26,
+      "validVotes": 2807,
+      "mpShare": 0.9263
+    },
+    "37-taskopru": {
+      "mpVotes": 227,
+      "validVotes": 26162,
+      "mpShare": 0.8677
+    },
+    "37-tosya": {
+      "mpVotes": 151,
+      "validVotes": 27903,
+      "mpShare": 0.5412
+    },
+    "38-akkisla": {
+      "mpVotes": 13,
+      "validVotes": 3913,
+      "mpShare": 0.3322
+    },
+    "38-bunyan": {
+      "mpVotes": 110,
+      "validVotes": 17487,
+      "mpShare": 0.629
+    },
+    "38-develi": {
+      "mpVotes": 245,
+      "validVotes": 43471,
+      "mpShare": 0.5636
+    },
+    "38-felahiye": {
+      "mpVotes": 11,
+      "validVotes": 3454,
+      "mpShare": 0.3185
+    },
+    "38-hacilar": {
+      "mpVotes": 63,
+      "validVotes": 8947,
+      "mpShare": 0.7041
+    },
+    "38-i-ncesu": {
+      "mpVotes": 155,
+      "validVotes": 19031,
+      "mpShare": 0.8145
+    },
+    "38-kocasinan": {
+      "mpVotes": 2492,
+      "validVotes": 258863,
+      "mpShare": 0.9627
+    },
+    "38-melikgazi": {
+      "mpVotes": 3591,
+      "validVotes": 374402,
+      "mpShare": 0.9591
+    },
+    "38-ozvatan": {
+      "mpVotes": 15,
+      "validVotes": 2761,
+      "mpShare": 0.5433
+    },
+    "38-pinarbasi": {
+      "mpVotes": 87,
+      "validVotes": 14060,
+      "mpShare": 0.6188
+    },
+    "38-sarioglan": {
+      "mpVotes": 49,
+      "validVotes": 8888,
+      "mpShare": 0.5513
+    },
+    "38-sariz": {
+      "mpVotes": 23,
+      "validVotes": 6568,
+      "mpShare": 0.3502
+    },
+    "38-talas": {
+      "mpVotes": 1161,
+      "validVotes": 104611,
+      "mpShare": 1.1098
+    },
+    "38-tomarza": {
+      "mpVotes": 126,
+      "validVotes": 14293,
+      "mpShare": 0.8816
+    },
+    "38-yahyali": {
+      "mpVotes": 122,
+      "validVotes": 24134,
+      "mpShare": 0.5055
+    },
+    "38-yesilhisar": {
+      "mpVotes": 72,
+      "validVotes": 10867,
+      "mpShare": 0.6626
+    },
+    "39-babaeski": {
+      "mpVotes": 292,
+      "validVotes": 34354,
+      "mpShare": 0.85
+    },
+    "39-demirkoy": {
+      "mpVotes": 57,
+      "validVotes": 6280,
+      "mpShare": 0.9076
+    },
+    "39-merkez": {
+      "mpVotes": 671,
+      "validVotes": 70658,
+      "mpShare": 0.9496
+    },
+    "39-kofcaz": {
+      "mpVotes": 9,
+      "validVotes": 1736,
+      "mpShare": 0.5184
+    },
+    "39-luleburgaz": {
+      "mpVotes": 1002,
+      "validVotes": 110725,
+      "mpShare": 0.9049
+    },
+    "39-pehlivankoy": {
+      "mpVotes": 14,
+      "validVotes": 2629,
+      "mpShare": 0.5325
+    },
+    "39-pinarhisar": {
+      "mpVotes": 97,
+      "validVotes": 12975,
+      "mpShare": 0.7476
+    },
+    "39-vize": {
+      "mpVotes": 221,
+      "validVotes": 21002,
+      "mpShare": 1.0523
+    },
+    "40-akcakent": {
+      "mpVotes": 6,
+      "validVotes": 2580,
+      "mpShare": 0.2326
+    },
+    "40-akpinar": {
+      "mpVotes": 32,
+      "validVotes": 4892,
+      "mpShare": 0.6541
+    },
+    "40-boztepe": {
+      "mpVotes": 14,
+      "validVotes": 3834,
+      "mpShare": 0.3652
+    },
+    "40-cicekdagi": {
+      "mpVotes": 53,
+      "validVotes": 9509,
+      "mpShare": 0.5574
+    },
+    "40-kaman": {
+      "mpVotes": 188,
+      "validVotes": 21258,
+      "mpShare": 0.8844
+    },
+    "40-merkez": {
+      "mpVotes": 753,
+      "validVotes": 94139,
+      "mpShare": 0.7999
+    },
+    "40-mucur": {
+      "mpVotes": 68,
+      "validVotes": 12377,
+      "mpShare": 0.5494
+    },
+    "41-basiskele": {
+      "mpVotes": 799,
+      "validVotes": 75934,
+      "mpShare": 1.0522
+    },
+    "41-cayirova": {
+      "mpVotes": 1181,
+      "validVotes": 96212,
+      "mpShare": 1.2275
+    },
+    "41-darica": {
+      "mpVotes": 1686,
+      "validVotes": 146438,
+      "mpShare": 1.1513
+    },
+    "41-derince": {
+      "mpVotes": 1159,
+      "validVotes": 99176,
+      "mpShare": 1.1686
+    },
+    "41-dilovasi": {
+      "mpVotes": 239,
+      "validVotes": 30807,
+      "mpShare": 0.7758
+    },
+    "41-gebze": {
+      "mpVotes": 3362,
+      "validVotes": 264180,
+      "mpShare": 1.2726
+    },
+    "41-golcuk": {
+      "mpVotes": 1535,
+      "validVotes": 118653,
+      "mpShare": 1.2937
+    },
+    "41-i-zmit": {
+      "mpVotes": 3403,
+      "validVotes": 247165,
+      "mpShare": 1.3768
+    },
+    "41-kandira": {
+      "mpVotes": 297,
+      "validVotes": 34923,
+      "mpShare": 0.8504
+    },
+    "41-karamursel": {
+      "mpVotes": 567,
+      "validVotes": 39770,
+      "mpShare": 1.4257
+    },
+    "41-kartepe": {
+      "mpVotes": 1206,
+      "validVotes": 91345,
+      "mpShare": 1.3203
+    },
+    "41-korfez": {
+      "mpVotes": 1392,
+      "validVotes": 114965,
+      "mpShare": 1.2108
+    },
+    "42-ahirli": {
+      "mpVotes": 14,
+      "validVotes": 3148,
+      "mpShare": 0.4447
+    },
+    "42-akoren": {
+      "mpVotes": 14,
+      "validVotes": 3766,
+      "mpShare": 0.3717
+    },
+    "42-aksehir": {
+      "mpVotes": 561,
+      "validVotes": 60701,
+      "mpShare": 0.9242
+    },
+    "42-altinekin": {
+      "mpVotes": 79,
+      "validVotes": 9453,
+      "mpShare": 0.8357
+    },
+    "42-beysehir": {
+      "mpVotes": 494,
+      "validVotes": 50696,
+      "mpShare": 0.9744
+    },
+    "42-bozkir": {
+      "mpVotes": 92,
+      "validVotes": 15924,
+      "mpShare": 0.5777
+    },
+    "42-cihanbeyli": {
+      "mpVotes": 148,
+      "validVotes": 27660,
+      "mpShare": 0.5351
+    },
+    "42-celtik": {
+      "mpVotes": 48,
+      "validVotes": 5764,
+      "mpShare": 0.8328
+    },
+    "42-cumra": {
+      "mpVotes": 343,
+      "validVotes": 43590,
+      "mpShare": 0.7869
+    },
+    "42-derbent": {
+      "mpVotes": 10,
+      "validVotes": 3042,
+      "mpShare": 0.3287
+    },
+    "42-derebucak": {
+      "mpVotes": 27,
+      "validVotes": 3573,
+      "mpShare": 0.7557
+    },
+    "42-doganhisar": {
+      "mpVotes": 94,
+      "validVotes": 10262,
+      "mpShare": 0.916
+    },
+    "42-emirgazi": {
+      "mpVotes": 71,
+      "validVotes": 4628,
+      "mpShare": 1.5341
+    },
+    "42-eregli": {
+      "mpVotes": 1027,
+      "validVotes": 92980,
+      "mpShare": 1.1045
+    },
+    "42-guneysinir": {
+      "mpVotes": 32,
+      "validVotes": 6278,
+      "mpShare": 0.5097
+    },
+    "42-hadim": {
+      "mpVotes": 41,
+      "validVotes": 7463,
+      "mpShare": 0.5494
+    },
+    "42-halkapinar": {
+      "mpVotes": 20,
+      "validVotes": 2911,
+      "mpShare": 0.687
+    },
+    "42-huyuk": {
+      "mpVotes": 64,
+      "validVotes": 10745,
+      "mpShare": 0.5956
+    },
+    "42-ilgin": {
+      "mpVotes": 274,
+      "validVotes": 36001,
+      "mpShare": 0.7611
+    },
+    "42-kadinhani": {
+      "mpVotes": 132,
+      "validVotes": 20479,
+      "mpShare": 0.6446
+    },
+    "42-karapinar": {
+      "mpVotes": 349,
+      "validVotes": 31435,
+      "mpShare": 1.1102
+    },
+    "42-karatay": {
+      "mpVotes": 1876,
+      "validVotes": 220013,
+      "mpShare": 0.8527
+    },
+    "42-kulu": {
+      "mpVotes": 100,
+      "validVotes": 25368,
+      "mpShare": 0.3942
+    },
+    "42-meram": {
+      "mpVotes": 1635,
+      "validVotes": 214781,
+      "mpShare": 0.7612
+    },
+    "42-sarayonu": {
+      "mpVotes": 91,
+      "validVotes": 18629,
+      "mpShare": 0.4885
+    },
+    "42-selcuklu": {
+      "mpVotes": 4428,
+      "validVotes": 421647,
+      "mpShare": 1.0502
+    },
+    "42-seydisehir": {
+      "mpVotes": 365,
+      "validVotes": 44012,
+      "mpShare": 0.8293
+    },
+    "42-taskent": {
+      "mpVotes": 12,
+      "validVotes": 3759,
+      "mpShare": 0.3192
+    },
+    "42-tuzlukcu": {
+      "mpVotes": 34,
+      "validVotes": 4191,
+      "mpShare": 0.8113
+    },
+    "42-yalihuyuk": {
+      "mpVotes": 7,
+      "validVotes": 1255,
+      "mpShare": 0.5578
+    },
+    "42-yunak": {
+      "mpVotes": 92,
+      "validVotes": 12289,
+      "mpShare": 0.7486
+    },
+    "43-altintas": {
+      "mpVotes": 40,
+      "validVotes": 10472,
+      "mpShare": 0.382
+    },
+    "43-aslanapa": {
+      "mpVotes": 24,
+      "validVotes": 6347,
+      "mpShare": 0.3781
+    },
+    "43-cavdarhisar": {
+      "mpVotes": 34,
+      "validVotes": 4236,
+      "mpShare": 0.8026
+    },
+    "43-domanic": {
+      "mpVotes": 113,
+      "validVotes": 10482,
+      "mpShare": 1.078
+    },
+    "43-dumlupinar": {
+      "mpVotes": 24,
+      "validVotes": 1971,
+      "mpShare": 1.2177
+    },
+    "43-emet": {
+      "mpVotes": 86,
+      "validVotes": 13177,
+      "mpShare": 0.6527
+    },
+    "43-gediz": {
+      "mpVotes": 230,
+      "validVotes": 33867,
+      "mpShare": 0.6791
+    },
+    "43-hisarcik": {
+      "mpVotes": 63,
+      "validVotes": 7944,
+      "mpShare": 0.7931
+    },
+    "43-merkez": {
+      "mpVotes": 1498,
+      "validVotes": 174465,
+      "mpShare": 0.8586
+    },
+    "43-pazarlar": {
+      "mpVotes": 27,
+      "validVotes": 3497,
+      "mpShare": 0.7721
+    },
+    "43-simav": {
+      "mpVotes": 279,
+      "validVotes": 43746,
+      "mpShare": 0.6378
+    },
+    "43-saphane": {
+      "mpVotes": 40,
+      "validVotes": 4074,
+      "mpShare": 0.9818
+    },
+    "43-tavsanli": {
+      "mpVotes": 489,
+      "validVotes": 71281,
+      "mpShare": 0.686
+    },
+    "44-akcadag": {
+      "mpVotes": 43,
+      "validVotes": 17801,
+      "mpShare": 0.2416
+    },
+    "44-arapgir": {
+      "mpVotes": 35,
+      "validVotes": 6833,
+      "mpShare": 0.5122
+    },
+    "44-arguvan": {
+      "mpVotes": 20,
+      "validVotes": 5176,
+      "mpShare": 0.3864
+    },
+    "44-battalgazi": {
+      "mpVotes": 737,
+      "validVotes": 152016,
+      "mpShare": 0.4848
+    },
+    "44-darende": {
+      "mpVotes": 61,
+      "validVotes": 16085,
+      "mpShare": 0.3792
+    },
+    "44-dogansehir": {
+      "mpVotes": 72,
+      "validVotes": 21643,
+      "mpShare": 0.3327
+    },
+    "44-doganyol": {
+      "mpVotes": 5,
+      "validVotes": 2414,
+      "mpShare": 0.2071
+    },
+    "44-hekimhan": {
+      "mpVotes": 49,
+      "validVotes": 11284,
+      "mpShare": 0.4342
+    },
+    "44-kale": {
+      "mpVotes": 6,
+      "validVotes": 4097,
+      "mpShare": 0.1464
+    },
+    "44-kuluncak": {
+      "mpVotes": 5,
+      "validVotes": 5025,
+      "mpShare": 0.0995
+    },
+    "44-puturge": {
+      "mpVotes": 31,
+      "validVotes": 8253,
+      "mpShare": 0.3756
+    },
+    "44-yazihan": {
+      "mpVotes": 27,
+      "validVotes": 8112,
+      "mpShare": 0.3328
+    },
+    "44-yesilyurt": {
+      "mpVotes": 827,
+      "validVotes": 166512,
+      "mpShare": 0.4967
+    },
+    "45-ahmetli": {
+      "mpVotes": 120,
+      "validVotes": 11816,
+      "mpShare": 1.0156
+    },
+    "45-akhisar": {
+      "mpVotes": 1278,
+      "validVotes": 123776,
+      "mpShare": 1.0325
+    },
+    "45-alasehir": {
+      "mpVotes": 561,
+      "validVotes": 69493,
+      "mpShare": 0.8073
+    },
+    "45-demirci": {
+      "mpVotes": 180,
+      "validVotes": 25361,
+      "mpShare": 0.7098
+    },
+    "45-golmarmara": {
+      "mpVotes": 49,
+      "validVotes": 10409,
+      "mpShare": 0.4707
+    },
+    "45-gordes": {
+      "mpVotes": 160,
+      "validVotes": 19243,
+      "mpShare": 0.8315
+    },
+    "45-kirkagac": {
+      "mpVotes": 311,
+      "validVotes": 27561,
+      "mpShare": 1.1284
+    },
+    "45-koprubasi": {
+      "mpVotes": 78,
+      "validVotes": 9186,
+      "mpShare": 0.8491
+    },
+    "45-kula": {
+      "mpVotes": 312,
+      "validVotes": 30557,
+      "mpShare": 1.021
+    },
+    "45-salihli": {
+      "mpVotes": 954,
+      "validVotes": 113664,
+      "mpShare": 0.8393
+    },
+    "45-sarigol": {
+      "mpVotes": 161,
+      "validVotes": 24869,
+      "mpShare": 0.6474
+    },
+    "45-saruhanli": {
+      "mpVotes": 371,
+      "validVotes": 39718,
+      "mpShare": 0.9341
+    },
+    "45-selendi": {
+      "mpVotes": 114,
+      "validVotes": 13592,
+      "mpShare": 0.8387
+    },
+    "45-soma": {
+      "mpVotes": 949,
+      "validVotes": 75529,
+      "mpShare": 1.2565
+    },
+    "45-sehzadeler": {
+      "mpVotes": 1193,
+      "validVotes": 108750,
+      "mpShare": 1.097
+    },
+    "45-turgutlu": {
+      "mpVotes": 1069,
+      "validVotes": 114317,
+      "mpShare": 0.9351
+    },
+    "45-yunusemre": {
+      "mpVotes": 2055,
+      "validVotes": 169806,
+      "mpShare": 1.2102
+    },
+    "46-afsin": {
+      "mpVotes": 200,
+      "validVotes": 43011,
+      "mpShare": 0.465
+    },
+    "46-andirin": {
+      "mpVotes": 170,
+      "validVotes": 21850,
+      "mpShare": 0.778
+    },
+    "46-caglayancerit": {
+      "mpVotes": 74,
+      "validVotes": 13644,
+      "mpShare": 0.5424
+    },
+    "46-dulkadiroglu": {
+      "mpVotes": 994,
+      "validVotes": 120516,
+      "mpShare": 0.8248
+    },
+    "46-ekinozu": {
+      "mpVotes": 29,
+      "validVotes": 6213,
+      "mpShare": 0.4668
+    },
+    "46-elbistan": {
+      "mpVotes": 431,
+      "validVotes": 67406,
+      "mpShare": 0.6394
+    },
+    "46-goksun": {
+      "mpVotes": 141,
+      "validVotes": 28144,
+      "mpShare": 0.501
+    },
+    "46-nurhak": {
+      "mpVotes": 30,
+      "validVotes": 6335,
+      "mpShare": 0.4736
+    },
+    "46-onikisubat": {
+      "mpVotes": 2116,
+      "validVotes": 242746,
+      "mpShare": 0.8717
+    },
+    "46-pazarcik": {
+      "mpVotes": 128,
+      "validVotes": 36665,
+      "mpShare": 0.3491
+    },
+    "46-turkoglu": {
+      "mpVotes": 214,
+      "validVotes": 41074,
+      "mpShare": 0.521
+    },
+    "47-artuklu": {
+      "mpVotes": 355,
+      "validVotes": 99219,
+      "mpShare": 0.3578
+    },
+    "47-dargecit": {
+      "mpVotes": 65,
+      "validVotes": 12770,
+      "mpShare": 0.509
+    },
+    "47-derik": {
+      "mpVotes": 52,
+      "validVotes": 29858,
+      "mpShare": 0.1742
+    },
+    "47-kiziltepe": {
+      "mpVotes": 175,
+      "validVotes": 134744,
+      "mpShare": 0.1299
+    },
+    "47-mazidagi": {
+      "mpVotes": 55,
+      "validVotes": 16939,
+      "mpShare": 0.3247
+    },
+    "47-midyat": {
+      "mpVotes": 211,
+      "validVotes": 56346,
+      "mpShare": 0.3745
+    },
+    "47-nusaybin": {
+      "mpVotes": 121,
+      "validVotes": 55953,
+      "mpShare": 0.2163
+    },
+    "47-omerli": {
+      "mpVotes": 29,
+      "validVotes": 7099,
+      "mpShare": 0.4085
+    },
+    "47-savur": {
+      "mpVotes": 41,
+      "validVotes": 11745,
+      "mpShare": 0.3491
+    },
+    "47-yesilli": {
+      "mpVotes": 23,
+      "validVotes": 7580,
+      "mpShare": 0.3034
+    },
+    "48-bodrum": {
+      "mpVotes": 1524,
+      "validVotes": 130554,
+      "mpShare": 1.1673
+    },
+    "48-dalaman": {
+      "mpVotes": 412,
+      "validVotes": 31747,
+      "mpShare": 1.2978
+    },
+    "48-datca": {
+      "mpVotes": 162,
+      "validVotes": 18435,
+      "mpShare": 0.8788
+    },
+    "48-fethiye": {
+      "mpVotes": 1111,
+      "validVotes": 113949,
+      "mpShare": 0.975
+    },
+    "48-kavaklidere": {
+      "mpVotes": 63,
+      "validVotes": 7627,
+      "mpShare": 0.826
+    },
+    "48-koycegiz": {
+      "mpVotes": 349,
+      "validVotes": 27090,
+      "mpShare": 1.2883
+    },
+    "48-marmaris": {
+      "mpVotes": 1011,
+      "validVotes": 63069,
+      "mpShare": 1.603
+    },
+    "48-mentese": {
+      "mpVotes": 1243,
+      "validVotes": 79522,
+      "mpShare": 1.5631
+    },
+    "48-milas": {
+      "mpVotes": 1291,
+      "validVotes": 103647,
+      "mpShare": 1.2456
+    },
+    "48-ortaca": {
+      "mpVotes": 419,
+      "validVotes": 37927,
+      "mpShare": 1.1048
+    },
+    "48-seydikemer": {
+      "mpVotes": 350,
+      "validVotes": 42500,
+      "mpShare": 0.8235
+    },
+    "48-ula": {
+      "mpVotes": 260,
+      "validVotes": 19654,
+      "mpShare": 1.3229
+    },
+    "48-yatagan": {
+      "mpVotes": 541,
+      "validVotes": 33052,
+      "mpShare": 1.6368
+    },
+    "49-bulanik": {
+      "mpVotes": 133,
+      "validVotes": 31613,
+      "mpShare": 0.4207
+    },
+    "49-haskoy": {
+      "mpVotes": 12,
+      "validVotes": 13151,
+      "mpShare": 0.0912
+    },
+    "49-korkut": {
+      "mpVotes": 46,
+      "validVotes": 10492,
+      "mpShare": 0.4384
+    },
+    "49-malazgirt": {
+      "mpVotes": 98,
+      "validVotes": 20162,
+      "mpShare": 0.4861
+    },
+    "49-merkez": {
+      "mpVotes": 323,
+      "validVotes": 93081,
+      "mpShare": 0.347
+    },
+    "49-varto": {
+      "mpVotes": 46,
+      "validVotes": 15293,
+      "mpShare": 0.3008
+    },
+    "50-acigol": {
+      "mpVotes": 24,
+      "validVotes": 12433,
+      "mpShare": 0.193
+    },
+    "50-avanos": {
+      "mpVotes": 147,
+      "validVotes": 21960,
+      "mpShare": 0.6694
+    },
+    "50-derinkuyu": {
+      "mpVotes": 61,
+      "validVotes": 13323,
+      "mpShare": 0.4579
+    },
+    "50-gulsehir": {
+      "mpVotes": 50,
+      "validVotes": 14209,
+      "mpShare": 0.3519
+    },
+    "50-hacibektas": {
+      "mpVotes": 25,
+      "validVotes": 7726,
+      "mpShare": 0.3236
+    },
+    "50-kozakli": {
+      "mpVotes": 41,
+      "validVotes": 8984,
+      "mpShare": 0.4564
+    },
+    "50-merkez": {
+      "mpVotes": 447,
+      "validVotes": 95285,
+      "mpShare": 0.4691
+    },
+    "50-urgup": {
+      "mpVotes": 210,
+      "validVotes": 25300,
+      "mpShare": 0.83
+    },
+    "51-altunhisar": {
+      "mpVotes": 29,
+      "validVotes": 6887,
+      "mpShare": 0.4211
+    },
+    "51-bor": {
+      "mpVotes": 205,
+      "validVotes": 39941,
+      "mpShare": 0.5133
+    },
+    "51-camardi": {
+      "mpVotes": 33,
+      "validVotes": 7506,
+      "mpShare": 0.4396
+    },
+    "51-ciftlik": {
+      "mpVotes": 115,
+      "validVotes": 13603,
+      "mpShare": 0.8454
+    },
+    "51-merkez": {
+      "mpVotes": 911,
+      "validVotes": 140700,
+      "mpShare": 0.6475
+    },
+    "51-ulukisla": {
+      "mpVotes": 101,
+      "validVotes": 13622,
+      "mpShare": 0.7414
+    },
+    "52-akkus": {
+      "mpVotes": 68,
+      "validVotes": 13530,
+      "mpShare": 0.5026
+    },
+    "52-altinordu": {
+      "mpVotes": 1260,
+      "validVotes": 152952,
+      "mpShare": 0.8238
+    },
+    "52-aybasti": {
+      "mpVotes": 82,
+      "validVotes": 12536,
+      "mpShare": 0.6541
+    },
+    "52-camas": {
+      "mpVotes": 39,
+      "validVotes": 5955,
+      "mpShare": 0.6549
+    },
+    "52-catalpinar": {
+      "mpVotes": 32,
+      "validVotes": 8749,
+      "mpShare": 0.3658
+    },
+    "52-caybasi": {
+      "mpVotes": 37,
+      "validVotes": 7751,
+      "mpShare": 0.4774
+    },
+    "52-fatsa": {
+      "mpVotes": 760,
+      "validVotes": 81216,
+      "mpShare": 0.9358
+    },
+    "52-golkoy": {
+      "mpVotes": 96,
+      "validVotes": 16636,
+      "mpShare": 0.5771
+    },
+    "52-gulyali": {
+      "mpVotes": 49,
+      "validVotes": 6482,
+      "mpShare": 0.7559
+    },
+    "52-gurgentepe": {
+      "mpVotes": 23,
+      "validVotes": 9263,
+      "mpShare": 0.2483
+    },
+    "52-i-kizce": {
+      "mpVotes": 68,
+      "validVotes": 9051,
+      "mpShare": 0.7513
+    },
+    "52-kabaduz": {
+      "mpVotes": 29,
+      "validVotes": 5205,
+      "mpShare": 0.5572
+    },
+    "52-kabatas": {
+      "mpVotes": 27,
+      "validVotes": 6880,
+      "mpShare": 0.3924
+    },
+    "52-korgan": {
+      "mpVotes": 74,
+      "validVotes": 17176,
+      "mpShare": 0.4308
+    },
+    "52-kumru": {
+      "mpVotes": 89,
+      "validVotes": 18309,
+      "mpShare": 0.4861
+    },
+    "52-mesudiye": {
+      "mpVotes": 40,
+      "validVotes": 8230,
+      "mpShare": 0.486
+    },
+    "52-persembe": {
+      "mpVotes": 150,
+      "validVotes": 21419,
+      "mpShare": 0.7003
+    },
+    "52-ulubey": {
+      "mpVotes": 56,
+      "validVotes": 12900,
+      "mpShare": 0.4341
+    },
+    "52-unye": {
+      "mpVotes": 905,
+      "validVotes": 85829,
+      "mpShare": 1.0544
+    },
+    "53-ardesen": {
+      "mpVotes": 221,
+      "validVotes": 27912,
+      "mpShare": 0.7918
+    },
+    "53-camlihemsin": {
+      "mpVotes": 57,
+      "validVotes": 5003,
+      "mpShare": 1.1393
+    },
+    "53-cayeli": {
+      "mpVotes": 306,
+      "validVotes": 29463,
+      "mpShare": 1.0386
+    },
+    "53-derepazari": {
+      "mpVotes": 38,
+      "validVotes": 4928,
+      "mpShare": 0.7711
+    },
+    "53-findikli": {
+      "mpVotes": 152,
+      "validVotes": 11368,
+      "mpShare": 1.3371
+    },
+    "53-guneysu": {
+      "mpVotes": 84,
+      "validVotes": 10940,
+      "mpShare": 0.7678
+    },
+    "53-hemsin": {
+      "mpVotes": 18,
+      "validVotes": 1722,
+      "mpShare": 1.0453
+    },
+    "53-i-kizdere": {
+      "mpVotes": 32,
+      "validVotes": 4413,
+      "mpShare": 0.7251
+    },
+    "53-i-yidere": {
+      "mpVotes": 42,
+      "validVotes": 6101,
+      "mpShare": 0.6884
+    },
+    "53-kalkandere": {
+      "mpVotes": 50,
+      "validVotes": 8555,
+      "mpShare": 0.5845
+    },
+    "53-pazar": {
+      "mpVotes": 253,
+      "validVotes": 21817,
+      "mpShare": 1.1596
+    },
+    "53-merkez": {
+      "mpVotes": 1133,
+      "validVotes": 99247,
+      "mpShare": 1.1416
+    },
+    "54-adapazari": {
+      "mpVotes": 2052,
+      "validVotes": 183074,
+      "mpShare": 1.1209
+    },
+    "54-akyazi": {
+      "mpVotes": 588,
+      "validVotes": 64256,
+      "mpShare": 0.9151
+    },
+    "54-arifiye": {
+      "mpVotes": 310,
+      "validVotes": 31623,
+      "mpShare": 0.9803
+    },
+    "54-erenler": {
+      "mpVotes": 638,
+      "validVotes": 59542,
+      "mpShare": 1.0715
+    },
+    "54-ferizli": {
+      "mpVotes": 198,
+      "validVotes": 19076,
+      "mpShare": 1.038
+    },
+    "54-geyve": {
+      "mpVotes": 278,
+      "validVotes": 34317,
+      "mpShare": 0.8101
+    },
+    "54-hendek": {
+      "mpVotes": 499,
+      "validVotes": 59252,
+      "mpShare": 0.8422
+    },
+    "54-karapurcek": {
+      "mpVotes": 96,
+      "validVotes": 8937,
+      "mpShare": 1.0742
+    },
+    "54-karasu": {
+      "mpVotes": 463,
+      "validVotes": 46769,
+      "mpShare": 0.99
+    },
+    "54-kaynarca": {
+      "mpVotes": 132,
+      "validVotes": 17180,
+      "mpShare": 0.7683
+    },
+    "54-kocaali": {
+      "mpVotes": 125,
+      "validVotes": 16634,
+      "mpShare": 0.7515
+    },
+    "54-pamukova": {
+      "mpVotes": 235,
+      "validVotes": 20795,
+      "mpShare": 1.1301
+    },
+    "54-sapanca": {
+      "mpVotes": 250,
+      "validVotes": 29942,
+      "mpShare": 0.8349
+    },
+    "54-serdivan": {
+      "mpVotes": 1136,
+      "validVotes": 97167,
+      "mpShare": 1.1691
+    },
+    "54-sogutlu": {
+      "mpVotes": 109,
+      "validVotes": 10633,
+      "mpShare": 1.0251
+    },
+    "54-tarakli": {
+      "mpVotes": 32,
+      "validVotes": 4897,
+      "mpShare": 0.6535
+    },
+    "55-alacam": {
+      "mpVotes": 165,
+      "validVotes": 17255,
+      "mpShare": 0.9562
+    },
+    "55-asarcik": {
+      "mpVotes": 62,
+      "validVotes": 9792,
+      "mpShare": 0.6332
+    },
+    "55-atakum": {
+      "mpVotes": 2065,
+      "validVotes": 152007,
+      "mpShare": 1.3585
+    },
+    "55-ayvacik": {
+      "mpVotes": 92,
+      "validVotes": 12455,
+      "mpShare": 0.7387
+    },
+    "55-bafra": {
+      "mpVotes": 1194,
+      "validVotes": 96334,
+      "mpShare": 1.2394
+    },
+    "55-canik": {
+      "mpVotes": 817,
+      "validVotes": 63506,
+      "mpShare": 1.2865
+    },
+    "55-carsamba": {
+      "mpVotes": 827,
+      "validVotes": 91501,
+      "mpShare": 0.9038
+    },
+    "55-havza": {
+      "mpVotes": 121,
+      "validVotes": 26420,
+      "mpShare": 0.458
+    },
+    "55-i-lkadim": {
+      "mpVotes": 2677,
+      "validVotes": 213822,
+      "mpShare": 1.252
+    },
+    "55-kavak": {
+      "mpVotes": 133,
+      "validVotes": 16168,
+      "mpShare": 0.8226
+    },
+    "55-ladik": {
+      "mpVotes": 54,
+      "validVotes": 11514,
+      "mpShare": 0.469
+    },
+    "55-19-mayis": {
+      "mpVotes": 133,
+      "validVotes": 17739,
+      "mpShare": 0.7498
+    },
+    "55-salipazari": {
+      "mpVotes": 122,
+      "validVotes": 13689,
+      "mpShare": 0.8912
+    },
+    "55-tekkekoy": {
+      "mpVotes": 460,
+      "validVotes": 38470,
+      "mpShare": 1.1957
+    },
+    "55-terme": {
+      "mpVotes": 339,
+      "validVotes": 49708,
+      "mpShare": 0.682
+    },
+    "55-vezirkopru": {
+      "mpVotes": 292,
+      "validVotes": 54783,
+      "mpShare": 0.533
+    },
+    "55-yakakent": {
+      "mpVotes": 46,
+      "validVotes": 6134,
+      "mpShare": 0.7499
+    },
+    "56-baykan": {
+      "mpVotes": 55,
+      "validVotes": 11373,
+      "mpShare": 0.4836
+    },
+    "56-eruh": {
+      "mpVotes": 82,
+      "validVotes": 8727,
+      "mpShare": 0.9396
+    },
+    "56-kurtalan": {
+      "mpVotes": 93,
+      "validVotes": 28663,
+      "mpShare": 0.3245
+    },
+    "56-pervari": {
+      "mpVotes": 75,
+      "validVotes": 12658,
+      "mpShare": 0.5925
+    },
+    "56-merkez": {
+      "mpVotes": 395,
+      "validVotes": 86977,
+      "mpShare": 0.4541
+    },
+    "56-sirvan": {
+      "mpVotes": 35,
+      "validVotes": 9458,
+      "mpShare": 0.3701
+    },
+    "56-tillo": {
+      "mpVotes": 4,
+      "validVotes": 2354,
+      "mpShare": 0.1699
+    },
+    "57-ayancik": {
+      "mpVotes": 133,
+      "validVotes": 16070,
+      "mpShare": 0.8276
+    },
+    "57-boyabat": {
+      "mpVotes": 174,
+      "validVotes": 28811,
+      "mpShare": 0.6039
+    },
+    "57-dikmen": {
+      "mpVotes": 23,
+      "validVotes": 3305,
+      "mpShare": 0.6959
+    },
+    "57-duragan": {
+      "mpVotes": 36,
+      "validVotes": 10882,
+      "mpShare": 0.3308
+    },
+    "57-erfelek": {
+      "mpVotes": 52,
+      "validVotes": 8542,
+      "mpShare": 0.6088
+    },
+    "57-gerze": {
+      "mpVotes": 200,
+      "validVotes": 19290,
+      "mpShare": 1.0368
+    },
+    "57-sarayduzu": {
+      "mpVotes": 11,
+      "validVotes": 4074,
+      "mpShare": 0.27
+    },
+    "57-merkez": {
+      "mpVotes": 666,
+      "validVotes": 43799,
+      "mpShare": 1.5206
+    },
+    "57-turkeli": {
+      "mpVotes": 72,
+      "validVotes": 9981,
+      "mpShare": 0.7214
+    },
+    "58-akincilar": {
+      "mpVotes": 12,
+      "validVotes": 3449,
+      "mpShare": 0.3479
+    },
+    "58-altinyayla": {
+      "mpVotes": 25,
+      "validVotes": 5531,
+      "mpShare": 0.452
+    },
+    "58-divrigi": {
+      "mpVotes": 28,
+      "validVotes": 11886,
+      "mpShare": 0.2356
+    },
+    "58-dogansar": {
+      "mpVotes": 14,
+      "validVotes": 1945,
+      "mpShare": 0.7198
+    },
+    "58-gemerek": {
+      "mpVotes": 75,
+      "validVotes": 13014,
+      "mpShare": 0.5763
+    },
+    "58-golova": {
+      "mpVotes": 7,
+      "validVotes": 2106,
+      "mpShare": 0.3324
+    },
+    "58-gurun": {
+      "mpVotes": 68,
+      "validVotes": 11575,
+      "mpShare": 0.5875
+    },
+    "58-hafik": {
+      "mpVotes": 27,
+      "validVotes": 6383,
+      "mpShare": 0.423
+    },
+    "58-i-mranli": {
+      "mpVotes": 9,
+      "validVotes": 5038,
+      "mpShare": 0.1786
+    },
+    "58-kangal": {
+      "mpVotes": 76,
+      "validVotes": 13683,
+      "mpShare": 0.5554
+    },
+    "58-koyulhisar": {
+      "mpVotes": 25,
+      "validVotes": 8299,
+      "mpShare": 0.3012
+    },
+    "58-merkez": {
+      "mpVotes": 1384,
+      "validVotes": 240643,
+      "mpShare": 0.5751
+    },
+    "58-susehri": {
+      "mpVotes": 97,
+      "validVotes": 16801,
+      "mpShare": 0.5773
+    },
+    "58-sarkisla": {
+      "mpVotes": 115,
+      "validVotes": 23590,
+      "mpShare": 0.4875
+    },
+    "58-ulas": {
+      "mpVotes": 14,
+      "validVotes": 5769,
+      "mpShare": 0.2427
+    },
+    "58-yildizeli": {
+      "mpVotes": 52,
+      "validVotes": 18133,
+      "mpShare": 0.2868
+    },
+    "58-zara": {
+      "mpVotes": 47,
+      "validVotes": 15061,
+      "mpShare": 0.3121
+    },
+    "59-cerkezkoy": {
+      "mpVotes": 1579,
+      "validVotes": 127351,
+      "mpShare": 1.2399
+    },
+    "59-corlu": {
+      "mpVotes": 2586,
+      "validVotes": 192515,
+      "mpShare": 1.3433
+    },
+    "59-ergene": {
+      "mpVotes": 577,
+      "validVotes": 44908,
+      "mpShare": 1.2848
+    },
+    "59-hayrabolu": {
+      "mpVotes": 194,
+      "validVotes": 21754,
+      "mpShare": 0.8918
+    },
+    "59-kapakli": {
+      "mpVotes": 1335,
+      "validVotes": 87630,
+      "mpShare": 1.5235
+    },
+    "59-malkara": {
+      "mpVotes": 528,
+      "validVotes": 36758,
+      "mpShare": 1.4364
+    },
+    "59-marmaraereglisi": {
+      "mpVotes": 249,
+      "validVotes": 20705,
+      "mpShare": 1.2026
+    },
+    "59-muratli": {
+      "mpVotes": 217,
+      "validVotes": 21166,
+      "mpShare": 1.0252
+    },
+    "59-saray": {
+      "mpVotes": 383,
+      "validVotes": 36019,
+      "mpShare": 1.0633
+    },
+    "59-suleymanpasa": {
+      "mpVotes": 1823,
+      "validVotes": 145682,
+      "mpShare": 1.2514
+    },
+    "59-sarkoy": {
+      "mpVotes": 261,
+      "validVotes": 24072,
+      "mpShare": 1.0842
+    },
+    "60-almus": {
+      "mpVotes": 46,
+      "validVotes": 13366,
+      "mpShare": 0.3442
+    },
+    "60-artova": {
+      "mpVotes": 17,
+      "validVotes": 5380,
+      "mpShare": 0.316
+    },
+    "60-basciftlik": {
+      "mpVotes": 9,
+      "validVotes": 2738,
+      "mpShare": 0.3287
+    },
+    "60-erbaa": {
+      "mpVotes": 445,
+      "validVotes": 65485,
+      "mpShare": 0.6795
+    },
+    "60-niksar": {
+      "mpVotes": 311,
+      "validVotes": 41075,
+      "mpShare": 0.7572
+    },
+    "60-pazar": {
+      "mpVotes": 31,
+      "validVotes": 9230,
+      "mpShare": 0.3359
+    },
+    "60-resadiye": {
+      "mpVotes": 65,
+      "validVotes": 18527,
+      "mpShare": 0.3508
+    },
+    "60-sulusaray": {
+      "mpVotes": 44,
+      "validVotes": 4252,
+      "mpShare": 1.0348
+    },
+    "60-merkez": {
+      "mpVotes": 746,
+      "validVotes": 133108,
+      "mpShare": 0.5604
+    },
+    "60-turhal": {
+      "mpVotes": 209,
+      "validVotes": 54155,
+      "mpShare": 0.3859
+    },
+    "60-yesilyurt": {
+      "mpVotes": 46,
+      "validVotes": 5359,
+      "mpShare": 0.8584
+    },
+    "60-zile": {
+      "mpVotes": 112,
+      "validVotes": 37961,
+      "mpShare": 0.295
+    },
+    "61-akcaabat": {
+      "mpVotes": 784,
+      "validVotes": 84758,
+      "mpShare": 0.925
+    },
+    "61-arakli": {
+      "mpVotes": 230,
+      "validVotes": 29993,
+      "mpShare": 0.7668
+    },
+    "61-arsin": {
+      "mpVotes": 116,
+      "validVotes": 20359,
+      "mpShare": 0.5698
+    },
+    "61-besikduzu": {
+      "mpVotes": 91,
+      "validVotes": 15222,
+      "mpShare": 0.5978
+    },
+    "61-carsibasi": {
+      "mpVotes": 76,
+      "validVotes": 10771,
+      "mpShare": 0.7056
+    },
+    "61-caykara": {
+      "mpVotes": 68,
+      "validVotes": 9228,
+      "mpShare": 0.7369
+    },
+    "61-dernekpazari": {
+      "mpVotes": 12,
+      "validVotes": 2757,
+      "mpShare": 0.4353
+    },
+    "61-duzkoy": {
+      "mpVotes": 79,
+      "validVotes": 8922,
+      "mpShare": 0.8855
+    },
+    "61-hayrat": {
+      "mpVotes": 19,
+      "validVotes": 5681,
+      "mpShare": 0.3344
+    },
+    "61-koprubasi": {
+      "mpVotes": 17,
+      "validVotes": 3082,
+      "mpShare": 0.5516
+    },
+    "61-macka": {
+      "mpVotes": 126,
+      "validVotes": 17565,
+      "mpShare": 0.7173
+    },
+    "61-of": {
+      "mpVotes": 204,
+      "validVotes": 29843,
+      "mpShare": 0.6836
+    },
+    "61-ortahisar": {
+      "mpVotes": 2091,
+      "validVotes": 213597,
+      "mpShare": 0.9789
+    },
+    "61-surmene": {
+      "mpVotes": 156,
+      "validVotes": 16938,
+      "mpShare": 0.921
+    },
+    "61-salpazari": {
+      "mpVotes": 38,
+      "validVotes": 7864,
+      "mpShare": 0.4832
+    },
+    "61-tonya": {
+      "mpVotes": 75,
+      "validVotes": 9298,
+      "mpShare": 0.8066
+    },
+    "61-vakfikebir": {
+      "mpVotes": 126,
+      "validVotes": 18700,
+      "mpShare": 0.6738
+    },
+    "61-yomra": {
+      "mpVotes": 268,
+      "validVotes": 28589,
+      "mpShare": 0.9374
+    },
+    "62-cemisgezek": {
+      "mpVotes": 26,
+      "validVotes": 4902,
+      "mpShare": 0.5304
+    },
+    "62-hozat": {
+      "mpVotes": 22,
+      "validVotes": 3729,
+      "mpShare": 0.59
+    },
+    "62-mazgirt": {
+      "mpVotes": 23,
+      "validVotes": 5304,
+      "mpShare": 0.4336
+    },
+    "62-nazimiye": {
+      "mpVotes": 14,
+      "validVotes": 2333,
+      "mpShare": 0.6001
+    },
+    "62-ovacik": {
+      "mpVotes": 23,
+      "validVotes": 4712,
+      "mpShare": 0.4881
+    },
+    "62-pertek": {
+      "mpVotes": 21,
+      "validVotes": 7530,
+      "mpShare": 0.2789
+    },
+    "62-pulumur": {
+      "mpVotes": 10,
+      "validVotes": 2692,
+      "mpShare": 0.3715
+    },
+    "62-merkez": {
+      "mpVotes": 124,
+      "validVotes": 24782,
+      "mpShare": 0.5004
+    },
+    "63-akcakale": {
+      "mpVotes": 96,
+      "validVotes": 49475,
+      "mpShare": 0.194
+    },
+    "63-birecik": {
+      "mpVotes": 203,
+      "validVotes": 42568,
+      "mpShare": 0.4769
+    },
+    "63-bozova": {
+      "mpVotes": 59,
+      "validVotes": 24491,
+      "mpShare": 0.2409
+    },
+    "63-ceylanpinar": {
+      "mpVotes": 134,
+      "validVotes": 40768,
+      "mpShare": 0.3287
+    },
+    "63-eyyubiye": {
+      "mpVotes": 429,
+      "validVotes": 155211,
+      "mpShare": 0.2764
+    },
+    "63-halfeti": {
+      "mpVotes": 88,
+      "validVotes": 18311,
+      "mpShare": 0.4806
+    },
+    "63-haliliye": {
+      "mpVotes": 812,
+      "validVotes": 184933,
+      "mpShare": 0.4391
+    },
+    "63-harran": {
+      "mpVotes": 39,
+      "validVotes": 37432,
+      "mpShare": 0.1042
+    },
+    "63-hilvan": {
+      "mpVotes": 62,
+      "validVotes": 20507,
+      "mpShare": 0.3023
+    },
+    "63-karakopru": {
+      "mpVotes": 861,
+      "validVotes": 142069,
+      "mpShare": 0.606
+    },
+    "63-siverek": {
+      "mpVotes": 540,
+      "validVotes": 107193,
+      "mpShare": 0.5038
+    },
+    "63-suruc": {
+      "mpVotes": 155,
+      "validVotes": 44525,
+      "mpShare": 0.3481
+    },
+    "63-viransehir": {
+      "mpVotes": 234,
+      "validVotes": 88650,
+      "mpShare": 0.264
+    },
+    "64-banaz": {
+      "mpVotes": 192,
+      "validVotes": 23995,
+      "mpShare": 0.8002
+    },
+    "64-esme": {
+      "mpVotes": 227,
+      "validVotes": 23931,
+      "mpShare": 0.9486
+    },
+    "64-karahalli": {
+      "mpVotes": 52,
+      "validVotes": 6951,
+      "mpShare": 0.7481
+    },
+    "64-sivasli": {
+      "mpVotes": 87,
+      "validVotes": 13410,
+      "mpShare": 0.6488
+    },
+    "64-ulubey": {
+      "mpVotes": 42,
+      "validVotes": 8928,
+      "mpShare": 0.4704
+    },
+    "64-merkez": {
+      "mpVotes": 1572,
+      "validVotes": 170403,
+      "mpShare": 0.9225
+    },
+    "65-bahcesaray": {
+      "mpVotes": 32,
+      "validVotes": 5785,
+      "mpShare": 0.5532
+    },
+    "65-baskale": {
+      "mpVotes": 132,
+      "validVotes": 19768,
+      "mpShare": 0.6677
+    },
+    "65-caldiran": {
+      "mpVotes": 110,
+      "validVotes": 22268,
+      "mpShare": 0.494
+    },
+    "65-catak": {
+      "mpVotes": 65,
+      "validVotes": 9083,
+      "mpShare": 0.7156
+    },
+    "65-edremit": {
+      "mpVotes": 287,
+      "validVotes": 65650,
+      "mpShare": 0.4372
+    },
+    "65-ercis": {
+      "mpVotes": 265,
+      "validVotes": 72948,
+      "mpShare": 0.3633
+    },
+    "65-gevas": {
+      "mpVotes": 63,
+      "validVotes": 13966,
+      "mpShare": 0.4511
+    },
+    "65-gurpinar": {
+      "mpVotes": 77,
+      "validVotes": 15255,
+      "mpShare": 0.5048
+    },
+    "65-i-pekyolu": {
+      "mpVotes": 958,
+      "validVotes": 182297,
+      "mpShare": 0.5255
+    },
+    "65-muradiye": {
+      "mpVotes": 67,
+      "validVotes": 18680,
+      "mpShare": 0.3587
+    },
+    "65-ozalp": {
+      "mpVotes": 141,
+      "validVotes": 24070,
+      "mpShare": 0.5858
+    },
+    "65-saray": {
+      "mpVotes": 35,
+      "validVotes": 8090,
+      "mpShare": 0.4326
+    },
+    "65-tusba": {
+      "mpVotes": 321,
+      "validVotes": 71764,
+      "mpShare": 0.4473
+    },
+    "66-akdagmadeni": {
+      "mpVotes": 67,
+      "validVotes": 22380,
+      "mpShare": 0.2994
+    },
+    "66-aydincik": {
+      "mpVotes": 15,
+      "validVotes": 6863,
+      "mpShare": 0.2186
+    },
+    "66-bogazliyan": {
+      "mpVotes": 162,
+      "validVotes": 21575,
+      "mpShare": 0.7509
+    },
+    "66-candir": {
+      "mpVotes": 10,
+      "validVotes": 2749,
+      "mpShare": 0.3638
+    },
+    "66-cayiralan": {
+      "mpVotes": 31,
+      "validVotes": 6622,
+      "mpShare": 0.4681
+    },
+    "66-cekerek": {
+      "mpVotes": 39,
+      "validVotes": 12508,
+      "mpShare": 0.3118
+    },
+    "66-kadisehri": {
+      "mpVotes": 15,
+      "validVotes": 6499,
+      "mpShare": 0.2308
+    },
+    "66-saraykent": {
+      "mpVotes": 16,
+      "validVotes": 5881,
+      "mpShare": 0.2721
+    },
+    "66-sarikaya": {
+      "mpVotes": 84,
+      "validVotes": 18661,
+      "mpShare": 0.4501
+    },
+    "66-sorgun": {
+      "mpVotes": 205,
+      "validVotes": 50142,
+      "mpShare": 0.4088
+    },
+    "66-sefaatli": {
+      "mpVotes": 29,
+      "validVotes": 9620,
+      "mpShare": 0.3015
+    },
+    "66-yenifakili": {
+      "mpVotes": 14,
+      "validVotes": 3811,
+      "mpShare": 0.3674
+    },
+    "66-yerkoy": {
+      "mpVotes": 126,
+      "validVotes": 22904,
+      "mpShare": 0.5501
+    },
+    "66-merkez": {
+      "mpVotes": 473,
+      "validVotes": 64916,
+      "mpShare": 0.7286
+    },
+    "67-alapli": {
+      "mpVotes": 192,
+      "validVotes": 29249,
+      "mpShare": 0.6564
+    },
+    "67-caycuma": {
+      "mpVotes": 630,
+      "validVotes": 62981,
+      "mpShare": 1.0003
+    },
+    "67-devrek": {
+      "mpVotes": 500,
+      "validVotes": 37185,
+      "mpShare": 1.3446
+    },
+    "67-eregli": {
+      "mpVotes": 984,
+      "validVotes": 118183,
+      "mpShare": 0.8326
+    },
+    "67-gokcebey": {
+      "mpVotes": 159,
+      "validVotes": 13961,
+      "mpShare": 1.1389
+    },
+    "67-kilimli": {
+      "mpVotes": 162,
+      "validVotes": 22500,
+      "mpShare": 0.72
+    },
+    "67-kozlu": {
+      "mpVotes": 245,
+      "validVotes": 31345,
+      "mpShare": 0.7816
+    },
+    "67-merkez": {
+      "mpVotes": 658,
+      "validVotes": 76609,
+      "mpShare": 0.8589
+    },
+    "68-agacoren": {
+      "mpVotes": 27,
+      "validVotes": 4921,
+      "mpShare": 0.5487
+    },
+    "68-merkez": {
+      "mpVotes": 1383,
+      "validVotes": 183213,
+      "mpShare": 0.7549
+    },
+    "68-eskil": {
+      "mpVotes": 69,
+      "validVotes": 17114,
+      "mpShare": 0.4032
+    },
+    "68-gulagac": {
+      "mpVotes": 33,
+      "validVotes": 10483,
+      "mpShare": 0.3148
+    },
+    "68-guzelyurt": {
+      "mpVotes": 37,
+      "validVotes": 6470,
+      "mpShare": 0.5719
+    },
+    "68-ortakoy": {
+      "mpVotes": 104,
+      "validVotes": 18935,
+      "mpShare": 0.5492
+    },
+    "68-sariyahsi": {
+      "mpVotes": 18,
+      "validVotes": 2552,
+      "mpShare": 0.7053
+    },
+    "68-sultanhani": {
+      "mpVotes": 56,
+      "validVotes": 7229,
+      "mpShare": 0.7747
+    },
+    "69-aydintepe": {
+      "mpVotes": 20,
+      "validVotes": 4139,
+      "mpShare": 0.4832
+    },
+    "69-merkez": {
+      "mpVotes": 166,
+      "validVotes": 39739,
+      "mpShare": 0.4177
+    },
+    "69-demirozu": {
+      "mpVotes": 6,
+      "validVotes": 5233,
+      "mpShare": 0.1147
+    },
+    "70-ayranci": {
+      "mpVotes": 35,
+      "validVotes": 5349,
+      "mpShare": 0.6543
+    },
+    "70-basyayla": {
+      "mpVotes": 10,
+      "validVotes": 2183,
+      "mpShare": 0.4581
+    },
+    "70-ermenek": {
+      "mpVotes": 126,
+      "validVotes": 17626,
+      "mpShare": 0.7149
+    },
+    "70-merkez": {
+      "mpVotes": 1271,
+      "validVotes": 128434,
+      "mpShare": 0.9896
+    },
+    "70-kazimkarabekir": {
+      "mpVotes": 17,
+      "validVotes": 2875,
+      "mpShare": 0.5913
+    },
+    "70-sariveliler": {
+      "mpVotes": 60,
+      "validVotes": 7207,
+      "mpShare": 0.8325
+    },
+    "71-bahsili": {
+      "mpVotes": 11,
+      "validVotes": 4967,
+      "mpShare": 0.2215
+    },
+    "71-baliseyh": {
+      "mpVotes": 13,
+      "validVotes": 4334,
+      "mpShare": 0.3
+    },
+    "71-celebi": {
+      "mpVotes": 2,
+      "validVotes": 1717,
+      "mpShare": 0.1165
+    },
+    "71-delice": {
+      "mpVotes": 23,
+      "validVotes": 6375,
+      "mpShare": 0.3608
+    },
+    "71-karakecili": {
+      "mpVotes": 4,
+      "validVotes": 2157,
+      "mpShare": 0.1854
+    },
+    "71-keskin": {
+      "mpVotes": 14,
+      "validVotes": 9844,
+      "mpShare": 0.1422
+    },
+    "71-merkez": {
+      "mpVotes": 604,
+      "validVotes": 125218,
+      "mpShare": 0.4824
+    },
+    "71-sulakyurt": {
+      "mpVotes": 4,
+      "validVotes": 4592,
+      "mpShare": 0.0871
+    },
+    "71-yahsihan": {
+      "mpVotes": 154,
+      "validVotes": 17492,
+      "mpShare": 0.8804
+    },
+    "72-merkez": {
+      "mpVotes": 884,
+      "validVotes": 250981,
+      "mpShare": 0.3522
+    },
+    "72-besiri": {
+      "mpVotes": 47,
+      "validVotes": 15643,
+      "mpShare": 0.3005
+    },
+    "72-gercus": {
+      "mpVotes": 29,
+      "validVotes": 10288,
+      "mpShare": 0.2819
+    },
+    "72-hasankeyf": {
+      "mpVotes": 22,
+      "validVotes": 4071,
+      "mpShare": 0.5404
+    },
+    "72-kozluk": {
+      "mpVotes": 77,
+      "validVotes": 30432,
+      "mpShare": 0.253
+    },
+    "72-sason": {
+      "mpVotes": 51,
+      "validVotes": 14167,
+      "mpShare": 0.36
+    },
+    "73-beytussebap": {
+      "mpVotes": 51,
+      "validVotes": 8740,
+      "mpShare": 0.5835
+    },
+    "73-cizre": {
+      "mpVotes": 246,
+      "validVotes": 75707,
+      "mpShare": 0.3249
+    },
+    "73-guclukonak": {
+      "mpVotes": 37,
+      "validVotes": 5485,
+      "mpShare": 0.6746
+    },
+    "73-i-dil": {
+      "mpVotes": 83,
+      "validVotes": 31946,
+      "mpShare": 0.2598
+    },
+    "73-silopi": {
+      "mpVotes": 229,
+      "validVotes": 70609,
+      "mpShare": 0.3243
+    },
+    "73-merkez": {
+      "mpVotes": 207,
+      "validVotes": 51831,
+      "mpShare": 0.3994
+    },
+    "73-uludere": {
+      "mpVotes": 90,
+      "validVotes": 20604,
+      "mpShare": 0.4368
+    },
+    "74-amasra": {
+      "mpVotes": 85,
+      "validVotes": 9552,
+      "mpShare": 0.8899
+    },
+    "74-merkez": {
+      "mpVotes": 998,
+      "validVotes": 102495,
+      "mpShare": 0.9737
+    },
+    "74-kurucasile": {
+      "mpVotes": 34,
+      "validVotes": 4374,
+      "mpShare": 0.7773
+    },
+    "74-ulus": {
+      "mpVotes": 67,
+      "validVotes": 15265,
+      "mpShare": 0.4389
+    },
+    "75-merkez": {
+      "mpVotes": 109,
+      "validVotes": 23264,
+      "mpShare": 0.4685
+    },
+    "75-cildir": {
+      "mpVotes": 24,
+      "validVotes": 5194,
+      "mpShare": 0.4621
+    },
+    "75-damal": {
+      "mpVotes": 8,
+      "validVotes": 3197,
+      "mpShare": 0.2502
+    },
+    "75-gole": {
+      "mpVotes": 57,
+      "validVotes": 12905,
+      "mpShare": 0.4417
+    },
+    "75-hanak": {
+      "mpVotes": 19,
+      "validVotes": 5186,
+      "mpShare": 0.3664
+    },
+    "75-posof": {
+      "mpVotes": 26,
+      "validVotes": 4152,
+      "mpShare": 0.6262
+    },
+    "76-aralik": {
+      "mpVotes": 85,
+      "validVotes": 10286,
+      "mpShare": 0.8264
+    },
+    "76-merkez": {
+      "mpVotes": 242,
+      "validVotes": 73522,
+      "mpShare": 0.3292
+    },
+    "76-karakoyunlu": {
+      "mpVotes": 30,
+      "validVotes": 6737,
+      "mpShare": 0.4453
+    },
+    "76-tuzluca": {
+      "mpVotes": 57,
+      "validVotes": 11194,
+      "mpShare": 0.5092
+    },
+    "77-altinova": {
+      "mpVotes": 357,
+      "validVotes": 19736,
+      "mpShare": 1.8089
+    },
+    "77-armutlu": {
+      "mpVotes": 83,
+      "validVotes": 7451,
+      "mpShare": 1.1139
+    },
+    "77-cinarcik": {
+      "mpVotes": 332,
+      "validVotes": 23405,
+      "mpShare": 1.4185
+    },
+    "77-ciftlikkoy": {
+      "mpVotes": 830,
+      "validVotes": 31253,
+      "mpShare": 2.6557
+    },
+    "77-termal": {
+      "mpVotes": 75,
+      "validVotes": 3933,
+      "mpShare": 1.9069
+    },
+    "77-merkez": {
+      "mpVotes": 3237,
+      "validVotes": 88523,
+      "mpShare": 3.6567
+    },
+    "78-eflani": {
+      "mpVotes": 44,
+      "validVotes": 5786,
+      "mpShare": 0.7605
+    },
+    "78-eskipazar": {
+      "mpVotes": 45,
+      "validVotes": 8891,
+      "mpShare": 0.5061
+    },
+    "78-merkez": {
+      "mpVotes": 813,
+      "validVotes": 82319,
+      "mpShare": 0.9876
+    },
+    "78-ovacik": {
+      "mpVotes": 5,
+      "validVotes": 2841,
+      "mpShare": 0.176
+    },
+    "78-safranbolu": {
+      "mpVotes": 671,
+      "validVotes": 44652,
+      "mpShare": 1.5027
+    },
+    "78-yenice": {
+      "mpVotes": 68,
+      "validVotes": 13638,
+      "mpShare": 0.4986
+    },
+    "79-elbeyli": {
+      "mpVotes": 34,
+      "validVotes": 4210,
+      "mpShare": 0.8076
+    },
+    "79-merkez": {
+      "mpVotes": 494,
+      "validVotes": 69888,
+      "mpShare": 0.7068
+    },
+    "79-musabeyli": {
+      "mpVotes": 39,
+      "validVotes": 7331,
+      "mpShare": 0.532
+    },
+    "79-polateli": {
+      "mpVotes": 15,
+      "validVotes": 2983,
+      "mpShare": 0.5028
+    },
+    "80-bahce": {
+      "mpVotes": 64,
+      "validVotes": 14368,
+      "mpShare": 0.4454
+    },
+    "80-duzici": {
+      "mpVotes": 260,
+      "validVotes": 51498,
+      "mpShare": 0.5049
+    },
+    "80-hasanbeyli": {
+      "mpVotes": 14,
+      "validVotes": 3394,
+      "mpShare": 0.4125
+    },
+    "80-kadirli": {
+      "mpVotes": 539,
+      "validVotes": 82197,
+      "mpShare": 0.6557
+    },
+    "80-merkez": {
+      "mpVotes": 1053,
+      "validVotes": 160353,
+      "mpShare": 0.6567
+    },
+    "80-sumbas": {
+      "mpVotes": 35,
+      "validVotes": 8987,
+      "mpShare": 0.3895
+    },
+    "80-toprakkale": {
+      "mpVotes": 82,
+      "validVotes": 11113,
+      "mpShare": 0.7379
+    },
+    "81-akcakoca": {
+      "mpVotes": 383,
+      "validVotes": 28364,
+      "mpShare": 1.3503
+    },
+    "81-cumayeri": {
+      "mpVotes": 90,
+      "validVotes": 10672,
+      "mpShare": 0.8433
+    },
+    "81-cilimli": {
+      "mpVotes": 93,
+      "validVotes": 12395,
+      "mpShare": 0.7503
+    },
+    "81-merkez": {
+      "mpVotes": 1976,
+      "validVotes": 163364,
+      "mpShare": 1.2096
+    },
+    "81-golyaka": {
+      "mpVotes": 127,
+      "validVotes": 14798,
+      "mpShare": 0.8582
+    },
+    "81-gumusova": {
+      "mpVotes": 128,
+      "validVotes": 11873,
+      "mpShare": 1.0781
+    },
+    "81-kaynasli": {
+      "mpVotes": 93,
+      "validVotes": 14071,
+      "mpShare": 0.6609
+    },
+    "81-yigilca": {
+      "mpVotes": 65,
+      "validVotes": 10033,
+      "mpShare": 0.6479
+    },
+    "01-aladag": {
+      "mpVotes": 68,
+      "validVotes": 10810,
+      "mpShare": 0.629
+    },
+    "01-ceyhan": {
+      "mpVotes": 747,
+      "validVotes": 95960,
+      "mpShare": 0.7784
+    },
+    "01-cukurova": {
+      "mpVotes": 2255,
+      "validVotes": 255444,
+      "mpShare": 0.8828
+    },
+    "01-feke": {
+      "mpVotes": 75,
+      "validVotes": 10590,
+      "mpShare": 0.7082
+    },
+    "01-i-mamoglu": {
+      "mpVotes": 144,
+      "validVotes": 17606,
+      "mpShare": 0.8179
+    },
+    "01-karaisali": {
+      "mpVotes": 99,
+      "validVotes": 15573,
+      "mpShare": 0.6357
+    },
+    "01-karatas": {
+      "mpVotes": 67,
+      "validVotes": 14995,
+      "mpShare": 0.4468
+    },
+    "01-kozan": {
+      "mpVotes": 663,
+      "validVotes": 83513,
+      "mpShare": 0.7939
+    },
+    "01-pozanti": {
+      "mpVotes": 95,
+      "validVotes": 13317,
+      "mpShare": 0.7134
+    },
+    "01-saimbeyli": {
+      "mpVotes": 40,
+      "validVotes": 8648,
+      "mpShare": 0.4625
+    },
+    "01-saricam": {
+      "mpVotes": 1316,
+      "validVotes": 128896,
+      "mpShare": 1.021
+    },
+    "01-seyhan": {
+      "mpVotes": 3458,
+      "validVotes": 476233,
+      "mpShare": 0.7261
+    },
+    "01-tufanbeyli": {
+      "mpVotes": 63,
+      "validVotes": 10804,
+      "mpShare": 0.5831
+    },
+    "01-yumurtalik": {
+      "mpVotes": 81,
+      "validVotes": 12036,
+      "mpShare": 0.673
+    },
+    "01-yuregir": {
+      "mpVotes": 1562,
+      "validVotes": 223906,
+      "mpShare": 0.6976
+    },
+    "02-merkez": {
+      "mpVotes": 631,
+      "validVotes": 144055,
+      "mpShare": 0.438
+    },
+    "02-besni": {
+      "mpVotes": 192,
+      "validVotes": 39274,
+      "mpShare": 0.4889
+    },
+    "02-celikhan": {
+      "mpVotes": 24,
+      "validVotes": 8953,
+      "mpShare": 0.2681
+    },
+    "02-gerger": {
+      "mpVotes": 26,
+      "validVotes": 8055,
+      "mpShare": 0.3228
+    },
+    "02-golbasi": {
+      "mpVotes": 173,
+      "validVotes": 26019,
+      "mpShare": 0.6649
+    },
+    "02-kahta": {
+      "mpVotes": 289,
+      "validVotes": 69205,
+      "mpShare": 0.4176
+    },
+    "02-samsat": {
+      "mpVotes": 12,
+      "validVotes": 3841,
+      "mpShare": 0.3124
+    },
+    "02-sincik": {
+      "mpVotes": 21,
+      "validVotes": 9955,
+      "mpShare": 0.2109
+    },
+    "02-tut": {
+      "mpVotes": 33,
+      "validVotes": 5582,
+      "mpShare": 0.5912
+    },
+    "03-merkez": {
+      "mpVotes": 1861,
+      "validVotes": 199601,
+      "mpShare": 0.9324
+    },
+    "03-basmakci": {
+      "mpVotes": 42,
+      "validVotes": 6635,
+      "mpShare": 0.633
+    },
+    "03-bayat": {
+      "mpVotes": 56,
+      "validVotes": 4836,
+      "mpShare": 1.158
+    },
+    "03-bolvadin": {
+      "mpVotes": 125,
+      "validVotes": 27579,
+      "mpShare": 0.4532
+    },
+    "03-cay": {
+      "mpVotes": 119,
+      "validVotes": 20027,
+      "mpShare": 0.5942
+    },
+    "03-cobanlar": {
+      "mpVotes": 85,
+      "validVotes": 8677,
+      "mpShare": 0.9796
+    },
+    "03-dazkiri": {
+      "mpVotes": 90,
+      "validVotes": 7877,
+      "mpShare": 1.1426
+    },
+    "03-dinar": {
+      "mpVotes": 259,
+      "validVotes": 30452,
+      "mpShare": 0.8505
+    },
+    "03-emirdag": {
+      "mpVotes": 179,
+      "validVotes": 22305,
+      "mpShare": 0.8025
+    },
+    "03-evciler": {
+      "mpVotes": 30,
+      "validVotes": 4903,
+      "mpShare": 0.6119
+    },
+    "03-hocalar": {
+      "mpVotes": 25,
+      "validVotes": 5858,
+      "mpShare": 0.4268
+    },
+    "03-i-hsaniye": {
+      "mpVotes": 124,
+      "validVotes": 18484,
+      "mpShare": 0.6709
+    },
+    "03-i-scehisar": {
+      "mpVotes": 135,
+      "validVotes": 16191,
+      "mpShare": 0.8338
+    },
+    "03-kiziloren": {
+      "mpVotes": 6,
+      "validVotes": 1536,
+      "mpShare": 0.3906
+    },
+    "03-sandikli": {
+      "mpVotes": 224,
+      "validVotes": 35660,
+      "mpShare": 0.6282
+    },
+    "03-sinanpasa": {
+      "mpVotes": 155,
+      "validVotes": 25832,
+      "mpShare": 0.6
+    },
+    "03-sultandagi": {
+      "mpVotes": 81,
+      "validVotes": 10374,
+      "mpShare": 0.7808
+    },
+    "03-suhut": {
+      "mpVotes": 120,
+      "validVotes": 24421,
+      "mpShare": 0.4914
+    },
+    "04-merkez": {
+      "mpVotes": 661,
+      "validVotes": 66860,
+      "mpShare": 0.9886
+    },
+    "04-diyadin": {
+      "mpVotes": 95,
+      "validVotes": 14338,
+      "mpShare": 0.6626
+    },
+    "04-dogubayazit": {
+      "mpVotes": 295,
+      "validVotes": 49056,
+      "mpShare": 0.6014
+    },
+    "04-eleskirt": {
+      "mpVotes": 92,
+      "validVotes": 12703,
+      "mpShare": 0.7242
+    },
+    "04-hamur": {
+      "mpVotes": 52,
+      "validVotes": 6355,
+      "mpShare": 0.8183
+    },
+    "04-patnos": {
+      "mpVotes": 178,
+      "validVotes": 42570,
+      "mpShare": 0.4181
+    },
+    "04-taslicay": {
+      "mpVotes": 57,
+      "validVotes": 8368,
+      "mpShare": 0.6812
+    },
+    "04-tutak": {
+      "mpVotes": 127,
+      "validVotes": 12007,
+      "mpShare": 1.0577
+    },
+    "05-merkez": {
+      "mpVotes": 601,
+      "validVotes": 97112,
+      "mpShare": 0.6189
+    },
+    "05-goynucek": {
+      "mpVotes": 15,
+      "validVotes": 7152,
+      "mpShare": 0.2097
+    },
+    "05-gumushacikoy": {
+      "mpVotes": 38,
+      "validVotes": 16602,
+      "mpShare": 0.2289
+    },
+    "05-hamamozu": {
+      "mpVotes": 5,
+      "validVotes": 2650,
+      "mpShare": 0.1887
+    },
+    "05-merzifon": {
+      "mpVotes": 316,
+      "validVotes": 53045,
+      "mpShare": 0.5957
+    },
+    "05-suluova": {
+      "mpVotes": 219,
+      "validVotes": 32617,
+      "mpShare": 0.6714
+    },
+    "05-tasova": {
+      "mpVotes": 95,
+      "validVotes": 21778,
+      "mpShare": 0.4362
+    },
+    "06-bala": {
+      "mpVotes": 91,
+      "validVotes": 14039,
+      "mpShare": 0.6482
+    },
+    "06-cankaya": {
+      "mpVotes": 6223,
+      "validVotes": 653333,
+      "mpShare": 0.9525
+    },
+    "06-elmadag": {
+      "mpVotes": 284,
+      "validVotes": 31100,
+      "mpShare": 0.9132
+    },
+    "06-evren": {
+      "mpVotes": 14,
+      "validVotes": 1940,
+      "mpShare": 0.7216
+    },
+    "06-golbasi": {
+      "mpVotes": 1007,
+      "validVotes": 95750,
+      "mpShare": 1.0517
+    },
+    "06-haymana": {
+      "mpVotes": 75,
+      "validVotes": 16665,
+      "mpShare": 0.45
+    },
+    "06-mamak": {
+      "mpVotes": 4050,
+      "validVotes": 446632,
+      "mpShare": 0.9068
+    },
+    "06-polatli": {
+      "mpVotes": 988,
+      "validVotes": 81474,
+      "mpShare": 1.2127
+    },
+    "06-sereflikochisar": {
+      "mpVotes": 241,
+      "validVotes": 20396,
+      "mpShare": 1.1816
+    },
+    "06-akyurt": {
+      "mpVotes": 252,
+      "validVotes": 27269,
+      "mpShare": 0.9241
+    },
+    "06-altindag": {
+      "mpVotes": 2444,
+      "validVotes": 258411,
+      "mpShare": 0.9458
+    },
+    "06-camlidere": {
+      "mpVotes": 21,
+      "validVotes": 6348,
+      "mpShare": 0.3308
+    },
+    "06-cubuk": {
+      "mpVotes": 445,
+      "validVotes": 62252,
+      "mpShare": 0.7148
+    },
+    "06-gudul": {
+      "mpVotes": 33,
+      "validVotes": 6186,
+      "mpShare": 0.5335
+    },
+    "06-kahramankazan": {
+      "mpVotes": 424,
+      "validVotes": 38424,
+      "mpShare": 1.1035
+    },
+    "06-kalecik": {
+      "mpVotes": 55,
+      "validVotes": 9117,
+      "mpShare": 0.6033
+    },
+    "06-kecioren": {
+      "mpVotes": 6019,
+      "validVotes": 616784,
+      "mpShare": 0.9759
+    },
+    "06-kizilcahamam": {
+      "mpVotes": 135,
+      "validVotes": 20244,
+      "mpShare": 0.6669
+    },
+    "06-pursaklar": {
+      "mpVotes": 978,
+      "validVotes": 104025,
+      "mpShare": 0.9402
+    },
+    "06-ayas": {
+      "mpVotes": 61,
+      "validVotes": 9088,
+      "mpShare": 0.6712
+    },
+    "06-beypazari": {
+      "mpVotes": 227,
+      "validVotes": 33266,
+      "mpShare": 0.6824
+    },
+    "06-etimesgut": {
+      "mpVotes": 4875,
+      "validVotes": 421110,
+      "mpShare": 1.1577
+    },
+    "06-nallihan": {
+      "mpVotes": 190,
+      "validVotes": 18909,
+      "mpShare": 1.0048
+    },
+    "06-sincan": {
+      "mpVotes": 4055,
+      "validVotes": 368605,
+      "mpShare": 1.1001
+    },
+    "06-yenimahalle": {
+      "mpVotes": 4820,
+      "validVotes": 480193,
+      "mpShare": 1.0038
+    },
+    "07-akseki": {
+      "mpVotes": 112,
+      "validVotes": 7534,
+      "mpShare": 1.4866
+    },
+    "07-aksu": {
+      "mpVotes": 654,
+      "validVotes": 48256,
+      "mpShare": 1.3553
+    },
+    "07-alanya": {
+      "mpVotes": 2799,
+      "validVotes": 198584,
+      "mpShare": 1.4095
+    },
+    "07-demre": {
+      "mpVotes": 262,
+      "validVotes": 19005,
+      "mpShare": 1.3786
+    },
+    "07-dosemealti": {
+      "mpVotes": 681,
+      "validVotes": 50535,
+      "mpShare": 1.3476
+    },
+    "07-elmali": {
+      "mpVotes": 251,
+      "validVotes": 27513,
+      "mpShare": 0.9123
+    },
+    "07-finike": {
+      "mpVotes": 357,
+      "validVotes": 33302,
+      "mpShare": 1.072
+    },
+    "07-gazipasa": {
+      "mpVotes": 523,
+      "validVotes": 36638,
+      "mpShare": 1.4275
+    },
+    "07-gundogmus": {
+      "mpVotes": 37,
+      "validVotes": 4972,
+      "mpShare": 0.7442
+    },
+    "07-i-bradi": {
+      "mpVotes": 28,
+      "validVotes": 2087,
+      "mpShare": 1.3416
+    },
+    "07-kas": {
+      "mpVotes": 506,
+      "validVotes": 40960,
+      "mpShare": 1.2354
+    },
+    "07-kemer": {
+      "mpVotes": 404,
+      "validVotes": 28369,
+      "mpShare": 1.4241
+    },
+    "07-kepez": {
+      "mpVotes": 5322,
+      "validVotes": 379940,
+      "mpShare": 1.4007
+    },
+    "07-konyaalti": {
+      "mpVotes": 1231,
+      "validVotes": 112785,
+      "mpShare": 1.0915
+    },
+    "07-korkuteli": {
+      "mpVotes": 463,
+      "validVotes": 38971,
+      "mpShare": 1.1881
+    },
+    "07-kumluca": {
+      "mpVotes": 630,
+      "validVotes": 49739,
+      "mpShare": 1.2666
+    },
+    "07-manavgat": {
+      "mpVotes": 2713,
+      "validVotes": 159754,
+      "mpShare": 1.6982
+    },
+    "07-muratpasa": {
+      "mpVotes": 3975,
+      "validVotes": 334305,
+      "mpShare": 1.189
+    },
+    "07-serik": {
+      "mpVotes": 1317,
+      "validVotes": 88035,
+      "mpShare": 1.496
+    },
+    "08-ardanuc": {
+      "mpVotes": 78,
+      "validVotes": 7566,
+      "mpShare": 1.0309
+    },
+    "08-arhavi": {
+      "mpVotes": 176,
+      "validVotes": 14680,
+      "mpShare": 1.1989
+    },
+    "08-merkez": {
+      "mpVotes": 200,
+      "validVotes": 22541,
+      "mpShare": 0.8873
+    },
+    "08-borcka": {
+      "mpVotes": 92,
+      "validVotes": 15154,
+      "mpShare": 0.6071
+    },
+    "08-hopa": {
+      "mpVotes": 332,
+      "validVotes": 18706,
+      "mpShare": 1.7748
+    },
+    "08-kemalpasa": {
+      "mpVotes": 242,
+      "validVotes": 6422,
+      "mpShare": 3.7683
+    },
+    "08-murgul": {
+      "mpVotes": 17,
+      "validVotes": 4014,
+      "mpShare": 0.4235
+    },
+    "08-savsat": {
+      "mpVotes": 87,
+      "validVotes": 11919,
+      "mpShare": 0.7299
+    },
+    "08-yusufeli": {
+      "mpVotes": 96,
+      "validVotes": 13071,
+      "mpShare": 0.7345
+    },
+    "09-bozdogan": {
+      "mpVotes": 330,
+      "validVotes": 22525,
+      "mpShare": 1.465
+    },
+    "09-buharkent": {
+      "mpVotes": 124,
+      "validVotes": 8823,
+      "mpShare": 1.4054
+    },
+    "09-cine": {
+      "mpVotes": 455,
+      "validVotes": 35163,
+      "mpShare": 1.294
+    },
+    "09-didim": {
+      "mpVotes": 654,
+      "validVotes": 63958,
+      "mpShare": 1.0225
+    },
+    "09-efeler": {
+      "mpVotes": 2270,
+      "validVotes": 201504,
+      "mpShare": 1.1265
+    },
+    "09-germencik": {
+      "mpVotes": 185,
+      "validVotes": 29427,
+      "mpShare": 0.6287
+    },
+    "09-i-ncirliova": {
+      "mpVotes": 334,
+      "validVotes": 35576,
+      "mpShare": 0.9388
+    },
+    "09-karacasu": {
+      "mpVotes": 142,
+      "validVotes": 12290,
+      "mpShare": 1.1554
+    },
+    "09-karpuzlu": {
+      "mpVotes": 59,
+      "validVotes": 7735,
+      "mpShare": 0.7628
+    },
+    "09-kocarli": {
+      "mpVotes": 126,
+      "validVotes": 16270,
+      "mpShare": 0.7744
+    },
+    "09-kosk": {
+      "mpVotes": 150,
+      "validVotes": 19116,
+      "mpShare": 0.7847
+    },
+    "09-kusadasi": {
+      "mpVotes": 1213,
+      "validVotes": 85932,
+      "mpShare": 1.4116
+    },
+    "09-kuyucak": {
+      "mpVotes": 167,
+      "validVotes": 18675,
+      "mpShare": 0.8942
+    },
+    "09-nazilli": {
+      "mpVotes": 1483,
+      "validVotes": 106787,
+      "mpShare": 1.3887
+    },
+    "09-soke": {
+      "mpVotes": 960,
+      "validVotes": 82070,
+      "mpShare": 1.1697
+    },
+    "09-sultanhisar": {
+      "mpVotes": 119,
+      "validVotes": 13691,
+      "mpShare": 0.8692
+    },
+    "09-yenipazar": {
+      "mpVotes": 99,
+      "validVotes": 8697,
+      "mpShare": 1.1383
+    }
+  }
+}

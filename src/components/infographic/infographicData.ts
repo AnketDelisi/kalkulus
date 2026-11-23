@@ -2,6 +2,7 @@ import {
   OFFICIAL_2023_NATIONAL_SEATS,
   OFFICIAL_2023_PROVINCE_SEATS,
 } from '../../data/official2023Seats';
+import { resolveCandidateLogo } from '../../data/presidentialDefaults';
 import {
   AllianceConfig,
   ComputedElectionProjection,
@@ -18,6 +19,8 @@ import { formatInt } from '../../utils/format';
 import {
   InfographicConfig,
   InfographicDataModel,
+  InfographicPresRoundMode,
+  InfographicPresSummary,
   InfographicRow,
 } from './infographicTypes';
 
@@ -33,7 +36,7 @@ function blendHex(hex: string, alpha: number): string {
 
 export function buildDefaultInfographicTexts(
   mode: ElectionMode,
-  presRound: PresidentialRoundView,
+  presRound: PresidentialRoundView | InfographicPresRoundMode,
   localRef: 'current' | '2024',
   lang: Language,
   districtCount = 87
@@ -42,9 +45,13 @@ export function buildDefaultInfographicTexts(
     return {
       title:
         lang === 'tr'
-          ? presRound === 'round2'
+          ? presRound === 'combined'
+            ? 'Cumhurbaşkanlığı Seçimi · 1. ve 2. Tur Projeksiyonu'
+            : presRound === 'round2'
             ? 'Cumhurbaşkanlığı Seçimi · 2. Tur Projeksiyonu'
             : 'Cumhurbaşkanlığı Seçimi · 1. Tur Projeksiyonu'
+          : presRound === 'combined'
+          ? 'Turkish Presidential Election · Round 1 & Round 2'
           : presRound === 'round2'
           ? 'Turkish Presidential Election · Round 2 Projection'
           : 'Turkish Presidential Election · Round 1 Projection',
@@ -92,6 +99,8 @@ export interface BuildInfographicInput {
   presCandidates: PresidentialCandidateConfig[];
   presRoundView: PresidentialRoundView;
   presidentialProjection: ComputedPresidentialProjection;
+  presBaselineProjection?: ComputedPresidentialProjection | null;
+  presComparisonLabel?: string;
   localProjection: ComputedLocalProjection;
   localDefections: LocalDefectionConfig;
   activeArchiveId?: string | null;
@@ -111,147 +120,411 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
     presidentialProjection,
     localProjection,
   } = input;
-  const presRoundView: PresidentialRoundView =
-    rawPresRoundView === 'round2' &&
-    presidentialProjection?.decidedInRound === 2 &&
-    !(input.activeArchiveId ?? '').endsWith('_ref')
-      ? 'round2'
-      : 'round1';
 
-  const partyById: Record<string, PartyConfig> = {};
-  const partyColorMap: Record<string, string> = {};
-  for (const p of parties) {
-    partyById[p.id] = p;
-    partyColorMap[p.id] = p.color;
-  }
-  const allianceById: Record<string, AllianceConfig> = {};
-  for (const a of alliances) allianceById[a.id] = a;
-  const candById: Record<string, PresidentialCandidateConfig> = {};
-  for (const c of presCandidates) candById[c.id] = c;
+  const partyById = Object.fromEntries(parties.map((p) => [p.id, p]));
+  const allianceById = Object.fromEntries(alliances.map((a) => [a.id, a]));
+  const candById = Object.fromEntries(presCandidates.map((c) => [c.id, c]));
 
   const provinceFillById: Record<string, string> = {};
   const districtFillById: Record<string, string> = {};
   const ilceFillById: Record<string, string> = {};
   const abroadCountryFillById: Record<string, string> = {};
-  const provinceSeatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }> = {};
-  const districtSeatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }> = {};
+  const partyColorMap: Record<string, string> = Object.fromEntries(
+    parties.map((p) => [p.id, p.color])
+  );
+  const provinceSeatMap: InfographicDataModel['provinceSeatMap'] = {};
+  const districtSeatMap: InfographicDataModel['districtSeatMap'] = {};
   const spotlightRows: InfographicRow[] = [];
 
   if (electionMode === 'presidential') {
-    const activeRound =
-      presRoundView === 'round2' ? presidentialProjection.round2 : presidentialProjection.round1;
+    const isReferendum = Boolean(input.activeArchiveId && input.activeArchiveId.endsWith('_ref'));
+    const isPresR2Archive = input.activeArchiveId === '2023_pres_r2';
+    const canHaveRunoff =
+      !isReferendum && !isPresR2Archive && presidentialProjection.decidedInRound === 2;
+    const effectiveMode: InfographicPresRoundMode = canHaveRunoff
+      ? config.presRoundMode ?? rawPresRoundView
+      : 'round1';
 
-    const rows: InfographicRow[] = activeRound.candidateSummaries
-      .map((sum) => {
+    const r1 = presidentialProjection.round1;
+    const r2 = presidentialProjection.round2;
+    const activeRound = effectiveMode === 'round1' ? r1 : r2;
+    const hasDistinctBaseline = Boolean(
+      input.presBaselineProjection && input.presBaselineProjection !== presidentialProjection
+    );
+    const flippedProvinceSet = new Set(presidentialProjection.flippedProvinceIds || []);
+
+    const isArchivePresPseudoParties =
+      Boolean(input.activeArchiveId) &&
+      presCandidates.every(
+        (c) =>
+          c.backingPartyIds.length <= 1 &&
+          (!c.backingPartyIds[0] || c.backingPartyIds[0] === c.id.toUpperCase())
+      );
+
+    const buildCandMeta = (c: PresidentialCandidateConfig) => {
+      const resolvedLogo = resolveCandidateLogo(c, partyById);
+      const backingPartyLabels = isArchivePresPseudoParties
+        ? []
+        : c.isOther
+        ? []
+        : c.backingPartyIds
+            .map((pid) => partyById[pid]?.shortName)
+            .filter((x): x is string => Boolean(x));
+      return { resolvedLogo, backingPartyLabels };
+    };
+
+    const r1Map = new Map(r1.candidateSummaries.map((s) => [s.candidateId, s]));
+    const r2Map = new Map(r2.candidateSummaries.map((s) => [s.candidateId, s]));
+    const baseR1Map = new Map(
+      (input.presBaselineProjection?.round1.candidateSummaries || []).map((s) => [s.candidateId, s])
+    );
+
+    const buildRoundRows = (roundObj: typeof r1, roundNum: 1 | 2): InfographicRow[] => {
+      const out: InfographicRow[] = [];
+      let otherVotes = 0;
+      let otherShare = 0;
+      let otherProvs = 0;
+      let otherIlces = 0;
+      let otherBaseShare = 0;
+      let otherBaseProvs = 0;
+
+      for (const sum of roundObj.candidateSummaries) {
         const c = candById[sum.candidateId];
-        if (!c) return null;
-        return {
+        if (!c) continue;
+        const r1Peer = r1Map.get(sum.candidateId);
+        const basePeer = hasDistinctBaseline ? baseR1Map.get(sum.candidateId) : undefined;
+        const isMustKeep =
+          roundObj.leadingCandidateId === c.id ||
+          (canHaveRunoff && presidentialProjection.topTwoCandidateIds.includes(c.id)) ||
+          sum.provincesWon > 0;
+
+        if (!c.isOther && (sum.share >= config.minVoteCutoffPct || isMustKeep) && (sum.votes > 0 || sum.share > 0)) {
+          const { resolvedLogo, backingPartyLabels } = buildCandMeta(c);
+          let deltaShare: number | undefined;
+          let deltaPrimary: number | undefined;
+          if (roundNum === 2 && canHaveRunoff && r1Peer) {
+            deltaShare = sum.share - r1Peer.share;
+            deltaPrimary = sum.provincesWon - r1Peer.provincesWon;
+          } else if (roundNum === 1 && hasDistinctBaseline && basePeer) {
+            deltaShare = sum.share - basePeer.share;
+            deltaPrimary = sum.provincesWon - basePeer.provincesWon;
+          }
+          out.push({
+            id: c.id,
+            shortName: c.shortName,
+            fullName: c.name,
+            color: c.color,
+            logoUrl: resolvedLogo.logoUrl,
+            logoPreserveColors: resolvedLogo.logoPreserveColors,
+            backingPartyLabels,
+            votes: sum.votes,
+            share: sum.share,
+            primaryStat: sum.provincesWon,
+            secondaryStat: sum.ilcelerWon,
+            presStatus:
+              roundNum === 2 || isPresR2Archive
+                ? roundObj.leadingCandidateId === c.id
+                  ? 'won_r2'
+                  : 'finalist'
+                : canHaveRunoff
+                ? presidentialProjection.topTwoCandidateIds.includes(c.id)
+                  ? 'finalist'
+                  : 'eliminated'
+                : roundObj.leadingCandidateId === c.id
+                ? 'won_r1'
+                : undefined,
+            deltaShare,
+            deltaPrimary,
+            isWinner: roundObj.leadingCandidateId === c.id,
+          });
+        } else {
+          otherVotes += sum.votes;
+          otherShare += sum.share;
+          otherProvs += sum.provincesWon;
+          otherIlces += sum.ilcelerWon;
+          if (basePeer) {
+            otherBaseShare += basePeer.share;
+            otherBaseProvs += basePeer.provincesWon;
+          }
+        }
+      }
+
+      if (otherShare > 0.05 || otherProvs > 0) {
+        out.push({
+          id: 'OTHER',
+          shortName: lang === 'tr' ? 'Diğer' : 'Other',
+          fullName: lang === 'tr' ? 'Diğer Adaylar' : 'Other Candidates',
+          color: '#94A3B8',
+          votes: otherVotes,
+          share: otherShare,
+          primaryStat: otherProvs,
+          secondaryStat: otherIlces,
+          ...(roundNum === 1 && hasDistinctBaseline && otherBaseShare > 0
+            ? {
+                deltaShare: otherShare - otherBaseShare,
+                deltaPrimary: otherProvs - otherBaseProvs,
+              }
+            : {}),
+        });
+      }
+      return out;
+    };
+
+    const r1Rows = buildRoundRows(r1, 1);
+    const r2Rows = canHaveRunoff ? buildRoundRows(r2, 2) : undefined;
+
+    let rows: InfographicRow[];
+    let deltaRefLabel: string | undefined;
+
+    if (effectiveMode === 'combined' && canHaveRunoff) {
+      deltaRefLabel = lang === 'tr' ? '2T−1T' : 'R2−R1';
+      // Order finalists first (R2 winner, R2 runner-up), then eliminated candidates by R1 share desc
+      const finalists = [...presidentialProjection.topTwoCandidateIds].sort(
+        (a, b) => (r2Map.get(b)?.votes ?? 0) - (r2Map.get(a)?.votes ?? 0)
+      );
+      const finalistRows: InfographicRow[] = [];
+      for (const fid of finalists) {
+        const c = candById[fid];
+        const s1 = r1Map.get(fid);
+        const s2 = r2Map.get(fid);
+        if (!c || !s1 || !s2) continue;
+        const { resolvedLogo, backingPartyLabels } = buildCandMeta(c);
+        finalistRows.push({
           id: c.id,
           shortName: c.shortName,
           fullName: c.name,
           color: c.color,
-          logoUrl: c.logoUrl,
-          votes: sum.votes,
-          share: sum.share,
-          primaryStat: sum.provincesWon,
-          secondaryStat: sum.ilcelerWon,
-          isWinner: activeRound.leadingCandidateId === c.id,
-        } as InfographicRow;
-      })
-      .filter((r): r is InfographicRow => Boolean(r && (r.votes > 0 || r.share > 0)))
-      .filter((r) => r.share >= config.minVoteCutoffPct || (r.primaryStat || 0) > 0);
+          logoUrl: resolvedLogo.logoUrl,
+          logoPreserveColors: resolvedLogo.logoPreserveColors,
+          backingPartyLabels,
+          votes: s1.votes,
+          share: s1.share,
+          primaryStat: s1.provincesWon,
+          secondaryStat: s1.ilcelerWon,
+          r2Votes: s2.votes,
+          r2Share: s2.share,
+          r2ProvincesWon: s2.provincesWon,
+          r2IlcelerWon: s2.ilcelerWon,
+          presStatus: r2.leadingCandidateId === c.id ? 'won_r2' : 'finalist',
+          deltaShare: s2.share - s1.share,
+          deltaPrimary: s2.provincesWon - s1.provincesWon,
+          isWinner: r2.leadingCandidateId === c.id,
+        });
+      }
+      const otherR1Rows = r1Rows.filter((r) => !finalists.includes(r.id));
+      rows = [...finalistRows, ...otherR1Rows];
+    } else if (effectiveMode === 'round2' && r2Rows) {
+      deltaRefLabel = lang === 'tr' ? '1. Tur' : 'R1';
+      rows = r2Rows;
+    } else {
+      deltaRefLabel = hasDistinctBaseline ? input.presComparisonLabel : undefined;
+      rows = r1Rows;
+    }
+
+    const resolvePresFill = (leadingId: string, marginPct: number, flipped?: boolean): string => {
+      const cColor = candById[leadingId]?.color || '#64748B';
+      if (config.mapColorMode === 'flips' && flipped !== undefined) {
+        return flipped ? blendHex(cColor, 0.96) : '#E2E8F0';
+      }
+      const alpha =
+        config.mapColorMode === 'margin'
+          ? Math.min(0.96, Math.max(0.24, marginPct / 28))
+          : Math.min(0.95, Math.max(0.55, 0.52 + marginPct / 45));
+      return blendHex(cColor, alpha);
+    };
 
     for (const u of Object.values(activeRound.ilceResults)) {
-      const cColor = candById[u.leadingCandidateId]?.color || '#64748b';
-      const alpha =
-        config.mapColorMode === 'margin'
-          ? Math.min(0.96, Math.max(0.24, u.marginPct / 28))
-          : Math.min(0.95, Math.max(0.55, 0.52 + u.marginPct / 45));
-      ilceFillById[u.id] = blendHex(cColor, alpha);
+      const flipped =
+        canHaveRunoff && effectiveMode !== 'round1'
+          ? r1.ilceResults[u.id]?.leadingCandidateId !== u.leadingCandidateId
+          : undefined;
+      ilceFillById[u.id] = resolvePresFill(u.leadingCandidateId, u.marginPct, flipped);
     }
     for (const u of Object.values(activeRound.provinceResults)) {
-      const cColor = candById[u.leadingCandidateId]?.color || '#64748b';
-      const alpha =
-        config.mapColorMode === 'margin'
-          ? Math.min(0.96, Math.max(0.24, u.marginPct / 28))
-          : Math.min(0.95, Math.max(0.55, 0.52 + u.marginPct / 45));
-      provinceFillById[u.id] = blendHex(cColor, alpha);
+      const flipped =
+        canHaveRunoff && effectiveMode !== 'round1'
+          ? flippedProvinceSet.has(u.id)
+          : undefined;
+      provinceFillById[u.id] = resolvePresFill(u.leadingCandidateId, u.marginPct, flipped);
     }
     for (const u of Object.values(activeRound.abroadCountryResults || {})) {
-      const cColor = candById[u.leadingCandidateId]?.color || '#64748b';
-      const alpha =
-        config.mapColorMode === 'margin'
-          ? Math.min(0.96, Math.max(0.24, u.marginPct / 28))
-          : Math.min(0.95, Math.max(0.55, 0.52 + u.marginPct / 45));
-      abroadCountryFillById[u.id] = blendHex(cColor, alpha);
+      const flipped =
+        canHaveRunoff && effectiveMode !== 'round1'
+          ? r1.abroadCountryResults[u.id]?.leadingCandidateId !== u.leadingCandidateId
+          : undefined;
+      abroadCountryFillById[u.id] = resolvePresFill(u.leadingCandidateId, u.marginPct, flipped);
     }
 
-    // Province Spotlight shows selected province's own candidate results
-    const spotProv = activeRound.provinceResults[config.spotlightProvinceId];
-    if (spotProv) {
+    // Province Spotlight shows selected province's candidate results (with R1+R2 & deltas!)
+    const r1Spot = r1.provinceResults[config.spotlightProvinceId];
+    const r2Spot = r2.provinceResults[config.spotlightProvinceId];
+    const spotProv = effectiveMode === 'round1' ? r1Spot : r2Spot || r1Spot;
+    const baseSpotProv = hasDistinctBaseline
+      ? input.presBaselineProjection?.round1.provinceResults[config.spotlightProvinceId]
+      : undefined;
+
+    if (spotProv && r1Spot) {
       let otherV = 0;
       let otherS = 0;
-      for (const c of presCandidates) {
+      const orderedSpotlightCands =
+        effectiveMode === 'combined' && canHaveRunoff
+          ? [...presCandidates].sort((a, b) => {
+              const aFin = presidentialProjection.topTwoCandidateIds.includes(a.id) ? 1 : 0;
+              const bFin = presidentialProjection.topTwoCandidateIds.includes(b.id) ? 1 : 0;
+              if (aFin !== bFin) return bFin - aFin;
+              if (aFin && bFin) {
+                return (r2Spot?.candidateVotes[b.id] || 0) - (r2Spot?.candidateVotes[a.id] || 0);
+              }
+              return (r1Spot.candidateVotes[b.id] || 0) - (r1Spot.candidateVotes[a.id] || 0);
+            })
+          : [...presCandidates].sort(
+              (a, b) => (spotProv.candidateVotes[b.id] || 0) - (spotProv.candidateVotes[a.id] || 0)
+            );
+
+      for (const c of orderedSpotlightCands) {
         const votes = spotProv.candidateVotes[c.id] || 0;
         const share = spotProv.candidateShares[c.id] || 0;
-        if (!c.isOther && (share >= config.minVoteCutoffPct || spotProv.leadingCandidateId === c.id) && votes > 0) {
+        const r1V = r1Spot.candidateVotes[c.id] || 0;
+        const r1S = r1Spot.candidateShares[c.id] || 0;
+        const r2V = r2Spot?.candidateVotes[c.id] || 0;
+        const r2S = r2Spot?.candidateShares[c.id] || 0;
+        const isFin = canHaveRunoff && presidentialProjection.topTwoCandidateIds.includes(c.id);
+        const keep =
+          !c.isOther &&
+          ((effectiveMode === 'combined' ? r1S : share) >= config.minVoteCutoffPct ||
+            spotProv.leadingCandidateId === c.id ||
+            isFin) &&
+          (effectiveMode === 'combined' ? r1V > 0 || r2V > 0 : votes > 0);
+
+        if (keep) {
+          const { resolvedLogo, backingPartyLabels } = buildCandMeta(c);
+          const baseS = baseSpotProv?.candidateShares[c.id];
           spotlightRows.push({
             id: c.id,
             shortName: c.shortName,
             fullName: c.name,
             color: c.color,
-            logoUrl: c.logoUrl,
-            votes,
-            share,
+            logoUrl: resolvedLogo.logoUrl,
+            logoPreserveColors: resolvedLogo.logoPreserveColors,
+            backingPartyLabels,
+            votes: effectiveMode === 'combined' ? r1V : votes,
+            share: effectiveMode === 'combined' ? r1S : share,
+            ...(effectiveMode === 'combined' && isFin
+              ? {
+                  r2Votes: r2V,
+                  r2Share: r2S,
+                  deltaShare: r2S - r1S,
+                  presStatus:
+                    r2Spot?.leadingCandidateId === c.id ? ('won_r2' as const) : ('finalist' as const),
+                }
+              : effectiveMode === 'round2' && canHaveRunoff
+              ? {
+                  deltaShare: r2S - r1S,
+                  presStatus:
+                    r2Spot?.leadingCandidateId === c.id ? ('won_r2' as const) : ('finalist' as const),
+                }
+              : effectiveMode === 'round1' && baseS !== undefined
+              ? {
+                  deltaShare: r1S - baseS,
+                }
+              : {}),
             isWinner: spotProv.leadingCandidateId === c.id,
           });
         } else {
-          otherV += votes;
-          otherS += share;
+          otherV += effectiveMode === 'combined' ? r1V : votes;
+          otherS += effectiveMode === 'combined' ? r1S : share;
         }
       }
-      spotlightRows.sort((a, b) => b.votes - a.votes);
+
       if (otherS > 0.05) {
         spotlightRows.push({
           id: 'OTHER',
           shortName: lang === 'tr' ? 'Diğer' : 'Other',
-          fullName: lang === 'tr' ? 'Diğer' : 'Other',
-          color: '#94a3b8',
+          fullName: lang === 'tr' ? 'Diğer Adaylar' : 'Other Candidates',
+          color: '#94A3B8',
           votes: otherV,
           share: otherS,
         });
       }
     }
 
-    const decidedLabel =
-      presRoundView === 'round1'
-        ? activeRound.hasAbsoluteMajority
-          ? lang === 'tr'
-            ? `1. Turda Kazandı (${candById[activeRound.leadingCandidateId]?.shortName || ''})`
-            : `Won Round 1 (${candById[activeRound.leadingCandidateId]?.shortName || ''})`
-          : lang === 'tr'
-          ? `2. Tura Kalanlar: ${candById[presidentialProjection.topTwoCandidateIds[0]]?.shortName || ''} & ${candById[presidentialProjection.topTwoCandidateIds[1]]?.shortName || ''}`
-          : `Runoff: ${candById[presidentialProjection.topTwoCandidateIds[0]]?.shortName || ''} vs ${candById[presidentialProjection.topTwoCandidateIds[1]]?.shortName || ''}`
-        : lang === 'tr'
-        ? `2. Tur Kazananı: ${candById[activeRound.leadingCandidateId]?.shortName || ''} (+${formatInt(activeRound.marginVotes, lang)} oy)`
-        : `Round 2 Winner: ${candById[activeRound.leadingCandidateId]?.shortName || ''} (+${formatInt(activeRound.marginVotes, lang)})`;
+    const winnerSummary =
+      activeRound.candidateSummaries.find((s) => s.candidateId === activeRound.leadingCandidateId) ??
+      activeRound.candidateSummaries[0];
+    const winnerCand = candById[activeRound.leadingCandidateId];
+    const winnerLogo = winnerCand ? buildCandMeta(winnerCand).resolvedLogo : undefined;
+
+    const presSummary: InfographicPresSummary = {
+      decidedInRound: presidentialProjection.decidedInRound,
+      canHaveRunoff,
+      isReferendum,
+      winnerId: activeRound.leadingCandidateId,
+      winnerShortName: winnerCand?.shortName || activeRound.leadingCandidateId,
+      winnerFullName: winnerCand?.name || activeRound.leadingCandidateId,
+      winnerColor: winnerCand?.color || '#090A0F',
+      winnerLogoUrl: winnerLogo?.logoUrl,
+      winnerLogoPreserveColors: winnerLogo?.logoPreserveColors,
+      winnerShare: winnerSummary?.share || 0,
+      winnerVotes: winnerSummary?.votes || 0,
+      marginPct: activeRound.marginPct,
+      marginVotes: activeRound.marginVotes,
+      r1Turnout: r1.turnout,
+      r1ValidVotes: r1.totalValidVotes,
+      ...(canHaveRunoff
+        ? {
+            r2Turnout: r2.turnout,
+            r2ValidVotes: r2.totalValidVotes,
+            finalistIds: presidentialProjection.topTwoCandidateIds,
+          }
+        : {}),
+      r1Rows,
+      r2Rows,
+      deltaRefLabel,
+    };
+
+    const decidedLabel = isReferendum
+      ? lang === 'tr'
+        ? `${winnerCand?.shortName || ''} (%${(winnerSummary?.share || 0).toFixed(2)})`
+        : `${winnerCand?.shortName || ''} (${(winnerSummary?.share || 0).toFixed(2)}%)`
+      : effectiveMode === 'round1' && canHaveRunoff
+      ? lang === 'tr'
+        ? `2. Tura Kalanlar: ${candById[presidentialProjection.topTwoCandidateIds[0]]?.shortName || ''} & ${candById[presidentialProjection.topTwoCandidateIds[1]]?.shortName || ''}`
+        : `Runoff: ${candById[presidentialProjection.topTwoCandidateIds[0]]?.shortName || ''} vs ${candById[presidentialProjection.topTwoCandidateIds[1]]?.shortName || ''}`
+      : isPresR2Archive || effectiveMode === 'round2' || effectiveMode === 'combined'
+      ? lang === 'tr'
+        ? `2. Tur Kazananı: ${winnerCand?.shortName || ''} (+${formatInt(activeRound.marginVotes, lang)} oy)`
+        : `Round 2 Winner: ${winnerCand?.shortName || ''} (+${formatInt(activeRound.marginVotes, lang)})`
+      : lang === 'tr'
+      ? `1. Turda Kazandı (${winnerCand?.shortName || ''})`
+      : `Won Round 1 (${winnerCand?.shortName || ''})`;
 
     const spotLeadCand = spotProv ? candById[spotProv.leadingCandidateId] : undefined;
 
     return {
       mode: 'presidential',
-      modeBadge:
-        presRoundView === 'round2'
-          ? lang === 'tr'
-            ? 'CB 2. TUR'
-            : 'PRES R2'
-          : lang === 'tr'
-          ? 'CB 1. TUR'
-          : 'PRES R1',
+      modeBadge: isReferendum
+        ? lang === 'tr'
+          ? 'REFERANDUM'
+          : 'REFERENDUM'
+        : effectiveMode === 'combined'
+        ? lang === 'tr'
+          ? 'CB 1. + 2. TUR'
+          : 'PRES R1 + R2'
+        : effectiveMode === 'round2' || isPresR2Archive
+        ? lang === 'tr'
+          ? 'CB 2. TUR'
+          : 'PRES R2'
+        : lang === 'tr'
+        ? 'CB 1. TUR'
+        : 'PRES R1',
       turnoutPct: activeRound.turnout,
       totalValidVotes: activeRound.totalValidVotes,
       majorityTarget: 50,
       decidedLabel,
+      presRoundMode: effectiveMode,
+      isReferendum,
+      deltaRefLabel,
+      presSummary,
       rows,
       totalPrimaryCount: Object.keys(activeRound.provinceResults).length || 81,
       provinceFillById,
@@ -296,6 +569,7 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
           fullName: p.fullName,
           color: p.color,
           logoUrl: p.logoUrl,
+          logoPreserveColors: p.logoPreserveColors,
           votes: s.nationalVotes,
           share: s.nationalShare,
           primaryStat: s.totalProvinceWins,
@@ -376,6 +650,7 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
             fullName: p.fullName,
             color: p.color,
             logoUrl: p.logoUrl,
+            logoPreserveColors: p.logoPreserveColors,
             votes,
             share,
             isWinner: spotProv.winnerPartyId === p.id,
@@ -472,6 +747,7 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
           fullName: alliance ? alliance.name : p.fullName,
           color: alliance ? alliance.color : p.color,
           logoUrl: alliance ? undefined : p.logoUrl,
+          logoPreserveColors: alliance ? undefined : p.logoPreserveColors,
           votes: 0,
           share: 0,
           primaryStat: 0,
@@ -528,6 +804,7 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
           fullName: p.fullName,
           color: p.color,
           logoUrl: p.logoUrl,
+          logoPreserveColors: p.logoPreserveColors,
           allianceId: alliance?.id ?? null,
           allianceName: alliance?.name,
           votes,
@@ -619,6 +896,7 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
           fullName: p.fullName,
           color: p.color,
           logoUrl: p.logoUrl,
+          logoPreserveColors: p.logoPreserveColors,
           votes,
           share,
           primaryStat: seats,

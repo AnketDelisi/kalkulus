@@ -4,17 +4,103 @@ import type {
   ComputedDistrictResult,
   ComputedElectionProjection,
   ComputedPresidentialProjection,
+  IlceData,
   PresidentialRoundResult,
 } from '../types/election';
+import { resolveIlceMergeTarget } from './geoDissolve';
+
+function mergeIlceShares(
+  group: IlceData[],
+  key: 'partyShares' | 'mayorPartyShares'
+): Record<string, number> | undefined {
+  const validByItem = group.map(
+    (item) => item.registeredVoters * (item.turnout / 100) * (item.validVoteRatio / 100)
+  );
+  const totValid = validByItem.reduce((s, v) => s + v, 0);
+  const acc: Record<string, number> = {};
+  let hasAny = false;
+  for (let i = 0; i < group.length; i++) {
+    const map = group[i][key];
+    if (!map) continue;
+    hasAny = true;
+    const w = totValid > 0 ? validByItem[i] : 1;
+    for (const [pid, pct] of Object.entries(map)) {
+      acc[pid] = (acc[pid] || 0) + w * pct;
+    }
+  }
+  if (!hasAny) return undefined;
+  const denom = totValid > 0 ? totValid : group.length || 1;
+  const out: Record<string, number> = {};
+  for (const [pid, weighted] of Object.entries(acc)) {
+    out[pid] = weighted / denom;
+  }
+  return out;
+}
 
 /**
- * Applies archive spatial overrides (district MP counts, ilçe→district reassignments, merged ilçeler)
+ * Applies archive spatial overrides (district MP counts, ilçe→district reassignments, merged & renamed ilçeler)
  * to a raw archive baseline so it matches the geography of that election.
  */
 export function prepareArchiveRaw(cfg: ArchiveElectionConfig, rawBase: BaselineDataset): BaselineDataset {
   const applyDistrictOverrides = Boolean(cfg.districtOverrides && rawBase.districts.length === 87);
-  const hasSpatialOverrides = Boolean(applyDistrictOverrides || cfg.districtMpOverrides || cfg.ilceMergeMap);
+  const hasSpatialOverrides = Boolean(
+    applyDistrictOverrides || cfg.districtMpOverrides || cfg.ilceMergeMap || cfg.ilceRenameMap
+  );
   if (!hasSpatialOverrides) return rawBase;
+
+  const groups = new Map<string, IlceData[]>();
+  const order: string[] = [];
+  for (const ilce of rawBase.ilceler) {
+    const targetId = resolveIlceMergeTarget(ilce.id, cfg.ilceMergeMap);
+    if (!groups.has(targetId)) {
+      groups.set(targetId, []);
+      order.push(targetId);
+    }
+    groups.get(targetId)!.push(ilce);
+  }
+
+  const nextIlceler: IlceData[] = [];
+  for (const targetId of order) {
+    const group = groups.get(targetId)!;
+    const base = group.find((g) => g.id === targetId) || group[0];
+    const resolvedDist =
+      applyDistrictOverrides && cfg.districtOverrides?.[base.id]
+        ? cfg.districtOverrides[base.id]
+        : base.districtId;
+    const resolvedName = cfg.ilceRenameMap?.[targetId] || base.name;
+
+    if (group.length === 1) {
+      if (resolvedDist === base.districtId && resolvedName === base.name) {
+        nextIlceler.push(base);
+      } else {
+        nextIlceler.push({ ...base, name: resolvedName, districtId: resolvedDist });
+      }
+      continue;
+    }
+
+    let sumReg = 0;
+    let sumCast = 0;
+    let sumValid = 0;
+    for (const item of group) {
+      const cast = item.registeredVoters * (item.turnout / 100);
+      const valid = cast * (item.validVoteRatio / 100);
+      sumReg += item.registeredVoters;
+      sumCast += cast;
+      sumValid += valid;
+    }
+    nextIlceler.push({
+      ...base,
+      id: targetId,
+      name: resolvedName,
+      districtId: resolvedDist,
+      registeredVoters: Math.round(sumReg),
+      turnout: sumReg > 0 ? (sumCast / sumReg) * 100 : base.turnout,
+      validVoteRatio: sumCast > 0 ? (sumValid / sumCast) * 100 : base.validVoteRatio,
+      partyShares: mergeIlceShares(group, 'partyShares') || base.partyShares,
+      ...(base.mayorPartyShares ? { mayorPartyShares: mergeIlceShares(group, 'mayorPartyShares') } : {}),
+    });
+  }
+
   return {
     ...rawBase,
     districts: cfg.districtMpOverrides
@@ -22,13 +108,7 @@ export function prepareArchiveRaw(cfg: ArchiveElectionConfig, rawBase: BaselineD
           cfg.districtMpOverrides?.[d.id] !== undefined ? { ...d, mpCount: cfg.districtMpOverrides[d.id] } : d
         )
       : rawBase.districts,
-    ilceler: rawBase.ilceler
-      .filter((ilce) => !cfg.ilceMergeMap?.[ilce.id])
-      .map((ilce) =>
-        applyDistrictOverrides && cfg.districtOverrides?.[ilce.id]
-          ? { ...ilce, districtId: cfg.districtOverrides[ilce.id] }
-          : ilce
-      ),
+    ilceler: nextIlceler,
   };
 }
 
@@ -66,11 +146,11 @@ function resolveComparisonIlceId(
   activeCfg: ArchiveElectionConfig
 ): string | null {
   if (compIds.has(activeIlceId)) return activeIlceId;
-  const viaComp = compCfg.ilceMergeMap?.[activeIlceId];
-  if (viaComp && compIds.has(viaComp)) return viaComp;
+  const viaComp = resolveIlceMergeTarget(activeIlceId, compCfg.ilceMergeMap);
+  if (viaComp !== activeIlceId && compIds.has(viaComp)) return viaComp;
   // Active election merged this ilçe away, but the comparison still has it under its parent (rare)
-  const parent = activeCfg.ilceMergeMap?.[activeIlceId];
-  if (parent && compIds.has(parent)) return parent;
+  const parent = resolveIlceMergeTarget(activeIlceId, activeCfg.ilceMergeMap);
+  if (parent !== activeIlceId && compIds.has(parent)) return parent;
   return null;
 }
 
@@ -126,8 +206,8 @@ export function alignParliamentaryComparison(
     for (const cId of compIds) {
       const resolvedActive = active.ilceResults[cId]
         ? cId
-        : Object.keys(activeCfg.ilceMergeMap || {}).find((k) => activeCfg.ilceMergeMap?.[k] === cId);
-      if (!mappedCompSet.has(cId) && (!resolvedActive || !activeIds.includes(resolvedActive))) {
+        : resolveIlceMergeTarget(cId, activeCfg.ilceMergeMap);
+      if (!mappedCompSet.has(cId) && (!active.ilceResults[resolvedActive] || !activeIds.includes(resolvedActive))) {
         return false;
       }
     }

@@ -9,13 +9,18 @@ import {
   buildDefaultPresidentialR2Dynamics,
   buildDefaultTransferMatrix,
   deriveCandidateSharesFromParties,
+  resolveCandidateLogo,
 } from '../../data/presidentialDefaults';
 import { runMultiLayerProjection } from '../../engine/swing';
 import { computePresidentialProjection } from '../../engine/presidential';
 import { computeLocalProjection } from '../../engine/local';
 import { clampHoverPosition } from '../../components/MapHoverCard';
-import { buildInfographicDataModel } from '../../components/infographic/infographicData';
+import {
+  buildDefaultInfographicTexts,
+  buildInfographicDataModel,
+} from '../../components/infographic/infographicData';
 import { InfographicConfig } from '../../components/infographic/infographicTypes';
+import { useElectionStore } from '../../store/useElectionStore';
 import { OFFICIAL_2023_NATIONAL_SEATS } from '../../data/official2023Seats';
 import { getContrastRatio, getContrastTextColor } from '../color';
 import { computeHemicycleSeats } from '../hemicycleGeometry';
@@ -308,5 +313,194 @@ describe('Hemicycle Geometry, Seat Circles, Hover Clamping & Infographic Data', 
       const ink = getContrastTextColor(p.color);
       expect(getContrastRatio(p.color, ink)).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it('resolves presidential candidate logos from backing parties and supports R1/R2/Combined infographics', () => {
+    const partyById = Object.fromEntries(DEFAULT_PARTIES.map((p) => [p.id, p]));
+    const imamoglu = DEFAULT_PRESIDENTIAL_CANDIDATES.find((c) => c.id === 'imamoglu')!;
+    const erdogan = DEFAULT_PRESIDENTIAL_CANDIDATES.find((c) => c.id === 'erdogan')!;
+    expect(resolveCandidateLogo(imamoglu, partyById).logoUrl).toBe('logos/YENI.svg');
+    expect(resolveCandidateLogo(erdogan, partyById).logoUrl).toBe('logos/AKP.svg');
+
+    const explicit = {
+      ...imamoglu,
+      logoUrl: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+      logoPreserveColors: true,
+    };
+    expect(resolveCandidateLogo(explicit, partyById)).toEqual({
+      logoUrl: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+      logoPreserveColors: true,
+    });
+    expect(resolveCandidateLogo({ ...imamoglu, logoUrl: undefined, backingPartyIds: [] }, partyById)).toEqual({});
+
+    expect(buildDefaultInfographicTexts('presidential', 'combined', 'current', 'tr').title).toContain('1. ve 2. Tur');
+    expect(buildDefaultInfographicTexts('presidential', 'combined', 'current', 'en').title).toContain('Round 1 & Round 2');
+
+    const b23 = BASELINES['2023_general'];
+    const presShares = deriveCandidateSharesFromParties(
+      DEFAULT_PRESIDENTIAL_CANDIDATES,
+      b23.nationalBaseShares
+    );
+    const presProj = computePresidentialProjection({
+      baseline: b23,
+      parties: DEFAULT_PARTIES,
+      candidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
+      swingMode: 'proportional',
+      candidateTargetShares: presShares,
+      targetTurnout: b23.nationalBaseTurnout,
+      voterScaleFactor: 1.0,
+      abroadConfig: b23.abroad,
+      provinceOverrides: {},
+      ilceOverrides: {},
+      transferMatrix: buildDefaultTransferMatrix(
+        DEFAULT_PRESIDENTIAL_CANDIDATES,
+        'imamoglu',
+        'erdogan'
+      ),
+      round2Dynamics: buildDefaultPresidentialR2Dynamics(DEFAULT_PRESIDENTIAL_CANDIDATES),
+      referencePartyWeights: b23.nationalBaseShares,
+    });
+
+    const basePresConfig: InfographicConfig = {
+      template: 'wiki_sheet',
+      theme: 'wiki_light',
+      aspect: '16:10',
+      grouping: 'party',
+      mapLayer: '81_il',
+      mapColorMode: 'leader',
+      spotlightProvinceId: '34',
+      minVoteCutoffPct: 0.5,
+      showMap: true,
+      showSeatCircles: false,
+      showPartyLogos: true,
+      showVisualSummary: true,
+      showTable: true,
+      showDeltaColumn: true,
+      showSeatBars: true,
+      showWatermark: true,
+      title: 'CB',
+      subtitle: '',
+      footerNote: '',
+    };
+
+    const r1Model = buildInfographicDataModel({
+      config: { ...basePresConfig, presRoundMode: 'round1' },
+      lang: 'tr',
+      electionMode: 'presidential',
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      projection: {} as never,
+      baselineProjection: {} as never,
+      presCandidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
+      presRoundView: 'round1',
+      presidentialProjection: presProj,
+      localProjection: {} as never,
+      localDefections: buildDefaultLocalDefectionConfig(),
+    });
+    expect(r1Model.presRoundMode).toBe('round1');
+    const r1Finalists = r1Model.rows.filter((r) => r.presStatus === 'finalist');
+    expect(r1Finalists.length).toBe(2);
+    expect(r1Model.rows.some((r) => r.presStatus === 'eliminated')).toBe(true);
+    expect(r1Model.rows.every((r) => r.deltaShare === undefined)).toBe(true);
+
+    const r2Model = buildInfographicDataModel({
+      config: { ...basePresConfig, presRoundMode: 'round2', mapColorMode: 'flips' },
+      lang: 'tr',
+      electionMode: 'presidential',
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      projection: {} as never,
+      baselineProjection: {} as never,
+      presCandidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
+      presRoundView: 'round2',
+      presidentialProjection: presProj,
+      localProjection: {} as never,
+      localDefections: buildDefaultLocalDefectionConfig(),
+    });
+    expect(r2Model.presRoundMode).toBe('round2');
+    expect(r2Model.rows.length).toBe(2);
+    expect(r2Model.rows[0].presStatus).toBe('won_r2');
+    expect(r2Model.rows[0].deltaShare).toBeDefined();
+    if (presProj.flippedProvinceIds.length > 0) {
+      const flippedId = presProj.flippedProvinceIds[0];
+      expect(r2Model.provinceFillById[flippedId]).not.toBe('#E2E8F0');
+    }
+
+    const combinedModel = buildInfographicDataModel({
+      config: { ...basePresConfig, presRoundMode: 'combined' },
+      lang: 'tr',
+      electionMode: 'presidential',
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      projection: {} as never,
+      baselineProjection: {} as never,
+      presCandidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
+      presRoundView: 'round1',
+      presidentialProjection: presProj,
+      presBaselineProjection: null,
+      localProjection: {} as never,
+      localDefections: buildDefaultLocalDefectionConfig(),
+    });
+    expect(combinedModel.presRoundMode).toBe('combined');
+    expect(combinedModel.presSummary?.r1Rows.length).toBeGreaterThan(2);
+    expect(combinedModel.presSummary?.r2Rows?.length).toBe(2);
+    expect(combinedModel.rows[0].r2Share).toBeDefined();
+    expect(combinedModel.rows[1].r2Share).toBeDefined();
+    expect(combinedModel.rows[2].r2Share).toBeUndefined();
+    expect(combinedModel.rows[0].deltaShare).toBeCloseTo(
+      (combinedModel.rows[0].r2Share ?? 0) - combinedModel.rows[0].share,
+      4
+    );
+
+    const comparedR1 = buildInfographicDataModel({
+      config: { ...basePresConfig, presRoundMode: 'round1' },
+      lang: 'tr',
+      electionMode: 'presidential',
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      projection: {} as never,
+      baselineProjection: {} as never,
+      presCandidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
+      presRoundView: 'round1',
+      presidentialProjection: presProj,
+      presBaselineProjection: {
+        ...presProj,
+        round1: {
+          ...presProj.round1,
+          candidateSummaries: presProj.round1.candidateSummaries.map((s) => ({
+            ...s,
+            share: s.share - 1.5,
+          })),
+        },
+      },
+      presComparisonLabel: 'Karşılaştırma',
+      localProjection: {} as never,
+      localDefections: buildDefaultLocalDefectionConfig(),
+    });
+    expect(comparedR1.rows[0].deltaShare).toBeCloseTo(1.5, 4);
+    expect(comparedR1.deltaRefLabel).toBe('Karşılaştırma');
+  });
+
+  it('persists logoUrl and logoPreserveColors when adding custom parties and candidates', () => {
+    const store = useElectionStore.getState();
+    store.addCustomParty('OZL', 'Özel Parti', '#10B981', null, undefined, {
+      logoUrl: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+      logoPreserveColors: true,
+    });
+    const addedParty = useElectionStore.getState().parties.find((p) => p.shortName === 'OZL');
+    expect(addedParty?.logoUrl).toBe('data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=');
+    expect(addedParty?.logoPreserveColors).toBe(true);
+    if (addedParty) useElectionStore.getState().removeCustomParty(addedParty.id);
+
+    store.addPresCandidate('Özel Aday', 'OZELADAY', '#2563EB', {
+      logoUrl: 'logos/ANAP.svg',
+      logoPreserveColors: true,
+    });
+    const addedCand = useElectionStore
+      .getState()
+      .presCandidates.find((c) => c.shortName === 'OZELADAY');
+    expect(addedCand?.logoUrl).toBe('logos/ANAP.svg');
+    expect(addedCand?.logoPreserveColors).toBe(true);
+    if (addedCand) useElectionStore.getState().removePresCandidate(addedCand.id);
   });
 });

@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  findSimilarColorEntry,
   getBattlegroundMarginColor,
+  getColorDistance,
   getContrastTextColor,
   getDivergingSwingColor,
   getDynamicPartyBoxTheme,
   getPartyHeatmapColor,
+  hexToHsv,
+  hsvToHex,
   interpolateHex,
+  normalizeHex,
 } from '../color';
 
 describe('Color utilities & map scales', () => {
@@ -55,5 +60,37 @@ describe('Color utilities & map scales', () => {
       fg: '#FFFFFF',
       border: '#F59300',
     });
+  });
+
+  it('normalizes short and full hex values and rejects invalid inputs', () => {
+    expect(normalizeHex('f0a')).toBe('#FF00AA');
+    expect(normalizeHex(' #090a0f ')).toBe('#090A0F');
+    expect(normalizeHex('#1234')).toBeNull();
+    expect(normalizeHex('not-hex')).toBeNull();
+  });
+
+  it('roundtrips hex <-> HSV cleanly for primary and neutral tones', () => {
+    const samples = ['#FF0000', '#00FF00', '#0000FF', '#F59300', '#090A0F', '#FFFFFF'];
+    for (const hex of samples) {
+      const hsv = hexToHsv(hex);
+      expect(hsvToHex(hsv.h, hsv.s, hsv.v)).toBe(hex);
+    }
+  });
+
+  it('measures perceptual color distances and flags nearby competing party colors', () => {
+    expect(getColorDistance('#ED1C24', '#ED1C24')).toBe(0);
+    const closeDist = getColorDistance('#ED1C24', '#EB1E28');
+    const farDist = getColorDistance('#ED1C24', '#0EA5E9');
+    expect(closeDist).toBeLessThan(45);
+    expect(farDist).toBeGreaterThan(150);
+
+    const entries = [
+      { id: 'CHP', label: 'CHP', color: '#F25F5C' },
+      { id: 'IYI', label: 'İYİ', color: '#0EA5E9' },
+    ];
+    const collision = findSimilarColorEntry('#F45E5A', entries);
+    expect(collision?.id).toBe('CHP');
+    expect(findSimilarColorEntry('#F45E5A', entries, 'CHP')).toBeNull();
+    expect(findSimilarColorEntry('#14804A', entries)).toBeNull();
   });
 });

@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Globe2, Landmark, MapPin, Search, X } from 'lucide-react';
 import { ABROAD_COUNTRIES_2023 } from '../data/abroadCountries';
+import {
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../data/archiveRegistry';
 import { ActiveEditorScope, useElectionStore } from '../store/useElectionStore';
 import { BaselineDataset } from '../types/election';
 
@@ -46,6 +50,7 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
 }) => {
   const {
     lang,
+    activeArchiveId,
     activeScope,
     projection,
     mapLayer,
@@ -53,6 +58,9 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
     setMapLayer,
     setZoomedProvinceId,
   } = useElectionStore();
+
+  const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
 
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -117,19 +125,21 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
       });
     }
 
-    for (const i of dataset.ilceler) {
-      const pName = provNameById[i.ilId] || i.ilId;
-      items.push({
-        key: `i:${i.id}`,
-        category: 'ilce',
-        label: i.name,
-        sublabel: `${pName} (${i.districtId})`,
-        searchNorm: normalizeTr(`${i.name} ${pName} ${i.districtId}`),
-        scope: { type: 'ilce', ilceId: i.id },
-      });
+    if (ilceDrilldownEnabled) {
+      for (const i of dataset.ilceler) {
+        const pName = provNameById[i.ilId] || i.ilId;
+        items.push({
+          key: `i:${i.id}`,
+          category: 'ilce',
+          label: i.name,
+          sublabel: `${pName} (${i.districtId})`,
+          searchNorm: normalizeTr(`${i.name} ${pName} ${i.districtId}`),
+          scope: { type: 'ilce', ilceId: i.id },
+        });
+      }
     }
 
-    if (!isLocal) {
+    if (!isLocal && abroadUiEnabled) {
       for (const c of ABROAD_COUNTRIES_2023) {
         items.push({
           key: `a:${c.id}`,
@@ -148,7 +158,16 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
     }
 
     return items;
-  }, [dataset, isLocal, isPresidential, projection.districtResults, provNameById, lang]);
+  }, [
+    dataset,
+    isLocal,
+    isPresidential,
+    ilceDrilldownEnabled,
+    abroadUiEnabled,
+    projection.districtResults,
+    provNameById,
+    lang,
+  ]);
 
   const filtered = useMemo(() => {
     const q = normalizeTr(query);
@@ -191,15 +210,15 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
         setMapLayer(!isLocal && !isPresidential ? '87_district' : '81_il');
       }
       if (item.scope.type === 'province') {
-        setZoomedProvinceId(item.scope.ilId);
+        setZoomedProvinceId(ilceDrilldownEnabled ? item.scope.ilId : null);
       } else if (item.scope.type === 'district') {
         const dId = item.scope.districtId;
         const ilId = dataset.districts.find((d) => d.id === dId)?.ilId ?? null;
-        setZoomedProvinceId(ilId);
+        setZoomedProvinceId(ilceDrilldownEnabled ? ilId : null);
       } else if (item.scope.type === 'ilce') {
         const iId = item.scope.ilceId;
         const ilId = dataset.ilceler.find((i) => i.id === iId)?.ilId ?? null;
-        setZoomedProvinceId(ilId);
+        setZoomedProvinceId(ilceDrilldownEnabled ? ilId : null);
       }
     }
     setQuery('');
@@ -223,14 +242,23 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
       const i = dataset.ilceler.find((x) => x.id === activeScope.ilceId);
       return i ? `${i.name} (${provNameById[i.ilId] || i.ilId})` : activeScope.ilceId;
     }
-    return lang === 'tr'
-      ? isLocal
-        ? 'İl veya ilçe ara (81 il, 973 ilçe)...'
-        : 'İl, bölge, ilçe veya ülke ara...'
-      : isLocal
-      ? 'Search province or district...'
-      : 'Search province, district, sub-district, or country...';
-  }, [activeScope, dataset, provNameById, isLocal, lang]);
+    if (lang === 'tr') {
+      if (isLocal) return 'İl veya ilçe ara (81 il, 973 ilçe)...';
+      if (!ilceDrilldownEnabled) {
+        return abroadUiEnabled ? 'İl, bölge veya ülke ara...' : 'İl veya bölge ara...';
+      }
+      return abroadUiEnabled ? 'İl, bölge, ilçe veya ülke ara...' : 'İl, bölge veya ilçe ara...';
+    }
+    if (isLocal) return 'Search province or district...';
+    if (!ilceDrilldownEnabled) {
+      return abroadUiEnabled
+        ? 'Search province, district, or country...'
+        : 'Search province or district...';
+    }
+    return abroadUiEnabled
+      ? 'Search province, district, sub-district, or country...'
+      : 'Search province, district, or sub-district...';
+  }, [activeScope, dataset, provNameById, isLocal, ilceDrilldownEnabled, abroadUiEnabled, lang]);
 
   const categoryIcon = (cat: SearchLocationItem['category']) => {
     if (cat === 'abroadCountry') return <Globe2 className="w-3.5 h-3.5 text-sky-600 shrink-0" />;

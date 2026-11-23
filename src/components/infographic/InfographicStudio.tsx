@@ -7,7 +7,12 @@ import {
   Image as ImageIcon,
   RefreshCw,
 } from 'lucide-react';
-import { ARCHIVE_ELECTIONS } from '../../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTIONS,
+  getArchiveComparisonLabel,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../../data/archiveRegistry';
 import {
   GeoCollection,
   getCachedGeoLayer,
@@ -17,6 +22,7 @@ import {
   loadWorldCountriesGeo,
 } from '../../data/geoCache';
 import { preloadAllPartyLogos } from '../../data/partyLogoCache';
+import { resolveCandidateLogo } from '../../data/presidentialDefaults';
 import { useElectionStore } from '../../store/useElectionStore';
 import { buildDynamicArchiveGeo } from '../../utils/geoDissolve';
 import {
@@ -35,6 +41,7 @@ import {
   InfographicGrouping,
   InfographicMapColor,
   InfographicMapLayer,
+  InfographicPresRoundMode,
   InfographicTemplate,
   InfographicTheme,
 } from './infographicTypes';
@@ -43,6 +50,9 @@ export const InfographicStudio: React.FC = () => {
   const {
     lang,
     activeArchiveId,
+    archiveComparisonId,
+    archivePresSelfBaselineProjection,
+    archivePresComparisonProjection,
     electionMode,
     parties,
     alliances,
@@ -77,10 +87,22 @@ export const InfographicStudio: React.FC = () => {
       ? Object.keys(localProjection.ilceResults).length
       : Object.keys(projection.ilceResults).length) || 973;
 
-  const resolveTexts = () => {
+  const activeArchiveCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
+  const isPresReferendum = electionMode === 'presidential' && activeArchiveCfg?.category === 'referendum';
+  const isPresR2Archive = activeArchiveId === '2023_pres_r2';
+  const presCanHaveRunoff =
+    electionMode === 'presidential' &&
+    !isPresReferendum &&
+    !isPresR2Archive &&
+    presidentialProjection.decidedInRound === 2;
+
+  const resolveTexts = (
+    roundMode: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1'
+  ) => {
+    const effectiveRound: InfographicPresRoundMode = presCanHaveRunoff ? roundMode : 'round1';
     const base = buildDefaultInfographicTexts(
       electionMode,
-      presRoundView,
+      effectiveRound,
       localProjection.referenceBaseline,
       lang,
       distCount
@@ -88,6 +110,18 @@ export const InfographicStudio: React.FC = () => {
     if (!activeArchiveId) return base;
     const cfg = ARCHIVE_ELECTIONS[activeArchiveId];
     if (!cfg) return base;
+    const presSubtitle =
+      isPresR2Archive || effectiveRound === 'round2'
+        ? lang === 'tr'
+          ? 'Cumhurbaşkanlığı Seçimi · 2. Tur · 81 İl + Yurt Dışı'
+          : 'Presidential Election · Round 2 · 81 Provinces + Abroad'
+        : effectiveRound === 'combined'
+        ? lang === 'tr'
+          ? 'Cumhurbaşkanlığı Seçimi · 1. ve 2. Tur · 81 İl + Yurt Dışı'
+          : 'Presidential Election · Round 1 & 2 · 81 Provinces + Abroad'
+        : lang === 'tr'
+        ? 'Cumhurbaşkanlığı Seçimi · 1. Tur · 81 İl + Yurt Dışı'
+        : 'Presidential Election · Round 1 · 81 Provinces + Abroad';
     return {
       ...base,
       title: lang === 'tr' ? cfg.dateLabelTr : cfg.dateLabelEn,
@@ -101,16 +135,24 @@ export const InfographicStudio: React.FC = () => {
             ? '%50+1 Halk Oylaması · 81 İl + Yurt Dışı'
             : '50%+1 Constitutional Referendum · 81 Provinces + Abroad'
           : cfg.category === 'presidential'
-          ? lang === 'tr'
-            ? 'Cumhurbaşkanlığı Seçimi · 81 İl + Yurt Dışı'
-            : 'Presidential Election · 81 Provinces + Abroad'
+          ? presSubtitle
           : base.subtitle,
     };
   };
 
   const initialTexts = useMemo(
-    () => resolveTexts(),
-    [activeArchiveId, electionMode, presRoundView, localProjection.referenceBaseline, lang, distCount, projection.totalSeatsAllocated]
+    () => resolveTexts(presCanHaveRunoff ? presRoundView : 'round1'),
+    [
+      activeArchiveId,
+      electionMode,
+      presRoundView,
+      presCanHaveRunoff,
+      isPresR2Archive,
+      localProjection.referenceBaseline,
+      lang,
+      distCount,
+      projection.totalSeatsAllocated,
+    ]
   );
 
   const [config, setConfig] = useState<InfographicConfig>(() => ({
@@ -118,6 +160,7 @@ export const InfographicStudio: React.FC = () => {
     theme: 'wiki_light',
     aspect: '16:10',
     grouping: 'party',
+    presRoundMode: presCanHaveRunoff ? presRoundView : 'round1',
     mapLayer: electionMode === 'parliamentary' ? '87_district' : '81_il',
     mapColorMode: 'leader',
     spotlightProvinceId: '34',
@@ -139,45 +182,64 @@ export const InfographicStudio: React.FC = () => {
   const [copiedBanner, setCopiedBanner] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
-  // Preload SVG party logos into base64 cache so Canvas PNG & SVG export stay crisp
+  // Preload SVG party & candidate logos into base64 cache so Canvas PNG & SVG export stay crisp
   useEffect(() => {
-    void preloadAllPartyLogos([...parties, ...presCandidates]).then(() => {
+    const partyById = Object.fromEntries(parties.map((p) => [p.id, p]));
+    void preloadAllPartyLogos([
+      ...parties,
+      ...presCandidates,
+      ...presCandidates.map((c) => resolveCandidateLogo(c, partyById)),
+    ]).then(() => {
       setLogosLoadedTick((t) => t + 1);
     });
   }, [parties, presCandidates]);
 
   const provCount = Object.keys(projection.provinceResults).length || 81;
+  const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
 
   // Auto-sync title/subtitle/layer defaults when election mode, archive, or round changes cleanly
   useEffect(() => {
-    const texts = resolveTexts();
+    const nextPresRound: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1';
+    const texts = resolveTexts(nextPresRound);
     const provKeys = Object.keys(projection.provinceResults);
-    setConfig((prev) => ({
-      ...prev,
-      title: texts.title,
-      subtitle: texts.subtitle,
-      footerNote: texts.footerNote,
-      spotlightProvinceId:
-        provKeys.length > 0 && prev.spotlightProvinceId && !projection.provinceResults[prev.spotlightProvinceId]
-          ? '06'
-          : prev.spotlightProvinceId,
-      mapLayer:
-        electionMode === 'parliamentary'
-          ? prev.mapLayer
-          : electionMode === 'local' && prev.mapLayer === 'abroad_world'
-          ? '81_il'
-          : prev.mapLayer === '87_district'
-          ? '81_il'
-          : prev.mapLayer,
-    }));
+    setConfig((prev) => {
+      const defaultLayer = electionMode === 'parliamentary' ? '87_district' : '81_il';
+      const invalidAbroad = prev.mapLayer === 'abroad_world' && (!abroadUiEnabled || electionMode === 'local');
+      const invalidIlce =
+        (prev.mapLayer === '973_ilce' || prev.mapLayer === 'dual_il_ilce') && !ilceDrilldownEnabled;
+      const invalidDistrict = prev.mapLayer === '87_district' && electionMode !== 'parliamentary';
+      const resetInvalidColorMode =
+        (prev.mapColorMode === 'alliance' && electionMode !== 'parliamentary') ||
+        (prev.mapColorMode === 'flips' &&
+          (electionMode === 'parliamentary' ||
+            (electionMode === 'presidential' && (!presCanHaveRunoff || nextPresRound === 'round1'))));
+      return {
+        ...prev,
+        presRoundMode: nextPresRound,
+        mapColorMode: resetInvalidColorMode ? 'leader' : prev.mapColorMode,
+        title: texts.title,
+        subtitle: texts.subtitle,
+        footerNote: texts.footerNote,
+        spotlightProvinceId:
+          provKeys.length > 0 && prev.spotlightProvinceId && !projection.provinceResults[prev.spotlightProvinceId]
+            ? '06'
+            : prev.spotlightProvinceId,
+        mapLayer: invalidAbroad || invalidIlce || invalidDistrict ? defaultLayer : prev.mapLayer,
+      };
+    });
   }, [
     activeArchiveId,
     electionMode,
     presRoundView,
+    presCanHaveRunoff,
+    isPresR2Archive,
     localProjection.referenceBaseline,
     lang,
     distCount,
     provCount,
+    ilceDrilldownEnabled,
+    abroadUiEnabled,
     projection.totalSeatsAllocated,
     projection.provinceResults,
   ]);
@@ -260,6 +322,27 @@ export const InfographicStudio: React.FC = () => {
 
   const activeBaselineProjection = activeArchiveId ? baselineProjection : official2023Projection;
 
+  const isPresSelfModified = useMemo(() => {
+    if (!archivePresSelfBaselineProjection) return false;
+    const baseById = new Map(
+      archivePresSelfBaselineProjection.round1.candidateSummaries.map((s) => [s.candidateId, s.share])
+    );
+    return presidentialProjection.round1.candidateSummaries.some(
+      (s) => Math.abs(s.share - (baseById.get(s.candidateId) ?? 0)) >= 0.05
+    );
+  }, [archivePresSelfBaselineProjection, presidentialProjection]);
+
+  const activePresBaseline = activeArchiveId
+    ? archiveComparisonId !== 'self'
+      ? archivePresComparisonProjection
+      : isPresSelfModified
+      ? archivePresSelfBaselineProjection
+      : null
+    : null;
+  const presComparisonLabel = activeArchiveId
+    ? getArchiveComparisonLabel(archiveComparisonId, lang, activeArchiveCfg?.deltaLabelTr ?? 'Resmi')
+    : undefined;
+
   const dataModel = useMemo(
     () =>
       buildInfographicDataModel({
@@ -273,6 +356,8 @@ export const InfographicStudio: React.FC = () => {
         presCandidates,
         presRoundView,
         presidentialProjection,
+        presBaselineProjection: activePresBaseline,
+        presComparisonLabel,
         localProjection,
         localDefections,
         activeArchiveId,
@@ -288,8 +373,11 @@ export const InfographicStudio: React.FC = () => {
       presCandidates,
       presRoundView,
       presidentialProjection,
+      activePresBaseline,
+      presComparisonLabel,
       localProjection,
       localDefections,
+      activeArchiveId,
     ]
   );
 
@@ -314,13 +402,29 @@ export const InfographicStudio: React.FC = () => {
     }));
   };
 
+  const handleSelectPresRoundMode = (mode: InfographicPresRoundMode) => {
+    const nextMode: InfographicPresRoundMode = presCanHaveRunoff ? mode : 'round1';
+    const texts = resolveTexts(nextMode);
+    setConfig((prev) => ({
+      ...prev,
+      presRoundMode: nextMode,
+      mapColorMode:
+        prev.mapColorMode === 'flips' && nextMode === 'round1' ? 'leader' : prev.mapColorMode,
+      title: texts.title,
+      subtitle: texts.subtitle,
+    }));
+  };
+
   const handleSyncTexts = () => {
-    const texts = resolveTexts();
+    const texts = resolveTexts(presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1');
     setConfig((prev) => ({ ...prev, ...texts }));
   };
 
   const exportBg = config.theme === 'kalkulus_dark' ? '#090A0F' : '#FFFFFF';
-  const slugBase = `kalkulus-${electionMode}-${config.template}`;
+  const slugBase =
+    electionMode === 'presidential'
+      ? `kalkulus-${electionMode}-${isPresR2Archive ? 'round2' : config.presRoundMode ?? 'round1'}-${config.template}`
+      : `kalkulus-${electionMode}-${config.template}`;
 
   const handleDownloadPng = async () => {
     if (!svgRef.current) return;
@@ -398,6 +502,58 @@ export const InfographicStudio: React.FC = () => {
           </div>
         </div>
 
+        {/* Presidential Round Switcher */}
+        {electionMode === 'presidential' && !isPresReferendum && (
+          <div>
+            <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              {lang === 'tr' ? 'Cumhurbaşkanlığı Turu' : 'Presidential Round'}
+            </label>
+            <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-micro font-bold">
+              {(
+                [
+                  ['round1', lang === 'tr' ? '1. Tur' : 'Round 1', isPresR2Archive],
+                  ['round2', lang === 'tr' ? '2. Tur' : 'Round 2', !presCanHaveRunoff],
+                  ['combined', lang === 'tr' ? '1. + 2. Tur' : 'R1 + R2', !presCanHaveRunoff],
+                ] as [InfographicPresRoundMode, string, boolean][]
+              ).map(([rId, label, disabled], idx) => {
+                const active = isPresR2Archive
+                  ? rId === 'round2'
+                  : (config.presRoundMode ?? 'round1') === rId;
+                return (
+                  <button
+                    key={rId}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => handleSelectPresRoundMode(rId)}
+                    className={`py-1.5 px-1.5 text-center transition-colors ${
+                      idx > 0 ? 'border-l border-[#090A0F]' : ''
+                    } ${
+                      active
+                        ? 'bg-[#090A0F] text-white'
+                        : disabled
+                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                        : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+            {!presCanHaveRunoff && (
+              <p className="mt-1 text-[11px] text-slate-500">
+                {isPresR2Archive
+                  ? lang === 'tr'
+                    ? 'Bu arşiv yalnızca 2. tur sonucunu içerir.'
+                    : 'This archive contains Round 2 only.'
+                  : lang === 'tr'
+                  ? '1. turda %50+1 geçildiği için 2. tur devre dışı.'
+                  : 'Decided in Round 1 (50%+1 reached).'}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Aspect Ratio + Color Theme */}
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -471,13 +627,17 @@ export const InfographicStudio: React.FC = () => {
                   </option>
                 )}
                 <option value="81_il">{lang === 'tr' ? `${provCount} İl` : `${provCount} Provinces`}</option>
-                <option value="973_ilce">
-                  {lang === 'tr' ? `${ilceCount} İlçe` : `${ilceCount} Sub-districts`}
-                </option>
-                <option value="dual_il_ilce">
-                  {lang === 'tr' ? `İl + ${ilceCount} İlçe (İkili)` : `Province + ${ilceCount} Sub (Dual)`}
-                </option>
-                {electionMode !== 'local' && (
+                {ilceDrilldownEnabled && (
+                  <>
+                    <option value="973_ilce">
+                      {lang === 'tr' ? `${ilceCount} İlçe` : `${ilceCount} Sub-districts`}
+                    </option>
+                    <option value="dual_il_ilce">
+                      {lang === 'tr' ? `İl + ${ilceCount} İlçe (İkili)` : `Province + ${ilceCount} Sub (Dual)`}
+                    </option>
+                  </>
+                )}
+                {electionMode !== 'local' && abroadUiEnabled && (
                   <option value="abroad_world">
                     {lang === 'tr' ? 'Yurt Dışı (Dünya)' : 'Abroad (World)'}
                   </option>
@@ -501,7 +661,10 @@ export const InfographicStudio: React.FC = () => {
               {electionMode === 'parliamentary' && (
                 <option value="alliance">{lang === 'tr' ? 'İttifak Bloğu' : 'Alliance Bloc'}</option>
               )}
-              {electionMode === 'local' && (
+              {(electionMode === 'local' ||
+                (electionMode === 'presidential' &&
+                  presCanHaveRunoff &&
+                  (config.presRoundMode ?? 'round1') !== 'round1')) && (
                 <option value="flips">{lang === 'tr' ? 'El Değiştirenler' : 'Flipped Only'}</option>
               )}
               <option value="margin">{lang === 'tr' ? 'Fark Şiddeti' : 'Victory Margin'}</option>
@@ -553,10 +716,42 @@ export const InfographicStudio: React.FC = () => {
           {(
             [
               ['showMap', lang === 'tr' ? 'Harita Modülü' : 'Show Map'],
-              ['showSeatCircles', lang === 'tr' ? 'MV Daireleri' : 'Seat Circles'],
-              ['showPartyLogos', lang === 'tr' ? 'Parti Logoları' : 'Party Logos'],
-              ['showVisualSummary', lang === 'tr' ? 'Meclis / Özet Bar' : 'Hemicycle / Bar'],
-              ['showTable', lang === 'tr' ? 'Sonuç Tablosu' : 'Results Table'],
+              ...(electionMode === 'parliamentary'
+                ? ([['showSeatCircles', lang === 'tr' ? 'MV Daireleri' : 'Seat Circles']] as [
+                    keyof InfographicConfig,
+                    string
+                  ][])
+                : []),
+              [
+                'showPartyLogos',
+                electionMode === 'presidential'
+                  ? lang === 'tr'
+                    ? 'Aday / Parti Logoları'
+                    : 'Candidate / Party Logos'
+                  : lang === 'tr'
+                  ? 'Parti Logoları'
+                  : 'Party Logos',
+              ],
+              [
+                'showVisualSummary',
+                electionMode === 'presidential'
+                  ? lang === 'tr'
+                    ? 'Kazanan & %50+1 Barı'
+                    : 'Winner & 50%+1 Bar'
+                  : lang === 'tr'
+                  ? 'Meclis / Özet Bar'
+                  : 'Hemicycle / Bar',
+              ],
+              [
+                'showTable',
+                electionMode === 'presidential'
+                  ? lang === 'tr'
+                    ? 'Aday Tablosu'
+                    : 'Candidate Table'
+                  : lang === 'tr'
+                  ? 'Sonuç Tablosu'
+                  : 'Results Table',
+              ],
               ['showDeltaColumn', lang === 'tr' ? '± Fark Sütunu' : '± Delta Column'],
               ['showSeatBars', lang === 'tr' ? 'Tablo Çubukları' : 'Inline Bars'],
               ['showWatermark', lang === 'tr' ? 'Kalkülüs Logosu' : 'Kalkülüs Logo'],

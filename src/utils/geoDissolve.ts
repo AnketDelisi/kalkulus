@@ -674,6 +674,20 @@ interface CachedDynamicGeo {
 const dynamicGeoCache = new Map<string, CachedDynamicGeo>();
 
 /**
+ * Resolves transitive historical ilce merge chains (child -> ... -> surviving parent) with cycle guard.
+ */
+export function resolveIlceMergeTarget(id: string, ilceMerge?: Record<string, string>): string {
+  if (!ilceMerge) return id;
+  let cur = id;
+  const seen = new Set<string>([id]);
+  while (ilceMerge[cur] && !seen.has(ilceMerge[cur]) && seen.size < 16) {
+    cur = ilceMerge[cur];
+    seen.add(cur);
+  }
+  return cur;
+}
+
+/**
  * Computes dynamically merged and boundary-adjusted GeoJSON collections for an
  * archive election, cached by archive id and input collection object references.
  */
@@ -717,6 +731,7 @@ export function buildDynamicArchiveGeo(params: {
   const distRename = archive.districtRenameMap || {};
   const ilceMerge = archive.ilceMergeMap || {};
   const customDists = archive.customDistricts || [];
+  const ilceRename = archive.ilceRenameMap || {};
 
   const getHistIlId = (feat: GeoFeature): string => {
     const id = feat.properties.id;
@@ -738,7 +753,7 @@ export function buildDynamicArchiveGeo(params: {
       if (spec) return spec.id;
     }
     const origIl = feat.properties.ilId || '';
-    let dId = distOv[id] || feat.properties.districtId || origIl;
+    let dId = distOv[id] || ilceProvOv[id] || feat.properties.districtId || origIl;
     if (distMerge[dId]) dId = distMerge[dId];
     if (distRename[dId]) dId = distRename[dId].id;
     if (provMerge[dId]) dId = provMerge[dId];
@@ -751,7 +766,7 @@ export function buildDynamicArchiveGeo(params: {
     const mergeGroups = new Map<string, GeoFeature[]>();
     const mergedOrder: string[] = [];
     for (const f of ilcelerGeo.features) {
-      const targetId = ilceMerge[f.properties.id] || f.properties.id;
+      const targetId = resolveIlceMergeTarget(f.properties.id, ilceMerge);
       if (!mergeGroups.has(targetId)) {
         mergeGroups.set(targetId, []);
         mergedOrder.push(targetId);
@@ -765,15 +780,21 @@ export function buildDynamicArchiveGeo(params: {
       const baseFeat = group.find((g) => g.properties.id === targetId) || group[0];
       const histIlId = getHistIlId(baseFeat);
       const histDistId = getHistDistId(baseFeat);
+      const histName = ilceRename[targetId] || baseFeat.properties.name;
       if (group.length === 1) {
         const f = group[0];
-        if (f.properties.ilId === histIlId && f.properties.districtId === histDistId) {
+        if (
+          f.properties.ilId === histIlId &&
+          f.properties.districtId === histDistId &&
+          f.properties.name === histName
+        ) {
           updatedIlceler.push(f);
         } else {
           updatedIlceler.push({
             ...f,
             properties: {
               ...f.properties,
+              name: histName,
               ilId: histIlId,
               districtId: histDistId,
             },
@@ -784,6 +805,7 @@ export function buildDynamicArchiveGeo(params: {
           dissolveGeoFeatures(group, {
             ...baseFeat.properties,
             id: targetId,
+            name: histName,
             ilId: histIlId,
             districtId: histDistId,
           })
@@ -855,7 +877,15 @@ export function buildDynamicArchiveGeo(params: {
     }
     for (const v of Object.values(distRename)) touchedDists.add(v.id);
     for (const v of Object.values(provMerge)) touchedDists.add(v);
-    for (const v of Object.values(ilceProvOv)) touchedDists.add(v);
+    for (const [srcIlceId, targetIlId] of Object.entries(ilceProvOv)) {
+      const origDist = ilcelerGeo?.features.find((f) => f.properties.id === srcIlceId)?.properties
+        .districtId;
+      if (origDist) {
+        const mapped = distMerge[origDist] || distRename[origDist]?.id || origDist;
+        touchedDists.add(provMerge[mapped] || mapped);
+      }
+      touchedDists.add(targetIlId);
+    }
 
     const nextFeatures: GeoFeature[] = [];
     for (const dFeat of districts87Geo.features) {

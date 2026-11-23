@@ -1,10 +1,38 @@
 import {
   FinalistR2Dynamic,
+  PartyConfig,
   PresidentialCandidateConfig,
   PresidentialRound2Dynamics,
   PresidentialTransferSplit,
 } from '../types/election';
 import { CANDIDATE_COLORS } from './partyColors';
+
+/**
+ * Resolves a candidate's emblem: prefers explicit `cand.logoUrl`, otherwise inherits the lead
+ * backing party's SVG logo so presidential cards and tables automatically show the nominating party's emblem.
+ */
+export function resolveCandidateLogo(
+  cand: PresidentialCandidateConfig | undefined,
+  partyById: Record<string, PartyConfig | undefined>
+): { logoUrl?: string; logoPreserveColors?: boolean } {
+  if (!cand) return {};
+  if (cand.logoUrl) {
+    return {
+      logoUrl: cand.logoUrl,
+      logoPreserveColors: cand.logoPreserveColors,
+    };
+  }
+  for (const pid of cand.backingPartyIds) {
+    const p = partyById[pid];
+    if (p?.logoUrl) {
+      return {
+        logoUrl: p.logoUrl,
+        logoPreserveColors: p.logoPreserveColors,
+      };
+    }
+  }
+  return {};
+}
 
 export const DEFAULT_PRESIDENTIAL_CANDIDATES: PresidentialCandidateConfig[] = [
   {
@@ -12,7 +40,7 @@ export const DEFAULT_PRESIDENTIAL_CANDIDATES: PresidentialCandidateConfig[] = [
     name: 'Ekrem İmamoğlu',
     shortName: 'İMAMOĞLU',
     color: CANDIDATE_COLORS.IMAMOGLU,
-    backingPartyIds: ['YENI', 'DEM', 'TIP', 'DEVA', 'DP'],
+    backingPartyIds: ['YENI', 'DEM', 'TIP'],
   },
   {
     id: 'erdogan',
@@ -26,14 +54,14 @@ export const DEFAULT_PRESIDENTIAL_CANDIDATES: PresidentialCandidateConfig[] = [
     name: 'Müsavat Dervişoğlu',
     shortName: 'DERVİŞOĞLU',
     color: CANDIDATE_COLORS.DERVISOGLU,
-    backingPartyIds: ['IYI', 'ZP'],
+    backingPartyIds: ['IYI', 'ZP', 'DP'],
   },
   {
     id: 'erbakan',
     name: 'Fatih Erbakan',
     shortName: 'ERBAKAN',
     color: CANDIDATE_COLORS.ERBAKAN,
-    backingPartyIds: ['YRP', 'SAADET'],
+    backingPartyIds: ['YRP', 'SAADET', 'DEVA'],
   },
   {
     id: 'agiralioglu',

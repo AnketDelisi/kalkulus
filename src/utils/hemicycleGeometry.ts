@@ -11,6 +11,16 @@ export const PARLIAMENT_SPECTRUM_ORDER = [
   'MHP',
   'YRP',
   'BBP',
+  // KKTC Assembly left-to-right political spectrum
+  'BY',
+  'TKP',
+  'TDP',
+  'CTP',
+  'HP',
+  'TAM',
+  'DP',
+  'UBP',
+  'YDP',
 ];
 
 export interface HemicycleSeatGroupInput {
@@ -37,6 +47,40 @@ export interface HemicycleGeometryOptions {
   rMax?: number;
   rows?: number;
   totalSeats?: number;
+}
+
+/**
+ * Returns Wikimedia ParliamentDiagram-proportioned concentric arc layout parameters
+ * for low-seat legislatures (notably exact 4-row [8, 11, 14, 17] for 50 MPs) while
+ * leaving large parliaments (600 MPs) unchanged.
+ */
+export function getHemicycleLayoutPreset(
+  totalSeats: number,
+  cx = 210,
+  cy = 196,
+  rMin = 74,
+  rMax = 186
+): { cx: number; cy: number; rMin: number; rMax: number; rows: number } {
+  if (totalSeats <= 60) {
+    const nextRMax = Math.round(rMax * 0.925);
+    return {
+      cx,
+      cy: Math.round(cy - 8),
+      rMin: Math.round(nextRMax * 0.471),
+      rMax: nextRMax,
+      rows: 4,
+    };
+  }
+  if (totalSeats <= 150) {
+    return {
+      cx,
+      cy,
+      rMin: Math.round(rMax * 0.42),
+      rMax,
+      rows: 6,
+    };
+  }
+  return { cx, cy, rMin, rMax, rows: 14 };
 }
 
 /**
@@ -79,7 +123,7 @@ export function computeHemicycleSeats(
 
   const rowStep = (rMax - rMin) / Math.max(1, effRows - 1);
   const outerSpacing = (Math.PI * rMax) / Math.max(1, (rowCounts[effRows - 1] || 1) - 1);
-  const dotRadius = Math.max(1.8, Math.min(rowStep * 0.41, outerSpacing * 0.42));
+  const dotRadius = Math.max(1.8, Math.min(rowStep * 0.4, outerSpacing * 0.41));
 
   const rawCoords: { x: number; y: number; radius: number; angle: number }[] = [];
   radii.forEach((r, rowIdx) => {

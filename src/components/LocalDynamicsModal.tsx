@@ -105,7 +105,7 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
           <div className="flex items-center gap-2.5">
-            <SlidersHorizontal className="w-4 h-4 text-[#00F5D4]" />
+            <SlidersHorizontal className="w-4 h-4 text-white" />
             <h2 className="text-title font-bold">
               {lang === 'tr'
                 ? 'Yerel İttifak Kuralları ve Dinamikler'

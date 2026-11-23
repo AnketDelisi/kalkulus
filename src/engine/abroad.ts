@@ -104,8 +104,8 @@ function swingUnitShares(
     const refBase = refBaseShares[p.id] ?? 0;
     const refTarget = refTargetShares[p.id] ?? refBase;
 
-    if (refBase <= 0.05 && p.proxyWeights) {
-      if (Math.abs(refTarget - refBase) < 1e-6) {
+    if (p.proxyWeights && Object.keys(p.proxyWeights).length > 0 && (p.useProxyOverride || refBase <= 0.05)) {
+      if (!p.useProxyOverride && Math.abs(refTarget - refBase) < 1e-6) {
         raw[p.id] = unitBase;
       } else {
         const unitProxy = getProxyShare(unitBaseShares, p);
@@ -222,8 +222,31 @@ export function computeAndDistributeAbroadVotes(
   const baseRegTotal = abroadCountries.reduce((s, c) => s + c.registeredVoters, 0);
   const regScale = baseRegTotal > 0 ? abroadConfig.registeredVoters / baseRegTotal : 1;
 
+  const effBaseAbroadShares = (() => {
+    const partyIdSet = new Set(parties.map((p) => p.id));
+    if (partyIdSet.has('MP') || !partyIdSet.has('OTHER') || (baseAbroadShares.MP ?? 0) <= 0) {
+      return baseAbroadShares;
+    }
+    return {
+      ...baseAbroadShares,
+      MP: 0,
+      OTHER: Number(((baseAbroadShares.OTHER ?? 0) + (baseAbroadShares.MP ?? 0)).toFixed(4)),
+    };
+  })();
+
+  const partyIdSet = new Set(parties.map((p) => p.id));
+  const shouldFoldMpToOther = !partyIdSet.has('MP') && partyIdSet.has('OTHER');
+  const getEffectiveCountryShares = (rawShares: Record<string, number>): Record<string, number> => {
+    if (!shouldFoldMpToOther || (rawShares.MP ?? 0) <= 0) return rawShares;
+    return {
+      ...rawShares,
+      MP: 0,
+      OTHER: Number(((rawShares.OTHER ?? 0) + (rawShares.MP ?? 0)).toFixed(4)),
+    };
+  };
+
   const normalizedManualAbroadTarget = !abroadConfig.syncWithNationalSwing
-    ? normalizeSharesByParties(abroadConfig.partyShares, parties)
+    ? normalizeSharesByParties(getEffectiveCountryShares(abroadConfig.partyShares), parties)
     : {};
 
   // Weighted aggregate shares of the underlying `abroadCountries` dataset (e.g., 2023 country data),
@@ -233,13 +256,14 @@ export function computeAndDistributeAbroadVotes(
     for (const p of parties) {
       let weighted = 0;
       for (const c of abroadCountries) {
-        weighted += c.validVotes * ((c.partyShares[p.id] ?? 0) / 100);
+        const effShares = getEffectiveCountryShares(c.partyShares);
+        weighted += c.validVotes * ((effShares[p.id] ?? 0) / 100);
       }
       countriesBaselineShares[p.id] = (weighted / baseCountriesTotalValid) * 100;
     }
   }
   const normalizedCountriesBaseline = normalizeSharesByParties(countriesBaselineShares, parties);
-  const normalizedBaseAbroad = normalizeSharesByParties(baseAbroadShares, parties);
+  const normalizedBaseAbroad = normalizeSharesByParties(effBaseAbroadShares, parties);
   const isCountryAlignedWithBase =
     Math.abs((normalizedBaseAbroad.AKP ?? 0) - (normalizedCountriesBaseline.AKP ?? 0)) < 0.2 &&
     Math.abs((normalizedBaseAbroad.CHP ?? 0) - (normalizedCountriesBaseline.CHP ?? 0)) < 0.2;
@@ -288,13 +312,14 @@ export function computeAndDistributeAbroadVotes(
   for (const c of abroadCountries) {
     const ovr = abroadCountryOverrides[c.id];
     const isLocked = Boolean(ovr?.isLocked);
+    const baseCountryShares = getEffectiveCountryShares(c.partyShares);
 
     const syncedFromCountries = isCountryAlignedWithBase
-      ? c.partyShares
+      ? baseCountryShares
       : swingUnitShares(
-          c.partyShares,
+          baseCountryShares,
           normalizedCountriesBaseline,
-          normalizeSharesByParties(baseAbroadShares, parties),
+          normalizeSharesByParties(effBaseAbroadShares, parties),
           'proportional',
           parties
         );
@@ -310,7 +335,7 @@ export function computeAndDistributeAbroadVotes(
             parties
           )
         : swingUnitShares(
-            c.partyShares,
+            baseCountryShares,
             normalizedCountriesBaseline,
             normalizedManualAbroadTarget,
             swingMode,

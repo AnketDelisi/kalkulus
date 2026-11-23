@@ -8,7 +8,7 @@ import {
 import { Language } from '../../types/election';
 import { getContrastTextColor, getDynamicPartyBoxTheme } from '../../utils/color';
 import { formatInt, formatPct } from '../../utils/format';
-import { computeHemicycleSeats } from '../../utils/hemicycleGeometry';
+import { computeHemicycleSeats, getHemicycleLayoutPreset } from '../../utils/hemicycleGeometry';
 import {
   IstanbulCalloutPanel,
   buildOrderedSeatColors,
@@ -44,6 +44,35 @@ function truncateText(text: string, maxLen: number): string {
   return `${text.slice(0, Math.max(1, maxLen - 1))}…`;
 }
 
+function getCandidateInitials(shortName: string, fullName: string): string {
+  const words = (fullName || shortName).trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0][0] ?? ''}${words[words.length - 1][0] ?? ''}`.toLocaleUpperCase('tr-TR');
+  }
+  const clean = (shortName || fullName).replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]/g, '');
+  return clean.slice(0, 2).toLocaleUpperCase('tr-TR') || '•';
+}
+
+function formatCompactVotes(votes: number, lang: Language): string {
+  if (votes >= 1_000_000) {
+    const val = (votes / 1_000_000).toFixed(2);
+    return lang === 'tr' ? `${val.replace('.', ',')} Mn` : `${val}M`;
+  }
+  if (votes >= 10_000) {
+    const val = Math.round(votes / 1_000);
+    return lang === 'tr' ? `${val} B` : `${val}K`;
+  }
+  return formatInt(votes, lang);
+}
+
+function formatSignedDelta(val: number | undefined, lang: Language, decimals = 1): string {
+  if (val === undefined || Number.isNaN(val)) return '—';
+  const sign = val > 0.0001 ? '+' : val < -0.0001 ? '−' : '';
+  const absStr =
+    decimals === 0 ? String(Math.round(Math.abs(val))) : Math.abs(val).toFixed(decimals);
+  return `${sign}${lang === 'tr' ? absStr.replace('.', ',') : absStr}`;
+}
+
 interface ProjectedMapPane {
   paths: { id: string; d: string; fill: string }[];
   borders: string[];
@@ -66,7 +95,8 @@ function buildProjectedMapPane(
     seatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }>;
     partyColorMap: Record<string, string>;
     isDistrictLayer: boolean;
-  }
+  },
+  mutedContextFill = '#E2E8F0'
 ): ProjectedMapPane {
   if (features.length === 0) {
     return { paths: [], borders: [], seatClusters: [], istanbulPanel: null };
@@ -85,7 +115,10 @@ function buildProjectedMapPane(
   const paths = features.map((feat) => ({
     id: feat.properties.id,
     d: pathFn(feat as never) || '',
-    fill: fillById[feat.properties.id] || '#CBD5E1',
+    fill:
+      feat.properties.isKktc === false
+        ? mutedContextFill
+        : fillById[feat.properties.id] || '#CBD5E1',
   }));
   const borders = borderFeatures.map((f) => pathFn(f as never) || '').filter(Boolean);
 
@@ -94,6 +127,7 @@ function buildProjectedMapPane(
   if (seatConfig?.enabled) {
     const units = features
       .map((feat) => {
+        if (feat.properties.isKktc === false) return null;
         const id = feat.properties.id;
         const entry = seatConfig.seatMap[id];
         if (!entry) return null;
@@ -200,11 +234,17 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
   const bodyBottom = footerTop - 10;
   const bodyH = bodyBottom - bodyTop;
 
+  const presTopCards =
+    isTopCards && data.mode === 'presidential'
+      ? displayRows.filter((r) => r.id !== 'OTHER').slice(0, 6)
+      : [];
+  const presTopCardsH = data.presRoundMode === 'combined' ? 192 : 172;
+
   const topCardsBox = {
     x: padX,
     y: bodyTop,
     w: width - padX * 2,
-    h: isVertical ? 228 : 216,
+    h: data.mode === 'presidential' ? presTopCardsH : isVertical ? 228 : 216,
   };
 
   let mapBox = { x: padX, y: bodyTop, w: 820, h: bodyH };
@@ -389,7 +429,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             partyColorMap: data.partyColorMap,
             isDistrictLayer: use87,
           }
-        : undefined
+        : undefined,
+      isDark ? '#1E293B' : '#E2E8F0'
     );
 
     return { primaryPane: singlePane, secondaryPane: null };
@@ -421,7 +462,16 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
   ]);
 
   // Split right column cleanly (Province Spotlight uses compact seat-circle strip instead of tall hemicycle)
-  const visualFrac = data.mode === 'parliamentary' && !isSpotlight ? 0.42 : 0.24;
+  const visualFrac =
+    data.mode === 'parliamentary' && !isSpotlight
+      ? 0.42
+      : data.mode === 'presidential'
+      ? isSpotlight
+        ? 0.3
+        : data.presRoundMode === 'combined' && Boolean(data.presSummary?.r2Rows)
+        ? 0.44
+        : 0.35
+      : 0.24;
   const visualH =
     config.showVisualSummary && config.showTable
       ? Math.round(rightColBox.h * visualFrac)
@@ -456,13 +506,11 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     const cy = visualBox.y + visualBox.h - 24;
     const rMax = Math.min(visualBox.w * 0.43, visualBox.h - 46);
     const rMin = rMax * 0.36;
+    const totalHemicycleSeats = displayTotalSeats || 600;
+    const preset = getHemicycleLayoutPreset(totalHemicycleSeats, cx, cy, Math.max(36, rMin), Math.max(82, rMax));
     return computeHemicycleSeats(groups, {
-      cx,
-      cy,
-      rMin: Math.max(36, rMin),
-      rMax: Math.max(82, rMax),
-      rows: 14,
-      totalSeats: displayTotalSeats || 600,
+      ...preset,
+      totalSeats: totalHemicycleSeats,
     });
   }, [config.showVisualSummary, data.mode, displayRows, displayTotalSeats, isSpotlight, visualBox]);
 
@@ -506,8 +554,20 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     }));
   }, [isSpotlight, data.mode, data.provinceSeatMap, data.partyColorMap, config.spotlightProvinceId, config.showVisualSummary, visualBox]);
 
-  const topStripRows = displayRows.filter((r) => r.share > 0);
+  const topStripRows = displayRows.filter((r) =>
+    data.mode === 'presidential' && data.presRoundMode === 'combined'
+      ? (r.r2Share ?? r.share) > 0
+      : r.share > 0
+  );
   const kalkulusLogoUri = getKalkulusLogoDataUri(isDark);
+
+  const hasAnyDelta = displayRows.some(
+    (r) => r.deltaShare !== undefined || r.deltaPrimary !== undefined
+  );
+  const effectiveShowDelta =
+    config.showDeltaColumn && (data.mode !== 'presidential' || hasAnyDelta);
+  const isPresCombinedTable =
+    data.mode === 'presidential' && data.presRoundMode === 'combined';
 
   const primaryStatLabel =
     data.mode === 'parliamentary'
@@ -516,9 +576,17 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
         : 'Seats'
       : data.mode === 'presidential'
       ? isSpotlight
-        ? lang === 'tr'
+        ? isPresCombinedTable
+          ? lang === 'tr'
+            ? '2T / 1T Oy'
+            : 'Votes'
+          : lang === 'tr'
           ? 'Oylar'
           : 'Votes'
+        : isPresCombinedTable
+        ? lang === 'tr'
+          ? 'İl (1T→2T)'
+          : 'Prov (R1→R2)'
         : lang === 'tr'
         ? 'İl'
         : 'Prov'
@@ -532,14 +600,29 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
 
   const maxVisibleRows = Math.min(
     displayRows.length,
-    Math.max(5, Math.floor((tableBox.h - 56) / 40))
+    Math.max(5, Math.floor((tableBox.h - 46) / 38))
   );
 
   // Tidy, responsive column anchors inside tableBox
   const colDeltaX = tableBox.x + tableBox.w - 16;
-  const colStatX = config.showDeltaColumn ? tableBox.x + tableBox.w - 86 : tableBox.x + tableBox.w - 16;
-  const colPctX = colStatX - 78;
-  const barWMax = config.showSeatBars ? Math.min(120, Math.max(60, tableBox.w - 390)) : 0;
+  const colStatX = effectiveShowDelta
+    ? colDeltaX - (data.mode === 'presidential' ? (isPresCombinedTable ? 72 : 68) : 70)
+    : colDeltaX;
+  const colR2PctX = colStatX - (isSpotlight ? 94 : 78);
+  const colR1PctX = colR2PctX - 74;
+  const colVotesX =
+    data.mode === 'presidential' && !isPresCombinedTable && !isSpotlight ? colStatX - 58 : colStatX;
+  const colPctX =
+    data.mode === 'presidential'
+      ? colVotesX - (isSpotlight ? 96 : 74)
+      : colStatX - 78;
+  const barWMax = isPresCombinedTable
+    ? 0
+    : config.showSeatBars
+    ? data.mode === 'presidential'
+      ? Math.min(100, Math.max(40, colPctX - (tableBox.x + 250)))
+      : Math.min(120, Math.max(60, tableBox.w - 390))
+    : 0;
   const barStartX = colPctX - 66 - barWMax;
 
   return (
@@ -624,8 +707,168 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       </g>
       )}
 
-      {/* Top Party Boxes Band (Üst Kartlar Mode) */}
-      {isTopCards && (() => {
+      {/* Top Candidate Boxes Band (Minimal Presidential Üst Kartlar Mode) */}
+      {isTopCards &&
+        data.mode === 'presidential' &&
+        (() => {
+          const n = Math.max(1, presTopCards.length);
+          const turnoutW = isVertical ? 110 : 128;
+          const turnoutGap = 20;
+          const gap = n > 5 ? 14 : 18;
+          const availW = topCardsBox.w - turnoutW - turnoutGap - 20;
+          const cardW = Math.min(164, Math.max(116, Math.floor((availW - gap * (n - 1)) / n)));
+          const boxH = isVertical ? 110 : 114;
+          const totalBoxesW = n * cardW + (n - 1) * gap;
+          const startX =
+            topCardsBox.x + Math.max(turnoutW + turnoutGap, (topCardsBox.w - totalBoxesW) / 2);
+          const boxY = topCardsBox.y + 6;
+          const pctY = boxY + boxH + 38;
+          const subY = pctY + 22;
+
+          return (
+            <g>
+              {/* Turnout Block — baseline-aligned with Candidate Vote % */}
+              <g>
+                <text
+                  x={startX - turnoutGap}
+                  y={boxY + boxH - 10}
+                  textAnchor="end"
+                  fill={palette.muted}
+                  fontSize={17}
+                  fontWeight={700}
+                >
+                  {lang === 'tr' ? 'Katılım' : 'Turnout'}
+                </text>
+                <text
+                  x={startX - turnoutGap}
+                  y={pctY}
+                  textAnchor="end"
+                  fill={palette.ink}
+                  fontSize={cardW < 155 ? 24 : 28}
+                  fontWeight={800}
+                  letterSpacing={-0.4}
+                >
+                  {formatPct(displayTurnout, lang, 2)}
+                </text>
+                {data.presRoundMode === 'combined' && data.presSummary && (
+                  <text
+                    x={startX - turnoutGap}
+                    y={subY}
+                    textAnchor="end"
+                    fill={palette.muted}
+                    fontSize={13}
+                    fontWeight={700}
+                  >
+                    {`1T: ${formatPct(data.presSummary.r1Turnout, lang, 2)}`}
+                  </text>
+                )}
+              </g>
+
+              {/* Colored Candidate Tiles */}
+              {presTopCards.map((row, idx) => {
+                const x = startX + idx * (cardW + gap);
+                const boxTheme = getDynamicPartyBoxTheme(row.id, row.color);
+                const logoUri =
+                  config.showPartyLogos && row.logoUrl
+                    ? getColoredPartyLogoDataUri(row.logoUrl, boxTheme.fg, row.logoPreserveColors)
+                    : null;
+                const initials = getCandidateInitials(row.shortName, row.fullName);
+                const isCombinedCard =
+                  data.presRoundMode === 'combined' && row.r2Share !== undefined;
+                const displayPct = isCombinedCard ? row.r2Share! : row.share;
+                const surname = row.shortName;
+                const surnameFontSize =
+                  surname.length >= 12
+                    ? cardW < 155
+                      ? 12.5
+                      : 13.5
+                    : surname.length >= 9
+                    ? cardW < 155
+                      ? 14
+                      : 15.5
+                    : 17;
+
+                return (
+                  <g key={`pres-tile-${row.id}`}>
+                    <rect
+                      x={x}
+                      y={boxY}
+                      width={cardW}
+                      height={boxH}
+                      rx={0}
+                      fill={boxTheme.bg}
+                      stroke={boxTheme.border}
+                      strokeWidth={1.5}
+                    />
+                    {logoUri ? (
+                      <image
+                        href={logoUri}
+                        x={x + (cardW - 68) / 2}
+                        y={boxY + 10}
+                        width={68}
+                        height={68}
+                        preserveAspectRatio="xMidYMid meet"
+                      />
+                    ) : (
+                      <text
+                        x={x + cardW / 2}
+                        y={boxY + 56}
+                        textAnchor="middle"
+                        fontSize={34}
+                        fontWeight={800}
+                        fill={boxTheme.fg}
+                      >
+                        {initials}
+                      </text>
+                    )}
+
+                    <text
+                      x={x + cardW / 2}
+                      y={boxY + boxH - 12}
+                      textAnchor="middle"
+                      fill={boxTheme.fg}
+                      fontSize={surnameFontSize}
+                      fontWeight={800}
+                      letterSpacing={0.2}
+                    >
+                      {surname}
+                    </text>
+
+                    <text
+                      x={x + cardW / 2}
+                      y={pctY}
+                      textAnchor="middle"
+                      fill={palette.ink}
+                      fontSize={cardW < 155 ? 26 : 30}
+                      fontWeight={800}
+                      letterSpacing={-0.6}
+                    >
+                      {formatPct(displayPct, lang, 2)}
+                    </text>
+
+                    {isCombinedCard && (
+                      <text
+                        x={x + cardW / 2}
+                        y={subY}
+                        textAnchor="middle"
+                        fill={palette.muted}
+                        fontSize={13}
+                        fontWeight={700}
+                      >
+                        {`1T: ${formatPct(row.share, lang, 2)}`}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })()}
+
+      {/* Top Party Boxes Band (Parliamentary / Local Üst Kartlar Mode) */}
+      {isTopCards &&
+        data.mode !== 'presidential' &&
+        (() => {
         const cardRows = displayRows
           .filter((r) => r.id !== 'OTHER' && (r.share >= config.minVoteCutoffPct || (r.primaryStat ?? 0) > 0))
           .sort((a, b) => b.share - a.share)
@@ -754,7 +997,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               const x = startX + idx * (cardW + gap);
               const boxTheme = getDynamicPartyBoxTheme(row.id, row.color);
               const logoUri = config.showPartyLogos
-                ? getColoredPartyLogoDataUri(row.logoUrl, boxTheme.fg)
+                ? getColoredPartyLogoDataUri(row.logoUrl, boxTheme.fg, row.logoPreserveColors)
                 : null;
               const logoSize = Math.round(cardW * 0.8);
               const statVal =
@@ -1176,7 +1419,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   fontWeight={700}
                   fill={palette.muted}
                 >
-                  {lang === 'tr' ? 'TBMM KOLTUK DAĞILIMI' : 'PARLIAMENT SEAT COMPOSITION'}
+                  {data.parliamentLabel ||
+                    (lang === 'tr' ? 'TBMM KOLTUK DAĞILIMI' : 'PARLIAMENT SEAT COMPOSITION')}
                 </text>
                 {hemicycleDots.map((dot, idx) => (
                   <circle
@@ -1201,71 +1445,348 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             )
           )}
 
-          {data.mode === 'presidential' && (
-            <g>
-              <text
-                x={visualBox.x + 14}
-                y={visualBox.y + 24}
-                fontSize={12}
-                fontWeight={700}
-                fill={palette.muted}
-              >
-                {lang === 'tr' ? 'ADAY OY ORANI BARI (%50+1 SINIRI)' : 'CANDIDATE VOTE BAR (50%+1)'}
-              </text>
-              {(() => {
-                const barX = visualBox.x + 16;
-                const barW = visualBox.w - 32;
-                const barY = visualBox.y + 42;
-                const barH = Math.max(36, visualBox.h - 90);
+          {data.mode === 'presidential' &&
+            (() => {
+              const sortedSpot = isSpotlight
+                ? [...displayRows].sort(
+                    (a, b) => (b.r2Share ?? b.share) - (a.r2Share ?? a.share)
+                  )
+                : displayRows;
+              const spotLead = sortedSpot[0];
+              const spotSecond = sortedSpot[1];
+
+              const heroColor = isSpotlight
+                ? spotLead?.color || '#090A0F'
+                : data.presSummary?.winnerColor || spotLead?.color || '#090A0F';
+              const heroFullName = isSpotlight
+                ? spotLead?.fullName || ''
+                : data.presSummary?.winnerFullName || spotLead?.fullName || '';
+              const heroShortName = isSpotlight
+                ? spotLead?.shortName || ''
+                : data.presSummary?.winnerShortName || spotLead?.shortName || '';
+              const heroLogoUrl = isSpotlight
+                ? spotLead?.logoUrl
+                : data.presSummary?.winnerLogoUrl ?? spotLead?.logoUrl;
+              const heroLogoPreserve = isSpotlight
+                ? spotLead?.logoPreserveColors
+                : data.presSummary?.winnerLogoPreserveColors ?? spotLead?.logoPreserveColors;
+              const heroShare = isSpotlight
+                ? spotLead
+                  ? spotLead.r2Share ?? spotLead.share
+                  : 0
+                : data.presSummary?.winnerShare ?? spotLead?.share ?? 0;
+              const heroMarginPct = isSpotlight
+                ? Math.max(
+                    0,
+                    heroShare - (spotSecond ? spotSecond.r2Share ?? spotSecond.share : 0)
+                  )
+                : data.presSummary?.marginPct ?? 0;
+              const heroMarginVotes = isSpotlight
+                ? Math.max(
+                    0,
+                    (spotLead ? spotLead.r2Votes ?? spotLead.votes : 0) -
+                      (spotSecond ? spotSecond.r2Votes ?? spotSecond.votes : 0)
+                  )
+                : data.presSummary?.marginVotes ?? 0;
+
+              const heroTheme = getDynamicPartyBoxTheme(heroShortName || 'winner', heroColor);
+              const heroLogoUri =
+                config.showPartyLogos && heroLogoUrl
+                  ? getColoredPartyLogoDataUri(heroLogoUrl, heroTheme.fg, heroLogoPreserve)
+                  : null;
+              const heroInitials = getCandidateInitials(heroShortName, heroFullName);
+
+              const heroX = visualBox.x + 14;
+              const heroY = visualBox.y + 28;
+              const heroW = visualBox.w - 28;
+              const heroH = Math.min(72, Math.max(54, Math.round(visualBox.h * 0.25)));
+              const embSize = Math.min(44, heroH - 14);
+              const embX = heroX + 12;
+              const embY = heroY + (heroH - embSize) / 2;
+
+              const barsTop = heroY + heroH + 12;
+              const barX = visualBox.x + 14;
+              const barW = visualBox.w - 28;
+
+              const renderStackedPresBar = (
+                rowsList: typeof displayRows,
+                by: number,
+                bh: number,
+                keyPrefix: string
+              ) => {
                 let cx = barX;
                 return (
-                  <>
-                    {displayRows.map((r) => {
-                      const w = (r.share / 100) * barW;
+                  <g key={keyPrefix}>
+                    <rect
+                      x={barX}
+                      y={by}
+                      width={barW}
+                      height={bh}
+                      fill={palette.subtleBar}
+                      stroke={palette.border}
+                      strokeWidth={0.75}
+                    />
+                    {rowsList.map((r) => {
+                      const w = (Math.max(0, r.share) / 100) * barW;
                       const segX = cx;
                       cx += w;
+                      if (w <= 0.3) return null;
                       return (
-                        <g key={`pbar-${r.id}`}>
-                          <rect x={segX} y={barY} width={w} height={barH} fill={r.color} />
-                          {w > 56 && (
+                        <g key={`${keyPrefix}-${r.id}`}>
+                          <rect x={segX} y={by} width={w} height={bh} fill={r.color} />
+                          {w > 78 ? (
                             <text
                               x={segX + w / 2}
-                              y={barY + barH / 2 + 5}
+                              y={by + bh / 2 + 4}
                               textAnchor="middle"
-                              fontSize={13}
+                              fontSize={bh >= 34 ? 12 : 10.5}
                               fontWeight={800}
                               fill={getContrastTextColor(r.color)}
                             >
-                              {`${r.shortName} ${formatPct(r.share, lang, 1)}`}
+                              {`${truncateText(r.shortName, 10)} ${formatPct(r.share, lang, 1)}`}
                             </text>
-                          )}
+                          ) : w > 44 ? (
+                            <text
+                              x={segX + w / 2}
+                              y={by + bh / 2 + 4}
+                              textAnchor="middle"
+                              fontSize={10.5}
+                              fontWeight={800}
+                              fill={getContrastTextColor(r.color)}
+                            >
+                              {formatPct(r.share, lang, 1)}
+                            </text>
+                          ) : null}
                         </g>
                       );
                     })}
-                    <line
-                      x1={barX + barW / 2}
-                      y1={barY - 8}
-                      x2={barX + barW / 2}
-                      y2={barY + barH + 14}
-                      stroke={palette.strongBorder}
-                      strokeWidth={2}
-                      strokeDasharray="4 3"
-                    />
-                    <text
-                      x={barX + barW / 2}
-                      y={barY + barH + 28}
-                      textAnchor="middle"
-                      fontSize={11}
-                      fontWeight={700}
-                      fill={palette.muted}
-                    >
-                      50,0%
-                    </text>
-                  </>
+                  </g>
                 );
-              })()}
-            </g>
-          )}
+              };
+
+              const isCombinedDualBars =
+                !isSpotlight &&
+                data.presRoundMode === 'combined' &&
+                Boolean(data.presSummary?.r2Rows);
+
+              return (
+                <g>
+                  <text
+                    x={visualBox.x + 14}
+                    y={visualBox.y + 20}
+                    fontSize={11}
+                    fontWeight={700}
+                    letterSpacing={0.4}
+                    fill={palette.muted}
+                  >
+                    {isSpotlight && data.spotlightProvinceName
+                      ? `${data.spotlightProvinceName.toUpperCase()} · ${
+                          lang === 'tr' ? 'İL ÖZETİ & %50+1 BARI' : 'PROVINCE SUMMARY & 50%+1 BAR'
+                        }`
+                      : data.isReferendum
+                      ? lang === 'tr'
+                        ? 'REFERANDUM SONUCU (%50+1 EŞİĞİ)'
+                        : 'REFERENDUM OUTCOME (50%+1)'
+                      : isCombinedDualBars
+                      ? lang === 'tr'
+                        ? '1. VE 2. TUR ÖZETİ (%50+1 EŞİĞİ)'
+                        : 'R1 & R2 SUMMARY (50%+1 THRESHOLD)'
+                      : lang === 'tr'
+                      ? 'KAZANAN & OY ORANI BARI (%50+1 SINIRI)'
+                      : 'OUTCOME & CANDIDATE VOTE BAR (50%+1)'}
+                  </text>
+
+                  {/* Outcome Hero Banner */}
+                  <rect
+                    x={heroX}
+                    y={heroY}
+                    width={heroW}
+                    height={heroH}
+                    fill={palette.panelAlt}
+                    stroke={palette.border}
+                    strokeWidth={1}
+                  />
+                  <rect x={heroX} y={heroY} width={5} height={heroH} fill={heroColor} />
+                  <rect
+                    x={embX}
+                    y={embY}
+                    width={embSize}
+                    height={embSize}
+                    fill={heroTheme.bg}
+                    stroke={heroTheme.border}
+                    strokeWidth={1}
+                  />
+                  {heroLogoUri ? (
+                    <image
+                      href={heroLogoUri}
+                      x={embX + 4}
+                      y={embY + 4}
+                      width={embSize - 8}
+                      height={embSize - 8}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  ) : (
+                    <text
+                      x={embX + embSize / 2}
+                      y={embY + embSize * 0.64}
+                      textAnchor="middle"
+                      fontSize={16}
+                      fontWeight={800}
+                      fill={heroTheme.fg}
+                    >
+                      {heroInitials}
+                    </text>
+                  )}
+
+                  <text
+                    x={embX + embSize + 12}
+                    y={heroY + Math.round(heroH * 0.44)}
+                    fontSize={heroW < 580 ? 16 : 18.5}
+                    fontWeight={800}
+                    fill={palette.ink}
+                  >
+                    {truncateText(heroFullName, Math.max(20, Math.floor((heroW - 180) / 8.5)))}
+                  </text>
+                  <text
+                    x={embX + embSize + 12}
+                    y={heroY + Math.round(heroH * 0.76)}
+                    fontSize={11.5}
+                    fontWeight={600}
+                    fill={palette.muted}
+                  >
+                    {`+${formatPct(heroMarginPct, lang, 2).replace('%', '')} ${
+                      lang === 'tr' ? 'puan' : 'pts'
+                    } (+${formatCompactVotes(heroMarginVotes, lang)} ${
+                      lang === 'tr' ? 'oy' : 'votes'
+                    })`}
+                  </text>
+                  <text
+                    x={heroX + heroW - 12}
+                    y={heroY + Math.round(heroH * 0.62)}
+                    textAnchor="end"
+                    fontSize={heroW < 560 ? 22 : 25}
+                    fontWeight={800}
+                    fill={palette.ink}
+                  >
+                    {formatPct(heroShare, lang, 2)}
+                  </text>
+
+                  {/* 50%+1 Bar(s) */}
+                  {isCombinedDualBars && data.presSummary ? (
+                    (() => {
+                      const availBarsH = Math.max(88, visualBox.y + visualBox.h - 24 - barsTop);
+                      const barEachH = Math.max(22, Math.min(44, Math.floor((availBarsH - 40) / 2)));
+                      const y1Label = barsTop + 11;
+                      const y1Bar = barsTop + 16;
+                      const y2Label = y1Bar + barEachH + 18;
+                      const y2Bar = y2Label + 5;
+                      return (
+                        <g>
+                          <text
+                            x={barX}
+                            y={y1Label}
+                            fontSize={10.5}
+                            fontWeight={700}
+                            fill={palette.muted}
+                          >
+                            {lang === 'tr'
+                              ? `1. TUR · Katılım ${formatPct(data.presSummary.r1Turnout, lang, 1)}`
+                              : `ROUND 1 · Turnout ${formatPct(data.presSummary.r1Turnout, lang, 1)}`}
+                          </text>
+                          {renderStackedPresBar(data.presSummary.r1Rows, y1Bar, barEachH, 'r1bar')}
+
+                          <text
+                            x={barX}
+                            y={y2Label}
+                            fontSize={10.5}
+                            fontWeight={800}
+                            fill={palette.ink}
+                          >
+                            {lang === 'tr'
+                              ? `2. TUR · Katılım ${formatPct(
+                                  data.presSummary.r2Turnout ?? data.turnoutPct,
+                                  lang,
+                                  1
+                                )}`
+                              : `ROUND 2 · Turnout ${formatPct(
+                                  data.presSummary.r2Turnout ?? data.turnoutPct,
+                                  lang,
+                                  1
+                                )}`}
+                          </text>
+                          {renderStackedPresBar(
+                            data.presSummary.r2Rows || displayRows,
+                            y2Bar,
+                            barEachH,
+                            'r2bar'
+                          )}
+
+                          <line
+                            x1={barX + barW / 2}
+                            y1={y1Bar - 4}
+                            x2={barX + barW / 2}
+                            y2={y2Bar + barEachH + 6}
+                            stroke={palette.strongBorder}
+                            strokeWidth={2}
+                            strokeDasharray="4 3"
+                          />
+                          <text
+                            x={barX + barW / 2}
+                            y={y2Bar + barEachH + 18}
+                            textAnchor="middle"
+                            fontSize={10.5}
+                            fontWeight={800}
+                            fill={palette.muted}
+                          >
+                            {lang === 'tr' ? '%50+1' : '50%+1'}
+                          </text>
+                        </g>
+                      );
+                    })()
+                  ) : (
+                    (() => {
+                      const barY = barsTop + 14;
+                      const barH = Math.max(
+                        28,
+                        Math.min(68, visualBox.y + visualBox.h - 32 - barY)
+                      );
+                      const singleBarRows =
+                        isSpotlight &&
+                        data.presRoundMode === 'combined' &&
+                        displayRows.some((r) => r.r2Share !== undefined)
+                          ? displayRows
+                              .filter((r) => r.r2Share !== undefined)
+                              .map((r) => ({ ...r, share: r.r2Share! }))
+                          : displayRows;
+                      return (
+                        <g>
+                          {renderStackedPresBar(singleBarRows, barY, barH, 'pbar')}
+                          <line
+                            x1={barX + barW / 2}
+                            y1={barY - 6}
+                            x2={barX + barW / 2}
+                            y2={barY + barH + 8}
+                            stroke={palette.strongBorder}
+                            strokeWidth={2}
+                            strokeDasharray="4 3"
+                          />
+                          <text
+                            x={barX + barW / 2}
+                            y={barY + barH + 20}
+                            textAnchor="middle"
+                            fontSize={11}
+                            fontWeight={700}
+                            fill={palette.muted}
+                          >
+                            {lang === 'tr' ? '50,0% (+1)' : '50.0% (+1)'}
+                          </text>
+                        </g>
+                      );
+                    })()
+                  )}
+                </g>
+              );
+            })()}
 
           {data.mode === 'local' && (
             <g>
@@ -1433,16 +1954,55 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               ? 'Parti'
               : 'Party'}
           </text>
-          <text
-            x={colPctX}
-            y={tableBox.y + 22}
-            textAnchor="end"
-            fontSize={12}
-            fontWeight={700}
-            fill={palette.ink}
-          >
-            {lang === 'tr' ? 'Oy %' : 'Vote %'}
-          </text>
+          {isPresCombinedTable ? (
+            <>
+              <text
+                x={colR1PctX}
+                y={tableBox.y + 22}
+                textAnchor="end"
+                fontSize={12}
+                fontWeight={700}
+                fill={palette.ink}
+              >
+                {lang === 'tr' ? '1. Tur %' : 'R1 %'}
+              </text>
+              <text
+                x={colR2PctX}
+                y={tableBox.y + 22}
+                textAnchor="end"
+                fontSize={12}
+                fontWeight={700}
+                fill={palette.ink}
+              >
+                {lang === 'tr' ? '2. Tur %' : 'R2 %'}
+              </text>
+            </>
+          ) : (
+            <>
+              <text
+                x={colPctX}
+                y={tableBox.y + 22}
+                textAnchor="end"
+                fontSize={12}
+                fontWeight={700}
+                fill={palette.ink}
+              >
+                {lang === 'tr' ? 'Oy %' : 'Vote %'}
+              </text>
+              {data.mode === 'presidential' && !isSpotlight && (
+                <text
+                  x={colVotesX}
+                  y={tableBox.y + 22}
+                  textAnchor="end"
+                  fontSize={12}
+                  fontWeight={700}
+                  fill={palette.ink}
+                >
+                  {lang === 'tr' ? 'Oy' : 'Votes'}
+                </text>
+              )}
+            </>
+          )}
           <text
             x={colStatX}
             y={tableBox.y + 22}
@@ -1453,7 +2013,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
           >
             {primaryStatLabel}
           </text>
-          {config.showDeltaColumn && (
+          {effectiveShowDelta && (
             <text
               x={colDeltaX}
               y={tableBox.y + 22}
@@ -1467,18 +2027,219 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
           )}
 
           {displayRows.slice(0, maxVisibleRows).map((row, idx) => {
-            const rowH = Math.min(42, (tableBox.h - 42) / Math.max(1, maxVisibleRows));
+            const rowH = Math.min(44, (tableBox.h - 40) / Math.max(1, maxVisibleRows));
             const ry = tableBox.y + 36 + idx * rowH;
             const maxShare = Math.max(1, displayRows[0]?.share || 40);
             const barW = barWMax > 0 ? Math.max(2, (row.share / maxShare) * barWMax) : 0;
+
+            const logoUri =
+              config.showPartyLogos && row.logoUrl
+                ? getColoredPartyLogoDataUri(row.logoUrl, row.color, row.logoPreserveColors)
+                : null;
+
+            if (data.mode === 'presidential') {
+              const showInitialsBadge = config.showPartyLogos && !logoUri;
+              const nameStartX = config.showPartyLogos ? tableBox.x + 43 : tableBox.x + 22;
+              const nameMaxEndX = isPresCombinedTable
+                ? colR1PctX - 58
+                : barWMax > 0
+                ? barStartX - 10
+                : colPctX - 66;
+              const maxNameChars = Math.max(16, Math.floor((nameMaxEndX - nameStartX) / 7.3));
+              const showPresSub =
+                rowH >= 38 &&
+                row.backingPartyLabels !== undefined &&
+                row.backingPartyLabels.length > 0;
+              const initials = getCandidateInitials(row.shortName, row.fullName);
+
+              const deltaVal = row.deltaShare;
+              const deltaStr = formatSignedDelta(deltaVal, lang, 1);
+              const statCellText = isPresCombinedTable
+                ? isSpotlight
+                  ? row.r2Votes !== undefined
+                    ? formatInt(row.r2Votes, lang)
+                    : formatInt(row.votes, lang)
+                  : row.r2ProvincesWon !== undefined
+                  ? `${row.primaryStat ?? 0} → ${row.r2ProvincesWon}`
+                  : String(row.primaryStat ?? 0)
+                : isSpotlight
+                ? formatInt(row.votes, lang)
+                : String(row.primaryStat ?? 0);
+
+              return (
+                <g key={`row-${row.id}`}>
+                  {idx % 2 === 1 && (
+                    <rect
+                      x={tableBox.x + 1}
+                      y={ry}
+                      width={tableBox.w - 2}
+                      height={rowH}
+                      fill={palette.panelAlt}
+                    />
+                  )}
+                  <rect x={tableBox.x + 8} y={ry + 6} width={5} height={rowH - 12} fill={row.color} />
+
+                  {logoUri ? (
+                    <image
+                      href={logoUri}
+                      x={tableBox.x + 18}
+                      y={ry + (rowH - 18) / 2}
+                      width={18}
+                      height={18}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  ) : showInitialsBadge ? (
+                    <g>
+                      <rect
+                        x={tableBox.x + 18}
+                        y={ry + (rowH - 18) / 2}
+                        width={18}
+                        height={18}
+                        rx={2}
+                        fill={row.color}
+                      />
+                      <text
+                        x={tableBox.x + 27}
+                        y={ry + (rowH - 18) / 2 + 12.5}
+                        textAnchor="middle"
+                        fontSize={9}
+                        fontWeight={800}
+                        fill={getContrastTextColor(row.color)}
+                      >
+                        {initials}
+                      </text>
+                    </g>
+                  ) : null}
+
+                  <text
+                    x={nameStartX}
+                    y={showPresSub ? ry + 17.5 : ry + rowH * 0.62}
+                    fontSize={showPresSub ? 13 : 13.5}
+                    fontWeight={row.isWinner ? 800 : 700}
+                    fill={palette.ink}
+                  >
+                    {truncateText(row.fullName, maxNameChars)}
+                  </text>
+                  {showPresSub && (
+                    <text
+                      x={nameStartX}
+                      y={ry + 31.5}
+                      fontSize={9.5}
+                      fontWeight={600}
+                      fill={palette.muted}
+                    >
+                      {truncateText(row.backingPartyLabels!.join(' · '), maxNameChars + 8)}
+                    </text>
+                  )}
+
+                  {isPresCombinedTable ? (
+                    <>
+                      <text
+                        x={colR1PctX}
+                        y={ry + rowH * 0.62}
+                        textAnchor="end"
+                        fontSize={12.5}
+                        fontWeight={700}
+                        fill={row.r2Share !== undefined ? palette.ink : palette.muted}
+                      >
+                        {formatPct(row.share, lang, 2)}
+                      </text>
+                      <text
+                        x={colR2PctX}
+                        y={ry + rowH * 0.62}
+                        textAnchor="end"
+                        fontSize={13}
+                        fontWeight={row.isWinner ? 800 : 700}
+                        fill={row.r2Share !== undefined ? palette.ink : palette.muted}
+                      >
+                        {row.r2Share !== undefined ? formatPct(row.r2Share, lang, 2) : '—'}
+                      </text>
+                    </>
+                  ) : (
+                    <>
+                      {barWMax > 0 && (
+                        <g>
+                          <rect
+                            x={barStartX}
+                            y={ry + rowH * 0.36}
+                            width={barWMax}
+                            height={8}
+                            fill={palette.subtleBar}
+                          />
+                          <rect
+                            x={barStartX}
+                            y={ry + rowH * 0.36}
+                            width={barW}
+                            height={8}
+                            fill={row.color}
+                          />
+                        </g>
+                      )}
+                      <text
+                        x={colPctX}
+                        y={ry + rowH * 0.62}
+                        textAnchor="end"
+                        fontSize={13}
+                        fontWeight={row.isWinner ? 800 : 700}
+                        fill={palette.ink}
+                      >
+                        {formatPct(row.share, lang, 2)}
+                      </text>
+                      {!isSpotlight && (
+                        <text
+                          x={colVotesX}
+                          y={ry + rowH * 0.62}
+                          textAnchor="end"
+                          fontSize={11.5}
+                          fontWeight={600}
+                          fill={palette.muted}
+                        >
+                          {formatCompactVotes(row.votes, lang)}
+                        </text>
+                      )}
+                    </>
+                  )}
+
+                  <text
+                    x={colStatX}
+                    y={ry + rowH * 0.62}
+                    textAnchor="end"
+                    fontSize={13}
+                    fontWeight={800}
+                    fill={
+                      isPresCombinedTable && row.r2Share === undefined ? palette.muted : palette.ink
+                    }
+                  >
+                    {statCellText}
+                  </text>
+
+                  {effectiveShowDelta && (
+                    <text
+                      x={colDeltaX}
+                      y={ry + rowH * 0.62}
+                      textAnchor="end"
+                      fontSize={12}
+                      fontWeight={700}
+                      fill={
+                        deltaVal !== undefined && deltaVal > 0.0001
+                          ? palette.pos
+                          : deltaVal !== undefined && deltaVal < -0.0001
+                          ? palette.neg
+                          : palette.muted
+                      }
+                    >
+                      {deltaStr}
+                    </text>
+                  )}
+                </g>
+              );
+            }
 
             const statText =
               data.mode === 'local'
                 ? isSpotlight
                   ? formatInt(row.votes, lang)
                   : `${row.primaryStat ?? 0} / ${row.secondaryStat ?? 0}`
-                : data.mode === 'presidential' && isSpotlight
-                ? formatInt(row.votes, lang)
                 : String(row.primaryStat ?? 0);
 
             const deltaVal =
@@ -1496,10 +2257,6 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 ? String(deltaVal)
                 : deltaVal.toFixed(1);
 
-            const logoUri =
-              config.showPartyLogos && row.logoUrl
-                ? getColoredPartyLogoDataUri(row.logoUrl, row.color)
-                : null;
             const nameStartX = logoUri ? tableBox.x + 42 : tableBox.x + 22;
 
             return (
@@ -1577,7 +2334,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   {statText}
                 </text>
 
-                {config.showDeltaColumn && (
+                {effectiveShowDelta && (
                   <text
                     x={colDeltaX}
                     y={ry + rowH * 0.62}

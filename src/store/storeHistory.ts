@@ -11,6 +11,7 @@ import {
   LocalDefectionConfig,
   LocalIncumbencyConfig,
   LocalProvinceMode,
+  MajorityBonusConfig,
   PartyConfig,
   PresidentialCandidateConfig,
   PresidentialRound2Dynamics,
@@ -27,6 +28,7 @@ export interface ScenarioHistorySnapshot {
   swingMode: SwingMode;
   dhondtMode: DHondtMode;
   thresholdPct: number;
+  majorityBonus: MajorityBonusConfig;
   nationalTargetShares: Record<string, number>;
   nationalTargetTurnout: number;
   nationalVoterScaleFactor: number;
@@ -83,6 +85,7 @@ export function captureScenarioSnapshot(s: ScenarioHistorySnapshot): ScenarioHis
     swingMode: s.swingMode,
     dhondtMode: s.dhondtMode,
     thresholdPct: s.thresholdPct,
+    majorityBonus: s.majorityBonus,
     nationalTargetShares: s.nationalTargetShares,
     nationalTargetTurnout: s.nationalTargetTurnout,
     nationalVoterScaleFactor: s.nationalVoterScaleFactor,

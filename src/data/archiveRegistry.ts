@@ -12,18 +12,41 @@ import { RawBaselineKey } from './baselineCache';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from './defaultParties';
 import { ALLIANCE_COLORS, CANDIDATE_COLORS, PARTY_COLORS } from './partyColors';
 import {
+  CUSTOM_DISTRICTS_1983,
   CUSTOM_DISTRICTS_1987,
   CUSTOM_DISTRICTS_1991,
   CustomDistrictSpec,
+  DISTRICT_MERGES_67_PROV,
+  DISTRICT_RENAMES_67_PROV,
+  ILCE_MERGES_1961,
+  ILCE_MERGES_1965,
+  ILCE_MERGES_1969_1977,
+  ILCE_MERGES_1983,
   ILCE_MERGES_1987,
   ILCE_MERGES_1991,
+  ILCE_MERGES_1995,
+  ILCE_MERGES_1999,
+  ILCE_PROVINCE_OVERRIDES_1961_1965,
   ILCE_PROVINCE_OVERRIDES_1987,
   ILCE_PROVINCE_OVERRIDES_1991,
+  ILCE_RENAMES_1961_1969,
+  ILCE_RENAMES_1973_1977,
+  ILCE_RENAMES_1983,
+  ILCE_RENAMES_1987,
+  ILCE_RENAMES_1991,
+  ILCE_RENAMES_1995,
+  ILCE_RENAMES_1999,
 } from './historicalElectoralRegions';
 
 export interface ArchiveElectionConfig {
   id: ArchiveElectionId;
   year:
+    | 1961
+    | 1965
+    | 1969
+    | 1973
+    | 1977
+    | 1983
     | 1987
     | 1991
     | 1995
@@ -58,6 +81,10 @@ export interface ArchiveElectionConfig {
   dhondtMode: DHondtMode;
   thresholdPct: number;
   abroadEnabled: boolean;
+  /** True when authentic historical/modeled ilçe-level sub-district data is exposed to users. */
+  hasIlceData?: boolean;
+  /** True when per-country overseas voting UI (74 countries + customs) should be shown. */
+  hasAbroadUiData?: boolean;
   alliances: AllianceConfig[];
   parties: PartyConfig[];
   provinceMergeMap?: Record<string, string>;
@@ -68,6 +95,7 @@ export interface ArchiveElectionConfig {
   districtMpOverrides?: Record<string, number>;
   customDistricts?: CustomDistrictSpec[];
   ilceMergeMap?: Record<string, string>;
+  ilceRenameMap?: Record<string, string>;
 }
 
 const VP_PARTY: PartyConfig = {
@@ -164,6 +192,14 @@ const MP_PARTY: PartyConfig = {
   id: 'MP',
   shortName: 'MP',
   fullName: 'Millet Partisi',
+  color: PARTY_COLORS.MP_HIST,
+  logoUrl: 'logos/millet.svg',
+  allianceId: null,
+};
+const MEMLEKET_PARTY: PartyConfig = {
+  id: 'MP',
+  shortName: 'MP',
+  fullName: 'Memleket Partisi',
   color: PARTY_COLORS.MP,
   logoUrl: 'logos/MP.svg',
   allianceId: null,
@@ -175,6 +211,42 @@ const IDP_PARTY: PartyConfig = {
   fullName: 'Islahatçı Demokrasi Partisi',
   color: PARTY_COLORS.IDP,
   logoUrl: 'logos/IDP.svg',
+  allianceId: null,
+};
+
+const MDP_PARTY: PartyConfig = {
+  id: 'MDP',
+  shortName: 'MDP',
+  fullName: 'Milliyetçi Demokrasi Partisi',
+  color: PARTY_COLORS.MDP,
+  logoUrl: 'logos/MDP.svg',
+  allianceId: null,
+};
+
+const DEMP_PARTY: PartyConfig = {
+  id: 'DEMP',
+  shortName: 'DP',
+  fullName: 'Demokratik Parti',
+  color: PARTY_COLORS.DEMP,
+  logoUrl: 'logos/DEMP.svg',
+  allianceId: null,
+};
+
+const CGP_PARTY: PartyConfig = {
+  id: 'CGP',
+  shortName: 'CGP',
+  fullName: 'Cumhuriyetçi Güven Partisi',
+  color: PARTY_COLORS.CGP,
+  logoUrl: 'logos/CGP.svg',
+  allianceId: null,
+};
+
+const TBP_PARTY: PartyConfig = {
+  id: 'TBP',
+  shortName: 'TBP',
+  fullName: 'Türkiye Birlik Partisi',
+  color: PARTY_COLORS.TBP,
+  logoUrl: 'logos/TBP.svg',
   allianceId: null,
 };
 
@@ -377,10 +449,10 @@ const PRES_2023_PARTIES = [
   pseudoParty('INCE', 'İNCE', 'Muharrem İnce', CANDIDATE_COLORS.INCE_MP),
 ];
 const PRES_2023_CANDS = [
-  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN'),
-  presCand('kilicdaroglu', 'Kemal Kılıçdaroğlu', 'KILIÇDAROĞLU', CANDIDATE_COLORS.KILICDAROGLU, 'KILICDAROGLU'),
-  presCand('ogan', 'Sinan Oğan', 'OĞAN', CANDIDATE_COLORS.OGAN, 'OGAN'),
-  presCand('ince', 'Muharrem İnce', 'İNCE', CANDIDATE_COLORS.INCE_MP, 'INCE'),
+  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN', 'logos/AKP.svg'),
+  presCand('kilicdaroglu', 'Kemal Kılıçdaroğlu', 'KILIÇDAROĞLU', CANDIDATE_COLORS.KILICDAROGLU, 'KILICDAROGLU', 'logos/CHP.svg'),
+  presCand('ogan', 'Sinan Oğan', 'OĞAN', CANDIDATE_COLORS.OGAN, 'OGAN', 'logos/ZP.svg'),
+  presCand('ince', 'Muharrem İnce', 'İNCE', CANDIDATE_COLORS.INCE_MP, 'INCE', 'logos/MP.svg'),
 ];
 const PRES_2023_R2_PARTIES = PRES_2023_PARTIES.slice(0, 2);
 const PRES_2023_R2_CANDS = PRES_2023_CANDS.slice(0, 2);
@@ -394,12 +466,12 @@ const PRES_2018_PARTIES = [
   pseudoParty('PERINCEK', 'PERİNÇEK', 'Doğu Perinçek', CANDIDATE_COLORS.PERINCEK),
 ];
 const PRES_2018_CANDS = [
-  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN'),
-  presCand('ince', 'Muharrem İnce', 'İNCE', CANDIDATE_COLORS.INCE_CHP, 'INCE'),
-  presCand('demirtas', 'Selahattin Demirtaş', 'DEMİRTAŞ', CANDIDATE_COLORS.DEMIRTAS, 'DEMIRTAS'),
-  presCand('aksener', 'Meral Akşener', 'AKŞENER', CANDIDATE_COLORS.AKSENER, 'AKSENER'),
-  presCand('karamollaoglu', 'Temel Karamollaoğlu', 'KARAMOLLAOĞLU', CANDIDATE_COLORS.KARAMOLLAOGLU, 'KARAMOLLAOGLU'),
-  presCand('perincek', 'Doğu Perinçek', 'PERİNÇEK', CANDIDATE_COLORS.PERINCEK, 'PERINCEK'),
+  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN', 'logos/AKP.svg'),
+  presCand('ince', 'Muharrem İnce', 'İNCE', CANDIDATE_COLORS.INCE_CHP, 'INCE', 'logos/CHP.svg'),
+  presCand('demirtas', 'Selahattin Demirtaş', 'DEMİRTAŞ', CANDIDATE_COLORS.DEMIRTAS, 'DEMIRTAS', 'logos/HDP.svg'),
+  presCand('aksener', 'Meral Akşener', 'AKŞENER', CANDIDATE_COLORS.AKSENER, 'AKSENER', 'logos/IYI.svg'),
+  presCand('karamollaoglu', 'Temel Karamollaoğlu', 'KARAMOLLAOĞLU', CANDIDATE_COLORS.KARAMOLLAOGLU, 'KARAMOLLAOGLU', 'logos/SAADET.svg'),
+  presCand('perincek', 'Doğu Perinçek', 'PERİNÇEK', CANDIDATE_COLORS.PERINCEK, 'PERINCEK', 'logos/VP.svg'),
 ];
 
 const PRES_2014_PARTIES = [
@@ -408,9 +480,9 @@ const PRES_2014_PARTIES = [
   pseudoParty('DEMIRTAS', 'DEMİRTAŞ', 'Selahattin Demirtaş', CANDIDATE_COLORS.DEMIRTAS),
 ];
 const PRES_2014_CANDS = [
-  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN'),
+  presCand('erdogan', 'Recep Tayyip Erdoğan', 'ERDOĞAN', CANDIDATE_COLORS.ERDOGAN, 'ERDOGAN', 'logos/AKP.svg'),
   presCand('ihsanoglu', 'Ekmeleddin İhsanoğlu', 'İHSANOĞLU', CANDIDATE_COLORS.IHSANOGLU, 'IHSANOGLU'),
-  presCand('demirtas', 'Selahattin Demirtaş', 'DEMİRTAŞ', CANDIDATE_COLORS.DEMIRTAS, 'DEMIRTAS'),
+  presCand('demirtas', 'Selahattin Demirtaş', 'DEMİRTAŞ', CANDIDATE_COLORS.DEMIRTAS, 'DEMIRTAS', 'logos/HDP.svg'),
 ];
 
 const REF_2017_PARTIES = [
@@ -506,7 +578,8 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
       deltaEn: '2018 Pres',
     },
     PRES_2018_PARTIES,
-    PRES_2018_CANDS
+    PRES_2018_CANDS,
+    { '30-derecik': '30-semdinli' }
   ),
   '2014_pres': {
     ...presArchive(
@@ -582,6 +655,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     },
     districtMergeMap: { '06-3': '06-2', '16-2': '16-1' },
     districtRenameMap: { '16-1': { id: '16', name: 'Bursa' } },
+    hasAbroadUiData: false,
   },
   '2024_local': {
     id: '2024_local',
@@ -639,7 +713,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     ],
     // Exclude YENI and A; keep joint-list partners (DEVA, SAADET, DP, HUDAPAR) at 0%
     parties: buildPartiesForArchive(
-      ['AKP', 'CHP', 'MHP', 'IYI', 'DEM', 'YRP', 'ZP', 'TIP', 'BBP', 'SAADET', 'HUDAPAR', 'DEVA', 'DP', 'OTHER'],
+      ['AKP', 'CHP', 'MHP', 'IYI', 'DEM', 'YRP', 'ZP', 'TIP', 'BBP', 'MP', 'SAADET', 'HUDAPAR', 'DEVA', 'DP', 'OTHER'],
       {
         YRP: { allianceId: 'cumhur' },
         CHP: { color: PARTY_COLORS.CHP, allianceId: 'millet' },
@@ -648,7 +722,8 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
         DEVA: { allianceId: 'millet' },
         DP: { allianceId: 'millet' },
         ZP: { allianceId: 'ata' },
-      }
+      },
+      [MEMLEKET_PARTY]
     ),
   },
   '2019_local': {
@@ -832,6 +907,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '2022_separate',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     districtOverrides: {
       '06-etimesgut': '06-1',
       '06-sincan': '06-1',
@@ -876,6 +952,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '2022_separate',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     districtOverrides: {
       '06-etimesgut': '06-1',
       '06-sincan': '06-1',
@@ -920,6 +997,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '2022_separate',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     districtOverrides: {
       '06-etimesgut': '06-1',
       '06-sincan': '06-1',
@@ -969,6 +1047,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '2022_separate',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     provinceMergeMap: { '81': '14' },
     districtOverrides: {
       '06-etimesgut': '06-1',
@@ -978,7 +1057,8 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     },
     districtMergeMap: { '06-3': '06-2', '16-2': '16-1', '81': '14' },
     districtRenameMap: { '16-1': { id: '16', name: 'Bursa' } },
-    ilceMergeMap: ILCE_MERGES_2007,
+    ilceMergeMap: ILCE_MERGES_1999,
+    ilceRenameMap: ILCE_RENAMES_1999,
     alliances: [],
     parties: buildPartiesForArchive(
       ['DSP', 'MHP', 'SAADET', 'ANAP', 'DP', 'CHP', 'DEM', 'BBP', 'IND', 'ODP', 'MP', 'VP', 'OTHER'],
@@ -1025,6 +1105,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '2022_separate',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     provinceMergeMap: { '81': '14', '80': '01' },
     districtOverrides: {
       '06-etimesgut': '06-1',
@@ -1034,7 +1115,8 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     },
     districtMergeMap: { '06-3': '06-2', '16-2': '16-1', '81': '14', '80': '01' },
     districtRenameMap: { '16-1': { id: '16', name: 'Bursa' } },
-    ilceMergeMap: ILCE_MERGES_2007,
+    ilceMergeMap: ILCE_MERGES_1995,
+    ilceRenameMap: ILCE_RENAMES_1995,
     alliances: [],
     parties: buildPartiesForArchive(
       ['SAADET', 'ANAP', 'DP', 'DSP', 'CHP', 'MHP', 'DEM', 'MP', 'VP', 'IND', 'OTHER'],
@@ -1060,7 +1142,6 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
           allianceId: null,
           thresholdExempt: false,
         },
-        MP: { logoUrl: undefined },
         VP: { shortName: 'İP', fullName: 'İşçi Partisi', allianceId: null },
       },
       [ANAP_PARTY, DSP_PARTY, MP_PARTY, VP_PARTY, IND_PARTY]
@@ -1169,10 +1250,12 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '1987_kontenjan',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     provinceMergeMap: PROV_MERGES_1991,
     ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1991,
     customDistricts: CUSTOM_DISTRICTS_1991,
     ilceMergeMap: ILCE_MERGES_1991,
+    ilceRenameMap: ILCE_RENAMES_1991,
     alliances: [],
     parties: buildPartiesForArchive(
       ['DP', 'ANAP', 'CHP', 'SAADET', 'DSP', 'OTHER'],
@@ -1215,10 +1298,12 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     dhondtMode: '1987_kontenjan',
     thresholdPct: 10.0,
     abroadEnabled: true,
+    hasAbroadUiData: false,
     provinceMergeMap: PROV_MERGES_1987,
     ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
     customDistricts: CUSTOM_DISTRICTS_1987,
     ilceMergeMap: ILCE_MERGES_1987,
+    ilceRenameMap: ILCE_RENAMES_1987,
     alliances: [],
     parties: buildPartiesForArchive(
       ['ANAP', 'CHP', 'DP', 'DSP', 'SAADET', 'MHP', 'IDP', 'OTHER'],
@@ -1250,6 +1335,348 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
         },
       },
       [ANAP_PARTY, DSP_PARTY, IDP_PARTY]
+    ),
+  },
+  '1983_general': {
+    id: '1983_general',
+    year: 1983,
+    baselineKey: 1983,
+    shortLabelTr: '1983 Genel',
+    shortLabelEn: '1983 General',
+    dateLabelTr: '6 Kasım 1983 Genel Seçimi',
+    dateLabelEn: 'November 6, 1983 General Election',
+    deltaLabelTr: '1983',
+    deltaLabelEn: '1983',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: 'constituency_baraj',
+    thresholdPct: 10.0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
+    customDistricts: CUSTOM_DISTRICTS_1983,
+    ilceMergeMap: ILCE_MERGES_1983,
+    ilceRenameMap: ILCE_RENAMES_1983,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['ANAP', 'CHP', 'MDP', 'IND', 'OTHER'],
+      {
+        CHP: {
+          shortName: 'HP',
+          fullName: 'Halkçı Parti',
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/HP.svg',
+          allianceId: null,
+        },
+      },
+      [ANAP_PARTY, MDP_PARTY, IND_PARTY]
+    ),
+  },
+  '1977_general': {
+    id: '1977_general',
+    year: 1977,
+    baselineKey: 1977,
+    shortLabelTr: '1977 Genel',
+    shortLabelEn: '1977 General',
+    dateLabelTr: '5 Haziran 1977 Genel Seçimi',
+    dateLabelEn: 'June 5, 1977 General Election',
+    deltaLabelTr: '1977',
+    deltaLabelEn: '1977',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: '2022_separate',
+    thresholdPct: 0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
+    districtMergeMap: DISTRICT_MERGES_67_PROV,
+    districtRenameMap: DISTRICT_RENAMES_67_PROV,
+    ilceMergeMap: ILCE_MERGES_1969_1977,
+    ilceRenameMap: ILCE_RENAMES_1973_1977,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['CHP', 'DP', 'SAADET', 'MHP', 'CGP', 'DEMP', 'TBP', 'TIP', 'IND', 'OTHER'],
+      {
+        CHP: {
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/CHP.svg',
+          allianceId: null,
+        },
+        DP: {
+          shortName: 'AP',
+          fullName: 'Adalet Partisi',
+          logoUrl: 'logos/AP.svg',
+          allianceId: null,
+        },
+        SAADET: {
+          shortName: 'MSP',
+          fullName: 'Millî Selamet Partisi',
+          logoUrl: 'logos/MSP.svg',
+          allianceId: null,
+        },
+        MHP: {
+          logoUrl: 'logos/MHP.svg',
+          allianceId: null,
+        },
+        TIP: {
+          shortName: 'TİP',
+          fullName: 'Türkiye İşçi Partisi',
+          logoUrl: 'logos/tipold.svg',
+          allianceId: null,
+        },
+      },
+      [CGP_PARTY, DEMP_PARTY, TBP_PARTY, IND_PARTY]
+    ),
+  },
+  '1973_general': {
+    id: '1973_general',
+    year: 1973,
+    baselineKey: 1973,
+    shortLabelTr: '1973 Genel',
+    shortLabelEn: '1973 General',
+    dateLabelTr: '14 Ekim 1973 Genel Seçimi',
+    dateLabelEn: 'October 14, 1973 General Election',
+    deltaLabelTr: '1973',
+    deltaLabelEn: '1973',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: '2022_separate',
+    thresholdPct: 0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
+    districtMergeMap: DISTRICT_MERGES_67_PROV,
+    districtRenameMap: DISTRICT_RENAMES_67_PROV,
+    ilceMergeMap: ILCE_MERGES_1969_1977,
+    ilceRenameMap: ILCE_RENAMES_1973_1977,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['CHP', 'DP', 'SAADET', 'DEMP', 'CGP', 'MHP', 'TBP', 'MP', 'IND', 'OTHER'],
+      {
+        CHP: {
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/CHP.svg',
+          allianceId: null,
+        },
+        DP: {
+          shortName: 'AP',
+          fullName: 'Adalet Partisi',
+          logoUrl: 'logos/AP.svg',
+          allianceId: null,
+        },
+        SAADET: {
+          shortName: 'MSP',
+          fullName: 'Millî Selamet Partisi',
+          logoUrl: 'logos/MSP.svg',
+          allianceId: null,
+        },
+        MHP: {
+          logoUrl: 'logos/MHP.svg',
+          allianceId: null,
+        },
+        MP: {
+          shortName: 'MP',
+          fullName: 'Millet Partisi',
+          logoUrl: 'logos/milletold.svg',
+          allianceId: null,
+        },
+      },
+      [DEMP_PARTY, CGP_PARTY, TBP_PARTY, MP_PARTY, IND_PARTY]
+    ),
+  },
+  '1969_general': {
+    id: '1969_general',
+    year: 1969,
+    baselineKey: 1969,
+    shortLabelTr: '1969 Genel',
+    shortLabelEn: '1969 General',
+    dateLabelTr: '12 Ekim 1969 Genel Seçimi',
+    dateLabelEn: 'October 12, 1969 General Election',
+    deltaLabelTr: '1969',
+    deltaLabelEn: '1969',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: '2022_separate',
+    thresholdPct: 0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
+    districtMergeMap: DISTRICT_MERGES_67_PROV,
+    districtRenameMap: DISTRICT_RENAMES_67_PROV,
+    ilceMergeMap: ILCE_MERGES_1969_1977,
+    ilceRenameMap: ILCE_RENAMES_1961_1969,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['DP', 'CHP', 'CGP', 'MP', 'MHP', 'TBP', 'YTP', 'TIP', 'IND', 'OTHER'],
+      {
+        DP: {
+          shortName: 'AP',
+          fullName: 'Adalet Partisi',
+          logoUrl: 'logos/AP.svg',
+          allianceId: null,
+        },
+        CHP: {
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/CHP.svg',
+          allianceId: null,
+        },
+        CGP: {
+          shortName: 'GP',
+          fullName: 'Güven Partisi',
+          logoUrl: 'logos/CGP.svg',
+          allianceId: null,
+        },
+        MP: {
+          shortName: 'MP',
+          fullName: 'Millet Partisi',
+          logoUrl: 'logos/milletold.svg',
+          allianceId: null,
+        },
+        MHP: {
+          logoUrl: 'logos/MHP.svg',
+          allianceId: null,
+        },
+        TBP: {
+          shortName: 'BP',
+          fullName: 'Birlik Partisi',
+          logoUrl: 'logos/TBP.svg',
+          allianceId: null,
+        },
+        YTP: {
+          color: PARTY_COLORS.YTP_HIST,
+          logoUrl: 'logos/ytpold.svg',
+          allianceId: null,
+        },
+        TIP: {
+          shortName: 'TİP',
+          fullName: 'Türkiye İşçi Partisi',
+          logoUrl: 'logos/tipold.svg',
+          allianceId: null,
+        },
+      },
+      [CGP_PARTY, MP_PARTY, TBP_PARTY, YTP_PARTY, IND_PARTY]
+    ),
+  },
+  '1965_general': {
+    id: '1965_general',
+    year: 1965,
+    baselineKey: 1965,
+    shortLabelTr: '1965 Genel',
+    shortLabelEn: '1965 General',
+    dateLabelTr: '10 Ekim 1965 Genel Seçimi',
+    dateLabelEn: 'October 10, 1965 General Election',
+    deltaLabelTr: '1965',
+    deltaLabelEn: '1965',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: 'hare_milli_bakiye',
+    thresholdPct: 0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1961_1965,
+    districtMergeMap: DISTRICT_MERGES_67_PROV,
+    districtRenameMap: DISTRICT_RENAMES_67_PROV,
+    ilceMergeMap: ILCE_MERGES_1965,
+    ilceRenameMap: ILCE_RENAMES_1961_1969,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['DP', 'CHP', 'MP', 'YTP', 'TIP', 'MHP', 'IND', 'OTHER'],
+      {
+        DP: {
+          shortName: 'AP',
+          fullName: 'Adalet Partisi',
+          logoUrl: 'logos/AP.svg',
+          allianceId: null,
+        },
+        CHP: {
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/CHP.svg',
+          allianceId: null,
+        },
+        MP: {
+          shortName: 'MP',
+          fullName: 'Millet Partisi',
+          logoUrl: 'logos/milletold.svg',
+          allianceId: null,
+        },
+        YTP: {
+          color: PARTY_COLORS.YTP_HIST,
+          logoUrl: 'logos/ytpold.svg',
+          allianceId: null,
+        },
+        TIP: {
+          shortName: 'TİP',
+          fullName: 'Türkiye İşçi Partisi',
+          logoUrl: 'logos/tipold.svg',
+          allianceId: null,
+        },
+        MHP: {
+          shortName: 'CKMP',
+          fullName: 'Cumhuriyetçi Köylü Millet Partisi',
+          color: PARTY_COLORS.CKMP,
+          logoUrl: 'logos/CKMP.svg',
+          allianceId: null,
+        },
+      },
+      [MP_PARTY, YTP_PARTY, IND_PARTY]
+    ),
+  },
+  '1961_general': {
+    id: '1961_general',
+    year: 1961,
+    baselineKey: 1961,
+    shortLabelTr: '1961 Genel',
+    shortLabelEn: '1961 General',
+    dateLabelTr: '15 Ekim 1961 Genel Seçimi',
+    dateLabelEn: 'October 15, 1961 General Election',
+    deltaLabelTr: '1961',
+    deltaLabelEn: '1961',
+    defaultMode: 'parliamentary',
+    supportsWhatIfParl: false,
+    dhondtMode: 'constituency_baraj',
+    thresholdPct: 0,
+    abroadEnabled: false,
+    hasAbroadUiData: false,
+    provinceMergeMap: PROV_MERGES_1987,
+    ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1961_1965,
+    districtMergeMap: DISTRICT_MERGES_67_PROV,
+    districtRenameMap: DISTRICT_RENAMES_67_PROV,
+    ilceMergeMap: ILCE_MERGES_1961,
+    ilceRenameMap: ILCE_RENAMES_1961_1969,
+    alliances: [],
+    parties: buildPartiesForArchive(
+      ['CHP', 'DP', 'YTP', 'MHP', 'IND', 'OTHER'],
+      {
+        CHP: {
+          color: PARTY_COLORS.CHP,
+          logoUrl: 'logos/CHP.svg',
+          allianceId: null,
+        },
+        DP: {
+          shortName: 'AP',
+          fullName: 'Adalet Partisi',
+          logoUrl: 'logos/AP.svg',
+          allianceId: null,
+        },
+        YTP: {
+          color: PARTY_COLORS.YTP_HIST,
+          logoUrl: 'logos/ytpold.svg',
+          allianceId: null,
+        },
+        MHP: {
+          shortName: 'CKMP',
+          fullName: 'Cumhuriyetçi Köylü Millet Partisi',
+          color: PARTY_COLORS.CKMP,
+          logoUrl: 'logos/CKMP.svg',
+          allianceId: null,
+        },
+      },
+      [YTP_PARTY, IND_PARTY]
     ),
   },
 };
@@ -1361,7 +1788,55 @@ const ARCHIVE_META: Record<
   },
   '1987_general': {
     category: 'general',
+    defaultCompareId: '1983_general',
     gov: ['46. Hükümet: ANAP (292 MV · %36,3 oyla %64,9 koltuk)', '46th Gov: ANAP (292 MPs · 64.9% seats on 36.3% vote)'],
+  },
+  '1983_general': {
+    category: 'general',
+    defaultCompareId: '1977_general',
+    gov: [
+      '45. Hükümet: ANAP (211 MV · %10 ülke + çevre barajı · Bingöl veto nedeniyle 399 MV)',
+      '45th Gov: ANAP (211 MPs · 10% national + district baraj · 399 seated due to Bingöl veto)',
+    ],
+  },
+  '1977_general': {
+    category: 'general',
+    defaultCompareId: '1973_general',
+    gov: [
+      '40./41. Hükümet: CHP azınlık / II. MC (AP–MSP–MHP · Barajsız D’Hondt)',
+      '40th/41st Gov: CHP minority / II. Nationalist Front (AP–MSP–MHP · Pure D’Hondt)',
+    ],
+  },
+  '1973_general': {
+    category: 'general',
+    defaultCompareId: '1969_general',
+    gov: [
+      '37. Hükümet: CHP–MSP koalisyonu (Barajsız D’Hondt)',
+      '37th Gov: CHP–MSP coalition (Pure D’Hondt, no threshold)',
+    ],
+  },
+  '1969_general': {
+    category: 'general',
+    defaultCompareId: '1965_general',
+    gov: [
+      '31. Hükümet: AP tek başına iktidarı (256 MV · Barajsız D’Hondt)',
+      '31st Gov: AP single-party majority (256 MPs · Pure D’Hondt)',
+    ],
+  },
+  '1965_general': {
+    category: 'general',
+    defaultCompareId: '1961_general',
+    gov: [
+      '30. Hükümet: AP tek başına iktidarı (240 MV · 533 s. Millî Bakiye)',
+      '30th Gov: AP single-party majority (240 MPs · Law 533 National Remainder)',
+    ],
+  },
+  '1961_general': {
+    category: 'general',
+    gov: [
+      '26. Hükümet: CHP–AP koalisyonu (Çevre barajlı D’Hondt)',
+      '26th Gov: CHP–AP coalition (Constituency-threshold D’Hondt)',
+    ],
   },
 };
 
@@ -1401,6 +1876,12 @@ export const ARCHIVE_ELECTION_LIST: ArchiveElectionConfig[] = [
   ARCHIVE_ELECTIONS['1995_general'],
   ARCHIVE_ELECTIONS['1991_general'],
   ARCHIVE_ELECTIONS['1987_general'],
+  ARCHIVE_ELECTIONS['1983_general'],
+  ARCHIVE_ELECTIONS['1977_general'],
+  ARCHIVE_ELECTIONS['1973_general'],
+  ARCHIVE_ELECTIONS['1969_general'],
+  ARCHIVE_ELECTIONS['1965_general'],
+  ARCHIVE_ELECTIONS['1961_general'],
 ];
 
 export function getArchiveComparisonLabel(
@@ -1413,4 +1894,16 @@ export function getArchiveComparisonLabel(
   }
   const cfg = ARCHIVE_ELECTIONS[comparisonId];
   return lang === 'tr' ? cfg.deltaLabelTr : cfg.deltaLabelEn;
+}
+
+export function isArchiveIlceDrilldownEnabled(archiveId: ArchiveElectionId | null | undefined): boolean {
+  if (!archiveId) return true;
+  return ARCHIVE_ELECTIONS[archiveId]?.hasIlceData !== false;
+}
+
+export function isArchiveAbroadUiEnabled(archiveId: ArchiveElectionId | null | undefined): boolean {
+  if (!archiveId) return true;
+  const cfg = ARCHIVE_ELECTIONS[archiveId];
+  if (!cfg) return true;
+  return cfg.abroadEnabled && cfg.hasAbroadUiData !== false;
 }

@@ -6,7 +6,11 @@ import { useElectionStore } from '../../store/useElectionStore';
 import { buildDynamicArchiveGeo } from '../../utils/geoDissolve';
 import { computeElectoralMetrics } from '../../utils/electoralMetrics';
 import { alignParliamentaryComparison } from '../../utils/archiveCompare';
-import { ARCHIVE_ELECTIONS } from '../../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTIONS,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../../data/archiveRegistry';
 import type { GeoCollection } from '../../data/geoCache';
 import { WINNERS_2024_ILCELER, WINNERS_2024_PROVINCES } from '../../data/local2024Winners';
 import { WINNERS_2019_ILCELER, WINNERS_2019_PROVINCES } from '../../data/local2019Winners';
@@ -46,9 +50,26 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(arch23.parties.some((p) => p.id === 'A')).toBe(false);
     expect(arch23.parties.some((p) => p.id === 'DEVA')).toBe(true);
     expect(arch23.parties.find((p) => p.id === 'CHP')?.color).toBe('#ED1C24');
+    expect(arch23.parties.find((p) => p.id === 'MP')?.fullName).toBe('Memleket Partisi');
+    expect(arch23.parties.find((p) => p.id === 'MP')?.logoUrl).toBe('logos/MP.svg');
+    expect(arch23.nationalTargetShares.MP).toBeGreaterThan(0.85);
+    expect(arch23.nationalTargetShares.MP).toBeLessThan(1.0);
     expect(arch23.nationalTargetShares.YENI).toBeUndefined();
     expect(arch23.nationalTargetShares.DEVA).toBe(0);
+    expect(arch23.projection.partyTotalSeats.MP || 0).toBe(0);
     expect(arch23.projection.totalSeatsAllocated).toBe(600);
+    expect(ARCHIVE_ELECTIONS['2023_pres_r1'].presCandidates?.find((c) => c.id === 'ogan')?.logoUrl).toBe(
+      'logos/ZP.svg'
+    );
+    expect(ARCHIVE_ELECTIONS['1995_general'].parties.find((p) => p.id === 'MP')?.logoUrl).toBe(
+      'logos/millet.svg'
+    );
+    expect(ARCHIVE_ELECTIONS['1999_general'].parties.find((p) => p.id === 'MP')?.logoUrl).toBe(
+      'logos/millet.svg'
+    );
+    expect(ARCHIVE_ELECTIONS['1973_general'].parties.find((p) => p.id === 'MP')?.logoUrl).toBe(
+      'logos/milletold.svg'
+    );
     expect(arch23.projection.partyTotalSeats.AKP).toBe(268);
     expect(arch23.projection.partyTotalSeats.CHP).toBe(169);
     expect(arch23.projection.partyTotalSeats.DEM).toBe(61);
@@ -217,6 +238,9 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(arch18.parties.some((p) => p.id === 'VP')).toBe(true);
     expect(arch18.parties.find((p) => p.id === 'CHP')?.color).toBe('#ED1C24');
     expect(arch18.customBaseline?.districts.find((d) => d.id === '07')?.mpCount).toBe(16);
+    expect(Object.keys(arch18.projection.ilceResults).length).toBe(972);
+    expect(arch18.projection.ilceResults['30-derecik']).toBeUndefined();
+    expect(arch18.projection.provinceResults['30'].registeredVoters).toBe(172840);
     expect(arch18.projection.totalSeatsAllocated).toBe(600);
     expect(arch18.archiveSelfBaselineProjection.partyTotalSeats).toEqual(arch18.projection.partyTotalSeats);
 
@@ -409,7 +433,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
         expectedNat: { DSP: 136, MHP: 129, SAADET: 111, ANAP: 86, DP: 85, IND: 3 },
         expectedProvinces: 80,
         expectedDistricts: 84,
-        expectedIlceler: 919,
+        expectedIlceler: 917,
       },
       {
         id: '1995_general',
@@ -418,7 +442,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
         expectedNat: { SAADET: 158, ANAP: 132, DP: 135, DSP: 76, CHP: 49 },
         expectedProvinces: 79,
         expectedDistricts: 83,
-        expectedIlceler: 919,
+        expectedIlceler: 914,
       },
     ];
 
@@ -618,7 +642,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     });
     expect(dyn99.provincesGeo?.features.length).toBe(80);
     expect(dyn99.districts87Geo?.features.length).toBe(84);
-    expect(dyn99.ilcelerGeo?.features.length).toBe(919);
+    expect(dyn99.ilcelerGeo?.features.length).toBe(917);
     expect(dyn99.provincesGeo!.features.some((f) => f.properties.id === '81')).toBe(false);
     expect(dyn99.districts87Geo!.features.some((f) => f.properties.id === '81')).toBe(false);
 
@@ -648,7 +672,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     });
     expect(dyn95.provincesGeo?.features.length).toBe(79);
     expect(dyn95.districts87Geo?.features.length).toBe(83);
-    expect(dyn95.ilcelerGeo?.features.length).toBe(919);
+    expect(dyn95.ilcelerGeo?.features.length).toBe(914);
     expect(dyn95.provincesGeo!.features.some((f) => f.properties.id === '81')).toBe(false);
     expect(dyn95.provincesGeo!.features.some((f) => f.properties.id === '80')).toBe(false);
     expect(dyn95.districts87Geo!.features.some((f) => f.properties.id === '81')).toBe(false);
@@ -742,6 +766,11 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
       expect(st.archiveComparisonId).toBe(c.expectedCompare);
       expect(st.presidentialProjection.decidedInRound).toBe(c.expectedRound);
       expect(st.presidentialProjection.winnerCandidateId).toBe(c.expectedWinner);
+      if (c.id === '2018_pres') {
+        expect(Object.keys(st.presidentialProjection.round1.ilceResults).length).toBe(972);
+        expect(st.presidentialProjection.round1.ilceResults['30-derecik']).toBeUndefined();
+        expect(st.presidentialProjection.round1.provinceResults['30'].registeredVoters).toBe(168258);
+      }
 
       const ref = official[c.id];
       const provDiffs: string[] = [];
@@ -877,7 +906,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(st91.projection.totalSeatsAllocated).toBe(450);
     expect(Object.keys(st91.projection.provinceResults).length).toBe(74);
     expect(Object.keys(st91.projection.districtResults).length).toBe(107);
-    expect(Object.keys(st91.projection.ilceResults).length).toBe(919);
+    expect(Object.keys(st91.projection.ilceResults).length).toBe(891);
     expect(st91.customBaseline?.districts.every((d) => !d.subCircles || d.subCircles.length === 0)).toBe(true);
     expect(st91.projection.partyTotalSeats).toEqual({
       DP: 178,
@@ -920,7 +949,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(st87.projection.totalSeatsAllocated).toBe(450);
     expect(Object.keys(st87.projection.provinceResults).length).toBe(67);
     expect(Object.keys(st87.projection.districtResults).length).toBe(104);
-    expect(Object.keys(st87.projection.ilceResults).length).toBe(920);
+    expect(Object.keys(st87.projection.ilceResults).length).toBe(646);
     expect(st87.customBaseline?.districts.every((d) => !d.subCircles || d.subCircles.length === 0)).toBe(true);
     expect(st87.projection.partyTotalSeats).toEqual({
       ANAP: 292,
@@ -950,17 +979,26 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     }
     expect(regDiffs87).toEqual([]);
 
-    // Cross-era alignParliamentaryComparison between 1991 (107) and 1987 (104)
+    // Cross-era alignParliamentaryComparison between 1991 (107) and 1987 (104) in both directions
     const aligned = alignParliamentaryComparison(
       st87.projection,
       ARCHIVE_ELECTIONS['1987_general'],
       st91BaselineProj,
       ARCHIVE_ELECTIONS['1991_general']
     );
-    // Single-province identical region ('22' Edirne) preserves comparison partySeats directly
+    // Single-province identical region ('22' Edirne) preserves comparison partySeats despite 22-suloglu merge
     expect(aligned.districtResults['22'].partySeats).toEqual(st87.projection.districtResults['22'].partySeats);
     // Reshaped circle ('16-1') aggregates matching ilce shares and omits incompatible regional partySeats
     expect(aligned.districtResults['16-1'].partySeats).toEqual({});
+    // Inverse direction: 1991 baseline aligned onto 1987 footprint
+    const alignedInv = alignParliamentaryComparison(
+      st91BaselineProj,
+      ARCHIVE_ELECTIONS['1991_general'],
+      st87.projection,
+      ARCHIVE_ELECTIONS['1987_general']
+    );
+    expect(alignedInv.districtResults['22'].partySeats).toEqual(st91BaselineProj.districtResults['22'].partySeats);
+    expect(alignedInv.districtResults['16-1'].partySeats).toEqual({});
 
     // Switching 1987 to normal D'Hondt drops ANAP sharply from 292 while preserving 450 MPs
     useElectionStore.getState().setDHondtMode('2022_separate');
@@ -995,7 +1033,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     });
     expect(dyn91.provincesGeo?.features.length).toBe(74);
     expect(dyn91.districts87Geo?.features.length).toBe(107);
-    expect(dyn91.ilcelerGeo?.features.length).toBe(919);
+    expect(dyn91.ilcelerGeo?.features.length).toBe(891);
     expect(dyn91.provincesGeo!.features.some((f) => f.properties.id === '77')).toBe(false);
     const p34Merged91 = dyn91.provincesGeo!.features.find((f) => f.properties.id === '34')!;
     const p16Merged91 = dyn91.provincesGeo!.features.find((f) => f.properties.id === '16')!;
@@ -1012,6 +1050,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     const yalovaIlce91 = dyn91.ilcelerGeo!.features.find((f) => f.properties.id === '77-merkez')!;
     expect(yalovaIlce91.properties.ilId).toBe('34');
     expect(yalovaIlce91.properties.districtId).toBe('34-1');
+    expect(yalovaIlce91.properties.name).toBe('Yalova');
 
     const dyn87 = buildDynamicArchiveGeo({
       archiveId: '1987_general',
@@ -1021,12 +1060,348 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     });
     expect(dyn87.provincesGeo?.features.length).toBe(67);
     expect(dyn87.districts87Geo?.features.length).toBe(104);
-    expect(dyn87.ilcelerGeo?.features.length).toBe(920);
+    expect(dyn87.ilcelerGeo?.features.length).toBe(646);
     expect(dyn87.provincesGeo!.features.some((f) => f.properties.id === '71')).toBe(false);
     expect(dyn87.provincesGeo!.features.some((f) => f.properties.id === '68')).toBe(false);
     expect(dyn87.districts87Geo!.features.some((f) => f.properties.id === '77')).toBe(false);
     const yalovaIlce87 = dyn87.ilcelerGeo!.features.find((f) => f.properties.id === '77-merkez')!;
     expect(yalovaIlce87.properties.ilId).toBe('34');
     expect(yalovaIlce87.properties.districtId).toBe('34-3');
+    expect(yalovaIlce87.properties.name).toBe('Yalova');
+
+    // Verify 1:1 ID parity between baseline JSONs and dynamically dissolved ilcelerGeo
+    for (const [id, file] of [
+      ['1961_general', 'src/data/baseline1961.json'],
+      ['1965_general', 'src/data/baseline1965.json'],
+      ['1969_general', 'src/data/baseline1969.json'],
+      ['1973_general', 'src/data/baseline1973.json'],
+      ['1977_general', 'src/data/baseline1977.json'],
+      ['1983_general', 'src/data/baseline1983.json'],
+      ['1987_general', 'src/data/baseline1987.json'],
+      ['1991_general', 'src/data/baseline1991.json'],
+      ['1995_general', 'src/data/baseline1995.json'],
+      ['1999_general', 'src/data/baseline1999.json'],
+      ['2018_general', 'src/data/baseline2018.json'],
+      ['2018_pres', 'src/data/baseline2018Pres.json'],
+    ] as const) {
+      const ds = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')) as {
+        ilceler: Array<{ id: string; name: string; ilId: string }>;
+      };
+      const dyn = buildDynamicArchiveGeo({
+        archiveId: id,
+        provincesGeo,
+        districts87Geo,
+        ilcelerGeo,
+      });
+      const baseIds = new Set(ds.ilceler.map((i) => i.id));
+      const geoIds = new Set(dyn.ilcelerGeo!.features.map((f) => f.properties.id));
+      expect(baseIds, `${id} baseline vs geo ID parity`).toEqual(geoIds);
+    }
+  });
+
+  it('lazy-loads 1983 General Election with 399 seated MPs across 83 circles & 67 provinces (incl. Bingöl veto anomaly) and 639 TÜİK ilçeler', async () => {
+    await useElectionStore.getState().enterArchiveElection('1987_general');
+    expect(useElectionStore.getState().archiveComparisonId).toBe('1983_general');
+
+    await useElectionStore.getState().enterArchiveElection('1983_general');
+    const st83 = useElectionStore.getState();
+    expect(st83.activeArchiveId).toBe('1983_general');
+    expect(st83.archiveComparisonId).toBe('1977_general');
+    expect(st83.dhondtMode).toBe('constituency_baraj');
+    expect(st83.thresholdPct).toBe(10.0);
+    expect(st83.customBaseline?.abroad.enabled).toBe(false);
+    expect(st83.parties.find((p) => p.id === 'CHP')?.shortName).toBe('HP');
+    expect(st83.parties.find((p) => p.id === 'CHP')?.logoUrl).toBe('logos/HP.svg');
+    expect(st83.parties.find((p) => p.id === 'MDP')?.logoUrl).toBe('logos/MDP.svg');
+    expect(st83.parties.find((p) => p.id === 'MDP')?.color).toBe('#658C3E');
+    expect(ARCHIVE_ELECTIONS['1973_general'].parties.find((p) => p.id === 'DEMP')?.color).toBe('#CA8A04');
+    expect(ARCHIVE_ELECTIONS['1973_general'].parties.find((p) => p.id === 'CGP')?.color).toBe('#0284C7');
+    expect(ARCHIVE_ELECTIONS['1973_general'].parties.find((p) => p.id === 'MP')?.color).toBe('#EA580C');
+    expect(ARCHIVE_ELECTIONS['1999_general'].parties.find((p) => p.id === 'MP')?.color).toBe('#EA580C');
+    expect(ARCHIVE_ELECTIONS['1999_general'].parties.find((p) => p.id === 'ODP')?.color).toBe('#F97316');
+    expect(ARCHIVE_ELECTIONS['1969_general'].parties.find((p) => p.id === 'MHP')?.color).toBe('#991B1B');
+    expect(ARCHIVE_ELECTIONS['1969_general'].parties.find((p) => p.id === 'YTP')?.color).toBe('#0D9488');
+    expect(ARCHIVE_ELECTIONS['2002_general'].parties.find((p) => p.id === 'YTP')?.color).toBe('#14B8A6');
+    expect(ARCHIVE_ELECTIONS['1965_general'].parties.find((p) => p.id === 'MHP')?.color).toBe('#6F4E37');
+    expect(ARCHIVE_ELECTIONS['1961_general'].parties.find((p) => p.id === 'MHP')?.color).toBe('#6F4E37');
+    expect(ARCHIVE_ELECTIONS['1961_general'].parties.find((p) => p.id === 'YTP')?.color).toBe('#0D9488');
+    expect(Object.keys(st83.projection.ilceResults).length).toBe(639);
+    expect(Object.keys(st83.projection.districtResults).length).toBe(83);
+    expect(Object.keys(st83.projection.provinceResults).length).toBe(67);
+    expect(st83.projection.totalSeatsAllocated).toBe(399);
+    expect(st83.projection.ilceResults['06-cankaya'].validVotes).toBe(388912);
+    expect(st83.projection.ilceResults['06-sincan'].name).toBe('Ankara Merkez');
+    expect(st83.projection.ilceResults['06-sincan'].validVotes).toBe(26637);
+    expect(st83.projection.ilceResults['44-battalgazi'].name).toBe('Malatya Merkez');
+    expect(st83.projection.ilceResults['44-yesilyurt'].name).toBe('Yeşilyurt');
+
+    const bingol = st83.customBaseline?.districts.find((d) => d.id === '12');
+    expect(bingol?.mpCount).toBe(2);
+    expect(bingol?.constituencyThresholdPct).toBeCloseTo(100 / 3, 4);
+    expect(st83.projection.districtResults['12'].partySeats.ANAP).toBe(2);
+
+    const officialRegionsArr = JSON.parse(
+      fs.readFileSync(path.resolve(FIXTURES_DIR, 'official_regions_1983.json'), 'utf8')
+    ) as Array<{ id: string; officialSeats: Record<string, number> }>;
+    const officialRegions = Object.fromEntries(
+      officialRegionsArr.map((r) => [r.id, r.officialSeats || {}])
+    );
+    const circleDiffs: string[] = [];
+    for (const [dId, dRes] of Object.entries(st83.projection.districtResults)) {
+      const expMap = officialRegions[dId] || {};
+      for (const pid of ['ANAP', 'CHP', 'MDP', 'IND']) {
+        const got = dRes.partySeats[pid] || 0;
+        const exp = expMap[pid] || 0;
+        if (got !== exp) circleDiffs.push(`${dId}:${pid} got=${got} exp=${exp}`);
+      }
+    }
+    expect(circleDiffs).toEqual([]);
+
+    const officialProv = JSON.parse(
+      fs.readFileSync(path.resolve(FIXTURES_DIR, 'official1983_prov.json'), 'utf8')
+    ) as Record<string, { officialSeats?: Record<string, number> }>;
+    const provDiffs: string[] = [];
+    for (const [ilId, pRes] of Object.entries(st83.projection.provinceResults)) {
+      const expMap = officialProv[ilId]?.officialSeats || {};
+      for (const pid of ['ANAP', 'CHP', 'MDP', 'IND']) {
+        const got = pRes.partySeats[pid] || 0;
+        const exp = expMap[pid] || 0;
+        if (got !== exp) provDiffs.push(`${ilId}:${pid} got=${got} exp=${exp}`);
+      }
+    }
+    expect(provDiffs).toEqual([]);
+    expect({
+      ANAP: st83.projection.partyTotalSeats.ANAP,
+      CHP: st83.projection.partyTotalSeats.CHP,
+      MDP: st83.projection.partyTotalSeats.MDP,
+    }).toEqual({ ANAP: 211, CHP: 117, MDP: 71 });
+
+    useElectionStore.getState().exitArchiveMode();
+  });
+
+  it('lazy-loads 1977, 1973, 1969, and 1961 General Elections with exact 450 TBMM seats across all 67 provinces', async () => {
+    const expectedEras = [
+      {
+        id: '1977_general' as const,
+        compareId: '1973_general' as const,
+        fixture: 'official1977_prov.json',
+        ilceCount: 637,
+        dhondtMode: '2022_separate',
+        natSeats: { CHP: 213, DP: 189, SAADET: 24, MHP: 16, IND: 4, CGP: 3, DEMP: 1 },
+        labelCheck: { id: 'DEMP', shortName: 'DP', logoUrl: 'logos/DEMP.svg' },
+      },
+      {
+        id: '1973_general' as const,
+        compareId: '1969_general' as const,
+        fixture: 'official1973_prov.json',
+        ilceCount: 637,
+        dhondtMode: '2022_separate',
+        natSeats: { CHP: 185, DP: 149, SAADET: 48, DEMP: 45, CGP: 13, IND: 6, MHP: 3, TBP: 1 },
+        labelCheck: { id: 'SAADET', shortName: 'MSP', logoUrl: 'logos/MSP.svg' },
+      },
+      {
+        id: '1969_general' as const,
+        compareId: '1965_general' as const,
+        fixture: 'official1969_prov.json',
+        ilceCount: 637,
+        dhondtMode: '2022_separate',
+        natSeats: { DP: 256, CHP: 143, CGP: 15, IND: 13, TBP: 8, MP: 6, YTP: 6, TIP: 2, MHP: 1 },
+        labelCheck: { id: 'CGP', shortName: 'GP', logoUrl: 'logos/CGP.svg' },
+      },
+      {
+        id: '1961_general' as const,
+        compareId: undefined,
+        fixture: 'official1961_prov.json',
+        ilceCount: 635,
+        dhondtMode: 'constituency_baraj',
+        natSeats: { CHP: 173, DP: 158, YTP: 65, MHP: 54 },
+        labelCheck: { id: 'MHP', shortName: 'CKMP', logoUrl: 'logos/CKMP.svg' },
+      },
+    ];
+
+    for (const era of expectedEras) {
+      await useElectionStore.getState().enterArchiveElection(era.id);
+      const st = useElectionStore.getState();
+      expect(st.activeArchiveId).toBe(era.id);
+      expect(st.archiveComparisonId).toBe(era.compareId ?? 'self');
+      expect(st.dhondtMode).toBe(era.dhondtMode);
+      expect(st.thresholdPct).toBe(0);
+      expect(st.customBaseline?.abroad.enabled).toBe(false);
+      expect(Object.keys(st.projection.ilceResults).length).toBe(era.ilceCount);
+      expect(Object.keys(st.projection.districtResults).length).toBe(67);
+      expect(st.projection.totalSeatsAllocated).toBe(450);
+
+      const checkedParty = st.parties.find((p) => p.id === era.labelCheck.id);
+      expect(checkedParty?.shortName).toBe(era.labelCheck.shortName);
+      expect(checkedParty?.logoUrl).toBe(era.labelCheck.logoUrl);
+
+      const officialProv = JSON.parse(
+        fs.readFileSync(path.resolve(FIXTURES_DIR, era.fixture), 'utf8')
+      ) as Record<string, { officialSeats?: Record<string, number> }>;
+      const provDiffs: string[] = [];
+      for (const [ilId, pRes] of Object.entries(st.projection.provinceResults)) {
+        const expMap = officialProv[ilId]?.officialSeats || {};
+        for (const p of st.parties) {
+          if (p.id === 'OTHER') continue;
+          const got = pRes.partySeats[p.id] || 0;
+          const exp = expMap[p.id] || 0;
+          if (got !== exp) provDiffs.push(`${era.id}:${ilId}:${p.id} got=${got} exp=${exp}`);
+        }
+      }
+      expect(provDiffs).toEqual([]);
+
+      const gotNat: Record<string, number> = {};
+      for (const [pId, cnt] of Object.entries(st.projection.partyTotalSeats)) {
+        if (cnt > 0) gotNat[pId] = cnt;
+      }
+      expect(gotNat).toEqual(era.natSeats);
+    }
+
+    useElectionStore.getState().exitArchiveMode();
+  });
+
+  it('lazy-loads 1965 General Election using Law 533 Milli Bakiye with exact 450 seats and 137 remainder pool seats', async () => {
+    await useElectionStore.getState().enterArchiveElection('1965_general');
+    const st65 = useElectionStore.getState();
+    expect(st65.activeArchiveId).toBe('1965_general');
+    expect(st65.archiveComparisonId).toBe('1961_general');
+    expect(st65.dhondtMode).toBe('hare_milli_bakiye');
+    expect(st65.thresholdPct).toBe(0);
+    expect(st65.customBaseline?.abroad.enabled).toBe(false);
+    expect(st65.parties.find((p) => p.id === 'MHP')?.shortName).toBe('CKMP');
+    expect(st65.parties.find((p) => p.id === 'DP')?.shortName).toBe('AP');
+    expect(Object.keys(st65.projection.ilceResults).length).toBe(636);
+    expect(st65.projection.ilceResults['54-kaynarca'].ilId).toBe('41');
+    expect(st65.projection.ilceResults['17-gokceada'].name).toBe('İmroz');
+    expect(Object.keys(st65.projection.districtResults).length).toBe(67);
+    expect(st65.projection.totalSeatsAllocated).toBe(450);
+
+    const mbTotal = Object.values(st65.projection.milliBakiyeSeats || {}).reduce((a, b) => a + b, 0);
+    expect(mbTotal).toBe(137);
+
+    // Every province strictly conserves its statutory mpCount
+    for (const d of st65.customBaseline!.districts) {
+      const distRes = st65.projection.districtResults[d.id];
+      const dSeats = Object.values(distRes.partySeats).reduce((a, b) => a + b, 0);
+      expect(dSeats, `1965 district ${d.id} mpCount`).toBe(d.mpCount);
+    }
+
+    const gotNat: Record<string, number> = {};
+    for (const [pId, cnt] of Object.entries(st65.projection.partyTotalSeats)) {
+      if (cnt > 0) gotNat[pId] = cnt;
+    }
+    expect(gotNat).toEqual({
+      DP: 240,
+      CHP: 134,
+      MP: 31,
+      YTP: 19,
+      TIP: 15,
+      MHP: 11,
+    });
+
+    useElectionStore.getState().exitArchiveMode();
+  });
+
+  it('enables 1961-2024 ilce drilldown and disables pre-2014 abroad UI while preserving customs-gate engine totals', async () => {
+    // Capability flags across eras
+    expect(isArchiveIlceDrilldownEnabled(null)).toBe(true);
+    expect(isArchiveAbroadUiEnabled(null)).toBe(true);
+    for (const id of [
+      '1961_general',
+      '1965_general',
+      '1969_general',
+      '1973_general',
+      '1977_general',
+      '1983_general',
+      '1987_general',
+      '1991_general',
+      '1995_general',
+      '1999_general',
+      '2002_general',
+      '2007_general',
+      '2011_general',
+      '2010_ref',
+      '2009_local',
+      '2014_local',
+      '2019_local',
+      '2024_local',
+    ] as const) {
+      expect(isArchiveIlceDrilldownEnabled(id), id).toBe(true);
+      expect(isArchiveAbroadUiEnabled(id), id).toBe(false);
+    }
+    for (const id of [
+      '2014_pres',
+      '2015_june',
+      '2015_nov',
+      '2017_ref',
+      '2018_general',
+      '2018_pres',
+      '2023_general',
+      '2023_pres_r1',
+      '2023_pres_r2',
+    ] as const) {
+      expect(isArchiveIlceDrilldownEnabled(id), id).toBe(true);
+      expect(isArchiveAbroadUiEnabled(id), id).toBe(true);
+    }
+
+    // Zooming into an ilce in 1987 then stepping into 1983 preserves ilce drilldown (01-seyhan -> Adana Merkez)
+    await useElectionStore.getState().enterArchiveElection('1987_general');
+    useElectionStore.getState().setZoomedProvinceId('01');
+    useElectionStore.getState().setMapLayer('973_ilce');
+    useElectionStore.getState().setActiveScope({ type: 'ilce', ilceId: '01-seyhan' });
+    expect(useElectionStore.getState().zoomedProvinceId).toBe('01');
+    expect(useElectionStore.getState().mapLayer).toBe('973_ilce');
+    expect(useElectionStore.getState().activeScope).toEqual({ type: 'ilce', ilceId: '01-seyhan' });
+
+    await useElectionStore.getState().enterArchiveElection('1983_general');
+    const st83 = useElectionStore.getState();
+    expect(st83.zoomedProvinceId).toBe('01');
+    expect(st83.mapLayer).toBe('973_ilce');
+    expect(st83.activeScope).toEqual({ type: 'ilce', ilceId: '01-seyhan' });
+    expect(st83.projection.ilceResults['01-seyhan'].name).toBe('Adana Merkez');
+    expect(st83.projection.ilceResults['80-bahce'].registeredVoters).toBe(25323);
+
+    // Direct store setters allow ilce actions on 1983 while still rejecting abroad UI actions
+    useElectionStore.getState().setZoomedProvinceId('06');
+    useElectionStore.getState().setMapLayer('973_ilce');
+    useElectionStore.getState().setActiveScope({ type: 'ilce', ilceId: '01-ceyhan' });
+    useElectionStore.getState().setMapLayer('abroad_world');
+    useElectionStore.getState().setActiveScope({ type: 'abroad' });
+    const afterCheck = useElectionStore.getState();
+    expect(afterCheck.zoomedProvinceId).toBe('06');
+    expect(afterCheck.mapLayer).toBe('973_ilce');
+    expect(afterCheck.activeScope).toEqual({ type: 'ilce', ilceId: '01-ceyhan' });
+
+    // Pre-2014 customs-gate elections disable abroad UI while conserving engine abroad ballots & official seats
+    await useElectionStore.getState().enterArchiveElection('1999_general');
+    useElectionStore.getState().setMapLayer('abroad_world');
+    useElectionStore.getState().setActiveScope({ type: 'abroad' });
+    const st99 = useElectionStore.getState();
+    expect(st99.mapLayer).not.toBe('abroad_world');
+    expect(st99.activeScope.type).not.toBe('abroad');
+    expect(st99.abroadConfig.enabled).toBe(true);
+    expect(st99.projection.abroadValidVotes).toBeGreaterThan(0);
+    expect(st99.projection.totalSeatsAllocated).toBe(550);
+
+    await useElectionStore.getState().enterArchiveElection('2010_ref');
+    useElectionStore.getState().setMapLayer('abroad_world');
+    useElectionStore.getState().setActiveScope({ type: 'abroadCountry', countryId: 'DEU' });
+    const st10Ref = useElectionStore.getState();
+    expect(st10Ref.mapLayer).not.toBe('abroad_world');
+    expect(st10Ref.activeScope).toEqual({ type: 'ilce', ilceId: '01-ceyhan' });
+    expect(st10Ref.presAbroadConfig.enabled).toBe(true);
+
+    // 2015+ archives keep both ilce and abroad UI enabled, and switching back to pre-2014 exits abroad_world
+    await useElectionStore.getState().enterArchiveElection('2015_june');
+    useElectionStore.getState().setMapLayer('abroad_world');
+    useElectionStore.getState().setActiveScope({ type: 'abroad' });
+    expect(useElectionStore.getState().mapLayer).toBe('abroad_world');
+    expect(useElectionStore.getState().activeScope).toEqual({ type: 'abroad' });
+
+    await useElectionStore.getState().enterArchiveElection('2010_ref');
+    expect(useElectionStore.getState().mapLayer).toBe('81_il');
+    expect(useElectionStore.getState().activeScope).toEqual({ type: 'national' });
+
+    useElectionStore.getState().exitArchiveMode();
   });
 });

@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
 import { Award, RotateCcw, SlidersHorizontal, Split } from 'lucide-react';
 import { ARCHIVE_ELECTIONS } from '../data/archiveRegistry';
-import { getDefaultTransferForCandidate } from '../data/presidentialDefaults';
+import {
+  getDefaultTransferForCandidate,
+  resolveCandidateLogo,
+} from '../data/presidentialDefaults';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
+import { PartyLogo } from './PartyLogo';
 import { PresidentialR2DynamicsModal } from './PresidentialR2DynamicsModal';
 
 export const PresidentialRunoffCard: React.FC = () => {
   const {
     lang,
     activeArchiveId,
+    parties,
     presCandidates,
     presTransferMatrix,
     presR2Dynamics,
@@ -22,6 +27,9 @@ export const PresidentialRunoffCard: React.FC = () => {
     activeArchiveId && ARCHIVE_ELECTIONS[activeArchiveId]?.category === 'referendum'
   );
   const isPresR2Archive = activeArchiveId === '2023_pres_r2';
+
+  const partyById: Record<string, (typeof parties)[0]> = {};
+  for (const p of parties) partyById[p.id] = p;
 
   const candById: Record<string, (typeof presCandidates)[0]> = {};
   for (const c of presCandidates) candById[c.id] = c;
@@ -95,7 +103,7 @@ export const PresidentialRunoffCard: React.FC = () => {
               <SlidersHorizontal className="w-3 h-3" />
               <span>{lang === 'tr' ? '2. Tur Dinamikleri' : 'R2 Dynamics'}</span>
               {presR2Dynamics.geographicTransferTilt > 0 && (
-                <span className="font-mono text-[10px] px-1 bg-[#090A0F] text-[#00F5D4]">
+                <span className="font-mono text-[10px] px-1 bg-[#090A0F] text-white">
                   %{presR2Dynamics.geographicTransferTilt}
                 </span>
               )}
@@ -127,29 +135,23 @@ export const PresidentialRunoffCard: React.FC = () => {
       <div className="p-4 space-y-4">
         <div className="p-3 bg-slate-50 border border-[#090A0F] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            {winnerCand?.logoUrl ? (
-              <span
-                role="img"
-                aria-label={winnerCand.shortName}
-                className="w-7 h-7 shrink-0"
-                style={{
-                  backgroundColor: winnerCand.color,
-                  WebkitMaskImage: `url(${import.meta.env.BASE_URL}${winnerCand.logoUrl})`,
-                  maskImage: `url(${import.meta.env.BASE_URL}${winnerCand.logoUrl})`,
-                  WebkitMaskSize: 'contain',
-                  maskSize: 'contain',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskPosition: 'center',
-                  maskPosition: 'center',
-                }}
-              />
-            ) : (
-              <span
-                className="w-3.5 h-8 shrink-0 border border-[#090A0F]"
-                style={{ backgroundColor: winnerCand?.color || '#090A0F' }}
-              />
-            )}
+            {(() => {
+              const resolvedLogo = resolveCandidateLogo(winnerCand, partyById);
+              return resolvedLogo.logoUrl && winnerCand ? (
+                <PartyLogo
+                  logoUrl={resolvedLogo.logoUrl}
+                  color={winnerCand.color}
+                  preserveColors={resolvedLogo.logoPreserveColors}
+                  alt={winnerCand.shortName}
+                  className="w-7 h-7"
+                />
+              ) : (
+                <span
+                  className="w-3.5 h-8 shrink-0 border border-[#090A0F]"
+                  style={{ backgroundColor: winnerCand?.color || '#090A0F' }}
+                />
+              );
+            })()}
             <div className="min-w-0">
               <div className="text-micro text-slate-500 flex items-center gap-1">
                 <Award className="w-3 h-3 text-[#090A0F]" />

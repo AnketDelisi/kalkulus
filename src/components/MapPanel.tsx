@@ -15,7 +15,12 @@ import {
 } from 'lucide-react';
 import { stepPlateCode } from '../utils/plateNavigation';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
-import { ARCHIVE_ELECTIONS, getArchiveComparisonLabel } from '../data/archiveRegistry';
+import {
+  ARCHIVE_ELECTIONS,
+  getArchiveComparisonLabel,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
+} from '../data/archiveRegistry';
 import { presidentialCamp } from '../utils/archiveCompare';
 import { buildDynamicArchiveGeo } from '../utils/geoDissolve';
 import {
@@ -133,7 +138,11 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
   const t = translations[lang];
 
+  const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
+  const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
+
   const isWorldView =
+    abroadUiEnabled &&
     electionMode !== 'local' &&
     !zoomedProvinceId &&
     (activeScope.type === 'abroad' ||
@@ -553,6 +562,18 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     return { prov, ilce };
   }, [localDefections, partyMap, lang]);
 
+  const toJointBadges = (
+    pairs?: { sourcePartyId: string; targetPartyId: string }[]
+  ) => {
+    if (!pairs || pairs.length === 0) return undefined;
+    return pairs.map((pr) => ({
+      sourceShort: partyMap[pr.sourcePartyId]?.shortName || pr.sourcePartyId,
+      sourceColor: partyMap[pr.sourcePartyId]?.color || '#64748b',
+      targetShort: partyMap[pr.targetPartyId]?.shortName || pr.targetPartyId,
+      targetColor: partyMap[pr.targetPartyId]?.color || '#64748b',
+    }));
+  };
+
   const resolveIlceMapData = (
     ilceId: string
   ): { name: string; fill: string; isLocked: boolean; telemetry: HoverTelemetryData } | null => {
@@ -782,6 +803,9 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         ),
         topEntries,
         barEntries,
+        jointListBadges: toJointBadges(
+          projection.districtResults[iRes.districtId]?.activeJointListPairs
+        ),
         ...(isCrossCompare && iFlipped && baseIRes
           ? {
               localFlipped: true,
@@ -873,6 +897,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         closestChallengerShort: challenger?.shortName,
         closestChallengerColor: challenger?.color,
         votesToFlipLastSeat: challenger ? dRes.votesToFlipLastSeat : undefined,
+        jointListBadges: toJointBadges(dRes.activeJointListPairs),
         ...(isCrossCompare && dFlipped && baseDRes
           ? {
               localFlipped: true,
@@ -1132,6 +1157,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         closestChallengerShort: challenger?.shortName,
         closestChallengerColor: challenger?.color,
         votesToFlipLastSeat: challenger ? singleDistrict?.votesToFlipLastSeat : undefined,
+        jointListBadges: toJointBadges(pRes.activeJointListPairs),
         ...(isCrossCompare && pFlipped && basePRes
           ? {
               localFlipped: true,
@@ -1532,7 +1558,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
             </>
           )}
 
-          {selectedProvResult && !zoomedProvinceId && (
+          {ilceDrilldownEnabled && selectedProvResult && !zoomedProvinceId && (
             <button
               onClick={() => setZoomedProvinceId(selectedProvResult.id)}
               className="ml-2 studio-btn px-2.5 py-1 text-micro"
@@ -1632,11 +1658,15 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                   ? [
                       ['87_district', lang === 'tr' ? `${distCount} bölge` : `${distCount} dist`],
                       ['81_il', lang === 'tr' ? `${provCount} il` : `${provCount} prov`],
-                      ['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`],
+                      ...(ilceDrilldownEnabled
+                        ? [['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`]]
+                        : []),
                     ]
                   : [
                       ['81_il', lang === 'tr' ? `${provCount} il` : `${provCount} prov`],
-                      ['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`],
+                      ...(ilceDrilldownEnabled
+                        ? [['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`]]
+                        : []),
                     ]
               ) as [MapLayerMode, string][];
               return (
@@ -1783,6 +1813,41 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           </button>
         </div>
       </div>
+
+      {electionMode === 'parliamentary' &&
+        projection.jointListSummary &&
+        projection.jointListSummary.length > 0 && (
+          <div className="mb-2.5 flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 bg-[#F4F5F7] border border-[#090A0F]/25 text-micro font-mono">
+            <span className="font-bold uppercase tracking-wider text-[#090A0F] mr-1">
+              {lang === 'tr' ? 'Ortak Listeler:' : 'Joint Lists:'}
+            </span>
+            {projection.jointListSummary.map((js) => {
+              const src = partyMap[js.sourcePartyId];
+              const tgt = partyMap[js.targetPartyId];
+              return (
+                <span
+                  key={`${js.sourcePartyId}-${js.targetPartyId}`}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-[#090A0F]/30 font-bold text-[#090A0F]"
+                >
+                  <span
+                    className="w-2 h-2 inline-block shrink-0"
+                    style={{ backgroundColor: src?.color || '#64748b' }}
+                  />
+                  <span>{src?.shortName || js.sourcePartyId}</span>
+                  <span className="text-slate-400">→</span>
+                  <span
+                    className="w-2 h-2 inline-block shrink-0"
+                    style={{ backgroundColor: tgt?.color || '#64748b' }}
+                  />
+                  <span>{tgt?.shortName || js.targetPartyId}</span>
+                  <span className="text-slate-500 font-normal">
+                    ({js.districtCount} {lang === 'tr' ? 'bölge' : 'dist'})
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+        )}
 
       {/* Main Vector Map Canvas (No cluttered text labels on provinces/districts!) */}
       <div
@@ -2141,6 +2206,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                           );
                         }}
                         onDoubleClick={() => {
+                          if (!ilceDrilldownEnabled) return;
                           const ilId = projection.districtResults[dId]?.ilId;
                           if (ilId) setZoomedProvinceId(ilId);
                         }}
@@ -2254,7 +2320,9 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                                       '34'
                                     );
                                   }}
-                                  onDoubleClick={() => setZoomedProvinceId('34')}
+                                  onDoubleClick={() => {
+                                    if (ilceDrilldownEnabled) setZoomedProvinceId('34');
+                                  }}
                                   onMouseMove={(e) => {
                                     if (isDragging || !view) return;
                                     handleHoverEnterOrMove(view.telemetry, e.clientX, e.clientY);
@@ -2338,7 +2406,9 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                           if (isDragging) return;
                           selectMapEntity({ type: 'province', ilId }, view.telemetry, ilId);
                         }}
-                        onDoubleClick={() => setZoomedProvinceId(ilId)}
+                        onDoubleClick={() => {
+                          if (ilceDrilldownEnabled) setZoomedProvinceId(ilId);
+                        }}
                         onMouseMove={(e) => {
                           if (isDragging) return;
                           handleHoverEnterOrMove(view.telemetry, e.clientX, e.clientY);
@@ -2435,7 +2505,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           onCloseSheet={() => setTouchTelemetry(null)}
           onEditUnit={onEditUnitMobile}
           onZoomProvince={
-            touchTelemetry.zoomProvinceId && !zoomedProvinceId
+            ilceDrilldownEnabled && touchTelemetry.zoomProvinceId && !zoomedProvinceId
               ? () => {
                   setZoomedProvinceId(touchTelemetry.zoomProvinceId!);
                   setTouchTelemetry(null);
@@ -2548,9 +2618,13 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
             ? lang === 'tr'
               ? '← → Plaka · Esc Ulusal · Ctrl+K Ara · Ctrl+Z/Y'
               : '← → Plate · Esc National · Ctrl+K Jump · Ctrl+Z/Y'
+            : ilceDrilldownEnabled
+            ? lang === 'tr'
+              ? 'Tıkla: seç · Çift tıkla: ilçe · Ctrl+K Ara · Esc Ulusal'
+              : 'Click: select · Double-click: zoom · Ctrl+K Jump · Esc National'
             : lang === 'tr'
-            ? 'Tıkla: seç · Çift tıkla: ilçe · Ctrl+K Ara · Esc Ulusal'
-            : 'Click: select · Double-click: zoom · Ctrl+K Jump · Esc National'}
+            ? 'Tıkla: seç · Ctrl+K Ara · Esc Ulusal'
+            : 'Click: select · Ctrl+K Jump · Esc National'}
         </span>
       </div>
     </div>

@@ -3,14 +3,23 @@ import { TrendingUp } from 'lucide-react';
 import {
   ARCHIVE_ELECTIONS,
   ArchiveElectionConfig,
+  isArchiveAbroadUiEnabled,
+  isArchiveIlceDrilldownEnabled,
 } from '../data/archiveRegistry';
 import { CANDIDATE_COLORS, PARTY_COLORS } from '../data/partyColors';
 import { getCachedRawBaseline, loadRawBaseline, RawBaselineKey } from '../data/baselineCache';
 import { useElectionStore } from '../store/useElectionStore';
 import { ArchiveCategory, ArchiveElectionId, BaselineDataset } from '../types/election';
 import { getContrastTextColor } from '../utils/color';
+import { resolveIlceMergeTarget } from '../utils/geoDissolve';
 
 const GENERAL_TRACK_IDS: ArchiveElectionId[] = [
+  '1961_general',
+  '1965_general',
+  '1969_general',
+  '1973_general',
+  '1977_general',
+  '1983_general',
   '1987_general',
   '1991_general',
   '1995_general',
@@ -40,7 +49,7 @@ const TRACK_META: Array<{
   tr: string;
   en: string;
 }> = [
-  { cat: 'general', ids: GENERAL_TRACK_IDS, tr: 'Genel (1987–2023)', en: 'General (1987–2023)' },
+  { cat: 'general', ids: GENERAL_TRACK_IDS, tr: 'Genel (1961–2023)', en: 'General (1961–2023)' },
   { cat: 'presidential', ids: PRES_TRACK_IDS, tr: 'CB (2014–2023)', en: 'Pres. (2014–2023)' },
   { cat: 'referendum', ids: REF_TRACK_IDS, tr: 'Ref. (2010–2017)', en: 'Ref. (2010–2017)' },
   { cat: 'local', ids: LOCAL_TRACK_IDS, tr: 'Yerel (2009–2024)', en: 'Local (2009–2024)' },
@@ -48,16 +57,23 @@ const TRACK_META: Array<{
 
 const SERIES_COLORS: Record<string, { labelTr: string; labelEn: string; color: string }> = {
   AKP: { labelTr: 'AK Parti', labelEn: 'AKP', color: PARTY_COLORS.AKP },
-  CHP: { labelTr: 'CHP', labelEn: 'CHP', color: PARTY_COLORS.CHP },
-  MHP: { labelTr: 'MHP', labelEn: 'MHP', color: PARTY_COLORS.MHP },
+  CHP: { labelTr: 'CHP / HP / SHP', labelEn: 'CHP / HP / SHP', color: PARTY_COLORS.CHP },
+  MHP: { labelTr: 'CKMP / MHP / MÇP', labelEn: 'CKMP / MHP / MÇP', color: PARTY_COLORS.MHP },
   DEM: { labelTr: 'HADEP/BDP/HDP/DEM', labelEn: 'HADEP/BDP/HDP/DEM', color: PARTY_COLORS.DEM },
   IYI: { labelTr: 'İYİ', labelEn: 'İYİ', color: PARTY_COLORS.IYI },
-  SAADET: { labelTr: 'RP/FP/SP', labelEn: 'RP/FP/SP', color: PARTY_COLORS.SAADET },
-  DP: { labelTr: 'DYP/DP', labelEn: 'DYP/DP', color: PARTY_COLORS.DP },
+  SAADET: { labelTr: 'MSP / RP / FP / SP', labelEn: 'MSP / RP / FP / SP', color: PARTY_COLORS.SAADET },
+  DP: { labelTr: 'AP / DYP / DP', labelEn: 'AP / DYP / DP', color: PARTY_COLORS.DP },
+  DEMP: { labelTr: 'DP (1973–77)', labelEn: 'DP (1973–77)', color: PARTY_COLORS.DEMP },
+  CGP: { labelTr: 'GP / CGP', labelEn: 'GP / CGP', color: PARTY_COLORS.CGP },
+  TBP: { labelTr: 'BP / TBP', labelEn: 'BP / TBP', color: PARTY_COLORS.TBP },
+  MDP: { labelTr: 'MDP', labelEn: 'MDP', color: PARTY_COLORS.MDP },
   ANAP: { labelTr: 'ANAP', labelEn: 'ANAP', color: PARTY_COLORS.ANAP },
   DSP: { labelTr: 'DSP', labelEn: 'DSP', color: PARTY_COLORS.DSP },
   YRP: { labelTr: 'YRP', labelEn: 'YRP', color: PARTY_COLORS.YRP },
   GP: { labelTr: 'GP', labelEn: 'GP', color: PARTY_COLORS.GP },
+  YTP: { labelTr: 'YTP', labelEn: 'YTP', color: PARTY_COLORS.YTP_HIST },
+  MP: { labelTr: 'MP', labelEn: 'MP', color: PARTY_COLORS.MP_HIST },
+  TIP: { labelTr: 'TİP', labelEn: 'TİP', color: PARTY_COLORS.TIP },
   ERDOGAN: { labelTr: 'Erdoğan', labelEn: 'Erdoğan', color: CANDIDATE_COLORS.ERDOGAN },
   KILICDAROGLU: { labelTr: 'Kılıçdaroğlu', labelEn: 'Kılıçdaroğlu', color: CANDIDATE_COLORS.KILICDAROGLU },
   INCE: { labelTr: 'İnce', labelEn: 'İnce', color: CANDIDATE_COLORS.INCE_MP },
@@ -205,7 +221,7 @@ export const HistoricalTrendCard: React.FC = () => {
       let usedParentFallback = false;
 
       if (activeScope.type === 'abroad' || activeScope.type === 'abroadCountry') {
-        shares = cfg.abroadEnabled ? { ...raw.abroad.partyShares } : {};
+        shares = isArchiveAbroadUiEnabled(id) ? { ...raw.abroad.partyShares } : {};
       } else if (activeScope.type === 'province') {
         const mappedProv = cfg.provinceMergeMap?.[activeScope.ilId];
         const effIlId = mappedProv || activeScope.ilId;
@@ -222,29 +238,36 @@ export const HistoricalTrendCard: React.FC = () => {
         }
         shares = computeWeightedShares(unitIlces, useMayoral);
       } else if (activeScope.type === 'ilce') {
-        const direct = raw.ilceler.find((i) => i.id === activeScope.ilceId);
-        if (direct) {
-          shares =
-            useMayoral && direct.mayorPartyShares ? { ...direct.mayorPartyShares } : { ...direct.partyShares };
+        if (!isArchiveIlceDrilldownEnabled(id)) {
+          shares = {};
         } else {
-          const parentIlceId = cfg.ilceMergeMap?.[activeScope.ilceId];
-          const parentIlce = parentIlceId
-            ? raw.ilceler.find((i) => i.id === parentIlceId)
-            : undefined;
-          if (parentIlce) {
+          const direct = raw.ilceler.find((i) => i.id === activeScope.ilceId);
+          if (direct) {
             shares =
-              useMayoral && parentIlce.mayorPartyShares
-                ? { ...parentIlce.mayorPartyShares }
-                : { ...parentIlce.partyShares };
-            usedParentFallback = true;
+              useMayoral && direct.mayorPartyShares ? { ...direct.mayorPartyShares } : { ...direct.partyShares };
           } else {
-            const rawIl = activeScope.ilceId.split('-')[0];
-            const effIl = cfg.ilceProvinceOverrides?.[activeScope.ilceId] || cfg.provinceMergeMap?.[rawIl] || rawIl;
-            shares = computeWeightedShares(
-              raw.ilceler.filter((i) => i.ilId === effIl),
-              useMayoral
-            );
-            usedParentFallback = true;
+            const mergedTarget = cfg.ilceMergeMap
+              ? resolveIlceMergeTarget(activeScope.ilceId, cfg.ilceMergeMap)
+              : activeScope.ilceId;
+            const parentIlceId = mergedTarget !== activeScope.ilceId ? mergedTarget : undefined;
+            const parentIlce = parentIlceId
+              ? raw.ilceler.find((i) => i.id === parentIlceId)
+              : undefined;
+            if (parentIlce) {
+              shares =
+                useMayoral && parentIlce.mayorPartyShares
+                  ? { ...parentIlce.mayorPartyShares }
+                  : { ...parentIlce.partyShares };
+              usedParentFallback = true;
+            } else {
+              const rawIl = activeScope.ilceId.split('-')[0];
+              const effIl = cfg.ilceProvinceOverrides?.[activeScope.ilceId] || cfg.provinceMergeMap?.[rawIl] || rawIl;
+              shares = computeWeightedShares(
+                raw.ilceler.filter((i) => i.ilId === effIl),
+                useMayoral
+              );
+              usedParentFallback = true;
+            }
           }
         }
       } else {
@@ -459,6 +482,17 @@ export const HistoricalTrendCard: React.FC = () => {
           {points.map((pt, idx) => {
             const x = xAt(idx);
             const active = pt.id === activeArchiveId;
+            const isCompactX = points.length > 12;
+            const hitW = Math.max(18, plotW / Math.max(1, points.length));
+            const xLabel = isCompactX
+              ? pt.id === '2015_june'
+                ? "H'15"
+                : pt.id === '2015_nov'
+                ? "K'15"
+                : `'${String(pt.cfg.year).slice(2)}`
+              : lang === 'tr'
+              ? pt.cfg.deltaLabelTr
+              : pt.cfg.deltaLabelEn;
             return (
               <g
                 key={pt.id}
@@ -468,9 +502,9 @@ export const HistoricalTrendCard: React.FC = () => {
                 onClick={() => void enterArchiveElection(pt.id, false)}
               >
                 <rect
-                  x={x - 24}
+                  x={x - hitW / 2}
                   y={padT}
-                  width={48}
+                  width={hitW}
                   height={H - padT}
                   fill="transparent"
                 />
@@ -478,11 +512,11 @@ export const HistoricalTrendCard: React.FC = () => {
                   x={x}
                   y={H - 7}
                   textAnchor="middle"
-                  className={`text-[9.5px] font-mono ${
+                  className={`${isCompactX ? 'text-[8.5px]' : 'text-[9.5px]'} font-mono ${
                     active ? 'fill-[#090A0F] font-bold' : 'fill-slate-600'
                   }`}
                 >
-                  {pt.cfg.deltaLabelTr}
+                  {xLabel}
                 </text>
               </g>
             );

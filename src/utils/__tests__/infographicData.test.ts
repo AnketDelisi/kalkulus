@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { BASELINES, LOCAL_BASELINES } from '../../data/baselines';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from '../../data/defaultParties';
 import { DEFAULT_LOCAL_ALLIANCE_RULES } from '../../data/local2024Winners';
@@ -27,6 +27,9 @@ import { computeHemicycleSeats } from '../hemicycleGeometry';
 import { SEAT_OFFSETS_81, computeSeatClusterLayout } from '../seatCirclesGeometry';
 
 describe('Hemicycle Geometry, Seat Circles, Hover Clamping & Infographic Data', () => {
+  beforeAll(async () => {
+    await useElectionStore.getState().initBaselines();
+  });
   it('computes 600 ordered hemicycle seats with finite coordinates', () => {
     const seats = computeHemicycleSeats(
       [

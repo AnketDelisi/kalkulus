@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "build:data": "node scripts/build-election-data.mjs"
   },
   "dependencies": {

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { geoArea } from 'd3-geo';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { useElectionStore } from '../../store/useElectionStore';
 import { buildDynamicArchiveGeo } from '../../utils/geoDissolve';
 import { computeElectoralMetrics } from '../../utils/electoralMetrics';
@@ -33,6 +33,9 @@ function foldTr(s: string): string {
 }
 
 describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
+  beforeAll(async () => {
+    await useElectionStore.getState().initBaselines();
+  });
   it('auto-loads 2023 General Election with exact 600 official seats across all 87 districts, handles Reset & Mode Exit', async () => {
     const store = useElectionStore.getState();
     store.resetAllToBaseline();

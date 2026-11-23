@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { ABROAD_COUNTRIES_2023, ABROAD_COUNTRY_BY_ID } from '../../data/abroadCountries';
 import baseline2023Raw from '../../data/baseline2023.json';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from '../../data/defaultParties';
@@ -18,6 +18,9 @@ import { runMultiLayerProjection } from '../swing';
 const baseline2023 = baseline2023Raw as unknown as BaselineDataset;
 
 describe('Abroad Countries Map, Engine Rollup & UX Utilities', () => {
+  beforeAll(async () => {
+    await useElectionStore.getState().initBaselines();
+  });
   it('loads 74 official May 2023 abroad units (73 countries + CUSTOMS) summing to 1,814,406 valid votes', () => {
     expect(ABROAD_COUNTRIES_2023.length).toBe(74);
     expect(ABROAD_COUNTRY_BY_ID['DEU']).toBeDefined();

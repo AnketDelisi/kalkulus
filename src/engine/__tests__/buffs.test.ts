@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import baseline2023Raw from '../../data/baseline2023.json';
 import { getCachedLocalBaseline } from '../../data/baselineCache';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from '../../data/defaultParties';
@@ -33,6 +33,9 @@ const DEFAULT_TARGET_SHARES: Record<string, number> = {
 };
 
 describe('Local Buff System (Yerel Güç / Buff)', () => {
+  beforeAll(async () => {
+    await useElectionStore.getState().initBaselines();
+  });
   it('applyLocalBuffsToShares handles proportional drain and explicit donor transfer', () => {
     const base = { AKP: 35, CHP: 30, MHP: 10, DEM: 10, IYI: 10, OTHER: 5 };
     const entities = Object.keys(base);

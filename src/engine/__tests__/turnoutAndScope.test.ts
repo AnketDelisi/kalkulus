@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { applyTurnoutMultipliers } from '../swing';
 import { useElectionStore } from '../../store/useElectionStore';
 import { normalizeTurkishSearch, stepPlateCode } from '../../utils/plateNavigation';
 
 describe('Differential Party Base Turnout & Plate Navigation', () => {
+  beforeAll(async () => {
+    await useElectionStore.getState().initBaselines();
+  });
   it('scales effective turnout and shares via applyTurnoutMultipliers (0.5..1.5)', () => {
     const baseShares = { AKP: 50, CHP: 50 };
     const noChange = applyTurnoutMultipliers(baseShares, 80, { AKP: 1.0, CHP: 1.0 }, ['AKP', 'CHP']);

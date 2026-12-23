@@ -1,4 +1,5 @@
 import { captureScenarioSnapshot } from '../storeHistory';
+import { upgradeLegacyDefaultBuff } from '../../data/localBuffDefaults';
 import { clearAutoSaveDraft } from '../../utils/scenarioPersistence';
 import {
   getCachedBaseline,
@@ -329,6 +330,7 @@ export function createScenarioAndHistorySlice({
           ...state.localBuffs.filter((b) => b.mode !== 'parliamentary'),
           ...buildDefaultLocalBuffs(),
         ],
+        buffPreserveNational: true,
       };
       return {
         ...next,
@@ -363,6 +365,7 @@ export function createScenarioAndHistorySlice({
         abroadCountryOverrides: s.abroadCountryOverrides,
         jointListRules: s.jointListRules,
         localBuffs: s.localBuffs,
+        buffPreserveNational: s.buffPreserveNational,
         customProvinces: s.customProvinces,
         ilceReassignments: s.ilceReassignments,
         customDistrictSplits: s.customDistrictSplits,
@@ -497,7 +500,13 @@ export function createScenarioAndHistorySlice({
           ilceOverrides: parsed.ilceOverrides || {},
           abroadCountryOverrides: parsed.abroadCountryOverrides || {},
           jointListRules: parsed.jointListRules || [],
-          localBuffs: parsed.localBuffs || [],
+          localBuffs: Array.isArray(parsed.localBuffs)
+            ? parsed.localBuffs.map(upgradeLegacyDefaultBuff)
+            : [],
+          buffPreserveNational:
+            parsed.buffPreserveNational !== undefined
+              ? Boolean(parsed.buffPreserveNational)
+              : true,
           customProvinces: Array.isArray(parsed.customProvinces) ? parsed.customProvinces : [],
           ilceReassignments:
             parsed.ilceReassignments && typeof parsed.ilceReassignments === 'object'

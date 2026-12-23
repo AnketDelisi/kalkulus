@@ -23,6 +23,7 @@ import { InfographicConfig } from '../../components/infographic/infographicTypes
 import { useElectionStore } from '../../store/useElectionStore';
 import { OFFICIAL_2023_NATIONAL_SEATS } from '../../data/official2023Seats';
 import { getContrastRatio, getContrastTextColor } from '../color';
+import { formatSelectionRegionTitle } from '../customSelection';
 import { computeHemicycleSeats } from '../hemicycleGeometry';
 import { SEAT_OFFSETS_81, computeSeatClusterLayout } from '../seatCirclesGeometry';
 
@@ -505,5 +506,71 @@ describe('Hemicycle Geometry, Seat Circles, Hover Clamping & Infographic Data', 
     expect(addedCand?.logoUrl).toBe('logos/ANAP.svg');
     expect(addedCand?.logoPreserveColors).toBe(true);
     if (addedCand) useElectionStore.getState().removePresCandidate(addedCand.id);
+  });
+
+  it('formats dynamic titles for exact 7-region matches, 2-region pairs, and custom units', () => {
+    const provNames: Record<string, string> = {
+      '02': 'Adıyaman',
+      '06': 'Ankara',
+      '34': 'İstanbul',
+      '35': 'İzmir',
+      '53': 'Rize',
+      '61': 'Trabzon',
+    };
+    const provincesByRegion: Record<string, string[]> = {
+      Marmara: ['34'],
+      Ege: ['35'],
+      Karadeniz: ['53', '61'],
+    };
+
+    expect(
+      formatSelectionRegionTitle({
+        sel: { provinceIds: ['53', '61'], districtIds: [], ilceIds: [] },
+        provinceNames: provNames,
+        ilceNames: {},
+        lang: 'tr',
+        provincesByRegion,
+      })
+    ).toBe('Karadeniz Bölgesi');
+
+    expect(
+      formatSelectionRegionTitle({
+        sel: { provinceIds: ['53', '61'], districtIds: [], ilceIds: [] },
+        provinceNames: provNames,
+        ilceNames: {},
+        lang: 'en',
+        provincesByRegion,
+      })
+    ).toBe('Karadeniz Region');
+
+    expect(
+      formatSelectionRegionTitle({
+        sel: { provinceIds: ['34', '35'], districtIds: [], ilceIds: [] },
+        provinceNames: provNames,
+        ilceNames: {},
+        lang: 'tr',
+        provincesByRegion,
+      })
+    ).toBe('Marmara + Ege');
+
+    expect(
+      formatSelectionRegionTitle({
+        sel: { provinceIds: ['02'], districtIds: [], ilceIds: [] },
+        provinceNames: provNames,
+        ilceNames: {},
+        lang: 'tr',
+        provincesByRegion,
+      })
+    ).toBe('Adıyaman');
+
+    expect(
+      formatSelectionRegionTitle({
+        sel: { provinceIds: ['34', '06'], districtIds: [], ilceIds: [] },
+        provinceNames: provNames,
+        ilceNames: {},
+        lang: 'tr',
+        provincesByRegion,
+      })
+    ).toBe('İstanbul + Ankara');
   });
 });

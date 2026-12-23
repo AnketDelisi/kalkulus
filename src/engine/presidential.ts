@@ -31,6 +31,7 @@ export interface PresidentialEngineInput {
   ilceOverrides: Record<string, IlceOverride>;
   abroadCountryOverrides?: Record<string, ProvinceOverride>;
   localBuffs?: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   candidateTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   transferMatrix: Record<string, PresidentialTransferSplit>;
@@ -181,6 +182,7 @@ export function computePresidentialProjection(
     transferMatrix,
     referencePartyWeights = {},
   } = input;
+  const provRegionById = new Map(baseline.provinces.map((p) => [p.id, p.region]));
 
   const partyById: Record<string, PartyConfig> = {};
   for (const p of parties) partyById[p.id] = p;
@@ -428,7 +430,8 @@ export function computePresidentialProjection(
         'presidential',
         ilce.ilId,
         ilce.districtId,
-        ilce.id
+        ilce.id,
+        provRegionById.get(ilce.ilId)
       );
       if (matchingBuffs.length > 0) {
         shares = applyLocalBuffsToShares(

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight, Plus, Trash2, Zap } from 'lucide-react';
+import { ChevronDown, ChevronRight, Minus, Plus, Trash2, Zap } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
-import type { BuffUnitType, ElectionMode, LocalBuffRule } from '../types/election';
+import type { BuffEffectType, BuffUnitType, ElectionMode, LocalBuffRule } from '../types/election';
 
 export interface BuffEntityOption {
   id: string;
@@ -15,17 +15,21 @@ interface UnitBuffDrawerProps {
   unitType: BuffUnitType;
   unitId: string;
   unitName: string;
+  parentRegion?: string;
   parentIlId?: string;
   parentDistrictId?: string;
   isLocked?: boolean;
   entities: BuffEntityOption[];
 }
 
+const QUICK_MULT_PRESETS = [0.8, 1.15, 1.3];
+
 export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
   mode,
   unitType,
   unitId,
   unitName,
+  parentRegion,
   parentIlId,
   parentDistrictId,
   isLocked = false,
@@ -50,21 +54,39 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
     const out: LocalBuffRule[] = [];
     for (const b of localBuffs) {
       if (b.mode !== mode) continue;
-      if (unitType === 'district' && parentIlId && b.unitType === 'province' && b.unitId === parentIlId) {
+      if (
+        unitType !== 'region' &&
+        parentRegion &&
+        b.unitType === 'region' &&
+        b.unitId === parentRegion
+      ) {
+        out.push(b);
+      } else if (
+        unitType === 'district' &&
+        parentIlId &&
+        b.unitType === 'province' &&
+        b.unitId === parentIlId
+      ) {
         out.push(b);
       } else if (unitType === 'ilce') {
         if (parentIlId && b.unitType === 'province' && b.unitId === parentIlId) {
           out.push(b);
-        } else if (parentDistrictId && b.unitType === 'district' && b.unitId === parentDistrictId) {
+        } else if (
+          parentDistrictId &&
+          b.unitType === 'district' &&
+          b.unitId === parentDistrictId
+        ) {
           out.push(b);
         }
       }
     }
     return out;
-  }, [localBuffs, mode, unitType, parentIlId, parentDistrictId]);
+  }, [localBuffs, mode, unitType, parentRegion, parentIlId, parentDistrictId]);
 
   const [open, setOpen] = useState(() => directBuffs.length > 0);
   const [targetId, setTargetId] = useState<string>(() => entities[0]?.id ?? '');
+  const [effectType, setEffectType] = useState<BuffEffectType>('multiplier');
+  const [multiplier, setMultiplier] = useState<number>(1.2);
   const [bonusPp, setBonusPp] = useState<number>(3.0);
   const [sourceId, setSourceId] = useState<string>('');
   const [label, setLabel] = useState<string>('');
@@ -77,9 +99,15 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
 
   const effectiveTargetId = entityMap[targetId] ? targetId : entities[0]?.id ?? '';
 
+  const isAddDisabled =
+    !effectiveTargetId ||
+    (effectType === 'multiplier'
+      ? !Number.isFinite(multiplier) || Math.abs(multiplier - 1) < 0.005
+      : !Number.isFinite(bonusPp) || bonusPp === 0);
+
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!effectiveTargetId || !Number.isFinite(bonusPp) || bonusPp === 0) return;
+    if (isAddDisabled) return;
     addLocalBuff({
       enabled: true,
       mode,
@@ -87,7 +115,9 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
       unitId,
       targetId: effectiveTargetId,
       sourceId: sourceId && sourceId !== effectiveTargetId ? sourceId : null,
-      bonusPp: Math.max(-30, Math.min(30, bonusPp)),
+      effectType,
+      multiplier: effectType === 'multiplier' ? Math.max(0.4, Math.min(2.5, multiplier)) : undefined,
+      bonusPp: effectType === 'additive' ? Math.max(-30, Math.min(30, bonusPp)) : 0,
       label: label.trim() || undefined,
     });
     setLabel('');
@@ -112,7 +142,7 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
           )}
           <Zap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
           <span className="text-micro font-bold uppercase tracking-wider text-[#090A0F] truncate">
-            {lang === 'tr' ? 'Yerel Güç (±pp)' : 'Local Strength (±pp)'}
+            {lang === 'tr' ? 'Yerel Güç (× / ±pp)' : 'Local Strength (× / ±pp)'}
           </span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -146,6 +176,7 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
                 {inheritedBuffs.map((b) => {
                   const target = entityMap[b.targetId];
                   const source = b.sourceId ? entityMap[b.sourceId] : null;
+                  const isMult = b.effectType === 'multiplier';
                   return (
                     <span
                       key={b.id}
@@ -155,13 +186,20 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
                           : 'bg-slate-100 border-slate-200 text-slate-400 line-through'
                       }`}
                     >
+                      {b.unitType === 'region' && (
+                        <span className="text-[9px] font-sans font-bold uppercase text-slate-500">
+                          {lang === 'tr' ? 'BÖL' : 'REG'}
+                        </span>
+                      )}
                       <span
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: target?.color || '#64748b' }}
                       />
                       <span className="font-bold">{target?.shortName || b.targetId}</span>
                       <span>
-                        {b.bonusPp > 0 ? `+${b.bonusPp.toFixed(1)}` : b.bonusPp.toFixed(1)}pp
+                        {isMult
+                          ? `${(b.multiplier ?? 1).toFixed(2)}×`
+                          : `${b.bonusPp > 0 ? `+${b.bonusPp.toFixed(1)}` : b.bonusPp.toFixed(1)}pp`}
                       </span>
                       {source && <span className="text-slate-500">← {source.shortName}</span>}
                     </span>
@@ -176,6 +214,7 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
               {directBuffs.map((b) => {
                 const target = entityMap[b.targetId];
                 const source = b.sourceId ? entityMap[b.sourceId] : null;
+                const isMult = b.effectType === 'multiplier';
                 return (
                   <div
                     key={b.id}
@@ -213,21 +252,73 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
                     </label>
 
                     <div className="flex items-center gap-1 shrink-0">
-                      <input
-                        type="number"
-                        step={0.5}
-                        min={-30}
-                        max={30}
-                        value={b.bonusPp}
-                        onChange={(e) => {
-                          const v = parseFloat(e.target.value);
-                          if (!Number.isNaN(v)) {
-                            updateLocalBuff(b.id, { bonusPp: Math.max(-30, Math.min(30, v)) });
-                          }
-                        }}
-                        className="w-16 px-1.5 py-0.5 text-micro font-mono font-bold text-right border border-[#090A0F]/30 bg-white focus:outline-none focus:border-[#090A0F]"
-                      />
-                      <span className="text-[10px] font-mono text-slate-500">pp</span>
+                      {isMult ? (
+                        (() => {
+                          const m = Math.max(0.4, Math.min(2.5, b.multiplier ?? 1));
+                          const stepMult = (delta: number) => {
+                            const nextVal = Math.max(0.4, Math.min(2.5, Math.round((m + delta) * 20) / 20));
+                            updateLocalBuff(b.id, { multiplier: nextVal });
+                          };
+                          return (
+                            <div className="flex items-center border border-[#090A0F]/40 bg-white">
+                              <button
+                                type="button"
+                                onClick={() => stepMult(-0.05)}
+                                disabled={m <= 0.4}
+                                className="px-1 py-0.5 text-[#090A0F] hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                                aria-label="Decrease multiplier"
+                              >
+                                <Minus className="w-2.5 h-2.5" />
+                              </button>
+                              <span className="w-11 px-1 py-0.5 text-[11px] font-mono font-bold text-center border-x border-[#090A0F]/20 text-[#090A0F]">
+                                {m.toFixed(2)}×
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => stepMult(0.05)}
+                                disabled={m >= 2.5}
+                                className="px-1 py-0.5 text-[#090A0F] hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                                aria-label="Increase multiplier"
+                              >
+                                <Plus className="w-2.5 h-2.5" />
+                              </button>
+                            </div>
+                          );
+                        })()
+                      ) : (
+                        (() => {
+                          const pp = Math.max(-30, Math.min(30, b.bonusPp));
+                          const stepPp = (delta: number) => {
+                            const nextVal = Math.max(-30, Math.min(30, Math.round((pp + delta) * 2) / 2));
+                            updateLocalBuff(b.id, { bonusPp: nextVal });
+                          };
+                          return (
+                            <div className="flex items-center border border-[#090A0F]/40 bg-white">
+                              <button
+                                type="button"
+                                onClick={() => stepPp(-0.5)}
+                                disabled={pp <= -30}
+                                className="px-1 py-0.5 text-[#090A0F] hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                                aria-label="Decrease points"
+                              >
+                                <Minus className="w-2.5 h-2.5" />
+                              </button>
+                              <span className="w-12 px-1 py-0.5 text-[11px] font-mono font-bold text-center border-x border-[#090A0F]/20 text-[#090A0F]">
+                                {pp > 0 ? `+${pp.toFixed(1)}` : pp.toFixed(1)}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => stepPp(0.5)}
+                                disabled={pp >= 30}
+                                className="px-1 py-0.5 text-[#090A0F] hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                                aria-label="Increase points"
+                              >
+                                <Plus className="w-2.5 h-2.5" />
+                              </button>
+                            </div>
+                          );
+                        })()
+                      )}
                       <button
                         type="button"
                         onClick={() => removeLocalBuff(b.id)}
@@ -244,7 +335,52 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
           )}
 
           {/* Quick Add Buff Form */}
-          <form onSubmit={handleAdd} className="space-y-1.5 pt-1 border-t border-slate-200">
+          <form onSubmit={handleAdd} className="space-y-1.5 pt-1.5 border-t border-slate-200">
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex border border-[#090A0F] text-[10px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setEffectType('multiplier')}
+                  className={`px-1.5 py-0.5 ${
+                    effectType === 'multiplier'
+                      ? 'bg-[#090A0F] text-white'
+                      : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  ×
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEffectType('additive')}
+                  className={`px-1.5 py-0.5 border-l border-[#090A0F] ${
+                    effectType === 'additive'
+                      ? 'bg-[#090A0F] text-white'
+                      : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  ±pp
+                </button>
+              </div>
+              {effectType === 'multiplier' && (
+                <div className="flex items-center gap-1">
+                  {QUICK_MULT_PRESETS.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setMultiplier(p)}
+                      className={`px-1.5 py-0.5 text-[10px] font-mono font-bold border ${
+                        Math.abs(multiplier - p) < 0.005
+                          ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                          : 'bg-white text-[#090A0F] border-[#090A0F]/30 hover:bg-slate-100'
+                      }`}
+                    >
+                      {p.toFixed(2)}×
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="grid grid-cols-12 gap-1.5">
               <select
                 value={effectiveTargetId}
@@ -258,18 +394,33 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
                 ))}
               </select>
 
-              <div className="col-span-3 flex items-center border border-[#090A0F]/40 bg-white">
-                <input
-                  type="number"
-                  step={0.5}
-                  min={-30}
-                  max={30}
-                  value={bonusPp}
-                  onChange={(e) => setBonusPp(parseFloat(e.target.value) || 0)}
-                  className="w-full px-1.5 py-1 text-micro font-mono font-bold text-right focus:outline-none"
-                />
-                <span className="pr-1 text-[10px] font-mono text-slate-500">pp</span>
-              </div>
+              {effectType === 'multiplier' ? (
+                <div className="col-span-3 flex items-center border border-[#090A0F]/40 bg-white">
+                  <input
+                    type="number"
+                    step={0.05}
+                    min={0.4}
+                    max={2.5}
+                    value={multiplier}
+                    onChange={(e) => setMultiplier(parseFloat(e.target.value) || 1)}
+                    className="w-full px-1.5 py-1 text-micro font-mono font-bold text-right focus:outline-none"
+                  />
+                  <span className="pr-1 text-[10px] font-mono text-slate-500">×</span>
+                </div>
+              ) : (
+                <div className="col-span-3 flex items-center border border-[#090A0F]/40 bg-white">
+                  <input
+                    type="number"
+                    step={0.5}
+                    min={-30}
+                    max={30}
+                    value={bonusPp}
+                    onChange={(e) => setBonusPp(parseFloat(e.target.value) || 0)}
+                    className="w-full px-1.5 py-1 text-micro font-mono font-bold text-right focus:outline-none"
+                  />
+                  <span className="pr-1 text-[10px] font-mono text-slate-500">pp</span>
+                </div>
+              )}
 
               <select
                 value={sourceId}
@@ -300,7 +451,8 @@ export const UnitBuffDrawer: React.FC<UnitBuffDrawerProps> = ({
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-micro font-bold bg-[#090A0F] text-white hover:bg-[#090A0F]/85 shrink-0"
+                disabled={isAddDisabled}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-micro font-bold bg-[#090A0F] text-white hover:bg-[#090A0F]/85 disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               >
                 <Plus className="w-3 h-3" />
                 <span>{lang === 'tr' ? 'Ekle' : 'Add'}</span>

@@ -44,8 +44,9 @@ export interface LocalEngineInput {
   localIncumbency?: LocalIncumbencyConfig;
   /** Post-2024 defections, current holder baseline, and optional kayyım trustees */
   localDefections?: LocalDefectionConfig;
-  /** Custom per-province or per-ilçe additive strength buffs (+pp / -pp) */
+  /** Custom per-region/province/district/ilçe strength buffs (multiplier or additive ±pp) */
   localBuffs?: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   /** Differential voter mobilization multiplier per party (0.5..1.5, default 1.0) */
   partyTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
@@ -155,6 +156,7 @@ export function computeLocalProjection(input: LocalEngineInput): ComputedLocalPr
     localBuffs: (input.localBuffs || [])
       .filter((b) => b.mode === 'local')
       .map((b) => ({ ...b, mode: 'parliamentary' as const })),
+    buffPreserveNational: input.buffPreserveNational,
     partyTurnoutMultipliers: input.partyTurnoutMultipliers,
     provinceTurnoutMultipliers: input.provinceTurnoutMultipliers,
     jointListRules: [],
@@ -435,7 +437,14 @@ export function computeLocalProjection(input: LocalEngineInput): ComputedLocalPr
         parties
       );
       if (localOnlyBuffs.length > 0) {
-        const provBuffs = resolveMatchingBuffs(localOnlyBuffs, 'parliamentary', prov.id, undefined, '');
+        const provBuffs = resolveMatchingBuffs(
+          localOnlyBuffs,
+          'parliamentary',
+          prov.id,
+          undefined,
+          '',
+          prov.region
+        );
         if (provBuffs.length > 0) {
           effShares = applyLocalBuffsToShares(effShares, provBuffs, parties.map((p) => p.id));
         }

@@ -46,7 +46,12 @@ import {
 } from '../../utils/svgExport';
 import { InfographicSvgCanvas } from './InfographicSvgCanvas';
 import { CustomSelectionBar } from '../map/CustomSelectionBar';
-import { formatCustomSelectionLabel, hasCustomSelection } from '../../utils/customSelection';
+import {
+  formatCustomSelectionLabel,
+  formatSelectionRegionTitle,
+  getEffectiveSelectionIds,
+  hasCustomSelection,
+} from '../../utils/customSelection';
 import {
   buildDefaultInfographicTexts,
   buildInfographicDataModel,
@@ -161,6 +166,84 @@ export const InfographicStudio: React.FC = () => {
   const distCount = Object.keys(projection.districtResults).length || 87;
   const ilceCount = Object.keys(activeIlceResults).length || 973;
 
+  const hasCustomSel = hasCustomSelection(customSelection);
+  const provincesByRegion = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    const base = getCachedBaseline(baselineId, customBaseline);
+    for (const p of base.provinces) {
+      if (!p.region) continue;
+      if (!map[p.region]) map[p.region] = [];
+      map[p.region].push(p.id);
+    }
+    return map;
+  }, [baselineId, customBaseline]);
+
+  const customSelectionLabel = useMemo(() => {
+    if (!hasCustomSel) return '';
+    const pNames: Record<string, string> = {};
+    for (const [id, p] of Object.entries(activeProvinceResults)) pNames[id] = p.name;
+    const iNames: Record<string, string> = {};
+    for (const [id, i] of Object.entries(activeIlceResults)) iNames[id] = i.name;
+    const dNames: Record<string, string> = {};
+    for (const [id, d] of Object.entries(projection.districtResults)) dNames[id] = d.name;
+    return formatCustomSelectionLabel(customSelection, pNames, iNames, lang, dNames);
+  }, [hasCustomSel, customSelection, activeProvinceResults, activeIlceResults, projection.districtResults, lang]);
+
+  const customRegionTitle = useMemo(() => {
+    if (!hasCustomSel) return '';
+    const provinceNames: Record<string, string> = {};
+    for (const [id, p] of Object.entries(activeProvinceResults)) provinceNames[id] = p.name;
+    const ilceNames: Record<string, string> = {};
+    for (const [id, i] of Object.entries(activeIlceResults)) ilceNames[id] = i.name;
+    const districtNames: Record<string, string> = {};
+    for (const [id, d] of Object.entries(projection.districtResults)) districtNames[id] = d.name;
+    return formatSelectionRegionTitle({
+      sel: customSelection,
+      provinceNames,
+      ilceNames,
+      lang,
+      districtNames,
+      provincesByRegion,
+    });
+  }, [hasCustomSel, customSelection, activeProvinceResults, activeIlceResults, projection.districtResults, lang, provincesByRegion]);
+
+  const customScopeSubtitle = useMemo(() => {
+    if (!hasCustomSel) return '';
+    const eff = getEffectiveSelectionIds(
+      customSelection,
+      activeIlceResults,
+      projection.districtResults
+    );
+    const parts: string[] = [];
+    if (eff.provinceIds.length > 0) {
+      parts.push(lang === 'tr' ? `${eff.provinceIds.length} İl` : `${eff.provinceIds.length} Prov.`);
+    }
+    if (eff.districtIds.length > 0) {
+      parts.push(lang === 'tr' ? `${eff.districtIds.length} Çevre` : `${eff.districtIds.length} Dist.`);
+    }
+    if (eff.ilceIds.length > 0) {
+      parts.push(lang === 'tr' ? `${eff.ilceIds.length} İlçe` : `${eff.ilceIds.length} İlçe`);
+    }
+    const unitSummary = parts.join(' · ');
+    if (electionMode === 'parliamentary') {
+      const hasWholeUnits = eff.provinceIds.length > 0 || eff.districtIds.length > 0;
+      if (hasWholeUnits) {
+        let seatSum = 0;
+        for (const pid of eff.provinceIds) {
+          seatSum += projection.provinceResults[pid]?.mpCount ?? 0;
+        }
+        for (const did of eff.districtIds) {
+          seatSum += projection.districtResults[did]?.mpCount ?? 0;
+        }
+        return lang === 'tr'
+          ? `${unitSummary} · ${seatSum} MV · D'Hondt`
+          : `${unitSummary} · ${seatSum} MPs · D'Hondt`;
+      }
+      return lang === 'tr' ? `${unitSummary} · Seçili Bölge` : `${unitSummary} · Selected Region`;
+    }
+    return lang === 'tr' ? `Seçili Bölge · ${unitSummary}` : `Selected Region · ${unitSummary}`;
+  }, [hasCustomSel, customSelection, activeIlceResults, projection.districtResults, projection.provinceResults, electionMode, lang]);
+
   const activeArchiveCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
   const isPresReferendum = electionMode === 'presidential' && activeArchiveCfg?.category === 'referendum';
   const isPresR2Archive = activeArchiveId === '2023_pres_r2';
@@ -171,7 +254,8 @@ export const InfographicStudio: React.FC = () => {
     presidentialProjection.decidedInRound === 2;
 
   const resolveTexts = (
-    roundMode: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1'
+    roundMode: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1',
+    useCustomScope = false
   ) => {
     const effectiveRound: InfographicPresRoundMode = presCanHaveRunoff ? roundMode : 'round1';
     const base = buildDefaultInfographicTexts(
@@ -181,9 +265,17 @@ export const InfographicStudio: React.FC = () => {
       lang,
       distCount
     );
-    if (!activeArchiveId) return base;
+    const applyRegion = (result: typeof base) => {
+      if (!useCustomScope || !customRegionTitle) return result;
+      return {
+        ...result,
+        title: `${customRegionTitle} · ${result.title}`,
+        subtitle: customScopeSubtitle || result.subtitle,
+      };
+    };
+    if (!activeArchiveId) return applyRegion(base);
     const cfg = ARCHIVE_ELECTIONS[activeArchiveId];
-    if (!cfg) return base;
+    if (!cfg) return applyRegion(base);
     const presSubtitle =
       isPresR2Archive || effectiveRound === 'round2'
         ? lang === 'tr'
@@ -196,7 +288,7 @@ export const InfographicStudio: React.FC = () => {
         : lang === 'tr'
         ? 'Cumhurbaşkanlığı Seçimi · 1. Tur · 81 İl + Yurt Dışı'
         : 'Presidential Election · Round 1 · 81 Provinces + Abroad';
-    return {
+    return applyRegion({
       ...base,
       title: lang === 'tr' ? cfg.dateLabelTr : cfg.dateLabelEn,
       subtitle:
@@ -211,11 +303,11 @@ export const InfographicStudio: React.FC = () => {
           : cfg.category === 'presidential'
           ? presSubtitle
           : base.subtitle,
-    };
+    });
   };
 
   const initialTexts = useMemo(
-    () => resolveTexts(presCanHaveRunoff ? presRoundView : 'round1'),
+    () => resolveTexts(presCanHaveRunoff ? presRoundView : 'round1', hasCustomSel),
     [
       activeArchiveId,
       electionMode,
@@ -226,6 +318,9 @@ export const InfographicStudio: React.FC = () => {
       lang,
       distCount,
       projection.totalSeatsAllocated,
+      hasCustomSel,
+      customRegionTitle,
+      customScopeSubtitle,
     ]
   );
 
@@ -297,15 +392,18 @@ export const InfographicStudio: React.FC = () => {
   const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
   const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
 
+  const isCustomScopeActive = config.selectionScope === 'custom' && hasCustomSel;
   const textContextKey = `${activeArchiveId ?? ''}|${electionMode}|${
     presCanHaveRunoff ? presRoundView : 'round1'
-  }|${localProjection.referenceBaseline}|${lang}`;
+  }|${localProjection.referenceBaseline}|${lang}|${isCustomScopeActive ? customRegionTitle : ''}|${
+    isCustomScopeActive ? customScopeSubtitle : ''
+  }`;
   const lastTextContextRef = useRef(textContextKey);
 
-  // Auto-sync title/subtitle/layer defaults when election mode, archive, or round changes cleanly
+  // Auto-sync title/subtitle/layer defaults when election mode, archive, round, or region selection changes cleanly
   useEffect(() => {
     const nextPresRound: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1';
-    const texts = resolveTexts(nextPresRound);
+    const texts = resolveTexts(nextPresRound, isCustomScopeActive);
     const provKeys = Object.keys(activeProvinceResults);
     const contextChanged = lastTextContextRef.current !== textContextKey;
     if (contextChanged) {
@@ -384,18 +482,6 @@ export const InfographicStudio: React.FC = () => {
         ARCHIVE_ELECTIONS[activeArchiveId]?.ilceProvinceOverrides ||
         ARCHIVE_ELECTIONS[activeArchiveId]?.customDistricts?.length)
   );
-
-  const hasCustomSel = hasCustomSelection(customSelection);
-  const customSelectionLabel = useMemo(() => {
-    if (!hasCustomSel) return '';
-    const pNames: Record<string, string> = {};
-    for (const [id, p] of Object.entries(activeProvinceResults)) pNames[id] = p.name;
-    const iNames: Record<string, string> = {};
-    for (const [id, i] of Object.entries(activeIlceResults)) iNames[id] = i.name;
-    const dNames: Record<string, string> = {};
-    for (const [id, d] of Object.entries(projection.districtResults)) dNames[id] = d.name;
-    return formatCustomSelectionLabel(customSelection, pNames, iNames, lang, dNames);
-  }, [hasCustomSel, customSelection, activeProvinceResults, activeIlceResults, projection.districtResults, lang]);
 
   // Automatically enable custom selection framing when user selects units on the map
   const prevHasCustomSelRef = useRef(hasCustomSel);
@@ -586,7 +672,7 @@ export const InfographicStudio: React.FC = () => {
 
   const handleSelectPresRoundMode = (mode: InfographicPresRoundMode) => {
     const nextMode: InfographicPresRoundMode = presCanHaveRunoff ? mode : 'round1';
-    const texts = resolveTexts(nextMode);
+    const texts = resolveTexts(nextMode, isCustomScopeActive);
     setCustomTextsEdited(false);
     setConfig((prev) => ({
       ...prev,
@@ -599,7 +685,10 @@ export const InfographicStudio: React.FC = () => {
   };
 
   const handleSyncTexts = () => {
-    const texts = resolveTexts(presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1');
+    const texts = resolveTexts(
+      presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1',
+      isCustomScopeActive
+    );
     setCustomTextsEdited(false);
     setConfig((prev) => ({ ...prev, ...texts }));
   };
@@ -1079,7 +1168,19 @@ export const InfographicStudio: React.FC = () => {
               <div className="grid grid-cols-2 border border-[#090A0F] bg-white text-micro font-bold">
                 <button
                   type="button"
-                  onClick={() => setConfig((prev) => ({ ...prev, selectionScope: 'all' }))}
+                  onClick={() => {
+                    const texts = resolveTexts(
+                      presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1',
+                      false
+                    );
+                    setCustomTextsEdited(false);
+                    setConfig((prev) => ({
+                      ...prev,
+                      selectionScope: 'all',
+                      title: texts.title,
+                      subtitle: texts.subtitle,
+                    }));
+                  }}
                   className={`py-1.5 px-2 transition-colors ${
                     config.selectionScope !== 'custom'
                       ? 'bg-[#090A0F] text-white'
@@ -1091,13 +1192,20 @@ export const InfographicStudio: React.FC = () => {
                 <button
                   type="button"
                   disabled={!hasCustomSel}
-                  onClick={() =>
+                  onClick={() => {
+                    const texts = resolveTexts(
+                      presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1',
+                      true
+                    );
+                    setCustomTextsEdited(false);
                     setConfig((prev) => ({
                       ...prev,
                       selectionScope: 'custom',
                       selectionMapFraming: prev.selectionMapFraming ?? 'crop',
-                    }))
-                  }
+                      title: texts.title,
+                      subtitle: texts.subtitle,
+                    }));
+                  }}
                   className={`py-1.5 px-2 border-l border-[#090A0F] transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                     config.selectionScope === 'custom' && hasCustomSel
                       ? 'bg-[#090A0F] text-white'

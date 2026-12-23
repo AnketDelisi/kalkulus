@@ -439,6 +439,13 @@ export const PresidentialInputPanel: React.FC = () => {
                 activeScope.type === 'province' ? activeScope.ilId : activeScope.ilceId
               }
               unitName={scopeInfo.title}
+              parentRegion={(() => {
+                const pId =
+                  activeScope.type === 'province'
+                    ? activeScope.ilId
+                    : presidentialProjection.round1.ilceResults[activeScope.ilceId]?.ilId;
+                return pId ? activeDataset.provinces.find((p) => p.id === pId)?.region : undefined;
+              })()}
               parentIlId={
                 activeScope.type === 'ilce'
                   ? presidentialProjection.round1.ilceResults[activeScope.ilceId]?.ilId

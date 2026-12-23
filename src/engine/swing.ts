@@ -70,6 +70,7 @@ export interface ProjectionEngineInput {
   provinceOverrides: Record<string, ProvinceOverride>;
   abroadCountryOverrides?: Record<string, ProvinceOverride>;
   localBuffs?: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   partyTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   jointListRules: JointListRule[];
@@ -510,6 +511,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     provinceOverrides,
     abroadCountryOverrides = {},
     localBuffs = [],
+    buffPreserveNational = false,
     partyTurnoutMultipliers,
     provinceTurnoutMultipliers,
     jointListRules,
@@ -802,12 +804,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
 
   // Step 2.1: IPF / RAS raking so national (when target shares change) and locked district/province
   // aggregates match their exact target shares with minimal distortion of local geography.
-  const nationalSharesModified = parties.some(
-    (p) =>
-      Math.abs((normalizedNationalTarget[p.id] ?? 0) - (effectiveNationalBaseShares[p.id] ?? 0)) >
-      0.01
-  );
-  if (!hasAnyLockedOverride && nationalSharesModified) {
+  const computeDomesticTargetShares = (): Record<string, number> => {
     let domesticTargetShares = normalizedNationalTarget;
     if (effectiveAbroadConfig.enabled && abroadResult.abroadValidVotes > 0) {
       const totalEstValid = preRakeDomesticValidVotes + abroadResult.abroadValidVotes;
@@ -827,9 +824,18 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
         }
       }
     }
+    return domesticTargetShares;
+  };
+
+  const nationalSharesModified = parties.some(
+    (p) =>
+      Math.abs((normalizedNationalTarget[p.id] ?? 0) - (effectiveNationalBaseShares[p.id] ?? 0)) >
+      0.01
+  );
+  if (!hasAnyLockedOverride && nationalSharesModified) {
     rakeUnitSharesToTarget(
       ilceDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
-      domesticTargetShares,
+      computeDomesticTargetShares(),
       partyIds
     );
   } else if (hasAnyLockedOverride) {
@@ -858,24 +864,39 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     districtDomesticValidVotes[dId] = 0;
   }
 
+  const provRegionById = new Map(baseline.provinces.map((p) => [p.id, p.region]));
+  let anyBuffApplied = false;
+  if (localBuffs.length > 0) {
+    for (const draft of ilceDrafts) {
+      if (draft.lockSource !== 'none') continue;
+      const matchingBuffs = resolveMatchingBuffs(
+        localBuffs,
+        'parliamentary',
+        draft.ilce.ilId,
+        draft.ilce.districtId,
+        draft.ilce.id,
+        provRegionById.get(draft.ilce.ilId)
+      );
+      if (matchingBuffs.length > 0) {
+        draft.effectiveShares = applyLocalBuffsToShares(draft.effectiveShares, matchingBuffs, partyIds);
+        anyBuffApplied = true;
+      }
+    }
+  }
+
+  if (buffPreserveNational && anyBuffApplied && !hasAnyLockedOverride) {
+    rakeUnitSharesToTarget(
+      ilceDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+      computeDomesticTargetShares(),
+      partyIds
+    );
+  }
+
   for (const draft of ilceDrafts) {
     const { ilce, effectiveVoters } = draft;
     let effectiveTurnout = draft.effectiveTurnout;
     let effectiveShares = draft.effectiveShares;
     const isLocked = draft.lockSource !== 'none';
-
-    if (!isLocked && localBuffs.length > 0) {
-      const matchingBuffs = resolveMatchingBuffs(
-        localBuffs,
-        'parliamentary',
-        ilce.ilId,
-        ilce.districtId,
-        ilce.id
-      );
-      if (matchingBuffs.length > 0) {
-        effectiveShares = applyLocalBuffsToShares(effectiveShares, matchingBuffs, partyIds);
-      }
-    }
 
     const provMults = provinceTurnoutMultipliers?.[ilce.ilId];
     if (partyTurnoutMultipliers || provMults) {

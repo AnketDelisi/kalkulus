@@ -346,4 +346,231 @@ describe('Local Buff System (Yerel Güç / Buff)', () => {
     // Clean up
     useElectionStore.getState().resetAllToBaseline();
   });
+
+  it('applies odds-ratio multiplier math with zero-safety, bounds, donor transfer, and sum-to-100', () => {
+    const base = { AKP: 40, CHP: 20, MHP: 10, DEM: 10, IYI: 10, ZERO: 0, OTHER: 10 };
+    const entities = Object.keys(base);
+
+    // Proportional odds-ratio multiplier: p' = (p*m) / (p*m + (1-p))
+    const multBuff: LocalBuffRule = {
+      id: 'm1',
+      enabled: true,
+      mode: 'parliamentary',
+      unitType: 'province',
+      unitId: '34',
+      targetId: 'CHP',
+      sourceId: null,
+      effectType: 'multiplier',
+      multiplier: 1.5,
+      bonusPp: 0,
+    };
+    const expectedChp = ((0.2 * 1.5) / (0.2 * 1.5 + 0.8)) * 100; // 27.2727...
+    const afterMult = applyLocalBuffsToShares(base, [multBuff], entities);
+    expect(afterMult.CHP).toBeCloseTo(expectedChp, 5);
+    expect(afterMult.ZERO).toBeCloseTo(0, 6);
+    expect(afterMult.AKP).toBeLessThan(40);
+    expect(Object.values(afterMult).reduce((a, b) => a + b, 0)).toBeCloseTo(100, 6);
+
+    // Zero-safety: 0% party stays strictly 0% even with large multiplier
+    const zeroBuff: LocalBuffRule = {
+      ...multBuff,
+      id: 'm_zero',
+      targetId: 'ZERO',
+      multiplier: 2.5,
+    };
+    const afterZero = applyLocalBuffsToShares(base, [zeroBuff], entities);
+    expect(afterZero.ZERO).toBe(0);
+    expect(afterZero.AKP).toBeCloseTo(40, 6);
+
+    // Upper-bound safety (< 100%)
+    const bigBuff: LocalBuffRule = {
+      ...multBuff,
+      id: 'm_big',
+      targetId: 'AKP',
+      multiplier: 4.0,
+    };
+    const afterBig = applyLocalBuffsToShares({ AKP: 95, CHP: 5 }, [bigBuff], ['AKP', 'CHP']);
+    expect(afterBig.AKP).toBeLessThan(100);
+    expect(afterBig.AKP).toBeGreaterThan(95);
+    expect(afterBig.AKP + afterBig.CHP).toBeCloseTo(100, 6);
+
+    // Donor transfer with multiplier
+    const donorMult: LocalBuffRule = {
+      ...multBuff,
+      id: 'm_donor',
+      targetId: 'CHP',
+      sourceId: 'AKP',
+      multiplier: 1.5,
+    };
+    const afterDonor = applyLocalBuffsToShares(base, [donorMult], entities);
+    const delta = expectedChp - 20;
+    expect(afterDonor.CHP).toBeCloseTo(expectedChp, 5);
+    expect(afterDonor.AKP).toBeCloseTo(40 - delta, 5);
+    expect(afterDonor.MHP).toBeCloseTo(10, 6);
+    expect(Object.values(afterDonor).reduce((a, b) => a + b, 0)).toBeCloseTo(100, 6);
+  });
+
+  it('cascades 7-region buffs in order region -> province -> district -> ilce', () => {
+    const buffs: LocalBuffRule[] = [
+      {
+        id: 'i1',
+        enabled: true,
+        mode: 'parliamentary',
+        unitType: 'ilce',
+        unitId: '61-ortahisar',
+        targetId: 'CHP',
+        effectType: 'multiplier',
+        multiplier: 1.1,
+        bonusPp: 0,
+      },
+      {
+        id: 'd1',
+        enabled: true,
+        mode: 'parliamentary',
+        unitType: 'district',
+        unitId: '61',
+        targetId: 'CHP',
+        effectType: 'multiplier',
+        multiplier: 1.1,
+        bonusPp: 0,
+      },
+      {
+        id: 'p1',
+        enabled: true,
+        mode: 'parliamentary',
+        unitType: 'province',
+        unitId: '61',
+        targetId: 'CHP',
+        effectType: 'multiplier',
+        multiplier: 1.1,
+        bonusPp: 0,
+      },
+      {
+        id: 'r1',
+        enabled: true,
+        mode: 'parliamentary',
+        unitType: 'region',
+        unitId: 'Karadeniz',
+        targetId: 'CHP',
+        effectType: 'multiplier',
+        multiplier: 1.3,
+        bonusPp: 0,
+      },
+      {
+        id: 'r_neutral',
+        enabled: true,
+        mode: 'parliamentary',
+        unitType: 'region',
+        unitId: 'Karadeniz',
+        targetId: 'AKP',
+        effectType: 'multiplier',
+        multiplier: 1.0,
+        bonusPp: 0,
+      },
+    ];
+
+    const matched = resolveMatchingBuffs(buffs, 'parliamentary', '61', '61', '61-ortahisar', 'Karadeniz');
+    expect(matched.map((b) => b.id)).toEqual(['r1', 'p1', 'd1', 'i1']);
+
+    // Verify Karadeniz region rule boosts Trabzon (61) while leaving İzmir (35) unchanged
+    const common = {
+      baseline: baseline2023,
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      swingMode: 'proportional' as const,
+      dhondtMode: '2022_separate' as const,
+      thresholdPct: 7.0,
+      nationalTargetShares: DEFAULT_TARGET_SHARES,
+      nationalTargetTurnout: baseline2023.nationalBaseTurnout,
+      nationalVoterScaleFactor: 1.0,
+      abroadConfig: baseline2023.abroad,
+      provinceOverrides: {},
+      districtOverrides: {},
+      ilceOverrides: {},
+      jointListRules: [],
+    };
+    const withoutReg = runMultiLayerProjection({ ...common, localBuffs: [] });
+    const withReg = runMultiLayerProjection({
+      ...common,
+      localBuffs: [
+        {
+          id: 'reg-karadeniz',
+          enabled: true,
+          mode: 'parliamentary',
+          unitType: 'region',
+          unitId: 'Karadeniz',
+          targetId: 'CHP',
+          sourceId: null,
+          effectType: 'multiplier',
+          multiplier: 1.35,
+          bonusPp: 0,
+        },
+      ],
+    });
+
+    expect(withReg.provinceResults['61'].partyShares.CHP).toBeGreaterThan(
+      withoutReg.provinceResults['61'].partyShares.CHP + 2
+    );
+    expect(withReg.provinceResults['35'].partyShares.CHP).toBeCloseTo(
+      withoutReg.provinceResults['35'].partyShares.CHP,
+      5
+    );
+  });
+
+  it('preserves national target shares via IPF when buffPreserveNational is enabled', () => {
+    const common = {
+      baseline: baseline2023,
+      parties: DEFAULT_PARTIES,
+      alliances: DEFAULT_ALLIANCES,
+      swingMode: 'proportional' as const,
+      dhondtMode: '2022_separate' as const,
+      thresholdPct: 7.0,
+      nationalTargetShares: DEFAULT_TARGET_SHARES,
+      nationalTargetTurnout: baseline2023.nationalBaseTurnout,
+      nationalVoterScaleFactor: 1.0,
+      abroadConfig: baseline2023.abroad,
+      provinceOverrides: {},
+      districtOverrides: {},
+      ilceOverrides: {},
+      jointListRules: [],
+      localBuffs: [
+        {
+          id: 'reg-karadeniz-ipf',
+          enabled: true,
+          mode: 'parliamentary' as const,
+          unitType: 'region' as const,
+          unitId: 'Karadeniz',
+          targetId: 'CHP',
+          sourceId: null,
+          effectType: 'multiplier' as const,
+          multiplier: 1.35,
+          bonusPp: 0,
+        },
+      ],
+    };
+
+    const unpreserved = runMultiLayerProjection({ ...common, buffPreserveNational: false });
+    const preserved = runMultiLayerProjection({ ...common, buffPreserveNational: true });
+
+    // Unpreserved shifts national CHP up noticeably
+    expect(unpreserved.nationalPartyShares.CHP - DEFAULT_TARGET_SHARES.CHP).toBeGreaterThan(0.2);
+
+    // Preserved keeps Trabzon elevated while locking national CHP close to target
+    const noBuff = runMultiLayerProjection({ ...common, localBuffs: [], buffPreserveNational: false });
+    expect(preserved.provinceResults['61'].partyShares.CHP).toBeGreaterThan(
+      noBuff.provinceResults['61'].partyShares.CHP + 2
+    );
+    expect(Math.abs(preserved.nationalPartyShares.CHP - DEFAULT_TARGET_SHARES.CHP)).toBeLessThan(0.15);
+    expect(Math.abs(preserved.nationalPartyShares.AKP - DEFAULT_TARGET_SHARES.AKP)).toBeLessThan(0.15);
+  });
+
+  it('imputes realistic blended_90_10 shares for 2023-absent TIP (35-1, 06-1) and IYI (Bartın 74)', () => {
+    const store = useElectionStore.getState();
+    store.resetAllToBaseline();
+    const proj = useElectionStore.getState().projection;
+
+    expect(proj.districtResults['35-1'].partyShares.TIP).toBeGreaterThan(1.5);
+    expect(proj.districtResults['06-1'].partyShares.TIP).toBeGreaterThan(1.5);
+    expect(proj.provinceResults['74'].partyShares.IYI).toBeGreaterThan(1.5);
+  });
 });

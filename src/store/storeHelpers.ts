@@ -111,6 +111,7 @@ export function recompute(state: {
   provinceOverrides: Record<string, ProvinceOverride>;
   abroadCountryOverrides: Record<string, ProvinceOverride>;
   localBuffs: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   partyTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   jointListRules: JointListRule[];
@@ -141,6 +142,7 @@ export function recompute(state: {
     provinceOverrides: state.provinceOverrides,
     abroadCountryOverrides: state.abroadCountryOverrides,
     localBuffs: state.localBuffs,
+    buffPreserveNational: state.buffPreserveNational,
     partyTurnoutMultipliers: state.partyTurnoutMultipliers,
     provinceTurnoutMultipliers: state.provinceTurnoutMultipliers,
     jointListRules: state.jointListRules,
@@ -186,6 +188,7 @@ export function recomputePresidential(state: {
   presIlceOverrides: Record<string, IlceOverride>;
   presAbroadCountryOverrides: Record<string, ProvinceOverride>;
   localBuffs?: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   presCandidateTurnoutMultipliers?: Record<string, number>;
   presProvinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   presTransferMatrix: Record<string, PresidentialTransferSplit>;
@@ -218,6 +221,7 @@ export function recomputePresidential(state: {
     ilceOverrides: state.presIlceOverrides,
     abroadCountryOverrides: state.presAbroadCountryOverrides,
     localBuffs: state.localBuffs,
+    buffPreserveNational: state.buffPreserveNational,
     candidateTurnoutMultipliers: state.presCandidateTurnoutMultipliers,
     provinceTurnoutMultipliers: state.presProvinceTurnoutMultipliers,
     transferMatrix,
@@ -254,6 +258,7 @@ export function recomputePresidential(state: {
         ilceOverrides: state.presIlceOverrides,
         abroadCountryOverrides: state.presAbroadCountryOverrides,
         localBuffs: state.localBuffs,
+        buffPreserveNational: state.buffPreserveNational,
         candidateTurnoutMultipliers: state.presCandidateTurnoutMultipliers,
         provinceTurnoutMultipliers: state.presProvinceTurnoutMultipliers,
         transferMatrix: swappedMatrix,
@@ -278,6 +283,7 @@ export function recomputePresidential(state: {
         ilceOverrides: state.presIlceOverrides,
         abroadCountryOverrides: state.presAbroadCountryOverrides,
         localBuffs: state.localBuffs,
+        buffPreserveNational: state.buffPreserveNational,
         candidateTurnoutMultipliers: state.presCandidateTurnoutMultipliers,
         provinceTurnoutMultipliers: state.presProvinceTurnoutMultipliers,
         transferMatrix: defaultMatrix,
@@ -543,6 +549,7 @@ export function recomputeLocal(state: {
   localIncumbency: LocalIncumbencyConfig;
   localDefections: LocalDefectionConfig;
   localBuffs: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   localPartyTurnoutMultipliers?: Record<string, number>;
   localProvinceTurnoutMultipliers?: Record<string, Record<string, number>>;
 }): ComputedLocalProjection {
@@ -586,6 +593,7 @@ export function recomputeLocal(state: {
     localIncumbency: state.localIncumbency,
     localDefections: state.localDefections,
     localBuffs: state.localBuffs,
+    buffPreserveNational: state.buffPreserveNational,
     partyTurnoutMultipliers: state.localPartyTurnoutMultipliers,
     provinceTurnoutMultipliers: state.localProvinceTurnoutMultipliers,
     buyuksehirIds: state.activeArchiveId === '2009_local' ? BUYUKSEHIR_2009_IDS : undefined,
@@ -684,6 +692,7 @@ export const initialProjection = runMultiLayerProjection({
   provinceOverrides: {},
   jointListRules: [],
   localBuffs: initialLocalBuffs,
+  buffPreserveNational: true,
 });
 
 export const historyManager = new ScenarioHistoryManager();

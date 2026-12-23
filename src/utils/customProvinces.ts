@@ -550,7 +550,7 @@ const POST_1989_PARENT_MAP: Record<string, string> = {
   '81': '14', // Düzce -> Bolu
 };
 
-const REGION_ORDER_TURKEY = [
+export const REGION_ORDER_TURKEY = [
   'Marmara',
   'Ege',
   'İç Anadolu',

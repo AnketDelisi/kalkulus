@@ -86,7 +86,8 @@ export interface AllianceConfig {
   color: string;
 }
 
-export type BuffUnitType = 'province' | 'district' | 'ilce';
+export type BuffUnitType = 'region' | 'province' | 'district' | 'ilce';
+export type BuffEffectType = 'multiplier' | 'additive';
 
 export interface LocalBuffRule {
   id: string;
@@ -96,7 +97,9 @@ export interface LocalBuffRule {
   unitId: string;
   targetId: string; // partyId (parliamentary/local) or candidateId (presidential)
   sourceId?: string | null; // optional donor party/candidate; null => proportional drain from others
-  bonusPp: number; // -30..+30 percentage points
+  effectType?: BuffEffectType; // default 'additive' when omitted for backward compatibility
+  multiplier?: number; // odds-ratio multiplier in [0.4, 2.5], 1.0 = neutral
+  bonusPp: number; // -30..+30 percentage points (legacy / additive mode; 0 for multiplier rules)
   label?: string;
 }
 

@@ -821,6 +821,17 @@ export const InputEditorPanel: React.FC = () => {
               : activeScope.ilceId
           }
           unitName={scopeData.title}
+          parentRegion={(() => {
+            const pId =
+              activeScope.type === 'province'
+                ? activeScope.ilId
+                : activeScope.type === 'district'
+                ? projection.districtResults[activeScope.districtId]?.ilId
+                : isLocal
+                ? localProjection.ilceResults[activeScope.ilceId]?.ilId
+                : projection.ilceResults[activeScope.ilceId]?.ilId;
+            return pId ? activeDataset.provinces.find((p) => p.id === pId)?.region : undefined;
+          })()}
           parentIlId={
             activeScope.type === 'district'
               ? projection.districtResults[activeScope.districtId]?.ilId

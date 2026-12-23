@@ -41,6 +41,7 @@ export interface ScenarioHistorySnapshot {
   abroadCountryOverrides: Record<string, ProvinceOverride>;
   jointListRules: JointListRule[];
   localBuffs: LocalBuffRule[];
+  buffPreserveNational?: boolean;
   customProvinces: CustomProvinceDef[];
   ilceReassignments: Record<string, string>;
   customDistrictSplits: Record<string, CustomDistrictSpec[]>;
@@ -102,6 +103,7 @@ export function captureScenarioSnapshot(s: ScenarioHistorySnapshot): ScenarioHis
     abroadCountryOverrides: s.abroadCountryOverrides,
     jointListRules: s.jointListRules,
     localBuffs: s.localBuffs,
+    buffPreserveNational: s.buffPreserveNational,
     customProvinces: s.customProvinces,
     ilceReassignments: s.ilceReassignments,
     customDistrictSplits: s.customDistrictSplits,

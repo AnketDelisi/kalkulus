@@ -81,6 +81,7 @@ export interface ElectionStoreState {
   // Tactical voting / joint candidate lists & local strength buffs
   jointListRules: JointListRule[];
   localBuffs: LocalBuffRule[];
+  buffPreserveNational: boolean;
   customProvinces: CustomProvinceDef[];
   ilceReassignments: Record<string, string>;
   customDistrictSplits: Record<string, CustomDistrictSpec[]>;
@@ -251,6 +252,8 @@ export interface ElectionStoreState {
   removeLocalBuff: (id: string) => void;
   toggleLocalBuff: (id: string) => void;
   clearLocalBuffsForUnit: (mode: ElectionMode, unitType: LocalBuffRule['unitType'], unitId: string) => void;
+  setBuffPreserveNational: (enabled: boolean) => void;
+  resetLocalBuffsToDefault: () => void;
 
   // Custom Provinces & Redistricting (81+ / 81- / Districts)
   addCustomProvince: (def: CustomProvinceDef) => void;

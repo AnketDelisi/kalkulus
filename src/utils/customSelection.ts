@@ -82,6 +82,62 @@ export function formatCustomSelectionLabel(
   return `${labels[0]}, ${labels[1]} + ${suffix}`;
 }
 
+/**
+ * Formats a human-friendly title for a custom selection, recognizing exact matches
+ * to Turkey's 7 official geographical regions (or pairs of regions) when only whole
+ * provinces are selected.
+ */
+export function formatSelectionRegionTitle(params: {
+  sel: CustomSelection;
+  provinceNames: Record<string, string>;
+  ilceNames: Record<string, string>;
+  lang: Language;
+  districtNames?: Record<string, string>;
+  provincesByRegion?: Record<string, string[]>;
+}): string {
+  const { sel, provinceNames, ilceNames, lang, districtNames, provincesByRegion } = params;
+  if (!hasCustomSelection(sel)) return '';
+
+  if (
+    provincesByRegion &&
+    (sel.districtIds?.length ?? 0) === 0 &&
+    sel.ilceIds.length === 0 &&
+    sel.provinceIds.length > 0
+  ) {
+    const selSet = new Set(sel.provinceIds);
+    const regionEntries = Object.entries(provincesByRegion).filter(
+      ([, ids]) => ids.length > 0
+    );
+
+    // Exact match to a single region
+    for (const [region, ids] of regionEntries) {
+      if (ids.length === selSet.size && ids.every((id) => selSet.has(id))) {
+        return lang === 'tr' ? `${region} Bölgesi` : `${region} Region`;
+      }
+    }
+
+    // Exact disjoint union of 2 regions
+    const matchedRegions: string[] = [];
+    let matchedCount = 0;
+    let allExact = true;
+    for (const [region, ids] of regionEntries) {
+      const hitCount = ids.filter((id) => selSet.has(id)).length;
+      if (hitCount === ids.length) {
+        matchedRegions.push(region);
+        matchedCount += hitCount;
+      } else if (hitCount > 0) {
+        allExact = false;
+        break;
+      }
+    }
+    if (allExact && matchedRegions.length === 2 && matchedCount === selSet.size) {
+      return matchedRegions.join(' + ');
+    }
+  }
+
+  return formatCustomSelectionLabel(sel, provinceNames, ilceNames, lang, districtNames);
+}
+
 export interface ParliamentarySelectionSummary {
   label: string;
   provinceIds: string[];

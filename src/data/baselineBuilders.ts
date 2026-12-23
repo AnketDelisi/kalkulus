@@ -35,49 +35,126 @@ const JOINT_2023_PROVINCE_SPLITS: Record<
   '29': { withdrawn: 'CHP', host: 'IYI', withdrawnRatio: 0.6510 }, // Gümüşhane
   '49': { withdrawn: 'CHP', host: 'IYI', withdrawnRatio: 0.5351 }, // Muş
   '66': { withdrawn: 'CHP', host: 'IYI', withdrawnRatio: 0.6908 }, // Yozgat
-  // 9 provinces where IYI = 0% in 2023 (ran on CHP list)
-  '02': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.0253 }, // Adıyaman
-  '74': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.0541 }, // Bartın
-  '72': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1145 }, // Batman
-  '19': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1322 }, // Çorum
-  '81': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.2743 }, // Düzce
-  '24': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1171 }, // Erzincan
-  '30': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.0826 }, // Hakkari
-  '53': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1576 }, // Rize
-  '65': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1514 }, // Van
+  // 9 provinces where IYI = 0% in 2023 (ran on CHP list) — blended 2018-general + 2024-local ratios
+  '02': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.18 }, // Adıyaman
+  '74': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.18 }, // Bartın
+  '72': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.22 }, // Batman
+  '19': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.22 }, // Çorum
+  '81': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.30 }, // Düzce
+  '24': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.14 }, // Erzincan
+  '30': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.16 }, // Hakkari
+  '53': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.24 }, // Rize
+  '65': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.22 }, // Van
+};
+
+const TIP_2023_SIBLING_CHP_RATIO: Record<string, { ratio: number; max: number }> = {
+  '35-1': { ratio: 0.135, max: 8.5 }, // İzmir 1. Bölge (sibling 35-2: TIP 5.49% / CHP 40.5%)
+  '06-1': { ratio: 0.088, max: 7.5 }, // Ankara 1. Bölge (siblings 06-2/06-3 blended)
+  '16-2': { ratio: 0.049, max: 4.0 }, // Bursa 2. Bölge (sibling 16-1: TIP 1.34% / CHP 27.3%)
 };
 
 export function dealias2023IlceShares(
   ilce: IlceData,
   ilce24?: IlceData
 ): Record<string, number> {
+  let nextShares: Record<string, number> | null = null;
   const split = JOINT_2023_PROVINCE_SPLITS[ilce.ilId];
-  if (!split) return ilce.partyShares;
 
-  const withdrawnVal = ilce.partyShares[split.withdrawn] ?? 0;
-  const hostVal = ilce.partyShares[split.host] ?? 0;
-  if (withdrawnVal === 0 && hostVal > 0) {
-    let ratio = split.withdrawnRatio;
-    if (ilce24 && ilce24.registeredVoters > 0) {
-      const w24 = ilce24.partyShares[split.withdrawn] ?? 0;
-      const h24 = ilce24.partyShares[split.host] ?? 0;
-      const sum24 = w24 + h24;
-      if (sum24 > 0.5) {
-        const ilceRatio24 = w24 / sum24;
-        const nWeight = Math.max(0, ilce24.registeredVoters);
-        ratio = (nWeight * ilceRatio24 + 8000 * split.withdrawnRatio) / (nWeight + 8000);
-        ratio = Math.max(0.02, Math.min(0.95, ratio));
+  if (split) {
+    const withdrawnVal = ilce.partyShares[split.withdrawn] ?? 0;
+    const hostVal = ilce.partyShares[split.host] ?? 0;
+    if (withdrawnVal === 0 && hostVal > 0) {
+      let ratio = split.withdrawnRatio;
+      if (ilce24 && ilce24.registeredVoters > 0) {
+        let w24 = ilce24.partyShares[split.withdrawn] ?? 0;
+        const h24 = ilce24.partyShares[split.host] ?? 0;
+        if (split.withdrawn === 'IYI') {
+          w24 *= 1.8; // Correct for İYİ's 2024 local drop vs CHP's surge
+        }
+        const sum24 = w24 + h24;
+        if (sum24 > 0.5) {
+          const ilceRatio24 = w24 / sum24;
+          const nWeight = Math.max(0, ilce24.registeredVoters);
+          ratio = (nWeight * ilceRatio24 + 25000 * split.withdrawnRatio) / (nWeight + 25000);
+          ratio = Math.max(0.02, Math.min(0.95, ratio));
+        }
+      }
+      const withdrawnShare = Number((hostVal * ratio).toFixed(2));
+      const hostShare = Number((hostVal - withdrawnShare).toFixed(2));
+      nextShares = {
+        ...ilce.partyShares,
+        [split.withdrawn]: withdrawnShare,
+        [split.host]: hostShare,
+      };
+    }
+  }
+
+  const working = nextShares ?? ilce.partyShares;
+
+  // Impute 2023-absent TIP (33 districts where TIP didn't field a list in 2023)
+  if ((working.TIP ?? 0) === 0) {
+    const chpShare = working.CHP ?? 0;
+    const demShare = working.DEM ?? 0;
+    const siblingSpec = TIP_2023_SIBLING_CHP_RATIO[ilce.districtId];
+    const tipImputed = siblingSpec
+      ? Math.min(siblingSpec.max, chpShare * siblingSpec.ratio)
+      : Math.min(
+          4.5,
+          (ilce24?.partyShares.TIP ?? 0) * 2.2 + chpShare * 0.02 + demShare * 0.008
+        );
+
+    if (tipImputed >= 0.08) {
+      if (!nextShares) nextShares = { ...ilce.partyShares };
+      let remaining = Number(tipImputed.toFixed(2));
+      const targetChp = Math.min(remaining * 0.65, Math.max(0, nextShares.CHP ?? 0));
+      nextShares.CHP = Number(((nextShares.CHP ?? 0) - targetChp).toFixed(2));
+      remaining -= targetChp;
+
+      const targetDem = Math.min(remaining, Math.max(0, nextShares.DEM ?? 0));
+      nextShares.DEM = Number(((nextShares.DEM ?? 0) - targetDem).toFixed(2));
+      remaining -= targetDem;
+
+      if (remaining > 0) {
+        const extraChp = Math.min(remaining, Math.max(0, nextShares.CHP ?? 0));
+        nextShares.CHP = Number(((nextShares.CHP ?? 0) - extraChp).toFixed(2));
+        remaining -= extraChp;
+      }
+      if (remaining > 0) {
+        const extraOther = Math.min(remaining, Math.max(0, nextShares.OTHER ?? 0));
+        nextShares.OTHER = Number(((nextShares.OTHER ?? 0) - extraOther).toFixed(2));
+        remaining -= extraOther;
+      }
+      const actualAdded = Number((tipImputed - remaining).toFixed(2));
+      if (actualAdded > 0) {
+        nextShares.TIP = actualAdded;
       }
     }
-    const withdrawnShare = Number((hostVal * ratio).toFixed(2));
-    const hostShare = Number((hostVal - withdrawnShare).toFixed(2));
-    return {
-      ...ilce.partyShares,
-      [split.withdrawn]: withdrawnShare,
-      [split.host]: hostShare,
-    };
   }
-  return ilce.partyShares;
+
+  // Impute 2023-absent ZP (12 Eastern/SE provinces where ZP didn't field a list in 2023)
+  const workingAfterTip = nextShares ?? ilce.partyShares;
+  if ((workingAfterTip.ZP ?? 0) === 0) {
+    const zpImputed = Number(
+      Math.min(2.0, Math.max(0.15, (ilce24?.partyShares.ZP ?? 0) * 0.85)).toFixed(2)
+    );
+    if (zpImputed > 0) {
+      if (!nextShares) nextShares = { ...ilce.partyShares };
+      let remaining = zpImputed;
+      for (const donor of ['OTHER', 'MHP', 'AKP'] as const) {
+        if (remaining <= 0) break;
+        const avail = Math.max(0, nextShares[donor] ?? 0);
+        const take = Math.min(remaining, avail);
+        nextShares[donor] = Number((avail - take).toFixed(2));
+        remaining = Number((remaining - take).toFixed(2));
+      }
+      const actualAdded = Number((zpImputed - remaining).toFixed(2));
+      if (actualAdded > 0) {
+        nextShares.ZP = actualAdded;
+      }
+    }
+  }
+
+  return nextShares ?? ilce.partyShares;
 }
 
 function foldShareRecordIntoOther(
@@ -222,6 +299,22 @@ export function buildBlendedBaseline(
   const shouldSeedA =
     (base23.nationalBaseShares.A ?? 0) <= 0.01 &&
     (base24.nationalBaseShares.A ?? 0) <= 0.01;
+  const aPillars: Array<{
+    id: string;
+    ilId: string;
+    voters: number;
+    urbanFactor: number;
+    lostCumhur: number;
+    lostIyi: number;
+    iyi23: number;
+    bbp: number;
+    mhp: number;
+  }> = [];
+  let sumLC = 0;
+  let sumLI = 0;
+  let sumIYI = 0;
+  let sumBBP = 0;
+  let sumMHP = 0;
   const rawAScores = new Map<string, number>();
   let sumAWeighted = 0;
 
@@ -248,18 +341,61 @@ export function buildBlendedBaseline(
     sumDpProxy += dpProxy * voters;
 
     if (shouldSeedA) {
-      const iyiLost = Math.max(0, (baseShares23.IYI ?? 0) - (i24?.partyShares.IYI ?? 0));
-      const dna =
-        0.35 * (baseShares23.IYI ?? 0) +
-        0.25 * iyiLost +
-        0.2 * (baseShares23.MHP ?? 0) +
-        0.12 * (baseShares23.AKP ?? 0) +
-        0.08 * (baseShares23.ZP ?? 0);
+      const nonDem = 1 - Math.min(0.8, (baseShares23.DEM ?? 0) / 65);
+      const lostCumhur =
+        Math.min(
+          28,
+          Math.max(
+            0,
+            (baseShares23.AKP ?? 0) +
+              (baseShares23.MHP ?? 0) -
+              ((i24?.partyShares.AKP ?? 0) + (i24?.partyShares.MHP ?? 0))
+          )
+        ) * nonDem;
+      const lostIyi = Math.max(0, (baseShares23.IYI ?? 0) - (i24?.partyShares.IYI ?? 0));
+      const iyi23 = baseShares23.IYI ?? 0;
+      const bbp = Math.min(4.0, baseShares23.BBP ?? 0);
+      const mhp = Math.min(30, baseShares23.MHP ?? 0);
+      const aUrbanFactor = 0.72 + 0.28 * urbanNorm;
+
+      sumLC += lostCumhur * voters;
+      sumLI += lostIyi * voters;
+      sumIYI += iyi23 * voters;
+      sumBBP += bbp * voters;
+      sumMHP += mhp * voters;
+      aPillars.push({
+        id: i23.id,
+        ilId: i23.ilId,
+        voters,
+        urbanFactor: aUrbanFactor,
+        lostCumhur,
+        lostIyi,
+        iyi23,
+        bbp,
+        mhp,
+      });
+    }
+  }
+
+  if (shouldSeedA && totalVoters24 > 0) {
+    const avgLC = Math.max(0.01, sumLC / totalVoters24);
+    const avgLI = Math.max(0.01, sumLI / totalVoters24);
+    const avgIYI = Math.max(0.01, sumIYI / totalVoters24);
+    const avgBBP = Math.max(0.01, sumBBP / totalVoters24);
+    const avgMHP = Math.max(0.01, sumMHP / totalVoters24);
+
+    for (const p of aPillars) {
+      const raw =
+        0.35 * (p.lostCumhur / avgLC) +
+        0.25 * (p.lostIyi / avgLI) +
+        0.15 * (p.iyi23 / avgIYI) +
+        0.15 * (p.bbp / avgBBP) +
+        0.1 * (p.mhp / avgMHP);
       const gravity =
-        i23.ilId === '61' ? 1.25 : EASTERN_BLACK_SEA_IDS.has(i23.ilId) ? 1.1 : 1.0;
-      const aScore = dna * urbanFactor * gravity;
-      rawAScores.set(i23.id, aScore);
-      sumAWeighted += aScore * voters;
+        p.ilId === '61' ? 1.2 : EASTERN_BLACK_SEA_IDS.has(p.ilId) ? 1.08 : 1.0;
+      const aScore = raw * p.urbanFactor * gravity;
+      rawAScores.set(p.id, aScore);
+      sumAWeighted += aScore * p.voters;
     }
   }
 

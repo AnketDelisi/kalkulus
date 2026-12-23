@@ -99,6 +99,7 @@ type RulesAndPartiesKeys =
   | 'alliances'
   | 'jointListRules'
   | 'localBuffs'
+  | 'buffPreserveNational'
   | 'customProvinces'
   | 'ilceReassignments'
   | 'customDistrictSplits'
@@ -119,6 +120,8 @@ type RulesAndPartiesKeys =
   | 'removeLocalBuff'
   | 'toggleLocalBuff'
   | 'clearLocalBuffsForUnit'
+  | 'setBuffPreserveNational'
+  | 'resetLocalBuffsToDefault'
   | 'addCustomProvince'
   | 'updateCustomProvince'
   | 'removeCustomProvince'
@@ -149,6 +152,7 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
     alliances: DEFAULT_ALLIANCES,
     jointListRules: [],
     localBuffs: initialLocalBuffs,
+    buffPreserveNational: true,
     customProvinces: [],
     ilceReassignments: {},
     customDistrictSplits: {},
@@ -382,9 +386,14 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
   addLocalBuff: (rule) =>
     commit((state) => {
       const clampedBonus = Math.max(-30, Math.min(30, rule.bonusPp));
+      const clampedMultiplier =
+        rule.multiplier !== undefined
+          ? Math.max(0.4, Math.min(2.5, rule.multiplier))
+          : undefined;
       const nextRule: LocalBuffRule = {
         ...rule,
         bonusPp: clampedBonus,
+        ...(clampedMultiplier !== undefined ? { multiplier: clampedMultiplier } : {}),
         id: `buff_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       };
       const localBuffs = [...state.localBuffs, nextRule];
@@ -406,7 +415,16 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
         targetMode = b.mode;
         const nextBonus =
           partial.bonusPp !== undefined ? Math.max(-30, Math.min(30, partial.bonusPp)) : b.bonusPp;
-        return { ...b, ...partial, bonusPp: nextBonus };
+        const nextMultiplier =
+          partial.multiplier !== undefined
+            ? Math.max(0.4, Math.min(2.5, partial.multiplier))
+            : b.multiplier;
+        return {
+          ...b,
+          ...partial,
+          bonusPp: nextBonus,
+          ...(nextMultiplier !== undefined ? { multiplier: nextMultiplier } : {}),
+        };
       });
       const next = { ...state, localBuffs };
       if (targetMode === 'presidential') {
@@ -451,6 +469,35 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
       const localBuffs = state.localBuffs.filter(
         (b) => !(b.mode === mode && b.unitType === unitType && b.unitId === unitId)
       );
+      const next = { ...state, localBuffs };
+      if (mode === 'presidential') {
+        return { localBuffs, presidentialProjection: recomputePresidential(next) };
+      }
+      if (mode === 'local') {
+        return { localBuffs, localProjection: recomputeLocal(next) };
+      }
+      return { localBuffs, projection: recompute(next) };
+    }),
+
+  setBuffPreserveNational: (enabled) =>
+    commit((state) => {
+      const next = { ...state, buffPreserveNational: enabled };
+      return {
+        buffPreserveNational: enabled,
+        projection: recompute(next),
+        localProjection: recomputeLocal(next),
+        presidentialProjection: recomputePresidential(next),
+      };
+    }),
+
+  resetLocalBuffsToDefault: () =>
+    commit((state) => {
+      const mode = state.electionMode;
+      const otherModeBuffs = state.localBuffs.filter((b) => b.mode !== mode);
+      const localBuffs =
+        mode === 'parliamentary'
+          ? [...otherModeBuffs, ...buildDefaultLocalBuffs()]
+          : otherModeBuffs;
       const next = { ...state, localBuffs };
       if (mode === 'presidential') {
         return { localBuffs, presidentialProjection: recomputePresidential(next) };

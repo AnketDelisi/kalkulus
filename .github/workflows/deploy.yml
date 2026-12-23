@@ -41,6 +41,63 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Generate redirect pages for kalkulus.org
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p pages-redirect/kktc
+          touch pages-redirect/.nojekyll
+          cat <<'EOF' > pages-redirect/index.html
+          <!doctype html>
+          <html lang="tr">
+            <head>
+              <meta charset="UTF-8" />
+              <title>KALKÜLÜS taşındı → kalkulus.org</title>
+              <link rel="canonical" href="https://kalkulus.org/" />
+              <meta http-equiv="refresh" content="0; url=https://kalkulus.org/" />
+              <script>
+                window.location.replace('https://kalkulus.org/' + window.location.search + window.location.hash);
+              </script>
+            </head>
+            <body style="font-family:sans-serif;padding:2rem;text-align:center">
+              <p>KALKÜLÜS yeni adresine taşındı: <a href="https://kalkulus.org/">https://kalkulus.org/</a></p>
+            </body>
+          </html>
+          EOF
+          cat <<'EOF' > pages-redirect/kktc/index.html
+          <!doctype html>
+          <html lang="tr">
+            <head>
+              <meta charset="UTF-8" />
+              <title>KALKÜLÜS KKTC taşındı → kalkulus.org/kktc/</title>
+              <link rel="canonical" href="https://kalkulus.org/kktc/" />
+              <meta http-equiv="refresh" content="0; url=https://kalkulus.org/kktc/" />
+              <script>
+                window.location.replace('https://kalkulus.org/kktc/' + window.location.search + window.location.hash);
+              </script>
+            </head>
+            <body style="font-family:sans-serif;padding:2rem;text-align:center">
+              <p>KALKÜLÜS KKTC yeni adresine taşındı: <a href="https://kalkulus.org/kktc/">https://kalkulus.org/kktc/</a></p>
+            </body>
+          </html>
+          EOF
+          cat <<'EOF' > pages-redirect/404.html
+          <!doctype html>
+          <html lang="tr">
+            <head>
+              <meta charset="UTF-8" />
+              <title>KALKÜLÜS taşındı → kalkulus.org</title>
+              <meta http-equiv="refresh" content="0; url=https://kalkulus.org/" />
+              <script>
+                var rest = window.location.pathname.replace(/^\/kalkulus\/?/, '');
+                window.location.replace('https://kalkulus.org/' + rest + window.location.search + window.location.hash);
+              </script>
+            </head>
+            <body style="font-family:sans-serif;padding:2rem;text-align:center">
+              <p>KALKÜLÜS yeni adresine taşındı: <a href="https://kalkulus.org/">https://kalkulus.org/</a></p>
+            </body>
+          </html>
+          EOF
+
       - name: Setup Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
@@ -49,7 +106,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './pages-redirect'
 
   deploy:
     if: github.event_name != 'pull_request'

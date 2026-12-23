@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { BatchedRangeSlider } from '../components/BatchedRangeSlider';
 import {
   CheckCircle2,
   ChevronDown,
@@ -21,6 +23,7 @@ import { useKktcStore } from './useKktcStore';
 
 export const KktcInputPanel: React.FC = () => {
   const {
+
     lang,
     baselineId,
     swingMode,
@@ -51,7 +54,40 @@ export const KktcInputPanel: React.FC = () => {
     setDistrictTurnoutMultiplier,
     resetDistrictTurnoutMultipliers,
     unlockDistrict,
-  } = useKktcStore();
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    baselineId: s.baselineId,
+    swingMode: s.swingMode,
+    parties: s.parties,
+    nationalTargetShares: s.nationalTargetShares,
+    nationalTargetTurnout: s.nationalTargetTurnout,
+    districtOverrides: s.districtOverrides,
+    activeScope: s.activeScope,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    partyTurnoutMultipliers: s.partyTurnoutMultipliers,
+    districtTurnoutMultipliers: s.districtTurnoutMultipliers,
+    setBaselineId: s.setBaselineId,
+    setSwingMode: s.setSwingMode,
+    setActiveScope: s.setActiveScope,
+    updateNationalPartyShare: s.updateNationalPartyShare,
+    setNationalSharesBulk: s.setNationalSharesBulk,
+    normalizeNationalShares: s.normalizeNationalShares,
+    sendRemainderToOther: s.sendRemainderToOther,
+    setNationalTurnout: s.setNationalTurnout,
+    setNationalRegisteredVotersScale: s.setNationalRegisteredVotersScale,
+    updateDistrictShare: s.updateDistrictShare,
+    normalizeDistrictShares: s.normalizeDistrictShares,
+    updateDistrictTurnout: s.updateDistrictTurnout,
+    updateDistrictRegisteredVoters: s.updateDistrictRegisteredVoters,
+    setPartyTurnoutMultiplier: s.setPartyTurnoutMultiplier,
+    resetPartyTurnoutMultipliers: s.resetPartyTurnoutMultipliers,
+    setDistrictTurnoutMultiplier: s.setDistrictTurnoutMultiplier,
+    resetDistrictTurnoutMultipliers: s.resetDistrictTurnoutMultipliers,
+    unlockDistrict: s.unlockDistrict,
+  }))
+);
 
   const [showMinorParties, setShowMinorParties] = useState(false);
   const [showVoterDetails, setShowVoterDetails] = useState(false);
@@ -332,13 +368,12 @@ export const KktcInputPanel: React.FC = () => {
               </div>
 
               <div className="flex-1 flex items-center">
-                <input
-                  type="range"
+                <BatchedRangeSlider
                   min={0}
                   max={70}
                   step={0.1}
                   value={Math.min(70, val)}
-                  onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
+                  onCommit={(nextVal) => handleShareChange(party.id, nextVal)}
                   className="w-full studio-slider"
                 />
               </div>

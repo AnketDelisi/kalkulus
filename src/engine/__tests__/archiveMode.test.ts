@@ -11,7 +11,7 @@ import {
   isArchiveAbroadUiEnabled,
   isArchiveIlceDrilldownEnabled,
 } from '../../data/archiveRegistry';
-import type { GeoCollection } from '../../data/geoCache';
+import { decodeTopoToGeoCollection, type GeoCollection } from '../../data/geoCache';
 import { WINNERS_2024_ILCELER, WINNERS_2024_PROVINCES } from '../../data/local2024Winners';
 import { WINNERS_2019_ILCELER, WINNERS_2019_PROVINCES } from '../../data/local2019Winners';
 
@@ -273,12 +273,12 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
   });
 
   it('dynamically dissolves 87-district and 973-ilce maps for historical overrides (Gudul -> 06-2, Derecik merged into Semdinli in 2018)', () => {
-    const ilcelerGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
-    ) as GeoCollection;
-    const districts87Geo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
-    ) as GeoCollection;
+    const ilcelerGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const districts87Geo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8')
+    )) as GeoCollection;
 
     const dyn18 = buildDynamicArchiveGeo({
       archiveId: '2018_general',
@@ -534,12 +534,12 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
   });
 
   it('dynamically dissolves 85-district and pre-2017/pre-2012/pre-2008 ilce maps for 2015, 2011, 2007, and 2002 with clean single-ring polygons', () => {
-    const ilcelerGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
-    ) as GeoCollection;
-    const districts87Geo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
-    ) as GeoCollection;
+    const ilcelerGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const districts87Geo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8')
+    )) as GeoCollection;
 
     const ank1Orig = districts87Geo.features.find((f) => f.properties.id === '06-1')!;
     const ank2Orig = districts87Geo.features.find((f) => f.properties.id === '06-2')!;
@@ -616,15 +616,15 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
   });
 
   it('dynamically merges historical provinces (81->14 in 1999; 81->14 and 80->01 in 1995) across provincesGeo, districts87Geo, and ilcelerGeo', () => {
-    const provincesGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-provinces.geojson'), 'utf8')
-    ) as GeoCollection;
-    const ilcelerGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
-    ) as GeoCollection;
-    const districts87Geo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
-    ) as GeoCollection;
+    const provincesGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-provinces.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const ilcelerGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const districts87Geo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8')
+    )) as GeoCollection;
 
     const p01Orig = provincesGeo.features.find((f) => f.properties.id === '01')!;
     const p80Orig = provincesGeo.features.find((f) => f.properties.id === '80')!;
@@ -1013,15 +1013,15 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
   });
 
   it('dynamically dissolves 1991 (74 prov / 107 dist) and 1987 (67 prov / 104 dist) with authentic cross-province splits', () => {
-    const provincesGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-provinces.geojson'), 'utf8')
-    ) as GeoCollection;
-    const ilcelerGeo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
-    ) as GeoCollection;
-    const districts87Geo = JSON.parse(
-      fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
-    ) as GeoCollection;
+    const provincesGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-provinces.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const ilcelerGeo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8')
+    )) as GeoCollection;
+    const districts87Geo = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8')
+    )) as GeoCollection;
 
     const p34Orig = provincesGeo.features.find((f) => f.properties.id === '34')!;
     const p16Orig = provincesGeo.features.find((f) => f.properties.id === '16')!;
@@ -1404,6 +1404,48 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     await useElectionStore.getState().enterArchiveElection('2010_ref');
     expect(useElectionStore.getState().mapLayer).toBe('81_il');
     expect(useElectionStore.getState().activeScope).toEqual({ type: 'national' });
+
+    useElectionStore.getState().exitArchiveMode();
+  });
+
+  it('applies province and ilce turnout/voter overrides in presidential archive mode and preserves mayoral shares on local turnout-only edits', async () => {
+    // 1. Presidential archive mode (2023_pres_r1) province & ilce turnout + registeredVoters
+    await useElectionStore.getState().enterArchiveElection('2023_pres_r1');
+    const beforePres = useElectionStore.getState();
+    const prov34Before = beforePres.presidentialProjection.round1.provinceResults['34'];
+    const natTurnoutBefore = beforePres.presidentialProjection.round1.turnout;
+    const targetProvTurnout = Math.max(50, Math.min(98, Number((prov34Before.turnout - 10).toFixed(2))));
+    const targetProvVoters = prov34Before.registeredVoters + 500000;
+
+    useElectionStore.getState().updatePresProvinceTurnoutAndVoters('34', targetProvTurnout, targetProvVoters);
+    const afterProv = useElectionStore.getState();
+    const prov34After = afterProv.presidentialProjection.round1.provinceResults['34'];
+    expect(prov34After.isLocked).toBe(true);
+    expect(prov34After.turnout).toBeCloseTo(targetProvTurnout, 1);
+    expect(prov34After.registeredVoters).toBeCloseTo(targetProvVoters, -2);
+    expect(afterProv.presidentialProjection.round1.turnout).toBeLessThan(natTurnoutBefore);
+
+    const ilceBefore = afterProv.presidentialProjection.round1.ilceResults['06-cankaya'];
+    const targetIlceTurnout = Math.max(50, Math.min(98, Number((ilceBefore.turnout - 8).toFixed(2))));
+    useElectionStore.getState().updatePresIlceTurnoutAndVoters('06-cankaya', targetIlceTurnout, undefined);
+    const ilceAfter = useElectionStore.getState().presidentialProjection.round1.ilceResults['06-cankaya'];
+    expect(ilceAfter.isLocked).toBe(true);
+    expect(ilceAfter.turnout).toBeCloseTo(targetIlceTurnout, 1);
+
+    // 2. Local archive mode (2024_local) turnout-only edit on Büyükşehir (34) preserves mayorPartyShares
+    await useElectionStore.getState().enterArchiveElection('2024_local', false);
+    const beforeLoc = useElectionStore.getState();
+    const istBefore = beforeLoc.localProjection.provinceResults['34'];
+    const targetLocTurnout = Math.max(40, Math.min(98, Number((istBefore.turnout - 12).toFixed(2))));
+
+    useElectionStore.getState().updateLocalProvinceTurnoutAndVoters('34', targetLocTurnout, undefined);
+    const afterLocState = useElectionStore.getState();
+    const istAfter = afterLocState.localProjection.provinceResults['34'];
+    expect(afterLocState.localProvinceOverrides['34']?.isLocked).toBe(true);
+    expect(istAfter.turnout).toBeCloseTo(targetLocTurnout, 1);
+    expect(istAfter.validVotes).toBeLessThan(istBefore.validVotes);
+    expect(istAfter.partyShares.CHP).toBeCloseTo(istBefore.partyShares.CHP, 2);
+    expect(istAfter.partyShares.AKP).toBeCloseTo(istBefore.partyShares.AKP, 2);
 
     useElectionStore.getState().exitArchiveMode();
   });

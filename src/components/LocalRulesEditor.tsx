@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Plus, Trash2 } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 import { LocalRuleMode } from '../types/election';
 
 export const LocalRulesEditor: React.FC = () => {
   const {
+
     lang,
     parties,
     localAllianceRules,
@@ -12,7 +14,17 @@ export const LocalRulesEditor: React.FC = () => {
     updateLocalAllianceRule,
     addLocalAllianceRule,
     removeLocalAllianceRule,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    localAllianceRules: s.localAllianceRules,
+    toggleLocalAllianceRule: s.toggleLocalAllianceRule,
+    updateLocalAllianceRule: s.updateLocalAllianceRule,
+    addLocalAllianceRule: s.addLocalAllianceRule,
+    removeLocalAllianceRule: s.removeLocalAllianceRule,
+  }))
+);
 
   const nonOther = parties.filter((p) => !p.isOther);
 

@@ -1,11 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   Check,
   Copy,
   Download,
   FileCode2,
   Image as ImageIcon,
+  LayoutGrid,
+  Map as MapIcon,
+  Palette,
   RefreshCw,
+  RotateCcw,
+  Trash2,
+  Type,
+  Upload,
 } from 'lucide-react';
 import {
   ARCHIVE_ELECTIONS,
@@ -25,12 +33,20 @@ import { preloadAllPartyLogos } from '../../data/partyLogoCache';
 import { resolveCandidateLogo } from '../../data/presidentialDefaults';
 import { useElectionStore } from '../../store/useElectionStore';
 import { buildDynamicArchiveGeo } from '../../utils/geoDissolve';
+import { getCachedBaseline } from '../../data/baselineCache';
+import {
+  applyCustomMapToBaseline,
+  getCustomMapCacheKey,
+  hasCustomMapChanges,
+} from '../../utils/customProvinces';
 import {
   copySvgElementAsPng,
   downloadSvgElement,
   downloadSvgElementAsPng,
 } from '../../utils/svgExport';
 import { InfographicSvgCanvas } from './InfographicSvgCanvas';
+import { CustomSelectionBar } from '../map/CustomSelectionBar';
+import { formatCustomSelectionLabel, hasCustomSelection } from '../../utils/customSelection';
 import {
   buildDefaultInfographicTexts,
   buildInfographicDataModel,
@@ -38,18 +54,25 @@ import {
 import {
   InfographicAspect,
   InfographicConfig,
+  InfographicDensity,
+  InfographicFontPreset,
   InfographicGrouping,
   InfographicMapColor,
   InfographicMapLayer,
+  InfographicParliamentStyle,
   InfographicPresRoundMode,
   InfographicTemplate,
   InfographicTheme,
+  InfographicTitleAlign,
 } from './infographicTypes';
 
 export const InfographicStudio: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
+    baselineId,
+    customBaseline,
     archiveComparisonId,
     archivePresSelfBaselineProjection,
     archivePresComparisonProjection,
@@ -64,7 +87,48 @@ export const InfographicStudio: React.FC = () => {
     presidentialProjection,
     localProjection,
     localDefections,
-  } = useElectionStore();
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
+    customSelection,
+    toggleCustomSelectionProvince,
+    toggleCustomSelectionDistrict,
+    toggleCustomSelectionIlce,
+    setCustomSelection,
+    clearCustomSelection,
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    baselineId: s.baselineId,
+    customBaseline: s.customBaseline,
+    archiveComparisonId: s.archiveComparisonId,
+    archivePresSelfBaselineProjection: s.archivePresSelfBaselineProjection,
+    archivePresComparisonProjection: s.archivePresComparisonProjection,
+    electionMode: s.electionMode,
+    parties: s.parties,
+    alliances: s.alliances,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    official2023Projection: s.official2023Projection,
+    presCandidates: s.presCandidates,
+    presRoundView: s.presRoundView,
+    presidentialProjection: s.presidentialProjection,
+    localProjection: s.localProjection,
+    localDefections: s.localDefections,
+    customProvinces: s.customProvinces,
+    ilceReassignments: s.ilceReassignments,
+    customDistrictSplits: s.customDistrictSplits,
+    autoSplitLargeProvinces: s.autoSplitLargeProvinces,
+    customSelection: s.customSelection,
+    toggleCustomSelectionProvince: s.toggleCustomSelectionProvince,
+    toggleCustomSelectionDistrict: s.toggleCustomSelectionDistrict,
+    toggleCustomSelectionIlce: s.toggleCustomSelectionIlce,
+    setCustomSelection: s.setCustomSelection,
+    clearCustomSelection: s.clearCustomSelection,
+  }))
+);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [provincesGeo, setProvincesGeo] = useState<GeoCollection | null>(() =>
@@ -81,11 +145,21 @@ export const InfographicStudio: React.FC = () => {
   );
   const [logosLoadedTick, setLogosLoadedTick] = useState(0);
 
+  const activeProvinceResults =
+    electionMode === 'presidential'
+      ? presidentialProjection.round1.provinceResults
+      : electionMode === 'local'
+      ? localProjection.provinceResults
+      : projection.provinceResults;
+  const activeIlceResults =
+    electionMode === 'presidential'
+      ? presidentialProjection.round1.ilceResults
+      : electionMode === 'local'
+      ? localProjection.ilceResults
+      : projection.ilceResults;
+
   const distCount = Object.keys(projection.districtResults).length || 87;
-  const ilceCount =
-    (electionMode === 'local'
-      ? Object.keys(localProjection.ilceResults).length
-      : Object.keys(projection.ilceResults).length) || 973;
+  const ilceCount = Object.keys(activeIlceResults).length || 973;
 
   const activeArchiveCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
   const isPresReferendum = electionMode === 'presidential' && activeArchiveCfg?.category === 'referendum';
@@ -164,6 +238,8 @@ export const InfographicStudio: React.FC = () => {
     mapLayer: electionMode === 'parliamentary' ? '87_district' : '81_il',
     mapColorMode: 'leader',
     spotlightProvinceId: '34',
+    selectionScope: hasCustomSelection(customSelection) ? 'custom' : 'all',
+    selectionMapFraming: 'crop',
     minVoteCutoffPct: 0.5,
     showMap: true,
     showSeatCircles: true,
@@ -176,11 +252,34 @@ export const InfographicStudio: React.FC = () => {
     title: initialTexts.title,
     subtitle: initialTexts.subtitle,
     footerNote: initialTexts.footerNote,
+    showTopRibbon: true,
+    transparentBg: false,
+    showPctColumn: true,
+    showPrimaryStatColumn: true,
+    parliamentSummaryStyle: 'hemicycle',
+    fontPreset: 'editorial',
+    titleScale: 1,
+    titleAlign: 'left',
+    paddingDensity: 'normal',
   }));
 
+  type StudioTab = 'layout' | 'map' | 'style' | 'text';
+  const [activeTab, setActiveTab] = useState<StudioTab>('layout');
   const [exportScale, setExportScale] = useState<1 | 2 | 3>(2);
   const [copiedBanner, setCopiedBanner] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [customTextsEdited, setCustomTextsEdited] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
+  const logoInputRef = useRef<HTMLInputElement | null>(null);
+  const prevMassDistrictRef = useRef(false);
+
+  useEffect(() => {
+    const isMassSplit = distCount > 120;
+    if (isMassSplit !== prevMassDistrictRef.current) {
+      prevMassDistrictRef.current = isMassSplit;
+      setConfig((prev) => ({ ...prev, showSeatCircles: !isMassSplit }));
+    }
+  }, [distCount]);
 
   // Preload SVG party & candidate logos into base64 cache so Canvas PNG & SVG export stay crisp
   useEffect(() => {
@@ -194,15 +293,26 @@ export const InfographicStudio: React.FC = () => {
     });
   }, [parties, presCandidates]);
 
-  const provCount = Object.keys(projection.provinceResults).length || 81;
+  const provCount = Object.keys(activeProvinceResults).length || 81;
   const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
   const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
+
+  const textContextKey = `${activeArchiveId ?? ''}|${electionMode}|${
+    presCanHaveRunoff ? presRoundView : 'round1'
+  }|${localProjection.referenceBaseline}|${lang}`;
+  const lastTextContextRef = useRef(textContextKey);
 
   // Auto-sync title/subtitle/layer defaults when election mode, archive, or round changes cleanly
   useEffect(() => {
     const nextPresRound: InfographicPresRoundMode = presCanHaveRunoff ? presRoundView : 'round1';
     const texts = resolveTexts(nextPresRound);
-    const provKeys = Object.keys(projection.provinceResults);
+    const provKeys = Object.keys(activeProvinceResults);
+    const contextChanged = lastTextContextRef.current !== textContextKey;
+    if (contextChanged) {
+      lastTextContextRef.current = textContextKey;
+      setCustomTextsEdited(false);
+    }
+    const shouldSyncTexts = contextChanged || !customTextsEdited;
     setConfig((prev) => {
       const defaultLayer = electionMode === 'parliamentary' ? '87_district' : '81_il';
       const invalidAbroad = prev.mapLayer === 'abroad_world' && (!abroadUiEnabled || electionMode === 'local');
@@ -218,12 +328,18 @@ export const InfographicStudio: React.FC = () => {
         ...prev,
         presRoundMode: nextPresRound,
         mapColorMode: resetInvalidColorMode ? 'leader' : prev.mapColorMode,
-        title: texts.title,
-        subtitle: texts.subtitle,
-        footerNote: texts.footerNote,
+        ...(shouldSyncTexts
+          ? {
+              title: texts.title,
+              subtitle: texts.subtitle,
+              footerNote: texts.footerNote,
+            }
+          : {}),
         spotlightProvinceId:
-          provKeys.length > 0 && prev.spotlightProvinceId && !projection.provinceResults[prev.spotlightProvinceId]
-            ? '06'
+          provKeys.length > 0 && prev.spotlightProvinceId && !activeProvinceResults[prev.spotlightProvinceId]
+            ? provKeys.includes('06')
+              ? '06'
+              : provKeys[0]
             : prev.spotlightProvinceId,
         mapLayer: invalidAbroad || invalidIlce || invalidDistrict ? defaultLayer : prev.mapLayer,
       };
@@ -241,8 +357,22 @@ export const InfographicStudio: React.FC = () => {
     ilceDrilldownEnabled,
     abroadUiEnabled,
     projection.totalSeatsAllocated,
-    projection.provinceResults,
+    activeProvinceResults,
+    textContextKey,
+    customTextsEdited,
   ]);
+
+  const customMapConfig = useMemo(
+    () => ({
+      customProvinces,
+      ilceReassignments,
+      customDistrictSplits,
+      autoSplitLargeProvinces,
+    }),
+    [customProvinces, ilceReassignments, customDistrictSplits, autoSplitLargeProvinces]
+  );
+  const customMapKey = useMemo(() => getCustomMapCacheKey(customMapConfig), [customMapConfig]);
+  const hasCustomMap = hasCustomMapChanges(customMapConfig);
 
   const needDynamicGeo = Boolean(
     activeArchiveId &&
@@ -255,6 +385,33 @@ export const InfographicStudio: React.FC = () => {
         ARCHIVE_ELECTIONS[activeArchiveId]?.customDistricts?.length)
   );
 
+  const hasCustomSel = hasCustomSelection(customSelection);
+  const customSelectionLabel = useMemo(() => {
+    if (!hasCustomSel) return '';
+    const pNames: Record<string, string> = {};
+    for (const [id, p] of Object.entries(activeProvinceResults)) pNames[id] = p.name;
+    const iNames: Record<string, string> = {};
+    for (const [id, i] of Object.entries(activeIlceResults)) iNames[id] = i.name;
+    const dNames: Record<string, string> = {};
+    for (const [id, d] of Object.entries(projection.districtResults)) dNames[id] = d.name;
+    return formatCustomSelectionLabel(customSelection, pNames, iNames, lang, dNames);
+  }, [hasCustomSel, customSelection, activeProvinceResults, activeIlceResults, projection.districtResults, lang]);
+
+  // Automatically enable custom selection framing when user selects units on the map
+  const prevHasCustomSelRef = useRef(hasCustomSel);
+  useEffect(() => {
+    if (!prevHasCustomSelRef.current && hasCustomSel) {
+      setConfig((prev) => ({
+        ...prev,
+        selectionScope: 'custom',
+        selectionMapFraming: prev.selectionMapFraming ?? 'crop',
+      }));
+    } else if (prevHasCustomSelRef.current && !hasCustomSel) {
+      setConfig((prev) => ({ ...prev, selectionScope: 'all' }));
+    }
+    prevHasCustomSelRef.current = hasCustomSel;
+  }, [hasCustomSel]);
+
   // Lazy-fetch required GeoJSON boundaries from shared cache
   useEffect(() => {
     if (!provincesGeo) {
@@ -263,8 +420,9 @@ export const InfographicStudio: React.FC = () => {
         .catch(() => {});
     }
     if (
-      electionMode === 'parliamentary' &&
-      (config.mapLayer === '87_district' || config.mapLayer === 'dual_il_ilce' || config.mapLayer === '973_ilce') &&
+      ((electionMode === 'parliamentary' &&
+        (config.mapLayer === '87_district' || config.mapLayer === 'dual_il_ilce' || config.mapLayer === '973_ilce')) ||
+        (config.selectionScope === 'custom' && (customSelection.districtIds?.length ?? 0) > 0)) &&
       !districts87Geo
     ) {
       loadDistricts87Geo()
@@ -275,6 +433,9 @@ export const InfographicStudio: React.FC = () => {
       (config.mapLayer === '973_ilce' ||
         config.mapLayer === 'dual_il_ilce' ||
         config.template === 'province_spotlight' ||
+        hasCustomMap ||
+        (config.selectionScope === 'custom' &&
+          (customSelection.ilceIds.length > 0 || (customSelection.districtIds?.length ?? 0) > 0)) ||
         (electionMode === 'parliamentary' && config.mapLayer === '87_district' && needDynamicGeo) ||
         (config.mapLayer === '81_il' &&
           Boolean(
@@ -298,12 +459,26 @@ export const InfographicStudio: React.FC = () => {
     electionMode,
     config.mapLayer,
     config.template,
+    config.selectionScope,
+    customSelection.ilceIds.length,
+    customSelection.districtIds?.length,
+    customProvinces.length,
+    hasCustomMap,
     needDynamicGeo,
     provincesGeo,
     districts87Geo,
     ilcelerGeo,
     worldGeo,
   ]);
+
+  const resolvedCustomBaseline = useMemo(() => {
+    if (!hasCustomMap) return null;
+    const raw =
+      activeArchiveId && customBaseline
+        ? customBaseline
+        : getCachedBaseline(baselineId, customBaseline);
+    return applyCustomMapToBaseline(raw, customMapConfig);
+  }, [hasCustomMap, activeArchiveId, baselineId, customBaseline, customMapConfig]);
 
   const {
     provincesGeo: activeProvincesGeo,
@@ -313,11 +488,22 @@ export const InfographicStudio: React.FC = () => {
     () =>
       buildDynamicArchiveGeo({
         archiveId: activeArchiveId,
+        customProvinces,
+        resolvedCustomBaseline,
+        customMapCacheKey: customMapKey,
         provincesGeo,
         districts87Geo,
         ilcelerGeo,
       }),
-    [activeArchiveId, provincesGeo, districts87Geo, ilcelerGeo]
+    [
+      activeArchiveId,
+      customProvinces,
+      resolvedCustomBaseline,
+      customMapKey,
+      provincesGeo,
+      districts87Geo,
+      ilcelerGeo,
+    ]
   );
 
   const activeBaselineProjection = activeArchiveId ? baselineProjection : official2023Projection;
@@ -361,6 +547,7 @@ export const InfographicStudio: React.FC = () => {
         localProjection,
         localDefections,
         activeArchiveId,
+        customSelection,
       }),
     [
       config,
@@ -378,33 +565,29 @@ export const InfographicStudio: React.FC = () => {
       localProjection,
       localDefections,
       activeArchiveId,
+      customSelection,
     ]
   );
 
   const provinceList = useMemo(
     () =>
-      Object.values(projection.provinceResults)
+      Object.values(activeProvinceResults)
         .map((p) => ({ id: p.id, name: p.name }))
         .sort((a, b) => a.id.localeCompare(b.id)),
-    [projection.provinceResults]
+    [activeProvinceResults]
   );
 
   const handleSelectTemplate = (template: InfographicTemplate) => {
     setConfig((prev) => ({
       ...prev,
       template,
-      aspect:
-        template === 'social_card'
-          ? '4:5'
-          : prev.aspect === '4:5' || prev.aspect === '1:1'
-          ? '16:10'
-          : prev.aspect,
     }));
   };
 
   const handleSelectPresRoundMode = (mode: InfographicPresRoundMode) => {
     const nextMode: InfographicPresRoundMode = presCanHaveRunoff ? mode : 'round1';
     const texts = resolveTexts(nextMode);
+    setCustomTextsEdited(false);
     setConfig((prev) => ({
       ...prev,
       presRoundMode: nextMode,
@@ -417,10 +600,57 @@ export const InfographicStudio: React.FC = () => {
 
   const handleSyncTexts = () => {
     const texts = resolveTexts(presCanHaveRunoff ? config.presRoundMode ?? presRoundView : 'round1');
+    setCustomTextsEdited(false);
     setConfig((prev) => ({ ...prev, ...texts }));
   };
 
-  const exportBg = config.theme === 'kalkulus_dark' ? '#090A0F' : '#FFFFFF';
+  const THEME_DEFAULT_BG: Record<InfographicTheme, string> = {
+    wiki_light: '#FFFFFF',
+    kalkulus_dark: '#090A0F',
+    editorial_paper: '#FAF7F0',
+    broadcast_slate: '#0D1522',
+  };
+  const exportBg: string | null = config.transparentBg
+    ? null
+    : config.customBgColor?.trim() || THEME_DEFAULT_BG[config.theme] || '#FFFFFF';
+
+  const handleUploadCustomLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 1_048_576) {
+      setLogoError(
+        lang === 'tr' ? 'Logo en fazla 1 MB olmalıdır.' : 'Logo must be 1 MB or smaller.'
+      );
+      return;
+    }
+    setLogoError(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setConfig((p) => ({ ...p, customLogoDataUri: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleResetStyle = () => {
+    setLogoError(null);
+    setConfig((p) => ({
+      ...p,
+      theme: 'wiki_light',
+      customBgColor: undefined,
+      customAccentColor: undefined,
+      transparentBg: false,
+      showTopRibbon: true,
+      customLogoDataUri: undefined,
+      fontPreset: 'editorial',
+      titleScale: 1,
+      titleAlign: 'left',
+      paddingDensity: 'normal',
+      showWatermark: true,
+    }));
+  };
   const slugBase =
     electionMode === 'presidential'
       ? `kalkulus-${electionMode}-${isPresR2Archive ? 'round2' : config.presRoundMode ?? 'round1'}-${config.template}`
@@ -460,7 +690,7 @@ export const InfographicStudio: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
       {/* Left Studio Controls Column (reordered below preview on mobile) */}
-      <div className="order-2 lg:order-1 lg:col-span-4 studio-panel p-4 sm:p-5 space-y-5">
+      <div className="order-2 lg:order-1 lg:col-span-4 studio-panel p-4 sm:p-5 space-y-4">
         <div className="border-b-[1.5px] border-[#090A0F] pb-3 flex items-center justify-between">
           <div>
             <div className="eyebrow">{lang === 'tr' ? 'Görsel Üretimi' : 'Graphic Generator'}</div>
@@ -471,333 +701,966 @@ export const InfographicStudio: React.FC = () => {
           <ImageIcon className="w-5 h-5 text-[#090A0F]" />
         </div>
 
-        {/* Template Picker */}
-        <div>
-          <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-            {lang === 'tr' ? 'Şablon Düzeni' : 'Template Layout'}
-          </label>
-          <div className="grid grid-cols-2 border-[1.5px] border-[#090A0F] text-micro font-bold">
-            {(
-              [
-                ['wiki_sheet', lang === 'tr' ? 'Tam Sayfa' : 'Full Sheet'],
-                ['top_cards', lang === 'tr' ? 'Üst Kartlar' : 'Top Cards'],
-                ['social_card', lang === 'tr' ? 'Sosyal Kart' : 'Social Card'],
-                ['province_spotlight', lang === 'tr' ? 'İl Sonucu' : 'Province'],
-              ] as [InfographicTemplate, string][]
-            ).map(([tId, label], idx) => (
-              <button
-                key={tId}
-                onClick={() => handleSelectTemplate(tId)}
-                className={`py-2 px-1.5 text-center transition-colors ${
-                  idx % 2 === 1 ? 'border-l border-[#090A0F]' : ''
-                } ${idx >= 2 ? 'border-t border-[#090A0F]' : ''} ${
-                  config.template === tId
-                    ? 'bg-[#090A0F] text-white'
-                    : 'bg-white text-[#090A0F] hover:bg-slate-100'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        {/* 4-Tab Monochrome Studio Navigation */}
+        <div
+          className="grid grid-cols-4 border-[1.5px] border-[#090A0F] bg-white text-[11px] font-bold"
+          role="tablist"
+        >
+          {(
+            [
+              ['layout', lang === 'tr' ? 'Düzen' : 'Layout', LayoutGrid],
+              ['map', lang === 'tr' ? 'Harita' : 'Map', MapIcon],
+              ['style', lang === 'tr' ? 'Stil' : 'Style', Palette],
+              ['text', lang === 'tr' ? 'Metin' : 'Text', Type],
+            ] as [StudioTab, string, React.FC<{ className?: string }>][]
+          ).map(([tabId, label, Icon], idx) => (
+            <button
+              key={tabId}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tabId}
+              onClick={() => setActiveTab(tabId)}
+              className={`py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 transition-colors ${
+                idx > 0 ? 'border-l border-[#090A0F]' : ''
+              } ${
+                activeTab === tabId
+                  ? 'bg-[#090A0F] text-white'
+                  : 'text-[#090A0F] hover:bg-slate-100'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
 
-        {/* Presidential Round Switcher */}
-        {electionMode === 'presidential' && !isPresReferendum && (
-          <div>
-            <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              {lang === 'tr' ? 'Cumhurbaşkanlığı Turu' : 'Presidential Round'}
-            </label>
-            <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-micro font-bold">
-              {(
-                [
-                  ['round1', lang === 'tr' ? '1. Tur' : 'Round 1', isPresR2Archive],
-                  ['round2', lang === 'tr' ? '2. Tur' : 'Round 2', !presCanHaveRunoff],
-                  ['combined', lang === 'tr' ? '1. + 2. Tur' : 'R1 + R2', !presCanHaveRunoff],
-                ] as [InfographicPresRoundMode, string, boolean][]
-              ).map(([rId, label, disabled], idx) => {
-                const active = isPresR2Archive
-                  ? rId === 'round2'
-                  : (config.presRoundMode ?? 'round1') === rId;
-                return (
+        {/* TAB 1: LAYOUT & DATA */}
+        {activeTab === 'layout' && (
+          <div className="space-y-4">
+            {/* Template Picker */}
+            <div>
+              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                {lang === 'tr' ? 'Şablon Düzeni' : 'Template Layout'}
+              </label>
+              <div className="grid grid-cols-2 border-[1.5px] border-[#090A0F] text-micro font-bold">
+                {(
+                  [
+                    ['wiki_sheet', lang === 'tr' ? 'Tam Sayfa' : 'Full Sheet'],
+                    ['top_cards', lang === 'tr' ? 'Üst Kartlar' : 'Top Cards'],
+                    ['dual_summary', lang === 'tr' ? 'İkili Özet' : 'Dual Summary'],
+                    ['province_spotlight', lang === 'tr' ? 'İl Sonucu' : 'Province'],
+                  ] as [InfographicTemplate, string][]
+                ).map(([tId, label], idx) => (
                   <button
-                    key={rId}
+                    key={tId}
                     type="button"
-                    disabled={disabled}
-                    onClick={() => handleSelectPresRoundMode(rId)}
-                    className={`py-1.5 px-1.5 text-center transition-colors ${
-                      idx > 0 ? 'border-l border-[#090A0F]' : ''
-                    } ${
-                      active
+                    onClick={() => handleSelectTemplate(tId)}
+                    className={`py-2 px-1.5 text-center transition-colors ${
+                      idx % 2 === 1 ? 'border-l border-[#090A0F]' : ''
+                    } ${idx >= 2 ? 'border-t border-[#090A0F]' : ''} ${
+                      config.template === tId
                         ? 'bg-[#090A0F] text-white'
-                        : disabled
-                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                         : 'bg-white text-[#090A0F] hover:bg-slate-100'
                     }`}
                   >
                     {label}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-            {!presCanHaveRunoff && (
-              <p className="mt-1 text-[11px] text-slate-500">
-                {isPresR2Archive
-                  ? lang === 'tr'
-                    ? 'Bu arşiv yalnızca 2. tur sonucunu içerir.'
-                    : 'This archive contains Round 2 only.'
-                  : lang === 'tr'
-                  ? '1. turda %50+1 geçildiği için 2. tur devre dışı.'
-                  : 'Decided in Round 1 (50%+1 reached).'}
-              </p>
+
+            {/* Presidential Round Switcher */}
+            {electionMode === 'presidential' && !isPresReferendum && (
+              <div>
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  {lang === 'tr' ? 'Cumhurbaşkanlığı Turu' : 'Presidential Round'}
+                </label>
+                <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-micro font-bold">
+                  {(
+                    [
+                      ['round1', lang === 'tr' ? '1. Tur' : 'Round 1', isPresR2Archive],
+                      ['round2', lang === 'tr' ? '2. Tur' : 'Round 2', !presCanHaveRunoff],
+                      ['combined', lang === 'tr' ? '1. + 2. Tur' : 'R1 + R2', !presCanHaveRunoff],
+                    ] as [InfographicPresRoundMode, string, boolean][]
+                  ).map(([rId, label, disabled], idx) => {
+                    const active = isPresR2Archive
+                      ? rId === 'round2'
+                      : (config.presRoundMode ?? 'round1') === rId;
+                    return (
+                      <button
+                        key={rId}
+                        type="button"
+                        disabled={disabled}
+                        onClick={() => handleSelectPresRoundMode(rId)}
+                        className={`py-1.5 px-1.5 text-center transition-colors ${
+                          idx > 0 ? 'border-l border-[#090A0F]' : ''
+                        } ${
+                          active
+                            ? 'bg-[#090A0F] text-white'
+                            : disabled
+                            ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                            : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {!presCanHaveRunoff && (
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    {isPresR2Archive
+                      ? lang === 'tr'
+                        ? 'Bu arşiv yalnızca 2. tur sonucunu içerir.'
+                        : 'This archive contains Round 2 only.'
+                      : lang === 'tr'
+                      ? '1. turda %50+1 geçildiği için 2. tur devre dışı.'
+                      : 'Decided in Round 1 (50%+1 reached).'}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Aspect Ratio */}
+            <div>
+              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                {lang === 'tr' ? 'En-Boy Oranı' : 'Aspect Ratio'}
+              </label>
+              <select
+                value={config.aspect}
+                onChange={(e) =>
+                  setConfig((p) => ({ ...p, aspect: e.target.value as InfographicAspect }))
+                }
+                className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
+              >
+                <option value="16:10">16:10 (1600×1000)</option>
+                <option value="16:9">16:9 (1600×900 · X/Web)</option>
+                <option value="4:5">4:5 (1200×1500 · Portre)</option>
+                <option value="1:1">1:1 (1200×1200 · Kare)</option>
+                <option value="9:16">9:16 (1080×1920 · Reels/Story)</option>
+              </select>
+            </div>
+
+            {/* Grouping & Parliament Summary Visual */}
+            {electionMode === 'parliamentary' && (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    {lang === 'tr' ? 'Gruplama' : 'Grouping'}
+                  </label>
+                  <select
+                    value={config.grouping}
+                    onChange={(e) =>
+                      setConfig((p) => ({ ...p, grouping: e.target.value as InfographicGrouping }))
+                    }
+                    className="w-full studio-input border-[#090A0F] px-2 py-1.5 text-body font-medium"
+                  >
+                    <option value="party">{lang === 'tr' ? 'Parti Bazlı' : 'By Party'}</option>
+                    <option value="alliance">{lang === 'tr' ? 'İttifak Blokları' : 'By Alliance'}</option>
+                  </select>
+                </div>
+
+                {config.template !== 'province_spotlight' &&
+                  config.template !== 'top_cards' &&
+                  config.template !== 'dual_summary' && (
+                  <div>
+                    <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      {lang === 'tr' ? 'Meclis Görünümü' : 'Parliament Style'}
+                    </label>
+                    <div className="grid grid-cols-2 border-[1.5px] border-[#090A0F] text-[11px] font-bold">
+                      {(
+                        [
+                          ['hemicycle', lang === 'tr' ? 'Yarım' : 'Arc'],
+                          ['bar', lang === 'tr' ? 'Bar' : 'Bar'],
+                        ] as [InfographicParliamentStyle, string][]
+                      ).map(([st, lbl], idx) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() => setConfig((p) => ({ ...p, parliamentSummaryStyle: st }))}
+                          className={`py-1.5 transition-colors ${
+                            idx > 0 ? 'border-l border-[#090A0F]' : ''
+                          } ${
+                            (config.parliamentSummaryStyle ?? 'hemicycle') === st
+                              ? 'bg-[#090A0F] text-white'
+                              : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Row / Card Cap & Decimal Precision */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  {lang === 'tr' ? 'Parti / Satır Limiti' : 'Row / Card Cap'}
+                </label>
+                <select
+                  value={config.maxRows ?? 0}
+                  onChange={(e) => {
+                    const n = parseInt(e.target.value, 10);
+                    setConfig((p) => ({ ...p, maxRows: n > 0 ? n : undefined }));
+                  }}
+                  className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
+                >
+                  <option value={0}>{lang === 'tr' ? 'Otomatik' : 'Auto'}</option>
+                  <option value={4}>Top 4</option>
+                  <option value={6}>Top 6</option>
+                  <option value={8}>Top 8</option>
+                  <option value={10}>Top 10</option>
+                  <option value={12}>Top 12</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  {lang === 'tr' ? 'Ondalık Basamak' : 'Decimals'}
+                </label>
+                <div className="grid grid-cols-2 border-[1.5px] border-[#090A0F] text-micro font-mono font-bold">
+                  {([1, 2] as const).map((dec, idx) => {
+                    const current =
+                      config.decimalPlaces ?? (electionMode === 'presidential' ? 2 : 1);
+                    return (
+                      <button
+                        key={dec}
+                        type="button"
+                        onClick={() => setConfig((p) => ({ ...p, decimalPlaces: dec }))}
+                        className={`py-1.5 transition-colors ${
+                          idx > 0 ? 'border-l border-[#090A0F]' : ''
+                        } ${
+                          current === dec
+                            ? 'bg-[#090A0F] text-white'
+                            : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                        }`}
+                      >
+                        {dec === 1 ? '0.0%' : '0.00%'}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Cutoff Filter */}
+            <div>
+              <div className="flex items-center justify-between text-micro font-bold uppercase tracking-wider text-slate-600 mb-1">
+                <span>{lang === 'tr' ? 'Alt Sınır (Diğer)' : 'Cutoff Filter'}</span>
+                <span className="font-mono text-[#090A0F]">
+                  %{config.minVoteCutoffPct.toFixed(1)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={3}
+                step={0.5}
+                value={config.minVoteCutoffPct}
+                onChange={(e) =>
+                  setConfig((p) => ({ ...p, minVoteCutoffPct: parseFloat(e.target.value) }))
+                }
+                className="studio-slider w-full"
+              />
+            </div>
+
+            {/* Visible Modules & Table Columns */}
+            <div className="space-y-2 pt-2 border-t border-[#090A0F]/15">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {lang === 'tr' ? 'Modüller & Sütunlar' : 'Modules & Columns'}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-micro font-medium">
+                {(
+                  [
+                    ['showMap', lang === 'tr' ? 'Harita Modülü' : 'Show Map', Boolean(config.showMap)],
+                    [
+                      'showVisualSummary',
+                      electionMode === 'presidential'
+                        ? lang === 'tr'
+                          ? 'Kazanan & %50+1 Barı'
+                          : 'Winner & 50%+1 Bar'
+                        : lang === 'tr'
+                        ? 'Meclis / Özet Bar'
+                        : 'Hemicycle / Bar',
+                      Boolean(config.showVisualSummary),
+                    ],
+                    [
+                      'showTable',
+                      electionMode === 'presidential'
+                        ? lang === 'tr'
+                          ? 'Aday Tablosu'
+                          : 'Candidate Table'
+                        : lang === 'tr'
+                        ? 'Sonuç Tablosu'
+                        : 'Results Table',
+                      Boolean(config.showTable),
+                    ],
+                    [
+                      'showPctColumn',
+                      lang === 'tr' ? 'Oy % Sütunu' : 'Vote % Column',
+                      config.showPctColumn !== false,
+                    ],
+                    [
+                      'showVotesColumn',
+                      lang === 'tr' ? 'Oy Sayısı Sütunu' : 'Votes Column',
+                      config.showVotesColumn ??
+                        (electionMode === 'presidential' &&
+                          config.template !== 'province_spotlight'),
+                    ],
+                    [
+                      'showPrimaryStatColumn',
+                      electionMode === 'parliamentary'
+                        ? lang === 'tr'
+                          ? 'MV Sütunu'
+                          : 'Seats Column'
+                        : lang === 'tr'
+                        ? 'İl / İlçe Sütunu'
+                        : 'Prov / Dist Col',
+                      config.showPrimaryStatColumn !== false,
+                    ],
+                    [
+                      'showDeltaColumn',
+                      lang === 'tr' ? '± Fark Sütunu' : '± Delta Column',
+                      Boolean(config.showDeltaColumn),
+                    ],
+                    [
+                      'showSeatBars',
+                      lang === 'tr' ? 'Tablo Çubukları' : 'Inline Bars',
+                      Boolean(config.showSeatBars),
+                    ],
+                    [
+                      'showPartyLogos',
+                      electionMode === 'presidential'
+                        ? lang === 'tr'
+                          ? 'Aday / Parti Logoları'
+                          : 'Candidate Logos'
+                        : lang === 'tr'
+                        ? 'Parti Logoları'
+                        : 'Party Logos',
+                      Boolean(config.showPartyLogos),
+                    ],
+                  ] as [keyof InfographicConfig, string, boolean][]
+                ).map(([key, label, checked]) => (
+                  <label key={key} className="flex items-center gap-2 cursor-pointer select-none py-0.5">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => setConfig((p) => ({ ...p, [key]: e.target.checked }))}
+                      className="accent-[#090A0F] w-3.5 h-3.5"
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: MAP & REGION */}
+        {activeTab === 'map' && (
+          <div className="space-y-4">
+            {/* Custom Region Selection (İl / İlçe) */}
+            <div className="space-y-2.5 border border-[#090A0F]/25 bg-slate-50/70 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-micro font-bold uppercase tracking-wider text-[#090A0F]">
+                  {lang === 'tr' ? 'Bölge Seçimi (İl / İlçe)' : 'Region Selection'}
+                </span>
+                {hasCustomSel && (
+                  <span className="text-[10px] font-mono font-bold text-slate-600 truncate max-w-[140px]">
+                    {customSelectionLabel}
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 border border-[#090A0F] bg-white text-micro font-bold">
+                <button
+                  type="button"
+                  onClick={() => setConfig((prev) => ({ ...prev, selectionScope: 'all' }))}
+                  className={`py-1.5 px-2 transition-colors ${
+                    config.selectionScope !== 'custom'
+                      ? 'bg-[#090A0F] text-white'
+                      : 'text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  {lang === 'tr' ? 'Tüm Türkiye' : 'All Turkey'}
+                </button>
+                <button
+                  type="button"
+                  disabled={!hasCustomSel}
+                  onClick={() =>
+                    setConfig((prev) => ({
+                      ...prev,
+                      selectionScope: 'custom',
+                      selectionMapFraming: prev.selectionMapFraming ?? 'crop',
+                    }))
+                  }
+                  className={`py-1.5 px-2 border-l border-[#090A0F] transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                    config.selectionScope === 'custom' && hasCustomSel
+                      ? 'bg-[#090A0F] text-white'
+                      : 'text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  {lang === 'tr' ? 'Özel Seçim' : 'Custom Set'}
+                </button>
+              </div>
+
+              {config.selectionScope === 'custom' && hasCustomSel && (
+                <div className="grid grid-cols-2 border border-[#090A0F] bg-white text-[11px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setConfig((prev) => ({ ...prev, selectionMapFraming: 'crop' }))}
+                    className={`py-1 px-2 transition-colors ${
+                      (config.selectionMapFraming ?? 'crop') === 'crop'
+                        ? 'bg-[#090A0F] text-white'
+                        : 'text-[#090A0F] hover:bg-slate-100'
+                    }`}
+                  >
+                    {lang === 'tr' ? 'Seçimi Kırp' : 'Crop to Set'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setConfig((prev) => ({ ...prev, selectionMapFraming: 'highlight' }))
+                    }
+                    className={`py-1 px-2 border-l border-[#090A0F] transition-colors ${
+                      config.selectionMapFraming === 'highlight'
+                        ? 'bg-[#090A0F] text-white'
+                        : 'text-[#090A0F] hover:bg-slate-100'
+                    }`}
+                  >
+                    {lang === 'tr' ? 'TR’de Vurgula' : 'Highlight on TR'}
+                  </button>
+                </div>
+              )}
+
+              <CustomSelectionBar
+                lang={lang}
+                customSelection={customSelection}
+                provinceResults={activeProvinceResults}
+                districtResults={projection.districtResults}
+                ilceResults={activeIlceResults}
+                provincesGeo={activeProvincesGeo}
+                ilceDrilldownEnabled={ilceDrilldownEnabled}
+                compact
+                onToggleProvince={toggleCustomSelectionProvince}
+                onToggleDistrict={toggleCustomSelectionDistrict}
+                onToggleIlce={toggleCustomSelectionIlce}
+                onSetSelection={setCustomSelection}
+                onClear={clearCustomSelection}
+              />
+            </div>
+
+            {/* Map Layer / Spotlight Province */}
+            {config.template === 'dual_summary' ? (
+              <div className="border border-[#090A0F]/20 bg-slate-50/70 px-3 py-2 text-[11px] text-slate-600 leading-snug">
+                {lang === 'tr'
+                  ? 'İkili Özet şablonu otomatik olarak İl / Seçim Çevresi (MV daireli) ve İlçe haritalarını yan yana gösterir.'
+                  : 'Dual Summary automatically pairs the Province / District (with MP circles) and Sub-district maps side by side.'}
+              </div>
+            ) : config.template === 'province_spotlight' ? (
+              <div>
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  {lang === 'tr' ? 'İl Seçimi (İl Sonucu & İlçe Haritası)' : 'Select Province'}
+                </label>
+                <select
+                  value={config.spotlightProvinceId}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, spotlightProvinceId: e.target.value }))
+                  }
+                  className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
+                >
+                  {provinceList.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.id} · {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <div>
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  {lang === 'tr' ? 'Harita Katmanı' : 'Map Layer'}
+                </label>
+                <select
+                  value={config.mapLayer}
+                  onChange={(e) =>
+                    setConfig((p) => ({
+                      ...p,
+                      mapLayer: e.target.value as InfographicMapLayer,
+                    }))
+                  }
+                  className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
+                >
+                  {electionMode === 'parliamentary' && (
+                    <option value="87_district">
+                      {lang === 'tr' ? `${distCount} Seçim Çevresi` : `${distCount} Districts`}
+                    </option>
+                  )}
+                  <option value="81_il">
+                    {lang === 'tr' ? `${provCount} İl` : `${provCount} Provinces`}
+                  </option>
+                  {ilceDrilldownEnabled && (
+                    <>
+                      <option value="973_ilce">
+                        {lang === 'tr' ? `${ilceCount} İlçe` : `${ilceCount} Sub-districts`}
+                      </option>
+                      <option value="dual_il_ilce">
+                        {lang === 'tr'
+                          ? `İl + ${ilceCount} İlçe (İkili)`
+                          : `Province + ${ilceCount} Sub (Dual)`}
+                      </option>
+                    </>
+                  )}
+                  {electionMode !== 'local' && abroadUiEnabled && (
+                    <option value="abroad_world">
+                      {lang === 'tr' ? 'Yurt Dışı (Dünya)' : 'Abroad (World)'}
+                    </option>
+                  )}
+                </select>
+              </div>
+            )}
+
+            {/* Map Color Mode */}
+            <div>
+              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                {lang === 'tr' ? 'Renklendirme' : 'Map Coloring'}
+              </label>
+              <select
+                value={config.mapColorMode}
+                onChange={(e) =>
+                  setConfig((p) => ({ ...p, mapColorMode: e.target.value as InfographicMapColor }))
+                }
+                className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
+              >
+                <option value="leader">
+                  {lang === 'tr' ? 'Kazanan Parti/Aday' : 'Leading Winner'}
+                </option>
+                {electionMode === 'parliamentary' && (
+                  <option value="alliance">
+                    {lang === 'tr' ? 'İttifak Bloğu' : 'Alliance Bloc'}
+                  </option>
+                )}
+                {(electionMode === 'local' ||
+                  (electionMode === 'presidential' &&
+                    presCanHaveRunoff &&
+                    (config.presRoundMode ?? 'round1') !== 'round1')) && (
+                  <option value="flips">
+                    {lang === 'tr' ? 'El Değiştirenler' : 'Flipped Only'}
+                  </option>
+                )}
+                <option value="margin">
+                  {lang === 'tr' ? 'Fark Şiddeti' : 'Victory Margin'}
+                </option>
+              </select>
+            </div>
+
+            {electionMode === 'parliamentary' && (
+              <label className="flex items-center gap-2 cursor-pointer select-none text-micro font-medium pt-1 border-t border-[#090A0F]/15">
+                <input
+                  type="checkbox"
+                  checked={config.showSeatCircles}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, showSeatCircles: e.target.checked }))
+                  }
+                  className="accent-[#090A0F] w-3.5 h-3.5"
+                />
+                <span>{lang === 'tr' ? 'Haritada MV Daireleri' : 'Seat Circles on Map'}</span>
+              </label>
             )}
           </div>
         )}
 
-        {/* Aspect Ratio + Color Theme */}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              {lang === 'tr' ? 'En-Boy Oranı' : 'Aspect Ratio'}
-            </label>
-            <select
-              value={config.aspect}
-              onChange={(e) => setConfig((p) => ({ ...p, aspect: e.target.value as InfographicAspect }))}
-              className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-            >
-              <option value="16:10">16:10 (1600×1000)</option>
-              <option value="16:9">16:9 (1600×900 · X/Web)</option>
-              <option value="4:5">4:5 (1200×1500 · Portre)</option>
-              <option value="1:1">1:1 (1200×1200 · Kare)</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              {lang === 'tr' ? 'Renk Teması' : 'Theme'}
-            </label>
-            <select
-              value={config.theme}
-              onChange={(e) => setConfig((p) => ({ ...p, theme: e.target.value as InfographicTheme }))}
-              className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-            >
-              <option value="wiki_light">{lang === 'tr' ? 'Açık' : 'Light'}</option>
-              <option value="kalkulus_dark">{lang === 'tr' ? 'Koyu' : 'Dark'}</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Map Layer & Color Mode (or Spotlight Province) */}
-        <div className="grid grid-cols-2 gap-3">
-          {config.template === 'province_spotlight' ? (
-            <div className="col-span-2">
-              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                {lang === 'tr' ? 'İl Seçimi (İl Sonucu & İlçe Haritası)' : 'Select Province'}
-              </label>
-              <select
-                value={config.spotlightProvinceId}
-                onChange={(e) => setConfig((p) => ({ ...p, spotlightProvinceId: e.target.value }))}
-                className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-              >
-                {provinceList.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.id} · {p.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : (
+        {/* TAB 3: STYLE, TYPOGRAPHY & BRANDING */}
+        {activeTab === 'style' && (
+          <div className="space-y-4">
+            {/* Theme Preset Swatch Cards */}
             <div>
-              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                {lang === 'tr' ? 'Harita Katmanı' : 'Map Layer'}
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-micro font-bold uppercase tracking-wider text-slate-600">
+                  {lang === 'tr' ? 'Tema Paleti' : 'Theme Palette'}
+                </label>
+                <button
+                  type="button"
+                  onClick={handleResetStyle}
+                  className="text-[11px] font-bold text-slate-600 hover:text-[#090A0F] inline-flex items-center gap-1"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>{lang === 'tr' ? 'Stili Sıfırla' : 'Reset Style'}</span>
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {(
+                  [
+                    ['wiki_light', lang === 'tr' ? 'Açık' : 'Light', '#FFFFFF', '#090A0F'],
+                    ['kalkulus_dark', lang === 'tr' ? 'Koyu' : 'Dark', '#090A0F', '#F8FAFC'],
+                    ['editorial_paper', lang === 'tr' ? 'Gazete' : 'Paper', '#FAF7F0', '#1C1917'],
+                    ['broadcast_slate', lang === 'tr' ? 'Yayın' : 'Broadcast', '#0D1522', '#38BDF8'],
+                  ] as [InfographicTheme, string, string, string][]
+                ).map(([themeId, label, bgHex, accentHex]) => {
+                  const active = config.theme === themeId;
+                  return (
+                    <button
+                      key={themeId}
+                      type="button"
+                      onClick={() =>
+                        setConfig((p) => ({
+                          ...p,
+                          theme: themeId,
+                          customBgColor: undefined,
+                        }))
+                      }
+                      className={`p-2 border-[1.5px] flex items-center gap-2 text-left text-micro font-bold transition-colors ${
+                        active
+                          ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                          : 'bg-white text-[#090A0F] border-[#090A0F]/30 hover:border-[#090A0F]'
+                      }`}
+                    >
+                      <span
+                        className="w-5 h-5 border border-slate-400/60 shrink-0 relative overflow-hidden"
+                        style={{ backgroundColor: bgHex }}
+                      >
+                        <span
+                          className="absolute bottom-0 right-0 w-2.5 h-2.5"
+                          style={{ backgroundColor: accentHex }}
+                        />
+                      </span>
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Custom Background & Accent Colors */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  {lang === 'tr' ? 'Arka Plan Rengi' : 'Background'}
+                </label>
+                <div className="flex items-center gap-1.5 border-[1.5px] border-[#090A0F] bg-white px-1.5 py-1">
+                  <input
+                    type="color"
+                    value={config.customBgColor || THEME_DEFAULT_BG[config.theme]}
+                    onChange={(e) =>
+                      setConfig((p) => ({ ...p, customBgColor: e.target.value }))
+                    }
+                    className="w-6 h-5 p-0 border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="font-mono text-[10.5px] text-[#090A0F] flex-1 truncate uppercase">
+                    {config.customBgColor || THEME_DEFAULT_BG[config.theme]}
+                  </span>
+                  {config.customBgColor && (
+                    <button
+                      type="button"
+                      onClick={() => setConfig((p) => ({ ...p, customBgColor: undefined }))}
+                      className="text-slate-400 hover:text-[#090A0F]"
+                      title={lang === 'tr' ? 'Varsayılan' : 'Reset'}
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  {lang === 'tr' ? 'Vurgu Çizgisi' : 'Accent Color'}
+                </label>
+                <div className="flex items-center gap-1.5 border-[1.5px] border-[#090A0F] bg-white px-1.5 py-1">
+                  <input
+                    type="color"
+                    value={config.customAccentColor || '#090A0F'}
+                    onChange={(e) =>
+                      setConfig((p) => ({ ...p, customAccentColor: e.target.value }))
+                    }
+                    className="w-6 h-5 p-0 border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="font-mono text-[10.5px] text-[#090A0F] flex-1 truncate uppercase">
+                    {config.customAccentColor || (lang === 'tr' ? 'Parti' : 'Auto')}
+                  </span>
+                  {config.customAccentColor && (
+                    <button
+                      type="button"
+                      onClick={() => setConfig((p) => ({ ...p, customAccentColor: undefined }))}
+                      className="text-slate-400 hover:text-[#090A0F]"
+                      title={lang === 'tr' ? 'Varsayılan' : 'Reset'}
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-micro font-medium">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={Boolean(config.transparentBg)}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, transparentBg: e.target.checked }))
+                  }
+                  className="accent-[#090A0F] w-3.5 h-3.5"
+                />
+                <span>{lang === 'tr' ? 'Şeffaf PNG' : 'Transparent PNG'}</span>
               </label>
-              <select
-                value={config.mapLayer}
-                onChange={(e) =>
-                  setConfig((p) => ({
-                    ...p,
-                    mapLayer: e.target.value as InfographicMapLayer,
-                  }))
-                }
-                className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-              >
-                {electionMode === 'parliamentary' && (
-                  <option value="87_district">
-                    {lang === 'tr' ? `${distCount} Seçim Çevresi` : `${distCount} Districts`}
-                  </option>
-                )}
-                <option value="81_il">{lang === 'tr' ? `${provCount} İl` : `${provCount} Provinces`}</option>
-                {ilceDrilldownEnabled && (
-                  <>
-                    <option value="973_ilce">
-                      {lang === 'tr' ? `${ilceCount} İlçe` : `${ilceCount} Sub-districts`}
-                    </option>
-                    <option value="dual_il_ilce">
-                      {lang === 'tr' ? `İl + ${ilceCount} İlçe (İkili)` : `Province + ${ilceCount} Sub (Dual)`}
-                    </option>
-                  </>
-                )}
-                {electionMode !== 'local' && abroadUiEnabled && (
-                  <option value="abroad_world">
-                    {lang === 'tr' ? 'Yurt Dışı (Dünya)' : 'Abroad (World)'}
-                  </option>
-                )}
-              </select>
-            </div>
-          )}
-
-          <div className={config.template === 'province_spotlight' ? 'col-span-2' : ''}>
-            <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              {lang === 'tr' ? 'Renklendirme' : 'Map Coloring'}
-            </label>
-            <select
-              value={config.mapColorMode}
-              onChange={(e) =>
-                setConfig((p) => ({ ...p, mapColorMode: e.target.value as InfographicMapColor }))
-              }
-              className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-            >
-              <option value="leader">{lang === 'tr' ? 'Kazanan Parti/Aday' : 'Leading Winner'}</option>
-              {electionMode === 'parliamentary' && (
-                <option value="alliance">{lang === 'tr' ? 'İttifak Bloğu' : 'Alliance Bloc'}</option>
-              )}
-              {(electionMode === 'local' ||
-                (electionMode === 'presidential' &&
-                  presCanHaveRunoff &&
-                  (config.presRoundMode ?? 'round1') !== 'round1')) && (
-                <option value="flips">{lang === 'tr' ? 'El Değiştirenler' : 'Flipped Only'}</option>
-              )}
-              <option value="margin">{lang === 'tr' ? 'Fark Şiddeti' : 'Victory Margin'}</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Parliamentary Grouping & Cutoff Filter */}
-        <div className="grid grid-cols-2 gap-3 items-end">
-          {electionMode === 'parliamentary' && (
-            <div>
-              <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                {lang === 'tr' ? 'Tablo / Meclis Gruplama' : 'Grouping'}
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={config.showTopRibbon !== false}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, showTopRibbon: e.target.checked }))
+                  }
+                  className="accent-[#090A0F] w-3.5 h-3.5"
+                />
+                <span>{lang === 'tr' ? 'Üst Renk Şeridi' : 'Top Ribbon'}</span>
               </label>
-              <select
-                value={config.grouping}
-                onChange={(e) =>
-                  setConfig((p) => ({ ...p, grouping: e.target.value as InfographicGrouping }))
-                }
-                className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium"
-              >
-                <option value="party">{lang === 'tr' ? 'Parti Bazlı' : 'By Party'}</option>
-                <option value="alliance">{lang === 'tr' ? 'İttifak Blokları' : 'By Alliance'}</option>
-              </select>
             </div>
-          )}
 
-          <div className={electionMode !== 'parliamentary' ? 'col-span-2' : ''}>
-            <div className="flex items-center justify-between text-micro font-bold uppercase tracking-wider text-slate-600 mb-1">
-              <span>{lang === 'tr' ? 'Alt Sınır (Diğer)' : 'Cutoff Filter'}</span>
-              <span className="font-mono text-[#090A0F]">%{config.minVoteCutoffPct.toFixed(1)}</span>
+            {/* Typography & Framing */}
+            <div className="space-y-3 pt-2 border-t border-[#090A0F]/15">
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  {lang === 'tr' ? 'Yazı Tipi' : 'Font Preset'}
+                </label>
+                <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-[11px] font-bold">
+                  {(
+                    [
+                      ['editorial', 'Editorial'],
+                      ['serif', 'Serif'],
+                      ['condensed', lang === 'tr' ? 'Dar' : 'Condensed'],
+                    ] as [InfographicFontPreset, string][]
+                  ).map(([fId, label], idx) => (
+                    <button
+                      key={fId}
+                      type="button"
+                      onClick={() => setConfig((p) => ({ ...p, fontPreset: fId }))}
+                      className={`py-1.5 transition-colors ${
+                        idx > 0 ? 'border-l border-[#090A0F]' : ''
+                      } ${
+                        (config.fontPreset ?? 'editorial') === fId
+                          ? 'bg-[#090A0F] text-white'
+                          : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    {lang === 'tr' ? 'Başlık Boyutu' : 'Title Size'}
+                  </label>
+                  <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-[11px] font-bold">
+                    {([0.85, 1, 1.2] as const).map((sc, idx) => (
+                      <button
+                        key={sc}
+                        type="button"
+                        onClick={() => setConfig((p) => ({ ...p, titleScale: sc }))}
+                        className={`py-1.5 transition-colors ${
+                          idx > 0 ? 'border-l border-[#090A0F]' : ''
+                        } ${
+                          (config.titleScale ?? 1) === sc
+                            ? 'bg-[#090A0F] text-white'
+                            : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                        }`}
+                      >
+                        {sc === 0.85 ? 'S' : sc === 1 ? 'M' : 'L'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                    {lang === 'tr' ? 'Hizalama' : 'Title Align'}
+                  </label>
+                  <div className="grid grid-cols-2 border-[1.5px] border-[#090A0F] text-[11px] font-bold">
+                    {(
+                      [
+                        ['left', lang === 'tr' ? 'Sol' : 'Left'],
+                        ['center', lang === 'tr' ? 'Orta' : 'Center'],
+                      ] as [InfographicTitleAlign, string][]
+                    ).map(([al, lbl], idx) => (
+                      <button
+                        key={al}
+                        type="button"
+                        onClick={() => setConfig((p) => ({ ...p, titleAlign: al }))}
+                        className={`py-1.5 transition-colors ${
+                          idx > 0 ? 'border-l border-[#090A0F]' : ''
+                        } ${
+                          (config.titleAlign ?? 'left') === al
+                            ? 'bg-[#090A0F] text-white'
+                            : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  {lang === 'tr' ? 'Kenar Boşluğu' : 'Margin Density'}
+                </label>
+                <div className="grid grid-cols-3 border-[1.5px] border-[#090A0F] text-[11px] font-bold">
+                  {(
+                    [
+                      ['compact', lang === 'tr' ? 'Sıkı' : 'Compact'],
+                      ['normal', 'Normal'],
+                      ['spacious', lang === 'tr' ? 'Ferah' : 'Spacious'],
+                    ] as [InfographicDensity, string][]
+                  ).map(([dId, lbl], idx) => (
+                    <button
+                      key={dId}
+                      type="button"
+                      onClick={() => setConfig((p) => ({ ...p, paddingDensity: dId }))}
+                      className={`py-1.5 transition-colors ${
+                        idx > 0 ? 'border-l border-[#090A0F]' : ''
+                      } ${
+                        (config.paddingDensity ?? 'normal') === dId
+                          ? 'bg-[#090A0F] text-white'
+                          : 'bg-white text-[#090A0F] hover:bg-slate-100'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={3}
-              step={0.5}
-              value={config.minVoteCutoffPct}
-              onChange={(e) =>
-                setConfig((p) => ({ ...p, minVoteCutoffPct: parseFloat(e.target.value) }))
-              }
-              className="studio-slider w-full"
-            />
-          </div>
-        </div>
 
-        {/* Toggle Checkboxes */}
-        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#090A0F]/15 text-micro font-medium">
-          {(
-            [
-              ['showMap', lang === 'tr' ? 'Harita Modülü' : 'Show Map'],
-              ...(electionMode === 'parliamentary'
-                ? ([['showSeatCircles', lang === 'tr' ? 'MV Daireleri' : 'Seat Circles']] as [
-                    keyof InfographicConfig,
-                    string
-                  ][])
-                : []),
-              [
-                'showPartyLogos',
-                electionMode === 'presidential'
-                  ? lang === 'tr'
-                    ? 'Aday / Parti Logoları'
-                    : 'Candidate / Party Logos'
-                  : lang === 'tr'
-                  ? 'Parti Logoları'
-                  : 'Party Logos',
-              ],
-              [
-                'showVisualSummary',
-                electionMode === 'presidential'
-                  ? lang === 'tr'
-                    ? 'Kazanan & %50+1 Barı'
-                    : 'Winner & 50%+1 Bar'
-                  : lang === 'tr'
-                  ? 'Meclis / Özet Bar'
-                  : 'Hemicycle / Bar',
-              ],
-              [
-                'showTable',
-                electionMode === 'presidential'
-                  ? lang === 'tr'
-                    ? 'Aday Tablosu'
-                    : 'Candidate Table'
-                  : lang === 'tr'
-                  ? 'Sonuç Tablosu'
-                  : 'Results Table',
-              ],
-              ['showDeltaColumn', lang === 'tr' ? '± Fark Sütunu' : '± Delta Column'],
-              ['showSeatBars', lang === 'tr' ? 'Tablo Çubukları' : 'Inline Bars'],
-              ['showWatermark', lang === 'tr' ? 'Kalkülüs Logosu' : 'Kalkülüs Logo'],
-            ] as [keyof InfographicConfig, string][]
-          ).map(([key, label]) => (
-            <label key={key} className="flex items-center gap-2 cursor-pointer select-none py-0.5">
+            {/* Branding / Custom Logo */}
+            <div className="space-y-2 pt-2 border-t border-[#090A0F]/15">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {lang === 'tr' ? 'Logo & Filigran' : 'Branding & Logo'}
+              </div>
+              <label className="flex items-center gap-2 cursor-pointer select-none text-micro font-medium">
+                <input
+                  type="checkbox"
+                  checked={config.showWatermark}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, showWatermark: e.target.checked }))
+                  }
+                  className="accent-[#090A0F] w-3.5 h-3.5"
+                />
+                <span>{lang === 'tr' ? 'Kalkülüs Logosu' : 'Kalkülüs Logo'}</span>
+              </label>
+
               <input
-                type="checkbox"
-                checked={Boolean(config[key])}
-                onChange={(e) => setConfig((p) => ({ ...p, [key]: e.target.checked }))}
-                className="accent-[#090A0F] w-3.5 h-3.5"
+                ref={logoInputRef}
+                type="file"
+                accept="image/png,image/svg+xml,image/jpeg,image/webp"
+                onChange={handleUploadCustomLogo}
+                className="hidden"
               />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-
-        {/* Editable Labels */}
-        <div className="space-y-2.5 pt-2 border-t border-[#090A0F]/15">
-          <div className="flex items-center justify-between">
-            <span className="text-micro font-bold uppercase tracking-wider text-slate-600">
-              {lang === 'tr' ? 'Başlık Metinleri' : 'Headlines'}
-            </span>
-            <button
-              onClick={handleSyncTexts}
-              className="text-micro font-bold text-[#090A0F] inline-flex items-center gap-1 hover:underline"
-            >
-              <RefreshCw className="w-3 h-3" />
-              <span>{lang === 'tr' ? 'Otomatik Doldur' : 'Sync Defaults'}</span>
-            </button>
+              {config.customLogoDataUri ? (
+                <div className="flex items-center justify-between gap-2 p-2 border border-[#090A0F]/30 bg-slate-50/70">
+                  <img
+                    src={config.customLogoDataUri}
+                    alt="Custom logo"
+                    className="h-6 max-w-[140px] object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setConfig((p) => ({ ...p, customLogoDataUri: undefined }))}
+                    className="studio-btn px-2 py-1 text-[11px] text-rose-700 inline-flex items-center gap-1"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>{lang === 'tr' ? 'Kaldır' : 'Remove'}</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => logoInputRef.current?.click()}
+                  className="w-full studio-btn py-1.5 px-2.5 text-micro font-bold inline-flex items-center justify-center gap-1.5"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{lang === 'tr' ? 'Özel Logo Yükle (PNG/SVG)' : 'Upload Custom Logo'}</span>
+                </button>
+              )}
+              {logoError && <p className="text-[11px] text-rose-700 font-medium">{logoError}</p>}
+            </div>
           </div>
-          <input
-            type="text"
-            value={config.title}
-            onChange={(e) => setConfig((p) => ({ ...p, title: e.target.value }))}
-            placeholder={lang === 'tr' ? 'Ana Başlık' : 'Headline'}
-            className="w-full studio-input px-2.5 py-1.5 text-body font-bold"
-          />
-          <input
-            type="text"
-            value={config.subtitle}
-            onChange={(e) => setConfig((p) => ({ ...p, subtitle: e.target.value }))}
-            placeholder={lang === 'tr' ? 'Alt Başlık / Tarih' : 'Subtitle'}
-            className="w-full studio-input px-2.5 py-1.5 text-body"
-          />
-        </div>
+        )}
+
+        {/* TAB 4: TEXTS */}
+        {activeTab === 'text' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-micro font-bold uppercase tracking-wider text-slate-600">
+                {lang === 'tr' ? 'Başlık & Alt Bilgi' : 'Headlines & Footer'}
+              </span>
+              <button
+                type="button"
+                onClick={handleSyncTexts}
+                className="text-micro font-bold text-[#090A0F] inline-flex items-center gap-1 hover:underline"
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>{lang === 'tr' ? 'Otomatik Doldur' : 'Sync Defaults'}</span>
+              </button>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                {lang === 'tr' ? 'Ana Başlık' : 'Headline'}
+              </label>
+              <input
+                type="text"
+                value={config.title}
+                onChange={(e) => {
+                  setCustomTextsEdited(true);
+                  setConfig((p) => ({ ...p, title: e.target.value }));
+                }}
+                placeholder={lang === 'tr' ? 'Ana Başlık' : 'Headline'}
+                className="w-full studio-input px-2.5 py-1.5 text-body font-bold"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                {lang === 'tr' ? 'Alt Başlık / Tarih' : 'Subtitle / Date'}
+              </label>
+              <input
+                type="text"
+                value={config.subtitle}
+                onChange={(e) => {
+                  setCustomTextsEdited(true);
+                  setConfig((p) => ({ ...p, subtitle: e.target.value }));
+                }}
+                placeholder={lang === 'tr' ? 'Alt Başlık / Tarih' : 'Subtitle'}
+                className="w-full studio-input px-2.5 py-1.5 text-body"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                {lang === 'tr' ? 'Alt Bilgi / Kaynak Notu' : 'Footer / Source Credit'}
+              </label>
+              <input
+                type="text"
+                value={config.footerNote}
+                onChange={(e) => {
+                  setCustomTextsEdited(true);
+                  setConfig((p) => ({ ...p, footerNote: e.target.value }));
+                }}
+                placeholder={
+                  lang === 'tr'
+                    ? 'Örn. Kaynak: YSK · Kalkülüs Projeksiyon'
+                    : 'e.g. Source: YSK · Kalkülüs Projection'
+                }
+                className="w-full studio-input px-2.5 py-1.5 text-body"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Right Preview Stage & Export Toolbar */}
@@ -870,8 +1733,21 @@ export const InfographicStudio: React.FC = () => {
         {/* SVG Stage Container */}
         <div className="studio-panel p-4 studio-map-grid flex items-center justify-center overflow-hidden">
           <div
+            style={
+              config.transparentBg
+                ? {
+                    backgroundImage:
+                      'linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%)',
+                    backgroundSize: '16px 16px',
+                    backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px',
+                    backgroundColor: '#f8fafc',
+                  }
+                : undefined
+            }
             className={`w-full shadow-[6px_6px_0px_rgba(9,10,15,0.16)] border border-[#090A0F] ${
-              config.aspect === '4:5'
+              config.aspect === '9:16'
+                ? 'max-w-[440px]'
+                : config.aspect === '4:5'
                 ? 'max-w-[620px]'
                 : config.aspect === '1:1'
                 ? 'max-w-[700px]'
@@ -888,6 +1764,7 @@ export const InfographicStudio: React.FC = () => {
               ilcelerGeo={activeIlcelerGeo}
               worldGeo={worldGeo}
               logosLoadedTick={logosLoadedTick}
+              customSelection={customSelection}
             />
           </div>
         </div>

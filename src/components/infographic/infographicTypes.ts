@@ -2,9 +2,18 @@ export type InfographicTemplate =
   | 'wiki_sheet'
   | 'social_card'
   | 'province_spotlight'
-  | 'top_cards';
-export type InfographicTheme = 'wiki_light' | 'kalkulus_dark';
-export type InfographicAspect = '16:10' | '16:9' | '4:5' | '1:1';
+  | 'top_cards'
+  | 'dual_summary';
+export type InfographicTheme =
+  | 'wiki_light'
+  | 'kalkulus_dark'
+  | 'editorial_paper'
+  | 'broadcast_slate';
+export type InfographicFontPreset = 'editorial' | 'serif' | 'condensed';
+export type InfographicTitleAlign = 'left' | 'center';
+export type InfographicDensity = 'compact' | 'normal' | 'spacious';
+export type InfographicParliamentStyle = 'hemicycle' | 'bar';
+export type InfographicAspect = '16:10' | '16:9' | '4:5' | '1:1' | '9:16';
 export type InfographicGrouping = 'party' | 'alliance';
 export type InfographicPresRoundMode = 'round1' | 'round2' | 'combined';
 export type InfographicMapLayer =
@@ -24,6 +33,8 @@ export interface InfographicConfig {
   mapLayer: InfographicMapLayer;
   mapColorMode: InfographicMapColor;
   spotlightProvinceId: string;
+  selectionScope?: 'all' | 'custom';
+  selectionMapFraming?: 'crop' | 'highlight';
   minVoteCutoffPct: number;
   showMap: boolean;
   showSeatCircles: boolean;
@@ -36,6 +47,24 @@ export interface InfographicConfig {
   title: string;
   subtitle: string;
   footerNote: string;
+  // Style & Branding
+  customBgColor?: string;
+  customAccentColor?: string;
+  transparentBg?: boolean;
+  showTopRibbon?: boolean;
+  customLogoDataUri?: string;
+  // Data & Layout Controls
+  maxRows?: number;
+  showVotesColumn?: boolean;
+  showPctColumn?: boolean;
+  showPrimaryStatColumn?: boolean;
+  decimalPlaces?: 1 | 2;
+  parliamentSummaryStyle?: InfographicParliamentStyle;
+  // Typography & Framing
+  fontPreset?: InfographicFontPreset;
+  titleScale?: 0.85 | 1 | 1.2;
+  titleAlign?: InfographicTitleAlign;
+  paddingDensity?: InfographicDensity;
 }
 
 export interface InfographicRow {
@@ -116,4 +145,7 @@ export interface InfographicDataModel {
   spotlightProvinceTurnout?: number;
   spotlightProvinceMpCount?: number;
   spotlightRows: InfographicRow[];
+  isCustomSelection?: boolean;
+  customSelectionLabel?: string;
+  customSelectionHasExactSeats?: boolean;
 }

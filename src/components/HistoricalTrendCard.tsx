@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { TrendingUp } from 'lucide-react';
 import {
   ARCHIVE_ELECTIONS,
@@ -123,6 +124,7 @@ function getEntityMeta(
 
 export const HistoricalTrendCard: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
     activeScope,
@@ -130,7 +132,17 @@ export const HistoricalTrendCard: React.FC = () => {
     presidentialProjection,
     localProjection,
     enterArchiveElection,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    activeScope: s.activeScope,
+    projection: s.projection,
+    presidentialProjection: s.presidentialProjection,
+    localProjection: s.localProjection,
+    enterArchiveElection: s.enterArchiveElection,
+  }))
+);
 
   const activeCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
   const [trackCat, setTrackCat] = useState<ArchiveCategory>('general');
@@ -314,6 +326,16 @@ export const HistoricalTrendCard: React.FC = () => {
 
   const loadedCount = points.filter((p) => p.loaded).length;
 
+  const maxVal = useMemo(() => {
+    let mx = 50;
+    for (const pt of points) {
+      for (const k of seriesKeys) {
+        mx = Math.max(mx, pt.shares[k] || 0);
+      }
+    }
+    return Math.min(100, Math.ceil(mx / 10) * 10);
+  }, [points, seriesKeys]);
+
   if (!activeArchiveId) return null;
 
   // SVG Geometry
@@ -325,15 +347,6 @@ export const HistoricalTrendCard: React.FC = () => {
   const padB = 26;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const maxVal = useMemo(() => {
-    let mx = 50;
-    for (const pt of points) {
-      for (const k of seriesKeys) {
-        mx = Math.max(mx, pt.shares[k] || 0);
-      }
-    }
-    return Math.min(100, Math.ceil(mx / 10) * 10);
-  }, [points, seriesKeys]);
 
   const xAt = (idx: number) =>
     points.length <= 1 ? padL + plotW / 2 : padL + (idx / (points.length - 1)) * plotW;

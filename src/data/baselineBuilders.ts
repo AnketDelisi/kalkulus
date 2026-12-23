@@ -47,14 +47,29 @@ const JOINT_2023_PROVINCE_SPLITS: Record<
   '65': { withdrawn: 'IYI', host: 'CHP', withdrawnRatio: 0.1514 }, // Van
 };
 
-export function dealias2023IlceShares(ilce: IlceData): Record<string, number> {
+export function dealias2023IlceShares(
+  ilce: IlceData,
+  ilce24?: IlceData
+): Record<string, number> {
   const split = JOINT_2023_PROVINCE_SPLITS[ilce.ilId];
   if (!split) return ilce.partyShares;
 
   const withdrawnVal = ilce.partyShares[split.withdrawn] ?? 0;
   const hostVal = ilce.partyShares[split.host] ?? 0;
   if (withdrawnVal === 0 && hostVal > 0) {
-    const withdrawnShare = Number((hostVal * split.withdrawnRatio).toFixed(2));
+    let ratio = split.withdrawnRatio;
+    if (ilce24 && ilce24.registeredVoters > 0) {
+      const w24 = ilce24.partyShares[split.withdrawn] ?? 0;
+      const h24 = ilce24.partyShares[split.host] ?? 0;
+      const sum24 = w24 + h24;
+      if (sum24 > 0.5) {
+        const ilceRatio24 = w24 / sum24;
+        const nWeight = Math.max(0, ilce24.registeredVoters);
+        ratio = (nWeight * ilceRatio24 + 8000 * split.withdrawnRatio) / (nWeight + 8000);
+        ratio = Math.max(0.02, Math.min(0.95, ratio));
+      }
+    }
+    const withdrawnShare = Number((hostVal * ratio).toFixed(2));
     const hostShare = Number((hostVal - withdrawnShare).toFixed(2));
     return {
       ...ilce.partyShares,
@@ -141,6 +156,16 @@ export function summarizeNationalFromIlceler(
   };
 }
 
+const DESPIKE_MINOR_PARTIES = new Set(['SAADET', 'DEVA', 'DP']);
+const EASTERN_BLACK_SEA_IDS = new Set(['53', '28', '29', '69', '08', '52']);
+
+function computeMedian(values: number[]): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
 export function buildBlendedBaseline(
   base23: BaselineDataset,
   base24: BaselineDataset,
@@ -152,15 +177,109 @@ export function buildBlendedBaseline(
     ilce24Map.set(i.id, i);
   }
 
-  const blendedIlceler: IlceData[] = base23.ilceler.map((i23) => {
-    const baseShares23 = dealias2023IlceShares(i23);
+  const absentIn23 = new Set<string>();
+  for (const [pid, s24Nat] of Object.entries(base24.nationalBaseShares)) {
+    if ((base23.nationalBaseShares[pid] ?? 0) <= 0.01 && (s24Nat ?? 0) > 0.05) {
+      absentIn23.add(pid);
+    }
+  }
+
+  // Precompute province medians & national means in 2024 for logarithmic de-spiking
+  // (HUDAPAR intentionally stays raw so genuine multi-ilçe strongholds remain intact)
+  const provBuckets24: Record<string, Record<string, number[]>> = {};
+  for (const i24 of base24.ilceler) {
+    if (!provBuckets24[i24.ilId]) provBuckets24[i24.ilId] = {};
+    for (const pid of DESPIKE_MINOR_PARTIES) {
+      if (!provBuckets24[i24.ilId][pid]) provBuckets24[i24.ilId][pid] = [];
+      provBuckets24[i24.ilId][pid].push(i24.partyShares[pid] ?? 0);
+    }
+  }
+  const provMedian24: Record<string, Record<string, number>> = {};
+  for (const [ilId, byPid] of Object.entries(provBuckets24)) {
+    provMedian24[ilId] = {};
+    for (const [pid, arr] of Object.entries(byPid)) {
+      provMedian24[ilId][pid] = computeMedian(arr);
+    }
+  }
+
+  const despike24 = (ilId: string, pid: string, raw: number): number => {
+    const provMed = provMedian24[ilId]?.[pid] ?? 0;
+    const natMean = Math.max(0.05, base24.nationalBaseShares[pid] ?? 0);
+    const localRef = Math.max(provMed, natMean);
+    const ceiling = Math.max(localRef * 2.5, natMean * 3.0);
+    return raw > ceiling ? ceiling + Math.log1p(raw - ceiling) * 0.6 : raw;
+  };
+
+  // Precompute structural proxy averages for scaling DEVA, DP, SAADET blends to exact 2024 national means
+  const nat24Saadet = Math.max(0, base24.nationalBaseShares.SAADET ?? 0);
+  const nat23Yrp = Math.max(0.01, base23.nationalBaseShares.YRP ?? 0);
+  const nat24Deva = Math.max(0, base24.nationalBaseShares.DEVA ?? 0);
+  const nat24Dp = Math.max(0, base24.nationalBaseShares.DP ?? 0);
+
+  let totalVoters24 = 0;
+  let sumDevaProxy = 0;
+  let sumDpProxy = 0;
+  const shouldSeedA =
+    (base23.nationalBaseShares.A ?? 0) <= 0.01 &&
+    (base24.nationalBaseShares.A ?? 0) <= 0.01;
+  const rawAScores = new Map<string, number>();
+  let sumAWeighted = 0;
+
+  for (const i23 of base23.ilceler) {
     const i24 = ilce24Map.get(i23.id);
+    const baseShares23 = dealias2023IlceShares(i23, i24);
+    const voters = (i24?.registeredVoters ?? 0) > 0 ? i24!.registeredVoters : i23.registeredVoters;
+    totalVoters24 += voters;
+
+    const urbanNorm = Math.max(0, Math.min(1, (Math.log10(Math.max(1000, voters)) - 3.0) / 2.6));
+    const urbanFactor = 0.65 + 0.35 * urbanNorm;
+
+    const devaProxy =
+      (0.45 * (baseShares23.CHP ?? 0) +
+        0.3 * (baseShares23.IYI ?? 0) +
+        0.25 * (baseShares23.AKP ?? 0)) *
+      urbanFactor;
+    sumDevaProxy += devaProxy * voters;
+
+    const dpProxy =
+      0.55 * (baseShares23.IYI ?? 0) +
+      0.3 * (baseShares23.AKP ?? 0) +
+      0.15 * (baseShares23.CHP ?? 0);
+    sumDpProxy += dpProxy * voters;
+
+    if (shouldSeedA) {
+      const iyiLost = Math.max(0, (baseShares23.IYI ?? 0) - (i24?.partyShares.IYI ?? 0));
+      const dna =
+        0.35 * (baseShares23.IYI ?? 0) +
+        0.25 * iyiLost +
+        0.2 * (baseShares23.MHP ?? 0) +
+        0.12 * (baseShares23.AKP ?? 0) +
+        0.08 * (baseShares23.ZP ?? 0);
+      const gravity =
+        i23.ilId === '61' ? 1.25 : EASTERN_BLACK_SEA_IDS.has(i23.ilId) ? 1.1 : 1.0;
+      const aScore = dna * urbanFactor * gravity;
+      rawAScores.set(i23.id, aScore);
+      sumAWeighted += aScore * voters;
+    }
+  }
+
+  const avgDevaProxy = totalVoters24 > 0 ? Math.max(0.01, sumDevaProxy / totalVoters24) : 1;
+  const avgDpProxy = totalVoters24 > 0 ? Math.max(0.01, sumDpProxy / totalVoters24) : 1;
+  const aScale = sumAWeighted > 0 ? (1.0 * totalVoters24) / sumAWeighted : 0;
+
+  const blendedIlceler: IlceData[] = base23.ilceler.map((i23) => {
+    const i24 = ilce24Map.get(i23.id);
+    const baseShares23 = dealias2023IlceShares(i23, i24);
     if (!i24) {
       return {
         ...i23,
         partyShares: baseShares23,
       };
     }
+
+    const effVoters = i24.registeredVoters > 0 ? i24.registeredVoters : i23.registeredVoters;
+    const urbanNorm = Math.max(0, Math.min(1, (Math.log10(Math.max(1000, effVoters)) - 3.0) / 2.6));
+    const urbanFactor = 0.65 + 0.35 * urbanNorm;
 
     const allPartyIds = new Set<string>([
       ...Object.keys(baseShares23),
@@ -172,10 +291,44 @@ export function buildBlendedBaseline(
     for (const pid of allPartyIds) {
       const s23 = baseShares23[pid] ?? 0;
       const s24 = i24.partyShares[pid] ?? 0;
-      const blended = weight23 * s23 + weight24 * s24;
+      let blended: number;
+
+      if (absentIn23.has(pid) && pid === 'SAADET') {
+        const d24 = despike24(i24.ilId, 'SAADET', s24);
+        const scaledYrp = (baseShares23.YRP ?? 0) * (nat24Saadet / nat23Yrp);
+        blended = 0.55 * d24 + 0.45 * scaledYrp;
+      } else if (absentIn23.has(pid) && pid === 'DEVA') {
+        const d24 = despike24(i24.ilId, 'DEVA', s24);
+        const devaProxy =
+          (0.45 * (baseShares23.CHP ?? 0) +
+            0.3 * (baseShares23.IYI ?? 0) +
+            0.25 * (baseShares23.AKP ?? 0)) *
+          urbanFactor;
+        blended = 0.7 * d24 + 0.3 * (devaProxy * (nat24Deva / avgDevaProxy));
+      } else if (absentIn23.has(pid) && pid === 'DP') {
+        const d24 = despike24(i24.ilId, 'DP', s24);
+        const dpProxy =
+          0.55 * (baseShares23.IYI ?? 0) +
+          0.3 * (baseShares23.AKP ?? 0) +
+          0.15 * (baseShares23.CHP ?? 0);
+        blended = 0.7 * d24 + 0.3 * (dpProxy * (nat24Dp / avgDpProxy));
+      } else if (absentIn23.has(pid)) {
+        blended = s24;
+      } else {
+        blended = weight23 * s23 + weight24 * s24;
+      }
+
       if (blended > 0) {
         rawShares[pid] = blended;
         sum += blended;
+      }
+    }
+
+    if (shouldSeedA && aScale > 0) {
+      const aVal = (rawAScores.get(i23.id) ?? 0) * aScale;
+      if (aVal > 0) {
+        rawShares.A = aVal;
+        sum += aVal;
       }
     }
 
@@ -190,6 +343,7 @@ export function buildBlendedBaseline(
 
     return {
       ...i23,
+      registeredVoters: effVoters,
       turnout: weight23 * i23.turnout + weight24 * i24.turnout,
       validVoteRatio: weight23 * i23.validVoteRatio + weight24 * i24.validVoteRatio,
       partyShares,

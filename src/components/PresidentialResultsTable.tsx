@@ -1,12 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { ARCHIVE_ELECTIONS, getArchiveComparisonLabel } from '../data/archiveRegistry';
 import { resolveCandidateLogo } from '../data/presidentialDefaults';
 import { useElectionStore } from '../store/useElectionStore';
+import {
+  computePresidentialSelectionSummary,
+  hasCustomSelection,
+} from '../utils/customSelection';
 import { formatInt, formatPct } from '../utils/format';
 import { PartyLogo } from './PartyLogo';
 
 export const PresidentialResultsTable: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
     archiveComparisonId,
@@ -15,8 +21,26 @@ export const PresidentialResultsTable: React.FC = () => {
     parties,
     presCandidates,
     presidentialProjection,
+    projection,
     activeScope,
-  } = useElectionStore();
+    customSelection,
+    clearCustomSelection,
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    archiveComparisonId: s.archiveComparisonId,
+    archivePresSelfBaselineProjection: s.archivePresSelfBaselineProjection,
+    archivePresComparisonProjection: s.archivePresComparisonProjection,
+    parties: s.parties,
+    presCandidates: s.presCandidates,
+    presidentialProjection: s.presidentialProjection,
+    projection: s.projection,
+    activeScope: s.activeScope,
+    customSelection: s.customSelection,
+    clearCustomSelection: s.clearCustomSelection,
+  }))
+);
   const [forceNational, setForceNational] = useState(false);
 
   const activeArchiveCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
@@ -32,8 +56,9 @@ export const PresidentialResultsTable: React.FC = () => {
 
   useEffect(() => {
     setForceNational(false);
-  }, [activeScope]);
+  }, [activeScope, customSelection]);
 
+  const hasCustomSel = hasCustomSelection(customSelection);
   const effectiveType = forceNational ? 'national' : activeScope.type;
 
   const partyById: Record<string, (typeof parties)[0]> = {};
@@ -51,6 +76,28 @@ export const PresidentialResultsTable: React.FC = () => {
   for (const s of round2.candidateSummaries) r2Map[s.candidateId] = s;
 
   const scopedUnit = useMemo(() => {
+    if (!forceNational && hasCustomSel) {
+      const sum = computePresidentialSelectionSummary({
+        selection: customSelection,
+        presidentialProjection,
+        presBaselineProjection: activePresBaseRef,
+        candidates: presCandidates,
+        parlIlceResults: projection.ilceResults,
+        parlDistrictResults: projection.districtResults,
+        lang,
+      });
+      return {
+        title: sum.label,
+        r1Valid: sum.round1.validVotes,
+        r2Valid: sum.round2.validVotes,
+        r1Shares: sum.round1.candidateShares,
+        r1Votes: sum.round1.candidateVotes,
+        r2Shares: sum.round2.candidateShares,
+        r2Votes: sum.round2.candidateVotes,
+        r1Winner: sum.round1.winnerId,
+        r2Winner: sum.round2.winnerId,
+      };
+    }
     if (effectiveType === 'province' && activeScope.type === 'province') {
       const r1 = round1.provinceResults[activeScope.ilId];
       const r2 = round2.provinceResults[activeScope.ilId];
@@ -130,7 +177,7 @@ export const PresidentialResultsTable: React.FC = () => {
       }
     }
     return null;
-  }, [effectiveType, activeScope, round1, round2, lang]);
+  }, [effectiveType, forceNational, hasCustomSel, customSelection, presidentialProjection, activePresBaseRef, presCandidates, activeScope, round1, round2, lang]);
 
   return (
     <div className="bg-white border-[1.5px] border-[#090A0F] overflow-hidden">
@@ -187,26 +234,43 @@ export const PresidentialResultsTable: React.FC = () => {
             )}
           </div>
 
-          {activeScope.type !== 'national' && (
-            <div className="inline-flex border border-[#090A0F] text-micro font-bold bg-white">
-              <button
-                type="button"
-                onClick={() => setForceNational(false)}
-                className={`px-2 py-0.5 transition-colors ${
-                  !forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
-                }`}
-              >
-                {lang === 'tr' ? 'Seçili Birim' : 'Selected Unit'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setForceNational(true)}
-                className={`px-2 py-0.5 border-l border-[#090A0F] transition-colors ${
-                  forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
-                }`}
-              >
-                {lang === 'tr' ? 'Ulusal' : 'National'}
-              </button>
+          {(activeScope.type !== 'national' || hasCustomSel) && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {hasCustomSel && (
+                <button
+                  type="button"
+                  onClick={clearCustomSelection}
+                  className="px-2 py-0.5 border border-rose-600 text-rose-700 bg-white hover:bg-rose-50 text-micro font-bold"
+                >
+                  {lang === 'tr' ? 'Temizle' : 'Clear'}
+                </button>
+              )}
+              <div className="inline-flex border border-[#090A0F] text-micro font-bold bg-white">
+                <button
+                  type="button"
+                  onClick={() => setForceNational(false)}
+                  className={`px-2 py-0.5 transition-colors ${
+                    !forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  {hasCustomSel
+                    ? lang === 'tr'
+                      ? 'Özel Seçim'
+                      : 'Custom Set'
+                    : lang === 'tr'
+                    ? 'Seçili Birim'
+                    : 'Selected Unit'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForceNational(true)}
+                  className={`px-2 py-0.5 border-l border-[#090A0F] transition-colors ${
+                    forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  {lang === 'tr' ? 'Ulusal' : 'National'}
+                </button>
+              </div>
             </div>
           )}
         </div>

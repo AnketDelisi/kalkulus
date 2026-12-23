@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   ArrowLeft,
   ChevronDown,
@@ -43,6 +44,7 @@ const POPOVER_COLUMNS: Array<{
 
 export const ArchiveBanner: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
     archiveWhatIfParl,
@@ -53,7 +55,20 @@ export const ArchiveBanner: React.FC = () => {
     setArchiveComparisonId,
     stepArchiveElection,
     exitArchiveMode,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    archiveWhatIfParl: s.archiveWhatIfParl,
+    archiveComparisonId: s.archiveComparisonId,
+    archiveLoading: s.archiveLoading,
+    electionMode: s.electionMode,
+    enterArchiveElection: s.enterArchiveElection,
+    setArchiveComparisonId: s.setArchiveComparisonId,
+    stepArchiveElection: s.stepArchiveElection,
+    exitArchiveMode: s.exitArchiveMode,
+  }))
+);
 
   const [categoryFilter, setCategoryFilter] = useState<ArchiveCategory | 'all'>('all');
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -76,14 +91,16 @@ export const ArchiveBanner: React.FC = () => {
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.stopPropagation();
+        e.preventDefault();
         setPopoverOpen(false);
       }
     };
     window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
     return () => {
       window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKeyDown, true);
     };
   }, [popoverOpen]);
 

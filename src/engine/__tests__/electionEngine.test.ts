@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
+import { decodeTopoToGeoCollection } from '../../data/geoCache';
 import baseline2023Raw from '../../data/baseline2023.json';
 import baseline2024Raw from '../../data/baseline2024.json';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from '../../data/defaultParties';
@@ -103,9 +104,9 @@ describe('Kalkülüs Electoral Calculation Engine', () => {
     expect(result.partyPassedThreshold['ZP']).toBe(false); // Ata alliance below 7%
   });
 
-  it('provides 87 unified electoral district polygons in public/tr-districts-87.geojson', () => {
-    const geoPath = path.resolve(process.cwd(), 'public/tr-districts-87.geojson');
-    const raw = JSON.parse(fs.readFileSync(geoPath, 'utf8'));
+  it('provides 87 unified electoral district polygons in public/tr-districts-87.topo.json', () => {
+    const geoPath = path.resolve(process.cwd(), 'public/tr-districts-87.topo.json');
+    const raw = decodeTopoToGeoCollection(JSON.parse(fs.readFileSync(geoPath, 'utf8')));
     expect(raw.type).toBe('FeatureCollection');
     expect(raw.features.length).toBe(87);
     const ids = new Set(raw.features.map((f: any) => f.properties.id));

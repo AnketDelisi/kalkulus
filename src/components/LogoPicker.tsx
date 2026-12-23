@@ -5,6 +5,7 @@ import { LOGO_CATALOG, LogoCatalogCategory } from '../data/logoCatalog';
 import { Language } from '../types/election';
 import { getContrastTextColor } from '../utils/color';
 import {
+  detectLikelyMulticolorSvg,
   encodeSvgToDataUri,
   isSvgDataUrl,
   readAndSanitizeLogoFile,
@@ -77,17 +78,23 @@ export const LogoPicker: React.FC<LogoPickerProps> = ({
       setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        e.preventDefault();
+        setOpen(false);
+      }
     };
     const onResize = () => updatePosition();
 
     document.addEventListener('pointerdown', onDocPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onResize, true);
     return () => {
       document.removeEventListener('pointerdown', onDocPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onResize, true);
     };
   }, [open, updatePosition]);
 
@@ -111,7 +118,7 @@ export const LogoPicker: React.FC<LogoPickerProps> = ({
       setErrorMsg('');
       onChange({
         logoUrl: res.dataUri,
-        logoPreserveColors: res.isSvg ? false : true,
+        logoPreserveColors: res.isSvg ? res.isLikelyMulticolor : true,
       });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Logo upload failed');
@@ -131,7 +138,7 @@ export const LogoPicker: React.FC<LogoPickerProps> = ({
     setErrorMsg('');
     onChange({
       logoUrl: encodeSvgToDataUri(clean),
-      logoPreserveColors: false,
+      logoPreserveColors: detectLikelyMulticolorSvg(clean),
     });
     setShowPasteSvg(false);
     setSvgPasteDraft('');

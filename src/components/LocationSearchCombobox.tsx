@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Globe2, Landmark, MapPin, Search, X } from 'lucide-react';
 import { ABROAD_COUNTRIES_2023 } from '../data/abroadCountries';
 import {
@@ -49,6 +50,7 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
   isPresidential = false,
 }) => {
   const {
+
     lang,
     activeArchiveId,
     activeScope,
@@ -57,7 +59,18 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
     setActiveScope,
     setMapLayer,
     setZoomedProvinceId,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    activeScope: s.activeScope,
+    projection: s.projection,
+    mapLayer: s.mapLayer,
+    setActiveScope: s.setActiveScope,
+    setMapLayer: s.setMapLayer,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+  }))
+);
 
   const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
   const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);
@@ -243,13 +256,21 @@ export const LocationSearchCombobox: React.FC<LocationSearchComboboxProps> = ({
       return i ? `${i.name} (${provNameById[i.ilId] || i.ilId})` : activeScope.ilceId;
     }
     if (lang === 'tr') {
-      if (isLocal) return 'İl veya ilçe ara (81 il, 973 ilçe)...';
+      if (isLocal) {
+        return ilceDrilldownEnabled
+          ? `İl veya ilçe ara (${dataset.provinces.length} il, ${dataset.ilceler.length} ilçe)...`
+          : `İl ara (${dataset.provinces.length} il)...`;
+      }
       if (!ilceDrilldownEnabled) {
         return abroadUiEnabled ? 'İl, bölge veya ülke ara...' : 'İl veya bölge ara...';
       }
       return abroadUiEnabled ? 'İl, bölge, ilçe veya ülke ara...' : 'İl, bölge veya ilçe ara...';
     }
-    if (isLocal) return 'Search province or district...';
+    if (isLocal) {
+      return ilceDrilldownEnabled
+        ? `Search province or district (${dataset.provinces.length} prov, ${dataset.ilceler.length} dist)...`
+        : `Search province (${dataset.provinces.length} provinces)...`;
+    }
     if (!ilceDrilldownEnabled) {
       return abroadUiEnabled
         ? 'Search province, district, or country...'

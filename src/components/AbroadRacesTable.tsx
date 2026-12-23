@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Globe2, Lock } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
 import { useElectionStore } from '../store/useElectionStore';
@@ -20,6 +21,7 @@ export const AbroadRacesTable: React.FC<AbroadRacesTableProps> = ({
   onSelectAndGoToMap,
 }) => {
   const {
+
     lang,
     activeArchiveId,
     parties,
@@ -30,7 +32,20 @@ export const AbroadRacesTable: React.FC<AbroadRacesTableProps> = ({
     setActiveScope,
     setMapLayer,
     setZoomedProvinceId,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    parties: s.parties,
+    projection: s.projection,
+    presCandidates: s.presCandidates,
+    presRoundView: s.presRoundView,
+    presidentialProjection: s.presidentialProjection,
+    setActiveScope: s.setActiveScope,
+    setMapLayer: s.setMapLayer,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+  }))
+);
   const presRoundView =
     presidentialProjection.decidedInRound === 2 && !activeArchiveId?.endsWith('_ref')
       ? storedRoundView

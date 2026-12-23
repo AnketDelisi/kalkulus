@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Plus, Trash2, Zap } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 import type { BuffUnitType } from '../types/election';
 
 export const BuffManagerTab: React.FC = () => {
   const {
+
     lang,
     electionMode,
     parties,
@@ -17,7 +19,22 @@ export const BuffManagerTab: React.FC = () => {
     updateLocalBuff,
     removeLocalBuff,
     toggleLocalBuff,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    electionMode: s.electionMode,
+    parties: s.parties,
+    presCandidates: s.presCandidates,
+    localBuffs: s.localBuffs,
+    projection: s.projection,
+    presidentialProjection: s.presidentialProjection,
+    localProjection: s.localProjection,
+    addLocalBuff: s.addLocalBuff,
+    updateLocalBuff: s.updateLocalBuff,
+    removeLocalBuff: s.removeLocalBuff,
+    toggleLocalBuff: s.toggleLocalBuff,
+  }))
+);
 
   const [unitType, setUnitType] = useState<BuffUnitType>('province');
   const [unitSearch, setUnitSearch] = useState('');

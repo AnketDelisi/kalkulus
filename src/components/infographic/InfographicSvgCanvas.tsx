@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { GeoCollection, GeoFeature } from '../../data/geoCache';
+import type { CustomSelection } from '../../store/storeTypes';
 import {
   getColoredPartyLogoDataUri,
   getKalkulusLogoDataUri,
@@ -25,6 +26,7 @@ export const ASPECT_DIMENSIONS: Record<InfographicAspect, { width: number; heigh
   '16:9': { width: 1600, height: 900 },
   '4:5': { width: 1200, height: 1500 },
   '1:1': { width: 1200, height: 1200 },
+  '9:16': { width: 1080, height: 1920 },
 };
 
 interface InfographicSvgCanvasProps {
@@ -37,6 +39,7 @@ interface InfographicSvgCanvasProps {
   ilcelerGeo: GeoCollection | null;
   worldGeo?: GeoCollection | null;
   logosLoadedTick?: number;
+  customSelection?: CustomSelection;
 }
 
 function truncateText(text: string, maxLen: number): string {
@@ -71,6 +74,50 @@ function formatSignedDelta(val: number | undefined, lang: Language, decimals = 1
   const absStr =
     decimals === 0 ? String(Math.round(Math.abs(val))) : Math.abs(val).toFixed(decimals);
   return `${sign}${lang === 'tr' ? absStr.replace('.', ',') : absStr}`;
+}
+
+interface SeatDotGridLayout {
+  cols: number;
+  rows: number;
+  r: number;
+  pitchX: number;
+  pitchY: number;
+  gridW: number;
+  gridH: number;
+}
+
+function computeSeatDotGrid(count: number, availW: number, availH: number): SeatDotGridLayout {
+  const safeCount = Math.max(1, Math.round(count));
+  const safeW = Math.max(16, availW);
+  const safeH = Math.max(10, availH);
+  const maxRows = Math.min(safeCount, 12);
+
+  let bestRows = 1;
+  let bestCols = safeCount;
+  let bestR = 0;
+
+  for (let rows = 1; rows <= maxRows; rows++) {
+    const cols = Math.ceil(safeCount / rows);
+    const cellW = safeW / cols;
+    const cellH = safeH / rows;
+    const r = Math.min(6.5, Math.min(cellW, cellH) * 0.39);
+    if (r > bestR) {
+      bestR = r;
+      bestRows = rows;
+      bestCols = cols;
+    }
+  }
+
+  const r = Math.max(1.2, bestR);
+  const maxPitchX = bestCols > 1 ? Math.max(r * 2.08, (safeW - r * 2) / (bestCols - 1)) : 0;
+  const maxPitchY = bestRows > 1 ? Math.max(r * 2.08, (safeH - r * 2) / (bestRows - 1)) : 0;
+  const idealPitch = r * 2.55;
+  const pitchX = bestCols > 1 ? Math.min(idealPitch, maxPitchX) : 0;
+  const pitchY = bestRows > 1 ? Math.min(idealPitch, maxPitchY) : 0;
+  const gridW = (bestCols - 1) * pitchX + r * 2;
+  const gridH = (bestRows - 1) * pitchY + r * 2;
+
+  return { cols: bestCols, rows: bestRows, r, pitchX, pitchY, gridW, gridH };
 }
 
 interface ProjectedMapPane {
@@ -169,46 +216,96 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
   ilcelerGeo,
   worldGeo,
   logosLoadedTick,
+  customSelection,
 }) => {
   void logosLoadedTick;
   const { width, height } = ASPECT_DIMENSIONS[config.aspect];
-  const isDark = config.theme === 'kalkulus_dark';
-  const isVertical = config.aspect === '4:5' || config.aspect === '1:1';
+  const isDark = config.theme === 'kalkulus_dark' || config.theme === 'broadcast_slate';
+  const isVertical = config.aspect === '4:5' || config.aspect === '1:1' || config.aspect === '9:16';
   const isSpotlight = config.template === 'province_spotlight';
   const isTopCards = config.template === 'top_cards';
-  const isDualMap = !isSpotlight && !isTopCards && config.mapLayer === 'dual_il_ilce';
+  const isDualSummary = config.template === 'dual_summary';
+  const isDualMap =
+    !isSpotlight && !isTopCards && !isDualSummary && config.mapLayer === 'dual_il_ilce';
+  const pctDecimals: 1 | 2 = config.decimalPlaces ?? (data.mode === 'presidential' ? 2 : 1);
+  const titleScale = config.titleScale ?? 1;
+  const titleAlign = config.titleAlign ?? 'left';
+  const accentColor = config.customAccentColor?.trim() || '';
+  const fontFamily =
+    config.fontPreset === 'serif'
+      ? "'Georgia', 'Times New Roman', 'Liberation Serif', serif"
+      : config.fontPreset === 'condensed'
+      ? "'Arial Narrow', 'Roboto Condensed', 'Geist', 'Liberation Sans', sans-serif"
+      : "'Geist', 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif";
 
-  const palette = isDark
-    ? {
-        bg: '#090A0F',
-        panel: '#11131A',
-        panelAlt: '#161923',
-        headerBg: '#151822',
-        border: '#2D3348',
-        strongBorder: '#475569',
-        ink: '#F8FAFC',
-        muted: '#94A3B8',
-        subtleBar: '#1E293B',
-        mapBg: '#0D0F16',
-        strokeMap: '#090A0F',
-        pos: '#34D399',
-        neg: '#FB7185',
-      }
-    : {
-        bg: '#FFFFFF',
-        panel: '#FFFFFF',
-        panelAlt: '#F8F9FA',
-        headerBg: '#EAECF0',
-        border: '#A2A9B1',
-        strongBorder: '#202122',
-        ink: '#202122',
-        muted: '#54595D',
-        subtleBar: '#E9ECEF',
-        mapBg: '#F8F9FA',
-        strokeMap: '#090A0F',
-        pos: '#14804A',
-        neg: '#C81E1E',
-      };
+  const basePalette =
+    config.theme === 'kalkulus_dark'
+      ? {
+          bg: '#090A0F',
+          panel: '#11131A',
+          panelAlt: '#161923',
+          headerBg: '#151822',
+          border: '#2D3348',
+          strongBorder: '#475569',
+          ink: '#F8FAFC',
+          muted: '#94A3B8',
+          subtleBar: '#1E293B',
+          mapBg: '#0D0F16',
+          strokeMap: '#090A0F',
+          pos: '#34D399',
+          neg: '#FB7185',
+        }
+      : config.theme === 'broadcast_slate'
+      ? {
+          bg: '#0D1522',
+          panel: '#141F33',
+          panelAlt: '#1A2840',
+          headerBg: '#192740',
+          border: '#2F4261',
+          strongBorder: '#64748B',
+          ink: '#F8FAFC',
+          muted: '#94A3B8',
+          subtleBar: '#1E2D45',
+          mapBg: '#101A2B',
+          strokeMap: '#090A0F',
+          pos: '#34D399',
+          neg: '#FB7185',
+        }
+      : config.theme === 'editorial_paper'
+      ? {
+          bg: '#FAF7F0',
+          panel: '#FFFDF9',
+          panelAlt: '#F2EDE2',
+          headerBg: '#EBE4D5',
+          border: '#C5BCAE',
+          strongBorder: '#1C1917',
+          ink: '#1C1917',
+          muted: '#645D53',
+          subtleBar: '#E6DFD1',
+          mapBg: '#F2EDE2',
+          strokeMap: '#1C1917',
+          pos: '#15803D',
+          neg: '#B91C1C',
+        }
+      : {
+          bg: '#FFFFFF',
+          panel: '#FFFFFF',
+          panelAlt: '#F8F9FA',
+          headerBg: '#EAECF0',
+          border: '#A2A9B1',
+          strongBorder: '#202122',
+          ink: '#202122',
+          muted: '#54595D',
+          subtleBar: '#E9ECEF',
+          mapBg: '#F8F9FA',
+          strokeMap: '#090A0F',
+          pos: '#14804A',
+          neg: '#C81E1E',
+        };
+
+  const palette = config.customBgColor?.trim()
+    ? { ...basePalette, bg: config.customBgColor.trim() }
+    : basePalette;
 
   // Use provincial metrics when Province Spotlight is active
   const displayRows = isSpotlight && data.spotlightRows.length > 0 ? data.spotlightRows : data.rows;
@@ -226,17 +323,25 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       : data.totalPrimaryCount;
 
   // Outer Layout Coordinates (slim, clean Wikipedia-style header & generous body area)
-  const padX = 44;
+  const padX =
+    config.paddingDensity === 'compact'
+      ? 28
+      : config.paddingDensity === 'spacious'
+      ? 64
+      : 44;
   const headerTop = 22;
-  const headerBottom = 100;
-  const footerTop = config.showWatermark ? height - 34 : height - 16;
+  const headerBottom = titleScale > 1.05 ? 108 : titleScale < 0.95 ? 92 : 100;
+  const trimmedFooterNote = config.footerNote?.trim() || '';
+  const hasFooter = Boolean(config.showWatermark || config.customLogoDataUri || trimmedFooterNote);
+  const footerTop = hasFooter ? height - 34 : height - 16;
   const bodyTop = isTopCards ? 22 : headerBottom + 14;
   const bodyBottom = footerTop - 10;
   const bodyH = bodyBottom - bodyTop;
 
+  const presTopCardsCap = config.maxRows && config.maxRows > 0 ? config.maxRows : 6;
   const presTopCards =
     isTopCards && data.mode === 'presidential'
-      ? displayRows.filter((r) => r.id !== 'OTHER').slice(0, 6)
+      ? displayRows.filter((r) => r.id !== 'OTHER').slice(0, presTopCardsCap)
       : [];
   const presTopCardsH = data.presRoundMode === 'combined' ? 192 : 172;
 
@@ -311,10 +416,518 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
         h: (mapInnerBox.h - 44) / 2,
       };
 
+  // Dedicated 4-band layout boxes for Dual Summary (İkili Özet) template
+  const dsGap = 16;
+  const dsDataGap = 28;
+  const dsShowData = config.showTable || config.showVisualSummary;
+  const dsStackMaps = config.aspect === '4:5' || config.aspect === '9:16';
+  const dsMapRatio = !dsShowData
+    ? 1
+    : dsStackMaps
+    ? config.aspect === '9:16'
+      ? 0.45
+      : 0.48
+    : isVertical
+    ? 0.41
+    : 0.48;
+  const dsMapH = config.showMap
+    ? Math.round((bodyH - (dsShowData ? dsGap : 0)) * dsMapRatio)
+    : 0;
+  const dsDataY = config.showMap ? bodyTop + dsMapH + dsGap : bodyTop;
+  const dsDataH = dsShowData ? Math.max(120, bodyBottom - dsDataY) : 0;
+  const dsColW = Math.floor((width - padX * 2 - dsDataGap) / 2);
+  const dsRightColW = width - padX * 2 - dsColW - dsDataGap;
+  const dsMapOuter = { x: padX, y: bodyTop, w: width - padX * 2, h: dsMapH };
+  const dsMapMidX = dsMapOuter.x + Math.floor(dsMapOuter.w / 2);
+  const dsMapMidY = dsMapOuter.y + Math.floor(dsMapOuter.h / 2);
+  const dsLeftMapInner = dsStackMaps
+    ? {
+        x: dsMapOuter.x + 4,
+        y: dsMapOuter.y + 18,
+        w: dsMapOuter.w - 8,
+        h: Math.max(70, dsMapMidY - dsMapOuter.y - 24),
+      }
+    : {
+        x: dsMapOuter.x + 2,
+        y: dsMapOuter.y + 20,
+        w: dsMapMidX - dsMapOuter.x - 14,
+        h: Math.max(80, dsMapOuter.h - 24),
+      };
+  const dsRightMapInner = dsStackMaps
+    ? {
+        x: dsMapOuter.x + 4,
+        y: dsMapMidY + 20,
+        w: dsMapOuter.w - 8,
+        h: Math.max(70, dsMapOuter.y + dsMapOuter.h - dsMapMidY - 24),
+      }
+    : {
+        x: dsMapMidX + 12,
+        y: dsMapOuter.y + 20,
+        w: dsMapOuter.x + dsMapOuter.w - dsMapMidX - 14,
+        h: Math.max(80, dsMapOuter.h - 24),
+      };
+  const dsVotesBox = { x: padX, y: dsDataY, w: dsColW, h: dsDataH };
+  const dsSeatsBox = { x: padX + dsColW + dsDataGap, y: dsDataY, w: dsRightColW, h: dsDataH };
+
   // Compute primary & optional secondary map panes
   const { primaryPane, secondaryPane } = useMemo(() => {
     const empty: ProjectedMapPane = { paths: [], borders: [], seatClusters: [] };
     if (!config.showMap) return { primaryPane: empty, secondaryPane: null as ProjectedMapPane | null };
+
+    const hasCustomSel =
+      config.selectionScope === 'custom' &&
+      Boolean(
+        customSelection &&
+          (customSelection.provinceIds.length > 0 ||
+            (customSelection.districtIds?.length ?? 0) > 0 ||
+            customSelection.ilceIds.length > 0)
+      );
+    const mutedFill = isDark ? '#1E2433' : '#E2E8F0';
+
+    if (isDualSummary) {
+      if (!provincesGeo) return { primaryPane: empty, secondaryPane: empty };
+      const use87 = data.mode === 'parliamentary' && Boolean(districts87Geo);
+
+      if (hasCustomSel && customSelection) {
+        const framing = config.selectionMapFraming ?? 'crop';
+        const provSet = new Set(customSelection.provinceIds);
+        const distSet = new Set(customSelection.districtIds || []);
+        const ilceSet = new Set(customSelection.ilceIds);
+        const hasStandaloneIlce = customSelection.ilceIds.length > 0;
+        const hasStandaloneDist = distSet.size > 0;
+
+        const isIlceSelected = (f: GeoFeature) =>
+          ilceSet.has(f.properties.id) ||
+          Boolean(f.properties.districtId && distSet.has(f.properties.districtId)) ||
+          Boolean(f.properties.ilId && provSet.has(f.properties.ilId));
+
+        const combinedTopFills: Record<string, string> = {
+          ...data.provinceFillById,
+          ...data.districtFillById,
+          ...data.ilceFillById,
+        };
+
+        const selectedTopFeatures: GeoFeature[] = [];
+        if (use87 && districts87Geo) {
+          for (const f of districts87Geo.features) {
+            if (
+              distSet.has(f.properties.id) ||
+              (f.properties.ilId && provSet.has(f.properties.ilId))
+            ) {
+              selectedTopFeatures.push(f);
+            }
+          }
+        } else {
+          for (const f of provincesGeo.features) {
+            if (provSet.has(f.properties.id)) {
+              selectedTopFeatures.push(f);
+            }
+          }
+          if (hasStandaloneDist && districts87Geo) {
+            for (const f of districts87Geo.features) {
+              if (
+                distSet.has(f.properties.id) &&
+                !(f.properties.ilId && provSet.has(f.properties.ilId))
+              ) {
+                selectedTopFeatures.push(f);
+              }
+            }
+          }
+        }
+        if (hasStandaloneIlce && ilcelerGeo) {
+          for (const f of ilcelerGeo.features) {
+            if (ilceSet.has(f.properties.id)) {
+              selectedTopFeatures.push(f);
+            }
+          }
+        }
+
+        const selectedBottomFeatures: GeoFeature[] = ilcelerGeo
+          ? ilcelerGeo.features.filter(isIlceSelected)
+          : [];
+        const selectedParentBorders: GeoFeature[] = [
+          ...provincesGeo.features.filter((f) => provSet.has(f.properties.id)),
+          ...(districts87Geo
+            ? districts87Geo.features.filter(
+                (f) =>
+                  distSet.has(f.properties.id) &&
+                  !(f.properties.ilId && provSet.has(f.properties.ilId))
+              )
+            : []),
+        ];
+
+        if (framing === 'crop') {
+          const fitFeats =
+            selectedBottomFeatures.length > 0 ? selectedBottomFeatures : selectedTopFeatures;
+          if (fitFeats.length === 0) return { primaryPane: empty, secondaryPane: empty };
+          const fitCol: GeoCollection = { type: 'FeatureCollection', features: fitFeats };
+          const leftPane = buildProjectedMapPane(
+            dsLeftMapInner,
+            selectedTopFeatures.length > 0 ? selectedTopFeatures : fitFeats,
+            fitCol,
+            combinedTopFills,
+            [],
+            data.mode === 'parliamentary' && config.showSeatCircles && !hasStandaloneIlce
+              ? {
+                  enabled: true,
+                  seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
+                  partyColorMap: data.partyColorMap,
+                  isDistrictLayer: use87,
+                }
+              : undefined,
+            mutedFill
+          );
+          const rightPane =
+            selectedBottomFeatures.length > 0
+              ? buildProjectedMapPane(
+                  dsRightMapInner,
+                  selectedBottomFeatures,
+                  fitCol,
+                  data.ilceFillById,
+                  selectedParentBorders,
+                  undefined,
+                  mutedFill
+                )
+              : empty;
+          return { primaryPane: leftPane, secondaryPane: rightPane };
+        }
+
+        // Highlight framing on full Turkey map
+        const useDistTop = (use87 || hasStandaloneDist) && Boolean(districts87Geo);
+        const topGeo = useDistTop ? districts87Geo! : provincesGeo;
+        const hiTopFills: Record<string, string> = {};
+        const filteredSeatMap: Record<
+          string,
+          { seats: Record<string, number>; votes: Record<string, number> }
+        > = {};
+        const srcSeatMap = useDistTop ? data.districtSeatMap : data.provinceSeatMap;
+        for (const f of topGeo.features) {
+          const id = f.properties.id;
+          const sel = useDistTop
+            ? distSet.has(id) || Boolean(f.properties.ilId && provSet.has(f.properties.ilId))
+            : provSet.has(id);
+          hiTopFills[id] = sel
+            ? (useDistTop ? data.districtFillById[id] : data.provinceFillById[id]) || mutedFill
+            : mutedFill;
+          if (sel && srcSeatMap[id]) {
+            filteredSeatMap[id] = srcSeatMap[id];
+          }
+        }
+        const leftPane = buildProjectedMapPane(
+          dsLeftMapInner,
+          topGeo.features,
+          provincesGeo,
+          hiTopFills,
+          [],
+          data.mode === 'parliamentary' && config.showSeatCircles && !hasStandaloneIlce
+            ? {
+                enabled: true,
+                seatMap: filteredSeatMap,
+                partyColorMap: data.partyColorMap,
+                isDistrictLayer: useDistTop,
+              }
+            : undefined,
+          mutedFill
+        );
+        const rightPane = ilcelerGeo
+          ? (() => {
+              const hiIlceFills: Record<string, string> = {};
+              for (const f of ilcelerGeo.features) {
+                hiIlceFills[f.properties.id] = isIlceSelected(f)
+                  ? data.ilceFillById[f.properties.id] || mutedFill
+                  : mutedFill;
+              }
+              return buildProjectedMapPane(
+                dsRightMapInner,
+                ilcelerGeo.features,
+                provincesGeo,
+                hiIlceFills,
+                provincesGeo.features,
+                undefined,
+                mutedFill
+              );
+            })()
+          : empty;
+        return { primaryPane: leftPane, secondaryPane: rightPane };
+      }
+
+      // Full Turkey Dual Summary
+      const topFeatures = use87 ? districts87Geo!.features : provincesGeo.features;
+      const topFit = use87 ? districts87Geo! : provincesGeo;
+      const leftPane = buildProjectedMapPane(
+        dsLeftMapInner,
+        topFeatures,
+        topFit,
+        use87 ? data.districtFillById : data.provinceFillById,
+        [],
+        data.mode === 'parliamentary'
+          ? {
+              enabled: config.showSeatCircles,
+              seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
+              partyColorMap: data.partyColorMap,
+              isDistrictLayer: use87,
+            }
+          : undefined,
+        mutedFill
+      );
+      const rightPane = ilcelerGeo
+        ? buildProjectedMapPane(
+            dsRightMapInner,
+            ilcelerGeo.features,
+            provincesGeo,
+            data.ilceFillById,
+            provincesGeo.features,
+            undefined,
+            mutedFill
+          )
+        : empty;
+      return { primaryPane: leftPane, secondaryPane: rightPane };
+    }
+
+    if (hasCustomSel && customSelection && provincesGeo) {
+      const framing = config.selectionMapFraming ?? 'crop';
+      const provSet = new Set(customSelection.provinceIds);
+      const distSet = new Set(customSelection.districtIds || []);
+      const ilceSet = new Set(customSelection.ilceIds);
+      const hasStandaloneIlce = customSelection.ilceIds.length > 0;
+      const hasStandaloneDist = distSet.size > 0;
+      const use87 =
+        data.mode === 'parliamentary' &&
+        (config.mapLayer === '87_district' || config.mapLayer === 'dual_il_ilce') &&
+        Boolean(districts87Geo);
+
+      const isIlceSelected = (f: GeoFeature) =>
+        ilceSet.has(f.properties.id) ||
+        Boolean(f.properties.districtId && distSet.has(f.properties.districtId)) ||
+        Boolean(f.properties.ilId && provSet.has(f.properties.ilId));
+
+      // Combined fill lookup (province ids "01".."81", district ids "34-1", ilce ids "35-bornova" are disjoint)
+      const combinedTopFills: Record<string, string> = {
+        ...data.provinceFillById,
+        ...data.districtFillById,
+        ...data.ilceFillById,
+      };
+
+      const selectedTopFeatures: GeoFeature[] = [];
+      if (use87 && districts87Geo) {
+        for (const f of districts87Geo.features) {
+          if (
+            distSet.has(f.properties.id) ||
+            (f.properties.ilId && provSet.has(f.properties.ilId))
+          ) {
+            selectedTopFeatures.push(f);
+          }
+        }
+      } else {
+        for (const f of provincesGeo.features) {
+          if (provSet.has(f.properties.id)) {
+            selectedTopFeatures.push(f);
+          }
+        }
+        if (hasStandaloneDist && districts87Geo) {
+          for (const f of districts87Geo.features) {
+            if (distSet.has(f.properties.id) && !(f.properties.ilId && provSet.has(f.properties.ilId))) {
+              selectedTopFeatures.push(f);
+            }
+          }
+        }
+      }
+      if (hasStandaloneIlce && ilcelerGeo) {
+        for (const f of ilcelerGeo.features) {
+          if (ilceSet.has(f.properties.id)) {
+            selectedTopFeatures.push(f);
+          }
+        }
+      }
+
+      const selectedBottomFeatures: GeoFeature[] = ilcelerGeo
+        ? ilcelerGeo.features.filter(isIlceSelected)
+        : [];
+      const selectedParentBorders: GeoFeature[] = [
+        ...provincesGeo.features.filter((f) => provSet.has(f.properties.id)),
+        ...(districts87Geo
+          ? districts87Geo.features.filter(
+              (f) =>
+                distSet.has(f.properties.id) &&
+                !(f.properties.ilId && provSet.has(f.properties.ilId))
+            )
+          : []),
+      ];
+
+      // Dual "İl + İlçe" view for custom selection
+      if (isDualMap) {
+        if (framing === 'crop') {
+          const fitFeats =
+            selectedBottomFeatures.length > 0 ? selectedBottomFeatures : selectedTopFeatures;
+          if (fitFeats.length === 0) return { primaryPane: empty, secondaryPane: empty };
+          const fitCol: GeoCollection = { type: 'FeatureCollection', features: fitFeats };
+          const topPane = buildProjectedMapPane(
+            dualTopBox,
+            selectedTopFeatures.length > 0 ? selectedTopFeatures : fitFeats,
+            fitCol,
+            combinedTopFills,
+            [],
+            data.mode === 'parliamentary' &&
+              config.showSeatCircles &&
+              !hasStandaloneIlce &&
+              !hasStandaloneDist &&
+              provSet.size >= 4
+              ? {
+                  enabled: true,
+                  seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
+                  partyColorMap: data.partyColorMap,
+                  isDistrictLayer: use87,
+                }
+              : undefined,
+            mutedFill
+          );
+          const bottomPane =
+            selectedBottomFeatures.length > 0
+              ? buildProjectedMapPane(
+                  dualBottomBox,
+                  selectedBottomFeatures,
+                  fitCol,
+                  data.ilceFillById,
+                  selectedParentBorders,
+                  undefined,
+                  mutedFill
+                )
+              : empty;
+          return { primaryPane: topPane, secondaryPane: bottomPane };
+        }
+
+        // Highlight framing in dual view
+        const useDistTop = (use87 || hasStandaloneDist) && Boolean(districts87Geo);
+        const topGeo = useDistTop ? districts87Geo! : provincesGeo;
+        const hiTopFills: Record<string, string> = {};
+        if (useDistTop && districts87Geo) {
+          for (const f of districts87Geo.features) {
+            const sel =
+              distSet.has(f.properties.id) ||
+              Boolean(f.properties.ilId && provSet.has(f.properties.ilId));
+            hiTopFills[f.properties.id] = sel
+              ? data.districtFillById[f.properties.id] || mutedFill
+              : mutedFill;
+          }
+        } else {
+          for (const f of provincesGeo.features) {
+            const sel = provSet.has(f.properties.id);
+            hiTopFills[f.properties.id] = sel
+              ? data.provinceFillById[f.properties.id] || mutedFill
+              : mutedFill;
+          }
+        }
+        const topPane = buildProjectedMapPane(
+          dualTopBox,
+          topGeo.features,
+          provincesGeo,
+          hiTopFills,
+          [],
+          undefined,
+          mutedFill
+        );
+        const bottomPane = ilcelerGeo
+          ? (() => {
+              const hiIlceFills: Record<string, string> = {};
+              for (const f of ilcelerGeo.features) {
+                hiIlceFills[f.properties.id] = isIlceSelected(f)
+                  ? data.ilceFillById[f.properties.id] || mutedFill
+                  : mutedFill;
+              }
+              return buildProjectedMapPane(
+                dualBottomBox,
+                ilcelerGeo.features,
+                provincesGeo,
+                hiIlceFills,
+                provincesGeo.features,
+                undefined,
+                mutedFill
+              );
+            })()
+          : empty;
+        return { primaryPane: topPane, secondaryPane: bottomPane };
+      }
+
+      // Single map view for custom selection
+      if (framing === 'crop') {
+        if ((config.mapLayer === '973_ilce' || isSpotlight) && selectedBottomFeatures.length > 0) {
+          const croppedIlcePane = buildProjectedMapPane(
+            mapInnerBox,
+            selectedBottomFeatures,
+            { type: 'FeatureCollection', features: selectedBottomFeatures },
+            data.ilceFillById,
+            selectedParentBorders,
+            undefined,
+            mutedFill
+          );
+          return { primaryPane: croppedIlcePane, secondaryPane: null };
+        }
+        if (selectedTopFeatures.length === 0) return { primaryPane: empty, secondaryPane: null };
+        const croppedPane = buildProjectedMapPane(
+          mapInnerBox,
+          selectedTopFeatures,
+          { type: 'FeatureCollection', features: selectedTopFeatures },
+          combinedTopFills,
+          [],
+          data.mode === 'parliamentary' &&
+            config.showSeatCircles &&
+            !hasStandaloneIlce &&
+            !hasStandaloneDist &&
+            provSet.size >= 4
+            ? {
+                enabled: true,
+                seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
+                partyColorMap: data.partyColorMap,
+                isDistrictLayer: use87,
+              }
+            : undefined,
+          mutedFill
+        );
+        return { primaryPane: croppedPane, secondaryPane: null };
+      } else {
+        // Highlight mode: full Turkey map with unselected units muted
+        const use973 = (config.mapLayer === '973_ilce' || hasStandaloneIlce) && Boolean(ilcelerGeo);
+        if (use973 && ilcelerGeo) {
+          const hiIlceFills: Record<string, string> = {};
+          for (const f of ilcelerGeo.features) {
+            hiIlceFills[f.properties.id] = isIlceSelected(f)
+              ? data.ilceFillById[f.properties.id] || mutedFill
+              : mutedFill;
+          }
+          const hiPane = buildProjectedMapPane(
+            mapInnerBox,
+            ilcelerGeo.features,
+            provincesGeo,
+            hiIlceFills,
+            provincesGeo.features,
+            undefined,
+            mutedFill
+          );
+          return { primaryPane: hiPane, secondaryPane: null };
+        }
+        const useDistHi = (use87 || hasStandaloneDist) && Boolean(districts87Geo);
+        const activeGeo = useDistHi ? districts87Geo! : provincesGeo;
+        const hiFills: Record<string, string> = {};
+        const srcFills = useDistHi ? data.districtFillById : data.provinceFillById;
+        for (const f of activeGeo.features) {
+          const id = f.properties.id;
+          const selected = useDistHi
+            ? distSet.has(id) || Boolean(f.properties.ilId && provSet.has(f.properties.ilId))
+            : provSet.has(id);
+          hiFills[id] = selected ? srcFills[id] || mutedFill : mutedFill;
+        }
+        const hiPane = buildProjectedMapPane(
+          mapInnerBox,
+          activeGeo.features,
+          provincesGeo,
+          hiFills,
+          [],
+          undefined,
+          mutedFill
+        );
+        return { primaryPane: hiPane, secondaryPane: null };
+      }
+    }
 
     if (isSpotlight && ilcelerGeo && provincesGeo) {
       const pFeat = provincesGeo.features.find((f) => f.properties.id === config.spotlightProvinceId);
@@ -438,9 +1051,13 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     config.showMap,
     config.mapLayer,
     config.spotlightProvinceId,
+    config.selectionScope,
+    config.selectionMapFraming,
     config.showSeatCircles,
+    customSelection,
     isSpotlight,
     isDualMap,
+    isDualSummary,
     data,
     provincesGeo,
     districts87Geo,
@@ -459,6 +1076,14 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     dualBottomBox.y,
     dualBottomBox.w,
     dualBottomBox.h,
+    dsLeftMapInner.x,
+    dsLeftMapInner.y,
+    dsLeftMapInner.w,
+    dsLeftMapInner.h,
+    dsRightMapInner.x,
+    dsRightMapInner.y,
+    dsRightMapInner.w,
+    dsRightMapInner.h,
   ]);
 
   // Split right column cleanly (Province Spotlight uses compact seat-circle strip instead of tall hemicycle)
@@ -568,6 +1193,11 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     config.showDeltaColumn && (data.mode !== 'presidential' || hasAnyDelta);
   const isPresCombinedTable =
     data.mode === 'presidential' && data.presRoundMode === 'combined';
+  const showPct = config.showPctColumn !== false;
+  const showStat = config.showPrimaryStatColumn !== false;
+  const showVotes =
+    !isPresCombinedTable &&
+    (config.showVotesColumn ?? (data.mode === 'presidential' && !isSpotlight));
 
   const primaryStatLabel =
     data.mode === 'parliamentary'
@@ -600,112 +1230,168 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
 
   const maxVisibleRows = Math.min(
     displayRows.length,
+    config.maxRows && config.maxRows > 0 ? config.maxRows : 99,
     Math.max(5, Math.floor((tableBox.h - 46) / 38))
   );
 
-  // Tidy, responsive column anchors inside tableBox
-  const colDeltaX = tableBox.x + tableBox.w - 16;
-  const colStatX = effectiveShowDelta
-    ? colDeltaX - (data.mode === 'presidential' ? (isPresCombinedTable ? 72 : 68) : 70)
-    : colDeltaX;
-  const colR2PctX = colStatX - (isSpotlight ? 94 : 78);
+  // Right-to-left dynamic column anchors inside tableBox so toggled-off columns reclaim space cleanly
+  let colCursorX = tableBox.x + tableBox.w - 16;
+  const colDeltaX = colCursorX;
+  if (effectiveShowDelta) {
+    colCursorX -= data.mode === 'presidential' ? (isPresCombinedTable ? 72 : 68) : 66;
+  }
+  const colStatX = colCursorX;
+  if (showStat) {
+    colCursorX -= isSpotlight ? 94 : data.mode === 'local' ? 84 : 72;
+  }
+  const colR2PctX = colCursorX;
   const colR1PctX = colR2PctX - 74;
-  const colVotesX =
-    data.mode === 'presidential' && !isPresCombinedTable && !isSpotlight ? colStatX - 58 : colStatX;
-  const colPctX =
-    data.mode === 'presidential'
-      ? colVotesX - (isSpotlight ? 96 : 74)
-      : colStatX - 78;
+  let colVotesX = colCursorX;
+  let colPctX = colCursorX;
+  if (isPresCombinedTable) {
+    colCursorX -= 142;
+  } else {
+    if (showVotes) {
+      colVotesX = colCursorX;
+      colCursorX -= 76;
+    }
+    if (showPct) {
+      colPctX = colCursorX;
+      colCursorX -= 68;
+    }
+  }
+  const availBarW = colCursorX - (tableBox.x + 210);
   const barWMax = isPresCombinedTable
     ? 0
-    : config.showSeatBars
-    ? data.mode === 'presidential'
-      ? Math.min(100, Math.max(40, colPctX - (tableBox.x + 250)))
-      : Math.min(120, Math.max(60, tableBox.w - 390))
+    : config.showSeatBars && availBarW >= 40
+    ? Math.min(120, Math.floor(availBarW))
     : 0;
-  const barStartX = colPctX - 66 - barWMax;
+  const barStartX = colCursorX - barWMax;
 
   return (
     <svg
       ref={svgRef}
       viewBox={`0 0 ${width} ${height}`}
       className="w-full h-auto block select-none"
-      fontFamily="'Geist', 'Inter', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif"
+      fontFamily={fontFamily}
     >
       {/* Canvas Background */}
-      <rect x={0} y={0} width={width} height={height} fill={palette.bg} />
+      {!config.transparentBg && (
+        <rect x={0} y={0} width={width} height={height} fill={palette.bg} />
+      )}
 
       {/* Top Coalition / Result Ribbon */}
-      {!isTopCards && (() => {
-        let curX = 0;
-        return topStripRows.map((row) => {
-          const segW = (row.share / 100) * width;
-          const x = curX;
-          curX += segW;
-          return <rect key={`strip-${row.id}`} x={x} y={0} width={segW + 0.5} height={7} fill={row.color} />;
-        });
-      })()}
+      {!isTopCards &&
+        config.showTopRibbon !== false &&
+        (accentColor ? (
+          <rect x={0} y={0} width={width} height={7} fill={accentColor} />
+        ) : (() => {
+          let curX = 0;
+          return topStripRows.map((row) => {
+            const segW = (row.share / 100) * width;
+            const x = curX;
+            curX += segW;
+            return <rect key={`strip-${row.id}`} x={x} y={0} width={segW + 0.5} height={7} fill={row.color} />;
+          });
+        })())}
 
       {/* Clean Minimal Editorial Header */}
-      {!isTopCards && (
-      <g>
-        <text
-          x={padX}
-          y={headerTop + 34}
-          fontSize={isVertical ? 25 : 30}
-          fontWeight={800}
-          fill={palette.ink}
-        >
-          {truncateText(config.title || data.modeBadge, isVertical ? 42 : 52)}
-        </text>
-        <text
-          x={padX}
-          y={headerTop + 60}
-          fontSize={isVertical ? 13.5 : 14.5}
-          fontWeight={500}
-          fill={palette.muted}
-        >
-          {truncateText(config.subtitle, isVertical ? 64 : 86)}
-        </text>
+      {!isTopCards && (() => {
+        const rawTitle = (config.title || data.modeBadge).trim();
+        const rawSubtitle = (config.subtitle || '').trim();
+        const showRightMetrics = !isVertical || titleAlign !== 'center';
+        const availTitleW = Math.max(
+          260,
+          titleAlign === 'center'
+            ? showRightMetrics
+              ? width - padX * 2 - 420
+              : width - padX * 2 - 20
+            : showRightMetrics
+            ? width - padX * 2 - 250
+            : width - padX * 2
+        );
+        const baseTitleFont = Math.round((isVertical ? 25 : 30) * titleScale);
+        const estTitleW = rawTitle.length * baseTitleFont * 0.56;
+        const fittedTitleFont =
+          estTitleW > availTitleW
+            ? Math.max(15, Math.floor(availTitleW / Math.max(1, rawTitle.length * 0.56)))
+            : baseTitleFont;
+        const maxTitleChars = Math.max(54, Math.floor(availTitleW / (15 * 0.56)));
 
-        {/* Non-Repetitive Right Summary Metrics */}
-        <text
-          x={width - padX}
-          y={headerTop + 32}
-          textAnchor="end"
-          fontSize={14}
-          fontWeight={800}
-          fill={palette.ink}
-        >
-          {isSpotlight && data.spotlightProvinceName
-            ? `${data.spotlightProvinceName} · ${lang === 'tr' ? 'Katılım' : 'Turnout'} ${formatPct(
-                displayTurnout,
-                lang,
-                1
-              )}`
-            : `${lang === 'tr' ? 'Katılım' : 'Turnout'} ${formatPct(displayTurnout, lang, 1)}`}
-        </text>
-        <text
-          x={width - padX}
-          y={headerTop + 58}
-          textAnchor="end"
-          fontSize={13}
-          fontWeight={600}
-          fill={palette.muted}
-        >
-          {`${formatInt(displayValidVotes, lang)} ${lang === 'tr' ? 'Geçerli Oy' : 'Valid Votes'}`}
-        </text>
+        const baseSubFont = isVertical ? 13.5 : 14.5;
+        const estSubW = rawSubtitle.length * baseSubFont * 0.52;
+        const fittedSubFont =
+          estSubW > availTitleW
+            ? Math.max(11, Math.floor(availTitleW / Math.max(1, rawSubtitle.length * 0.52)))
+            : baseSubFont;
+        const maxSubChars = Math.max(80, Math.floor(availTitleW / (11 * 0.52)));
 
-        <line
-          x1={padX}
-          y1={headerBottom}
-          x2={width - padX}
-          y2={headerBottom}
-          stroke={palette.border}
-          strokeWidth={1.5}
-        />
-      </g>
-      )}
+        return (
+          <g>
+            <text
+              x={titleAlign === 'center' ? width / 2 : padX}
+              y={headerTop + (titleScale > 1.05 ? 38 : 34)}
+              textAnchor={titleAlign === 'center' ? 'middle' : 'start'}
+              fontSize={fittedTitleFont}
+              fontWeight={800}
+              fill={palette.ink}
+            >
+              {truncateText(rawTitle, maxTitleChars)}
+            </text>
+            <text
+              x={titleAlign === 'center' ? width / 2 : padX}
+              y={headerTop + (titleScale > 1.05 ? 66 : 60)}
+              textAnchor={titleAlign === 'center' ? 'middle' : 'start'}
+              fontSize={fittedSubFont}
+              fontWeight={500}
+              fill={palette.muted}
+            >
+              {truncateText(rawSubtitle, maxSubChars)}
+            </text>
+
+            {/* Non-Repetitive Right Summary Metrics */}
+            {showRightMetrics && (
+              <>
+                <text
+                  x={width - padX}
+                  y={headerTop + 32}
+                  textAnchor="end"
+                  fontSize={titleAlign === 'center' ? 12.5 : 14}
+                  fontWeight={800}
+                  fill={palette.ink}
+                >
+                  {isSpotlight && data.spotlightProvinceName
+                    ? `${data.spotlightProvinceName} · ${lang === 'tr' ? 'Katılım' : 'Turnout'} ${formatPct(
+                        displayTurnout,
+                        lang,
+                        pctDecimals
+                      )}`
+                    : `${lang === 'tr' ? 'Katılım' : 'Turnout'} ${formatPct(displayTurnout, lang, pctDecimals)}`}
+                </text>
+                <text
+                  x={width - padX}
+                  y={headerTop + 58}
+                  textAnchor="end"
+                  fontSize={titleAlign === 'center' ? 11.5 : 13}
+                  fontWeight={600}
+                  fill={palette.muted}
+                >
+                  {`${formatInt(displayValidVotes, lang)} ${lang === 'tr' ? 'Geçerli Oy' : 'Valid Votes'}`}
+                </text>
+              </>
+            )}
+
+            <line
+              x1={padX}
+              y1={headerBottom}
+              x2={width - padX}
+              y2={headerBottom}
+              stroke={accentColor || palette.border}
+              strokeWidth={accentColor ? 2.5 : 1.5}
+            />
+          </g>
+        );
+      })()}
 
       {/* Top Candidate Boxes Band (Minimal Presidential Üst Kartlar Mode) */}
       {isTopCards &&
@@ -759,7 +1445,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     fontSize={13}
                     fontWeight={700}
                   >
-                    {`1T: ${formatPct(data.presSummary.r1Turnout, lang, 2)}`}
+                    {`${lang === 'tr' ? '1T' : 'R1'}: ${formatPct(data.presSummary.r1Turnout, lang, 2)}`}
                   </text>
                 )}
               </g>
@@ -776,7 +1462,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 const isCombinedCard =
                   data.presRoundMode === 'combined' && row.r2Share !== undefined;
                 const displayPct = isCombinedCard ? row.r2Share! : row.share;
-                const surname = row.shortName;
+                const surname = truncateText(row.shortName, 14);
                 const surnameFontSize =
                   surname.length >= 12
                     ? cardW < 155
@@ -843,7 +1529,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                       fontWeight={800}
                       letterSpacing={-0.6}
                     >
-                      {formatPct(displayPct, lang, 2)}
+                      {formatPct(displayPct, lang, pctDecimals)}
                     </text>
 
                     {isCombinedCard && (
@@ -855,7 +1541,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                         fontSize={13}
                         fontWeight={700}
                       >
-                        {`1T: ${formatPct(row.share, lang, 2)}`}
+                        {`${lang === 'tr' ? '1T' : 'R1'}: ${formatPct(row.share, lang, pctDecimals)}`}
                       </text>
                     )}
                   </g>
@@ -872,7 +1558,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
         const cardRows = displayRows
           .filter((r) => r.id !== 'OTHER' && (r.share >= config.minVoteCutoffPct || (r.primaryStat ?? 0) > 0))
           .sort((a, b) => b.share - a.share)
-          .slice(0, 12);
+          .slice(0, config.maxRows && config.maxRows > 0 ? config.maxRows : 12);
 
         const showAllianceHeaders = data.mode === 'parliamentary';
 
@@ -1000,8 +1686,13 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 ? getColoredPartyLogoDataUri(row.logoUrl, boxTheme.fg, row.logoPreserveColors)
                 : null;
               const logoSize = Math.round(cardW * 0.8);
-              const statVal =
-                row.primaryStat !== undefined ? String(row.primaryStat) : formatPct(row.share, lang, 1);
+              const hasPrimaryStat = row.primaryStat !== undefined;
+              const statVal = hasPrimaryStat
+                ? String(row.primaryStat)
+                : formatPct(row.share, lang, pctDecimals);
+              const subStatVal = hasPrimaryStat
+                ? formatPct(row.share, lang, pctDecimals)
+                : formatCompactVotes(row.votes, lang);
 
               return (
                 <g key={row.id}>
@@ -1058,7 +1749,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     {statVal}
                   </text>
 
-                  {/* Bold Vote Share % */}
+                  {/* Bold Vote Share % (or Vote Count when primary stat is omitted) */}
                   <text
                     x={x + cardW / 2}
                     y={pctY}
@@ -1067,7 +1758,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     fontSize={cardW < 78 ? 13 : 16}
                     fontWeight={700}
                   >
-                    {formatPct(row.share, lang, 2)}
+                    {subStatVal}
                   </text>
                 </g>
               );
@@ -1077,7 +1768,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       })()}
 
       {/* Choropleth Map Block */}
-      {config.showMap && (
+      {config.showMap && !isDualSummary && (
         <g>
           {!isTopCards && (
             <>
@@ -1364,7 +2055,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       )}
 
       {/* Right Visual Summary Block */}
-      {!isTopCards && config.showVisualSummary && (
+      {!isTopCards && !isDualSummary && config.showVisualSummary && (
         <g>
           <rect
             x={visualBox.x}
@@ -1410,6 +2101,122 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   />
                 ))}
               </>
+            ) : config.parliamentSummaryStyle === 'bar' ? (
+              (() => {
+                const seatRows = displayRows.filter((r) => (r.primaryStat || 0) > 0);
+                const totalS = Math.max(1, displayTotalSeats || seatRows.reduce((s, r) => s + (r.primaryStat || 0), 0));
+                const barX = visualBox.x + 18;
+                const barW = visualBox.w - 36;
+                const barH = 44;
+                const barY = visualBox.y + Math.max(46, Math.round(visualBox.h * 0.34));
+                const majTarget = data.majorityTarget || Math.floor(totalS / 2) + 1;
+                const majX = barX + (majTarget / totalS) * barW;
+                let segCursor = barX;
+
+                return (
+                  <g>
+                    <text
+                      x={visualBox.x + 18}
+                      y={visualBox.y + 24}
+                      fontSize={12}
+                      fontWeight={700}
+                      fill={palette.muted}
+                    >
+                      {data.parliamentLabel ||
+                        (lang === 'tr' ? 'TBMM KOLTUK DAĞILIMI' : 'PARLIAMENT SEAT COMPOSITION')}
+                    </text>
+                    <text
+                      x={visualBox.x + visualBox.w - 18}
+                      y={visualBox.y + 24}
+                      textAnchor="end"
+                      fontSize={13}
+                      fontWeight={800}
+                      fill={palette.ink}
+                    >
+                      {`${totalS} ${lang === 'tr' ? 'MV' : 'MPs'}`}
+                    </text>
+
+                    <rect
+                      x={barX}
+                      y={barY}
+                      width={barW}
+                      height={barH}
+                      fill={palette.subtleBar}
+                      stroke={palette.border}
+                      strokeWidth={1}
+                    />
+                    {seatRows.map((r) => {
+                      const seats = r.primaryStat || 0;
+                      const w = (seats / totalS) * barW;
+                      const sx = segCursor;
+                      segCursor += w;
+                      return (
+                        <g key={`pbar-${r.id}`}>
+                          <rect x={sx} y={barY} width={w} height={barH} fill={r.color} />
+                          {w > 34 && (
+                            <text
+                              x={sx + w / 2}
+                              y={barY + barH / 2 + 5}
+                              textAnchor="middle"
+                              fontSize={13}
+                              fontWeight={800}
+                              fill={getContrastTextColor(r.color)}
+                            >
+                              {seats}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })}
+
+                    <line
+                      x1={majX}
+                      y1={barY - 9}
+                      x2={majX}
+                      y2={barY + barH + 9}
+                      stroke={palette.strongBorder}
+                      strokeWidth={1.6}
+                      strokeDasharray="3 2"
+                    />
+                    <text
+                      x={majX}
+                      y={barY - 12}
+                      textAnchor="middle"
+                      fontSize={10.5}
+                      fontWeight={800}
+                      fill={palette.ink}
+                    >
+                      {`${majTarget}`}
+                    </text>
+
+                    {/* Compact legend chips */}
+                    {(() => {
+                      const cols = Math.min(3, Math.max(2, Math.floor(barW / 160)));
+                      const cellW = barW / cols;
+                      const legendTop = barY + barH + 28;
+                      return seatRows.slice(0, 9).map((r, idx) => {
+                        const lx = barX + (idx % cols) * cellW;
+                        const ly = legendTop + Math.floor(idx / cols) * 24;
+                        if (ly > visualBox.y + visualBox.h - 10) return null;
+                        return (
+                          <g key={`pbar-leg-${r.id}`}>
+                            <rect x={lx} y={ly - 9} width={10} height={10} fill={r.color} />
+                            <text
+                              x={lx + 15}
+                              y={ly}
+                              fontSize={11.5}
+                              fontWeight={700}
+                              fill={palette.ink}
+                            >
+                              {`${truncateText(r.shortName, 11)} · ${r.primaryStat}`}
+                            </text>
+                          </g>
+                        );
+                      });
+                    })()}
+                  </g>
+                );
+              })()
             ) : (
               <>
                 <text
@@ -1908,7 +2715,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       )}
 
       {/* Results Table Box (Turkey or Selected İl Full Breakdown) */}
-      {!isTopCards && config.showTable && (
+      {!isTopCards && !isDualSummary && config.showTable && (
         <g>
           <rect
             x={tableBox.x}
@@ -1979,17 +2786,19 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             </>
           ) : (
             <>
-              <text
-                x={colPctX}
-                y={tableBox.y + 22}
-                textAnchor="end"
-                fontSize={12}
-                fontWeight={700}
-                fill={palette.ink}
-              >
-                {lang === 'tr' ? 'Oy %' : 'Vote %'}
-              </text>
-              {data.mode === 'presidential' && !isSpotlight && (
+              {showPct && (
+                <text
+                  x={colPctX}
+                  y={tableBox.y + 22}
+                  textAnchor="end"
+                  fontSize={12}
+                  fontWeight={700}
+                  fill={palette.ink}
+                >
+                  {lang === 'tr' ? 'Oy %' : 'Vote %'}
+                </text>
+              )}
+              {showVotes && (
                 <text
                   x={colVotesX}
                   y={tableBox.y + 22}
@@ -2003,16 +2812,18 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               )}
             </>
           )}
-          <text
-            x={colStatX}
-            y={tableBox.y + 22}
-            textAnchor="end"
-            fontSize={12}
-            fontWeight={700}
-            fill={palette.ink}
-          >
-            {primaryStatLabel}
-          </text>
+          {showStat && (
+            <text
+              x={colStatX}
+              y={tableBox.y + 22}
+              textAnchor="end"
+              fontSize={12}
+              fontWeight={700}
+              fill={palette.ink}
+            >
+              {primaryStatLabel}
+            </text>
+          )}
           {effectiveShowDelta && (
             <text
               x={colDeltaX}
@@ -2175,17 +2986,19 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                           />
                         </g>
                       )}
-                      <text
-                        x={colPctX}
-                        y={ry + rowH * 0.62}
-                        textAnchor="end"
-                        fontSize={13}
-                        fontWeight={row.isWinner ? 800 : 700}
-                        fill={palette.ink}
-                      >
-                        {formatPct(row.share, lang, 2)}
-                      </text>
-                      {!isSpotlight && (
+                      {showPct && (
+                        <text
+                          x={colPctX}
+                          y={ry + rowH * 0.62}
+                          textAnchor="end"
+                          fontSize={13}
+                          fontWeight={row.isWinner ? 800 : 700}
+                          fill={palette.ink}
+                        >
+                          {formatPct(row.share, lang, pctDecimals)}
+                        </text>
+                      )}
+                      {showVotes && (
                         <text
                           x={colVotesX}
                           y={ry + rowH * 0.62}
@@ -2200,18 +3013,20 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     </>
                   )}
 
-                  <text
-                    x={colStatX}
-                    y={ry + rowH * 0.62}
-                    textAnchor="end"
-                    fontSize={13}
-                    fontWeight={800}
-                    fill={
-                      isPresCombinedTable && row.r2Share === undefined ? palette.muted : palette.ink
-                    }
-                  >
-                    {statCellText}
-                  </text>
+                  {showStat && (
+                    <text
+                      x={colStatX}
+                      y={ry + rowH * 0.62}
+                      textAnchor="end"
+                      fontSize={13}
+                      fontWeight={800}
+                      fill={
+                        isPresCombinedTable && row.r2Share === undefined ? palette.muted : palette.ink
+                      }
+                    >
+                      {statCellText}
+                    </text>
+                  )}
 
                   {effectiveShowDelta && (
                     <text
@@ -2312,27 +3127,44 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   </g>
                 )}
 
-                <text
-                  x={colPctX}
-                  y={ry + rowH * 0.62}
-                  textAnchor="end"
-                  fontSize={13}
-                  fontWeight={700}
-                  fill={palette.ink}
-                >
-                  {formatPct(row.share, lang, 1)}
-                </text>
+                {showPct && (
+                  <text
+                    x={colPctX}
+                    y={ry + rowH * 0.62}
+                    textAnchor="end"
+                    fontSize={13}
+                    fontWeight={700}
+                    fill={palette.ink}
+                  >
+                    {formatPct(row.share, lang, pctDecimals)}
+                  </text>
+                )}
 
-                <text
-                  x={colStatX}
-                  y={ry + rowH * 0.62}
-                  textAnchor="end"
-                  fontSize={13.5}
-                  fontWeight={800}
-                  fill={palette.ink}
-                >
-                  {statText}
-                </text>
+                {showVotes && (
+                  <text
+                    x={colVotesX}
+                    y={ry + rowH * 0.62}
+                    textAnchor="end"
+                    fontSize={11.5}
+                    fontWeight={600}
+                    fill={palette.muted}
+                  >
+                    {formatCompactVotes(row.votes, lang)}
+                  </text>
+                )}
+
+                {showStat && (
+                  <text
+                    x={colStatX}
+                    y={ry + rowH * 0.62}
+                    textAnchor="end"
+                    fontSize={13.5}
+                    fontWeight={800}
+                    fill={palette.ink}
+                  >
+                    {statText}
+                  </text>
+                )}
 
                 {effectiveShowDelta && (
                   <text
@@ -2358,8 +3190,703 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
         </g>
       )}
 
-      {/* Kalkülüs Logo Watermark (Clean Footer without Kaynak Text) */}
-      {config.showWatermark &&
+      {/* Dual Summary (İkili Özet) 4-Band Template */}
+      {isDualSummary && (
+        <g>
+          {/* Band 2: Side-by-side Maps (Left: İl / Seçim Çevresi & MV · Right: İlçe) */}
+          {config.showMap && (() => {
+            const leftLabel =
+              data.mode === 'parliamentary'
+                ? lang === 'tr'
+                  ? config.showSeatCircles
+                    ? 'SEÇİM ÇEVRESİ & MV DAĞILIMI'
+                    : 'SEÇİM ÇEVRELERİ'
+                  : config.showSeatCircles
+                  ? 'DISTRICTS & MPs'
+                  : 'DISTRICTS'
+                : lang === 'tr'
+                ? 'İL SONUÇLARI'
+                : 'PROVINCES';
+            const rightLabel = lang === 'tr' ? 'İLÇE DAĞILIMI' : 'SUB-DISTRICTS';
+
+            return (
+              <g>
+                {/* Open Editorial Maps Band (side-by-side landscape · stacked portrait) */}
+                {dsStackMaps ? (
+                  <>
+                    <line
+                      x1={dsMapOuter.x}
+                      y1={dsMapMidY}
+                      x2={dsMapOuter.x + dsMapOuter.w}
+                      y2={dsMapMidY}
+                      stroke={palette.border}
+                      strokeWidth={1}
+                      strokeOpacity={0.45}
+                    />
+                    <text
+                      x={dsMapOuter.x}
+                      y={dsMapOuter.y + 13}
+                      fontSize={10}
+                      fontWeight={700}
+                      letterSpacing={0.8}
+                      fill={palette.muted}
+                    >
+                      {leftLabel}
+                    </text>
+                    <text
+                      x={dsMapOuter.x}
+                      y={dsMapMidY + 15}
+                      fontSize={10}
+                      fontWeight={700}
+                      letterSpacing={0.8}
+                      fill={palette.muted}
+                    >
+                      {rightLabel}
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <line
+                      x1={dsMapMidX}
+                      y1={dsMapOuter.y + 4}
+                      x2={dsMapMidX}
+                      y2={dsMapOuter.y + dsMapOuter.h - 6}
+                      stroke={palette.border}
+                      strokeWidth={1}
+                      strokeOpacity={0.45}
+                    />
+                    <text
+                      x={dsMapOuter.x}
+                      y={dsMapOuter.y + 14}
+                      fontSize={10}
+                      fontWeight={700}
+                      letterSpacing={0.8}
+                      fill={palette.muted}
+                    >
+                      {leftLabel}
+                    </text>
+                    <text
+                      x={dsMapOuter.x + dsMapOuter.w}
+                      y={dsMapOuter.y + 14}
+                      textAnchor="end"
+                      fontSize={10}
+                      fontWeight={700}
+                      letterSpacing={0.8}
+                      fill={palette.muted}
+                    >
+                      {rightLabel}
+                    </text>
+                  </>
+                )}
+                {primaryPane.paths.map((f) => (
+                  <path
+                    key={`ds-l-${f.id}`}
+                    d={f.d}
+                    fill={f.fill}
+                    fillRule="evenodd"
+                    strokeLinejoin="round"
+                    stroke={palette.strokeMap}
+                    strokeWidth={0.75}
+                  />
+                ))}
+                {primaryPane.borders.map((d, idx) => (
+                  <path
+                    key={`ds-lb-${idx}`}
+                    d={d}
+                    fill="none"
+                    stroke="#090A0F"
+                    strokeWidth={0.95}
+                    strokeLinejoin="round"
+                    strokeOpacity={0.7}
+                  />
+                ))}
+                {primaryPane.seatClusters.map((cluster) => (
+                  <g key={`ds-sc-${cluster.id}`}>
+                    {cluster.leaderLine && (
+                      <line
+                        x1={cluster.leaderLine.x1}
+                        y1={cluster.leaderLine.y1}
+                        x2={cluster.leaderLine.x2}
+                        y2={cluster.leaderLine.y2}
+                        stroke={isDark ? '#E2E8F0' : '#090A0F'}
+                        strokeWidth={0.7}
+                        strokeOpacity={0.6}
+                      />
+                    )}
+                    {cluster.dots.map((dot, idx) => (
+                      <circle
+                        key={`ds-sc-${cluster.id}-${idx}`}
+                        cx={dot.x}
+                        cy={dot.y}
+                        r={dot.r}
+                        fill={dot.color}
+                        stroke="#090A0F"
+                        strokeWidth={0.55}
+                      />
+                    ))}
+                  </g>
+                ))}
+                {primaryPane.istanbulPanel && (() => {
+                  const p = primaryPane.istanbulPanel;
+                  const panelBg = isDark ? '#11131A' : '#FFFFFF';
+                  const panelBorder = isDark ? palette.strongBorder : '#090A0F';
+                  const headerFill = isDark ? '#2D3348' : '#090A0F';
+                  const cellBg = isDark ? '#161923' : '#FFFFFF';
+                  const cellStroke = isDark ? '#2D3348' : '#E2E8F0';
+                  const hdrFont = Math.max(4.5, Math.min(7, p.headerH * 0.56));
+                  const cellFont = Math.max(4.2, Math.min(6.4, (p.cells[0]?.h || 10) * 0.48));
+                  return (
+                    <g>
+                      <line
+                        x1={p.stem.x1}
+                        y1={p.stem.y1}
+                        x2={p.stem.x2}
+                        y2={p.stem.y2}
+                        stroke={isDark ? '#E2E8F0' : '#090A0F'}
+                        strokeWidth={0.85}
+                        strokeOpacity={0.6}
+                      />
+                      <rect
+                        x={p.x}
+                        y={p.y}
+                        width={p.w}
+                        height={p.h}
+                        fill={panelBg}
+                        stroke={panelBorder}
+                        strokeWidth={1.1}
+                      />
+                      <rect x={p.x} y={p.y} width={p.w} height={p.headerH} fill={headerFill} />
+                      <text
+                        x={p.x + 3.5}
+                        y={p.y + p.headerH * 0.74}
+                        fontSize={hdrFont}
+                        fontWeight={700}
+                        letterSpacing={0.25}
+                        fill="#FFFFFF"
+                      >
+                        {lang === 'tr'
+                          ? `İSTANBUL · ${p.districtCount} BÖLGE (${p.totalMps} MV)`
+                          : `ISTANBUL · ${p.districtCount} DIST. (${p.totalMps} MPs)`}
+                      </text>
+                      {p.cells.map((cell) => (
+                        <g key={`ds-ist-${cell.id}`}>
+                          <rect
+                            x={cell.x}
+                            y={cell.y}
+                            width={cell.w}
+                            height={cell.h}
+                            fill={cellBg}
+                            stroke={cellStroke}
+                            strokeWidth={0.45}
+                          />
+                          <text
+                            x={cell.x + 2}
+                            y={cell.y + cell.h * 0.5 + cellFont * 0.36}
+                            fontSize={cellFont}
+                            fontWeight={700}
+                            fill={palette.ink}
+                          >
+                            {cell.shortLabel}
+                          </text>
+                          {cell.dots.map((dot, dIdx) => (
+                            <circle
+                              key={`ds-ist-${cell.id}-${dIdx}`}
+                              cx={dot.x}
+                              cy={dot.y}
+                              r={dot.r}
+                              fill={dot.color}
+                              stroke="#090A0F"
+                              strokeWidth={0.4}
+                            />
+                          ))}
+                        </g>
+                      ))}
+                    </g>
+                  );
+                })()}
+
+                {/* Right Map (İlçe) */}
+                {secondaryPane && (
+                  <g>
+                    {secondaryPane.paths.map((f) => (
+                      <path
+                        key={`ds-r-${f.id}`}
+                        d={f.d}
+                        fill={f.fill}
+                        fillRule="evenodd"
+                        strokeLinejoin="round"
+                        stroke="#FFFFFF"
+                        strokeWidth={0.25}
+                      />
+                    ))}
+                    {secondaryPane.borders.map((d, idx) => (
+                      <path
+                        key={`ds-rb-${idx}`}
+                        d={d}
+                        fill="none"
+                        stroke="#090A0F"
+                        strokeWidth={0.8}
+                        strokeLinejoin="round"
+                        strokeOpacity={0.65}
+                      />
+                    ))}
+                  </g>
+                )}
+              </g>
+            );
+          })()}
+
+          {/* Band 3: Side-by-side Data Panels (Left: Vote Shares · Right: Seat Dot Matrix) */}
+          {dsShowData && (() => {
+            const headerH = 32;
+            const innerVotesH = Math.max(40, dsVotesBox.h - headerH);
+            const autoVoteRows = Math.max(4, Math.floor(innerVotesH / 34));
+            const maxVoteCap =
+              config.maxRows && config.maxRows > 0
+                ? Math.min(config.maxRows, autoVoteRows + 4)
+                : autoVoteRows;
+            const filteredVoteRows = displayRows.filter(
+              (r) => r.id === 'OTHER' || r.share >= config.minVoteCutoffPct || (r.primaryStat ?? 0) > 0
+            );
+            const voteRows = (filteredVoteRows.length > 0 ? filteredVoteRows : displayRows).slice(
+              0,
+              Math.max(1, maxVoteCap)
+            );
+            const voteRowH = Math.min(54, Math.max(24, innerVotesH / Math.max(1, voteRows.length)));
+            const maxVoteShare = Math.max(
+              1,
+              ...voteRows.map((r) => Math.max(0, r.share))
+            );
+
+            const seatCandidates = displayRows
+              .filter((r) => r.id !== 'OTHER' && (r.primaryStat ?? 0) > 0)
+              .sort(
+                (a, b) =>
+                  (b.primaryStat ?? 0) - (a.primaryStat ?? 0) || b.share - a.share
+              );
+            const innerSeatsH = Math.max(40, dsSeatsBox.h - headerH);
+            const maxSeatCap =
+              config.maxRows && config.maxRows > 0 ? config.maxRows : Math.max(6, Math.floor(innerSeatsH / 38));
+            const seatRows = seatCandidates.slice(0, Math.max(1, maxSeatCap));
+            const seatRowH =
+              seatRows.length > 0
+                ? Math.min(82, Math.max(30, innerSeatsH / seatRows.length))
+                : innerSeatsH;
+
+            const statUnit =
+              data.mode === 'parliamentary'
+                ? lang === 'tr'
+                  ? 'MV'
+                  : 'MP'
+                : lang === 'tr'
+                ? 'İL'
+                : 'PROV';
+            const seatPanelTitle =
+              data.mode === 'parliamentary'
+                ? lang === 'tr'
+                  ? 'MİLLETVEKİLİ DAĞILIMI'
+                  : 'SEAT ALLOCATION'
+                : lang === 'tr'
+                ? 'İL KAZANIMLARI'
+                : 'PROVINCES WON';
+            const seatTotalDisplay = seatRows.reduce((s, r) => s + (r.primaryStat ?? 0), 0);
+            const effectiveSeatTotal = displayTotalSeats > 0 ? displayTotalSeats : seatTotalDisplay;
+            const logoBoxSize = Math.round(Math.min(30, Math.max(18, voteRowH * 0.62)));
+            const seatLogoSize = Math.round(Math.min(32, Math.max(20, seatRowH * 0.52)));
+
+            return (
+              <g>
+                {/* Open Editorial Rules */}
+                {config.showMap && (
+                  <line
+                    x1={padX}
+                    y1={dsDataY - Math.round(dsGap / 2)}
+                    x2={width - padX}
+                    y2={dsDataY - Math.round(dsGap / 2)}
+                    stroke={palette.strongBorder}
+                    strokeWidth={1.5}
+                    strokeOpacity={0.85}
+                  />
+                )}
+                <line
+                  x1={padX + dsColW + Math.round(dsDataGap / 2)}
+                  y1={dsDataY + 2}
+                  x2={padX + dsColW + Math.round(dsDataGap / 2)}
+                  y2={dsDataY + dsDataH - 4}
+                  stroke={palette.border}
+                  strokeWidth={1}
+                  strokeOpacity={0.45}
+                />
+
+                {/* Left Column: Party Vote Shares */}
+                <g>
+                  <line
+                    x1={dsVotesBox.x}
+                    y1={dsVotesBox.y + headerH - 4}
+                    x2={dsVotesBox.x + dsVotesBox.w}
+                    y2={dsVotesBox.y + headerH - 4}
+                    stroke={palette.border}
+                    strokeWidth={1.25}
+                  />
+                  <text
+                    x={dsVotesBox.x}
+                    y={dsVotesBox.y + 19}
+                    fontSize={11}
+                    fontWeight={800}
+                    letterSpacing={0.7}
+                    fill={palette.ink}
+                  >
+                    {lang === 'tr' ? 'OY ORANLARI' : 'VOTE SHARES'}
+                  </text>
+                  <text
+                    x={dsVotesBox.x + dsVotesBox.w}
+                    y={dsVotesBox.y + 19}
+                    textAnchor="end"
+                    fontSize={10.5}
+                    fontWeight={700}
+                    fill={palette.muted}
+                  >
+                    {`${lang === 'tr' ? 'Katılım' : 'Turnout'}: ${formatPct(displayTurnout, lang, 1)}`}
+                  </text>
+
+                  {voteRows.map((row, idx) => {
+                    const ry = dsVotesBox.y + headerH + idx * voteRowH;
+                    const boxTheme = getDynamicPartyBoxTheme(row.id, row.color);
+                    const logoUri =
+                      config.showPartyLogos && row.logoUrl
+                        ? getColoredPartyLogoDataUri(
+                            row.logoUrl,
+                            boxTheme.fg,
+                            row.logoPreserveColors
+                          )
+                        : null;
+                    const logoX = dsVotesBox.x;
+                    const logoY = ry + (voteRowH - logoBoxSize) / 2;
+                    const contentX = logoX + logoBoxSize + 10;
+                    const rightEdge = dsVotesBox.x + dsVotesBox.w;
+                    const contentW = Math.max(80, rightEdge - contentX);
+                    const labelY = ry + voteRowH * 0.43;
+                    const barH = Math.max(6, Math.min(10, voteRowH * 0.2));
+                    const barY = ry + voteRowH * 0.58;
+                    const barFillW =
+                      row.share > 0 ? Math.max(3, (row.share / maxVoteShare) * contentW) : 0;
+                    const deltaVal = row.deltaShare;
+                    const showDelta = config.showDeltaColumn && deltaVal !== undefined;
+
+                    return (
+                      <g key={`ds-vote-${row.id}`}>
+                        {idx < voteRows.length - 1 && (
+                          <line
+                            x1={dsVotesBox.x}
+                            y1={ry + voteRowH}
+                            x2={dsVotesBox.x + dsVotesBox.w}
+                            y2={ry + voteRowH}
+                            stroke={palette.border}
+                            strokeWidth={0.5}
+                            strokeOpacity={0.35}
+                          />
+                        )}
+
+                        {/* Square Logo Badge */}
+                        <rect
+                          x={logoX}
+                          y={logoY}
+                          width={logoBoxSize}
+                          height={logoBoxSize}
+                          fill={boxTheme.bg}
+                          stroke={boxTheme.border}
+                          strokeWidth={1}
+                        />
+                        {logoUri && (
+                          <image
+                            href={logoUri}
+                            x={logoX + 2}
+                            y={logoY + 2}
+                            width={logoBoxSize - 4}
+                            height={logoBoxSize - 4}
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        )}
+
+                        {/* Party Name */}
+                        <text
+                          x={contentX}
+                          y={labelY}
+                          fontSize={Math.max(10.5, Math.min(13.5, voteRowH * 0.34))}
+                          fontWeight={row.isWinner ? 800 : 700}
+                          fill={palette.ink}
+                        >
+                          {truncateText(row.shortName, 18)}
+                        </text>
+
+                        {/* Vote % & Optional Delta */}
+                        {showDelta && (
+                          <text
+                            x={rightEdge - 58}
+                            y={labelY}
+                            textAnchor="end"
+                            fontSize={Math.max(9.5, Math.min(11, voteRowH * 0.27))}
+                            fontWeight={700}
+                            fill={
+                              deltaVal > 0.0001
+                                ? palette.pos
+                                : deltaVal < -0.0001
+                                ? palette.neg
+                                : palette.muted
+                            }
+                          >
+                            {`${formatSignedDelta(deltaVal, lang, 1)}`}
+                          </text>
+                        )}
+                        <text
+                          x={rightEdge}
+                          y={labelY}
+                          textAnchor="end"
+                          fontSize={Math.max(11, Math.min(14, voteRowH * 0.35))}
+                          fontWeight={800}
+                          fill={palette.ink}
+                        >
+                          {formatPct(row.share, lang, pctDecimals)}
+                        </text>
+
+                        {/* Proportional Vote Share Bar */}
+                        <rect
+                          x={contentX}
+                          y={barY}
+                          width={contentW}
+                          height={barH}
+                          fill={palette.subtleBar}
+                        />
+                        {barFillW > 0 && (
+                          <rect
+                            x={contentX}
+                            y={barY}
+                            width={barFillW}
+                            height={barH}
+                            fill={row.color}
+                          />
+                        )}
+                      </g>
+                    );
+                  })}
+                </g>
+
+                {/* Right Column: Party MP Counts with Adaptive Individual Dot Grid */}
+                <g>
+                  <line
+                    x1={dsSeatsBox.x}
+                    y1={dsSeatsBox.y + headerH - 4}
+                    x2={dsSeatsBox.x + dsSeatsBox.w}
+                    y2={dsSeatsBox.y + headerH - 4}
+                    stroke={palette.border}
+                    strokeWidth={1.25}
+                  />
+                  <text
+                    x={dsSeatsBox.x}
+                    y={dsSeatsBox.y + 19}
+                    fontSize={11}
+                    fontWeight={800}
+                    letterSpacing={0.7}
+                    fill={palette.ink}
+                  >
+                    {seatPanelTitle}
+                  </text>
+                  {seatRows.length > 0 && (
+                    <text
+                      x={dsSeatsBox.x + dsSeatsBox.w}
+                      y={dsSeatsBox.y + 19}
+                      textAnchor="end"
+                      fontSize={10.5}
+                      fontWeight={800}
+                      fill={palette.ink}
+                    >
+                      {`${formatInt(effectiveSeatTotal, lang)} ${statUnit}`}
+                    </text>
+                  )}
+
+                  {seatRows.length === 0 ? (
+                    <text
+                      x={dsSeatsBox.x + dsSeatsBox.w / 2}
+                      y={dsSeatsBox.y + headerH + innerSeatsH / 2}
+                      textAnchor="middle"
+                      fontSize={12.5}
+                      fontWeight={600}
+                      fill={palette.muted}
+                    >
+                      {lang === 'tr'
+                        ? 'İlçe düzeyinde MV dağılımı hesaplanmaz'
+                        : 'MP allocation unavailable for ilçe-only selection'}
+                    </text>
+                  ) : (
+                    seatRows.map((row, idx) => {
+                      const ry = dsSeatsBox.y + headerH + idx * seatRowH;
+                      const seats = row.primaryStat ?? 0;
+                      const boxTheme = getDynamicPartyBoxTheme(row.id, row.color);
+                      const logoUri =
+                        config.showPartyLogos && row.logoUrl
+                          ? getColoredPartyLogoDataUri(
+                              row.logoUrl,
+                              boxTheme.fg,
+                              row.logoPreserveColors
+                            )
+                          : null;
+                      const logoX = dsSeatsBox.x;
+                      const logoY = ry + (seatRowH - seatLogoSize) / 2;
+                      const nameColW = Math.min(118, Math.max(76, dsSeatsBox.w * 0.2));
+                      const nameX = logoX + seatLogoSize + 10;
+                      const statColW = config.showDeltaColumn ? 82 : 64;
+                      const rightEdge = dsSeatsBox.x + dsSeatsBox.w;
+                      const dotsX = nameX + nameColW + 6;
+                      const dotsAvailW = Math.max(40, rightEdge - statColW - dotsX);
+                      const dotsAvailH = Math.max(12, seatRowH - 12);
+                      const grid = computeSeatDotGrid(seats, dotsAvailW, dotsAvailH);
+                      const dotsStartY = ry + (seatRowH - grid.gridH) / 2 + grid.r;
+                      const dotsStartX = dotsX + grid.r;
+                      const deltaP = row.deltaPrimary;
+                      const showSeatDelta =
+                        config.showDeltaColumn && deltaP !== undefined && !Number.isNaN(deltaP);
+
+                      return (
+                        <g key={`ds-seat-${row.id}`}>
+                          {idx < seatRows.length - 1 && (
+                            <line
+                              x1={dsSeatsBox.x}
+                              y1={ry + seatRowH}
+                              x2={dsSeatsBox.x + dsSeatsBox.w}
+                              y2={ry + seatRowH}
+                              stroke={palette.border}
+                              strokeWidth={0.5}
+                              strokeOpacity={0.35}
+                            />
+                          )}
+
+                          {/* Square Logo Badge */}
+                          <rect
+                            x={logoX}
+                            y={logoY}
+                            width={seatLogoSize}
+                            height={seatLogoSize}
+                            fill={boxTheme.bg}
+                            stroke={boxTheme.border}
+                            strokeWidth={1}
+                          />
+                          {logoUri && (
+                            <image
+                              href={logoUri}
+                              x={logoX + 2}
+                              y={logoY + 2}
+                              width={seatLogoSize - 4}
+                              height={seatLogoSize - 4}
+                              preserveAspectRatio="xMidYMid meet"
+                            />
+                          )}
+
+                          {/* Party Name */}
+                          <text
+                            x={nameX}
+                            y={ry + seatRowH * 0.5 + 4.5}
+                            fontSize={Math.max(11, Math.min(13.5, seatRowH * 0.28))}
+                            fontWeight={row.isWinner ? 800 : 700}
+                            fill={palette.ink}
+                          >
+                            {truncateText(row.shortName, 14)}
+                          </text>
+
+                          {/* Adaptive Seat Dot Matrix (1 individual dot per seat) */}
+                          <g>
+                            {Array.from({ length: seats }).map((_, dIdx) => {
+                              const col = dIdx % grid.cols;
+                              const rIdx = Math.floor(dIdx / grid.cols);
+                              return (
+                                <circle
+                                  key={`ds-dot-${row.id}-${dIdx}`}
+                                  cx={dotsStartX + col * grid.pitchX}
+                                  cy={dotsStartY + rIdx * grid.pitchY}
+                                  r={grid.r}
+                                  fill={row.color}
+                                  stroke="#090A0F"
+                                  strokeWidth={grid.r < 2.2 ? 0.25 : 0.45}
+                                  strokeOpacity={grid.r < 2.2 ? 0.45 : 0.65}
+                                />
+                              );
+                            })}
+                          </g>
+
+                          {/* Bold Right-Aligned Seat Count + Unit + Optional Delta */}
+                          <text
+                            x={rightEdge}
+                            y={
+                              showSeatDelta
+                                ? ry + seatRowH * 0.44
+                                : ry + seatRowH * 0.5 + 5
+                            }
+                            textAnchor="end"
+                            fontSize={Math.max(14, Math.min(20, seatRowH * 0.36))}
+                            fontWeight={800}
+                            fill={palette.ink}
+                          >
+                            {formatInt(seats, lang)}
+                            <tspan
+                              fontSize={9.5}
+                              fontWeight={700}
+                              fill={palette.muted}
+                              dx={3}
+                            >
+                              {statUnit}
+                            </tspan>
+                          </text>
+                          {showSeatDelta && (
+                            <text
+                              x={rightEdge}
+                              y={ry + seatRowH * 0.44 + 13}
+                              textAnchor="end"
+                              fontSize={10}
+                              fontWeight={700}
+                              fill={
+                                deltaP > 0
+                                  ? palette.pos
+                                  : deltaP < 0
+                                  ? palette.neg
+                                  : palette.muted
+                              }
+                            >
+                              {formatSignedDelta(deltaP, lang, 0)}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })
+                  )}
+                </g>
+              </g>
+            );
+          })()}
+        </g>
+      )}
+
+      {/* Footer Note & Branding Watermark / Custom Logo */}
+      {trimmedFooterNote && (
+        <text
+          x={padX}
+          y={footerTop + 15}
+          fontSize={11.5}
+          fontWeight={500}
+          fill={palette.muted}
+        >
+          {truncateText(trimmedFooterNote, isVertical ? 58 : 96)}
+        </text>
+      )}
+      {config.customLogoDataUri ? (
+        <image
+          href={config.customLogoDataUri}
+          x={width - padX - 110}
+          y={footerTop}
+          width={110}
+          height={22}
+          preserveAspectRatio="xMaxYMid meet"
+        />
+      ) : (
+        config.showWatermark &&
         (kalkulusLogoUri ? (
           <image
             href={kalkulusLogoUri}
@@ -2381,7 +3908,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
           >
             KALKÜLÜS
           </text>
-        ))}
+        ))
+      )}
     </svg>
   );
 };

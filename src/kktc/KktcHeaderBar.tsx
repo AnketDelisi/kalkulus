@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   BarChart3,
   Download,
@@ -30,6 +31,7 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
   onOpenScenarioModal,
 }) => {
   const {
+
     lang,
     districtOverrides,
     canUndo,
@@ -39,7 +41,19 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
     setLanguage,
     resetAllLocks,
     resetToBaseline,
-  } = useKktcStore();
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    districtOverrides: s.districtOverrides,
+    canUndo: s.canUndo,
+    canRedo: s.canRedo,
+    undo: s.undo,
+    redo: s.redo,
+    setLanguage: s.setLanguage,
+    resetAllLocks: s.resetAllLocks,
+    resetToBaseline: s.resetToBaseline,
+  }))
+);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

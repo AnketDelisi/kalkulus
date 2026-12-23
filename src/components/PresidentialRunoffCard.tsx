@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Award, RotateCcw, SlidersHorizontal, Split } from 'lucide-react';
 import { ARCHIVE_ELECTIONS } from '../data/archiveRegistry';
 import {
@@ -12,6 +13,7 @@ import { PresidentialR2DynamicsModal } from './PresidentialR2DynamicsModal';
 
 export const PresidentialRunoffCard: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
     parties,
@@ -21,7 +23,19 @@ export const PresidentialRunoffCard: React.FC = () => {
     presidentialProjection,
     updatePresTransfer,
     resetPresTransfersToDefault,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    parties: s.parties,
+    presCandidates: s.presCandidates,
+    presTransferMatrix: s.presTransferMatrix,
+    presR2Dynamics: s.presR2Dynamics,
+    presidentialProjection: s.presidentialProjection,
+    updatePresTransfer: s.updatePresTransfer,
+    resetPresTransfersToDefault: s.resetPresTransfersToDefault,
+  }))
+);
   const [r2ModalOpen, setR2ModalOpen] = useState(false);
   const isReferendum = Boolean(
     activeArchiveId && ARCHIVE_ELECTIONS[activeArchiveId]?.category === 'referendum'

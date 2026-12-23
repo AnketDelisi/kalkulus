@@ -22,6 +22,7 @@ export interface HoverTelemetryData {
   unitBadge: string;
   registeredVoters?: number;
   turnout: number;
+  turnoutLabel?: string;
   validVotes: number;
   isLocked: boolean;
   leader?: {
@@ -154,8 +155,8 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
       style={posStyle}
       className={
         dockedMobileSheet
-          ? 'w-full bg-[#090A0F] text-white border-t-[1.5px] border-[#090A0F] p-3 text-body'
-          : 'absolute z-20 w-[324px] bg-[#090A0F] text-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.24)] p-3 pointer-events-none text-body'
+          ? 'studio-dark-surface w-full bg-[#090A0F] text-white border-t-[1.5px] border-[#090A0F] p-3 text-body'
+          : 'studio-dark-surface absolute z-20 w-[324px] bg-[#090A0F] text-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.24)] p-3 pointer-events-none text-body'
       }
     >
       {/* Clean Non-Truncating Header + Turnout & Total Valid Votes */}
@@ -167,7 +168,7 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <span className="font-mono text-[11px] text-slate-300 pt-0.5 whitespace-nowrap">
-              {lang === 'tr' ? 'Katılım' : 'Turnout'}{' '}
+              {data.turnoutLabel ?? (lang === 'tr' ? 'Katılım' : 'Turnout')}{' '}
               <strong className="text-white">{formatPct(data.turnout, lang, 1)}</strong>
             </span>
             {dockedMobileSheet && onCloseSheet && (

@@ -116,6 +116,22 @@ function swingUnitShares(
           raw[p.id] = Math.max(0, unitBase + (refTarget - refBase));
         }
       }
+    } else if (swingMode === 'log_odds' || swingMode === 'corridor') {
+      if (refTarget <= 0.001) {
+        raw[p.id] = 0;
+      } else if (refBase <= 0.05) {
+        raw[p.id] = Math.max(0, unitBase + (refTarget - refBase));
+      } else if (unitBase <= 0.001) {
+        raw[p.id] = 0;
+      } else {
+        const u01 = Math.max(0.0005, Math.min(0.9995, unitBase / 100));
+        const pb01 = Math.max(0.0005, Math.min(0.9995, refBase / 100));
+        const pt01 = Math.max(0.0005, Math.min(0.9995, refTarget / 100));
+        const deltaLogit =
+          Math.log(pt01 / (1 - pt01)) - Math.log(pb01 / (1 - pb01));
+        const nextLogit = Math.log(u01 / (1 - u01)) + deltaLogit;
+        raw[p.id] = (1 / (1 + Math.exp(-nextLogit))) * 100;
+      }
     } else if (swingMode === 'proportional') {
       if (refBase > 0.05) {
         raw[p.id] = Math.max(0, unitBase * (refTarget / refBase));
@@ -131,6 +147,7 @@ function swingUnitShares(
 
 export interface AbroadComputedResult {
   abroadRegisteredVoters: number;
+  abroadVotesCast: number;
   abroadValidVotes: number;
   abroadPartyVotes: Record<string, number>;
   abroadPartyShares: Record<string, number>;
@@ -204,6 +221,7 @@ export function computeAndDistributeAbroadVotes(
 
     return {
       abroadRegisteredVoters: abroadConfig.enabled ? abroadConfig.registeredVoters : 0,
+      abroadVotesCast: 0,
       abroadValidVotes: 0,
       abroadPartyVotes,
       abroadPartyShares,
@@ -306,6 +324,7 @@ export function computeAndDistributeAbroadVotes(
   }
 
   let abroadValidVotes = 0;
+  let abroadVotesCast = 0;
   let countryRegisteredDelta = 0;
 
   const effectiveSharesByCountry: Record<string, Record<string, number>> = {};
@@ -435,6 +454,7 @@ export function computeAndDistributeAbroadVotes(
     };
 
     abroadValidVotes += cValid;
+    abroadVotesCast += Math.round(cValid / Math.max(0.01, c.validVoteRatio / 100));
     for (const p of parties) {
       abroadPartyVotes[p.id] += cPartyVotes[p.id] || 0;
     }
@@ -481,6 +501,7 @@ export function computeAndDistributeAbroadVotes(
 
   return {
     abroadRegisteredVoters: Math.max(0, abroadConfig.registeredVoters + countryRegisteredDelta),
+    abroadVotesCast,
     abroadValidVotes,
     abroadPartyVotes,
     abroadPartyShares,

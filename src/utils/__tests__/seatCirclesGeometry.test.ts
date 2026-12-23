@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { geoContains, geoMercator, geoPath } from 'd3-geo';
 import { describe, expect, it } from 'vitest';
-import type { GeoCollection } from '../../data/geoCache';
+import { decodeTopoToGeoCollection, type GeoCollection } from '../../data/geoCache';
 import baseline1965 from '../../data/baseline1965.json';
 import baseline1983 from '../../data/baseline1983.json';
 import baseline1987 from '../../data/baseline1987.json';
@@ -12,14 +12,14 @@ import type { ArchiveElectionId } from '../../types/election';
 import { buildDynamicArchiveGeo } from '../geoDissolve';
 import { computeMapSeatLayouts } from '../seatCirclesGeometry';
 
-const provincesGeo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-provinces.geojson'), 'utf8')
+const provincesGeo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-provinces.topo.json'), 'utf8'))
 ) as GeoCollection;
-const districts87Geo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
+const districts87Geo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8'))
 ) as GeoCollection;
-const ilcelerGeo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
+const ilcelerGeo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8'))
 ) as GeoCollection;
 
 const BASELINE_DIST_MPS: Record<

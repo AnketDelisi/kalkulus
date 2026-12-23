@@ -1,19 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
-import {
-  ChevronLeft,
-  ChevronRight,
-  CircleDot,
-  Download,
-  Globe2,
-  Maximize2,
-  MousePointer2,
-  Pin,
-  RotateCcw,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
-import { stepPlateCode } from '../utils/plateNavigation';
+import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
 import {
   ARCHIVE_ELECTIONS,
@@ -22,18 +10,10 @@ import {
   isArchiveIlceDrilldownEnabled,
 } from '../data/archiveRegistry';
 import { presidentialCamp } from '../utils/archiveCompare';
-import { buildDynamicArchiveGeo } from '../utils/geoDissolve';
-import {
-  GeoCollection,
-  getCachedGeoLayer,
-  loadDistricts87Geo,
-  loadIlcelerGeo,
-  loadProvincesGeo,
-  loadWorldCountriesGeo,
-} from '../data/geoCache';
+import { getCachedBaseline, getCachedLocalBaseline } from '../data/baselineCache';
+import { applyCustomMapToBaseline, hasCustomMapChanges } from '../utils/customProvinces';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
-import { MapColorMode, MapLayerMode } from '../types/election';
 import {
   getBattlegroundMarginColor,
   getDivergingSwingColor,
@@ -43,6 +23,16 @@ import {
 import { computeMapSeatLayouts } from '../utils/seatCirclesGeometry';
 import { renderSvgElementToPngBlob } from '../utils/svgExport';
 import { HoverTelemetryData, MapHoverCard } from './MapHoverCard';
+import { AbroadWorldMapSvg } from './map/AbroadWorldMapSvg';
+import { CustomSelectionBar } from './map/CustomSelectionBar';
+import { DistrictBrushBar, type DistrictBrushTool } from './map/DistrictBrushBar';
+import { MapLegend } from './map/MapLegend';
+import { MapSeatCirclesLayer } from './map/MapSeatCirclesLayer';
+import { MapToolbar } from './map/MapToolbar';
+import { useMapGeoLayers } from './map/useMapGeoLayers';
+import { useMapPanZoom } from './map/useMapPanZoom';
+import { hasCustomSelection } from '../utils/customSelection';
+import { CustomProvincesModal, type CustomProvinceActionMode } from './CustomProvincesModal';
 
 function blendHexWithWhite(hex: string, alpha: number): string {
   const clean = hex.replace('#', '');
@@ -60,8 +50,12 @@ interface MapPanelProps {
 
 export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
   const {
+
     lang,
     activeArchiveId,
+    baselineId,
+    localBaselineId,
+    customBaseline,
     archiveComparisonId,
     archivePresSelfBaselineProjection,
     archivePresComparisonProjection,
@@ -73,6 +67,12 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     mapFocusEntityId,
     zoomedProvinceId,
     activeScope,
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
+    multiSelectMode,
+    customSelection,
     provinceOverrides,
     districtOverrides,
     ilceOverrides,
@@ -96,31 +96,79 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     setZoomedProvinceId,
     setActiveScope,
     setPresRoundView,
-  } = useElectionStore();
+    setMultiSelectMode,
+    toggleCustomSelectionProvince,
+    toggleCustomSelectionDistrict,
+    toggleCustomSelectionIlce,
+    setCustomSelection,
+    clearCustomSelection,
+    paintIlceToDistrict,
+    createBrushDistrict,
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    baselineId: s.baselineId,
+    localBaselineId: s.localBaselineId,
+    customBaseline: s.customBaseline,
+    archiveComparisonId: s.archiveComparisonId,
+    archivePresSelfBaselineProjection: s.archivePresSelfBaselineProjection,
+    archivePresComparisonProjection: s.archivePresComparisonProjection,
+    electionMode: s.electionMode,
+    parties: s.parties,
+    alliances: s.alliances,
+    mapLayer: s.mapLayer,
+    mapColorMode: s.mapColorMode,
+    mapFocusEntityId: s.mapFocusEntityId,
+    zoomedProvinceId: s.zoomedProvinceId,
+    activeScope: s.activeScope,
+    customProvinces: s.customProvinces,
+    ilceReassignments: s.ilceReassignments,
+    customDistrictSplits: s.customDistrictSplits,
+    autoSplitLargeProvinces: s.autoSplitLargeProvinces,
+    multiSelectMode: s.multiSelectMode,
+    customSelection: s.customSelection,
+    provinceOverrides: s.provinceOverrides,
+    districtOverrides: s.districtOverrides,
+    ilceOverrides: s.ilceOverrides,
+    abroadCountryOverrides: s.abroadCountryOverrides,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    official2023Projection: s.official2023Projection,
+    presCandidates: s.presCandidates,
+    presRoundView: s.presRoundView,
+    presProvinceOverrides: s.presProvinceOverrides,
+    presIlceOverrides: s.presIlceOverrides,
+    presAbroadCountryOverrides: s.presAbroadCountryOverrides,
+    presidentialProjection: s.presidentialProjection,
+    localProvinceOverrides: s.localProvinceOverrides,
+    localIlceOverrides: s.localIlceOverrides,
+    localDefections: s.localDefections,
+    localProjection: s.localProjection,
+    setMapLayer: s.setMapLayer,
+    setMapColorMode: s.setMapColorMode,
+    setMapFocusEntityId: s.setMapFocusEntityId,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+    setActiveScope: s.setActiveScope,
+    setPresRoundView: s.setPresRoundView,
+    setMultiSelectMode: s.setMultiSelectMode,
+    toggleCustomSelectionProvince: s.toggleCustomSelectionProvince,
+    toggleCustomSelectionDistrict: s.toggleCustomSelectionDistrict,
+    toggleCustomSelectionIlce: s.toggleCustomSelectionIlce,
+    setCustomSelection: s.setCustomSelection,
+    clearCustomSelection: s.clearCustomSelection,
+    paintIlceToDistrict: s.paintIlceToDistrict,
+    createBrushDistrict: s.createBrushDistrict,
+  }))
+);
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const [provincesGeo, setProvincesGeo] = useState<GeoCollection | null>(() =>
-    getCachedGeoLayer('provinces')
-  );
-  const [districts87Geo, setDistricts87Geo] = useState<GeoCollection | null>(() =>
-    getCachedGeoLayer('districts87')
-  );
-  const [ilcelerGeo, setIlcelerGeo] = useState<GeoCollection | null>(() =>
-    getCachedGeoLayer('ilceler')
-  );
-  const [worldGeo, setWorldGeo] = useState<GeoCollection | null>(() =>
-    getCachedGeoLayer('world')
-  );
-  const fetchedDistricts87Ref = useRef(Boolean(districts87Geo));
-  const fetchedIlcelerRef = useRef(Boolean(ilcelerGeo));
-  const fetchedWorldRef = useRef(Boolean(worldGeo));
   const [hovered, setHovered] = useState<HoverTelemetryData | null>(null);
   const [touchTelemetry, setTouchTelemetry] = useState<{
     data: HoverTelemetryData;
     zoomProvinceId?: string;
   } | null>(null);
-  const lastInputTouchRef = useRef(false);
   const [hoverCursor, setHoverCursor] = useState<{ x: number; y: number } | null>(null);
   const [hoverContainerSize, setHoverContainerSize] = useState<{ width: number; height: number }>({
     width: 0,
@@ -128,13 +176,76 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
   });
   const [hoverDockedCorner, setHoverDockedCorner] = useState(false);
   const [showSeatCircles, setShowSeatCircles] = useState(true);
+  const prevMassDistrictRef = useRef(false);
+  const distCountForCircles = Object.keys(projection.districtResults).length;
+  useEffect(() => {
+    const isMassSplit = distCountForCircles > 120;
+    if (isMassSplit !== prevMassDistrictRef.current) {
+      prevMassDistrictRef.current = isMassSplit;
+      setShowSeatCircles(!isMassSplit);
+    }
+  }, [distCountForCircles]);
+  const [customProvModalOpen, setCustomProvModalOpen] = useState(false);
+  const [customProvInitialIlceIds, setCustomProvInitialIlceIds] = useState<string[] | undefined>(
+    undefined
+  );
+  const [customProvInitialName, setCustomProvInitialName] = useState<string | undefined>(undefined);
+  const [customProvInitialAction, setCustomProvInitialAction] =
+    useState<CustomProvinceActionMode>('create');
+  const [brushMode, setBrushMode] = useState(false);
+  const [brushTargetDistrictId, setBrushTargetDistrictId] = useState<string | null>(null);
+  const [brushTool, setBrushTool] = useState<DistrictBrushTool>('paint');
 
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
-  const pinchStartRef = useRef<{ dist: number; zoom: number } | null>(null);
-  const panAnchorRef = useRef<{ x: number; y: number; startPanX: number; startPanY: number; moved: boolean } | null>(null);
+  useEffect(() => {
+    if (brushMode && electionMode !== 'parliamentary') {
+      setBrushMode(false);
+    }
+  }, [brushMode, electionMode]);
+
+  useEffect(() => {
+    if (brushMode && (!brushTargetDistrictId || !projection.districtResults[brushTargetDistrictId])) {
+      const firstId = Object.keys(projection.districtResults)[0] || null;
+      if (firstId) setBrushTargetDistrictId(firstId);
+    }
+  }, [brushMode, brushTargetDistrictId, projection.districtResults]);
+
+  const handleToggleBrushMode = () => {
+    if (!brushMode) {
+      setMultiSelectMode(false);
+      setZoomedProvinceId(null);
+      setMapLayer('973_ilce');
+      setBrushTool('paint');
+      const fallback =
+        activeScope.type === 'district' && projection.districtResults[activeScope.districtId]
+          ? activeScope.districtId
+          : activeScope.type === 'ilce' && projection.ilceResults[activeScope.ilceId]?.districtId
+          ? projection.ilceResults[activeScope.ilceId].districtId
+          : Object.keys(projection.districtResults)[0] || null;
+      setBrushTargetDistrictId(fallback);
+      setBrushMode(true);
+    } else {
+      setBrushMode(false);
+      setBrushTool('paint');
+      setMapLayer('87_district');
+    }
+  };
+
+  const {
+    zoom,
+    pan,
+    isDragging,
+    lastInputTouchRef,
+    zoomIn,
+    zoomOut,
+    resetView,
+    pointerHandlers,
+  } = useMapPanZoom({
+    zoomedProvinceId,
+    mapLayer,
+    electionMode,
+    onReset: () => setTouchTelemetry(null),
+    onLeave: () => setHovered(null),
+  });
 
   const t = translations[lang];
 
@@ -149,97 +260,76 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
       activeScope.type === 'abroadCountry' ||
       mapLayer === 'abroad_world');
 
-  const needDistricts87 = electionMode === 'parliamentary' && !isWorldView && mapLayer === '87_district';
-  const needDynamicGeo = Boolean(
-    activeArchiveId &&
-      (ARCHIVE_ELECTIONS[activeArchiveId]?.districtOverrides ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.ilceMergeMap ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.districtMergeMap ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.districtRenameMap ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.provinceMergeMap ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.ilceProvinceOverrides ||
-        ARCHIVE_ELECTIONS[activeArchiveId]?.customDistricts?.length)
+  const customMapConfig = useMemo(
+    () => ({
+      customProvinces,
+      ilceReassignments,
+      customDistrictSplits,
+      autoSplitLargeProvinces,
+    }),
+    [customProvinces, ilceReassignments, customDistrictSplits, autoSplitLargeProvinces]
   );
-  const needIlceler =
-    (!isWorldView && mapLayer === '973_ilce') ||
-    zoomedProvinceId !== null ||
-    (needDistricts87 && needDynamicGeo) ||
-    (!isWorldView &&
-      Boolean(
-        activeArchiveId &&
-          (ARCHIVE_ELECTIONS[activeArchiveId]?.provinceMergeMap ||
-            ARCHIVE_ELECTIONS[activeArchiveId]?.ilceProvinceOverrides)
-      ));
-  const needWorld = isWorldView;
+  const resolvedCustomBaseline = useMemo(() => {
+    if (!hasCustomMapChanges(customMapConfig)) return null;
+    const raw =
+      activeArchiveId && customBaseline
+        ? customBaseline
+        : electionMode === 'local'
+        ? getCachedLocalBaseline(localBaselineId)
+        : getCachedBaseline(baselineId, customBaseline);
+    return applyCustomMapToBaseline(raw, customMapConfig);
+  }, [activeArchiveId, electionMode, baselineId, localBaselineId, customBaseline, customMapConfig]);
 
   const {
-    provincesGeo: activeProvincesGeo,
-    districts87Geo: activeDistricts87Geo,
-    ilcelerGeo: activeIlcelerGeo,
-  } = useMemo(
-    () =>
-      buildDynamicArchiveGeo({
-        archiveId: activeArchiveId,
-        provincesGeo,
-        districts87Geo,
-        ilcelerGeo,
-      }),
-    [activeArchiveId, provincesGeo, districts87Geo, ilcelerGeo]
-  );
+    activeProvincesGeo,
+    activeDistricts87Geo,
+    activeIlcelerGeo,
+    worldGeo,
+    isMapReady,
+  } = useMapGeoLayers({
+    activeArchiveId,
+    electionMode,
+    mapLayer,
+    zoomedProvinceId,
+    isWorldView,
+    customProvinces,
+    customMapConfig,
+    resolvedCustomBaseline,
+  });
 
-  const provCount = Object.keys(projection.provinceResults).length || 81;
-  const isMapReady = Boolean(
-    (needWorld ? worldGeo : provincesGeo) &&
-    (!needDistricts87 || districts87Geo) &&
-    (!needIlceler || ilcelerGeo)
-  );
-
-  useEffect(() => {
-    if (!provincesGeo) {
-      loadProvincesGeo()
-        .then((data) => setProvincesGeo(data))
-        .catch(() => {});
+  const activeProvinceResults =
+    electionMode === 'presidential'
+      ? presidentialProjection.round1.provinceResults
+      : electionMode === 'local'
+      ? localProjection.provinceResults
+      : projection.provinceResults;
+  const activeIlceResults =
+    electionMode === 'presidential'
+      ? presidentialProjection.round1.ilceResults
+      : electionMode === 'local'
+      ? localProjection.ilceResults
+      : projection.ilceResults;
+  const hasMultiSel = hasCustomSelection(customSelection);
+  const multiProvSet = useMemo(() => new Set(customSelection.provinceIds), [customSelection.provinceIds]);
+  const multiDistSet = useMemo(() => new Set(customSelection.districtIds || []), [customSelection.districtIds]);
+  const multiIlceSet = useMemo(() => new Set(customSelection.ilceIds), [customSelection.ilceIds]);
+  const multiPartialProvSet = useMemo(() => {
+    const s = new Set<string>();
+    for (const dId of customSelection.districtIds || []) {
+      const p = projection.districtResults[dId]?.ilId;
+      if (p && !multiProvSet.has(p)) s.add(p);
     }
-  }, [provincesGeo]);
-
-  useEffect(() => {
-    if (needDistricts87 && !districts87Geo && !fetchedDistricts87Ref.current) {
-      fetchedDistricts87Ref.current = true;
-      loadDistricts87Geo()
-        .then((data) => setDistricts87Geo(data))
-        .catch(() => {
-          fetchedDistricts87Ref.current = false;
-        });
+    for (const iId of customSelection.ilceIds) {
+      const p = activeIlceResults[iId]?.ilId ?? projection.ilceResults[iId]?.ilId;
+      if (p && !multiProvSet.has(p)) s.add(p);
     }
-  }, [needDistricts87, districts87Geo]);
-
-  useEffect(() => {
-    if (needIlceler && !ilcelerGeo && !fetchedIlcelerRef.current) {
-      fetchedIlcelerRef.current = true;
-      loadIlcelerGeo()
-        .then((data) => setIlcelerGeo(data))
-        .catch(() => {
-          fetchedIlcelerRef.current = false;
-        });
-    }
-  }, [needIlceler, ilcelerGeo]);
-
-  useEffect(() => {
-    if (needWorld && !worldGeo && !fetchedWorldRef.current) {
-      fetchedWorldRef.current = true;
-      loadWorldCountriesGeo()
-        .then((data) => setWorldGeo(data))
-        .catch(() => {
-          fetchedWorldRef.current = false;
-        });
-    }
-  }, [needWorld, worldGeo]);
-
-  useEffect(() => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-    setTouchTelemetry(null);
-  }, [zoomedProvinceId, mapLayer, electionMode]);
+    return s;
+  }, [customSelection.districtIds, customSelection.ilceIds, projection.districtResults, projection.ilceResults, activeIlceResults, multiProvSet]);
+  const multiSelCount =
+    customSelection.provinceIds.length +
+    (customSelection.districtIds?.length ?? 0) +
+    customSelection.ilceIds.length;
+  const provCount = Object.keys(activeProvinceResults).length || 81;
 
   const partyMap = useMemo(() => {
     const m: Record<string, (typeof parties)[0]> = {};
@@ -862,10 +952,11 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         id: dId,
         mode: 'parliamentary',
         title: `${dId} · ${dRes.name}`,
-        subtitle:
-          lang === 'tr'
+        subtitle: ilceDrilldownEnabled
+          ? lang === 'tr'
             ? `${dRes.mpCount} milletvekili · Çift tıkla: ilçeler`
-            : `${dRes.mpCount} MPs · Double-click: districts`,
+            : `${dRes.mpCount} MPs · Double-click: districts`
+          : `${dRes.mpCount} ${lang === 'tr' ? 'milletvekili' : 'MPs'}`,
         unitBadge: lang === 'tr' ? 'Seçim Çevresi' : 'District',
         registeredVoters: dRes.registeredVoters,
         turnout: dRes.turnout,
@@ -954,9 +1045,15 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           id: ilId,
           mode: 'presidential',
           title: `${u.id} · ${u.name}`,
-          subtitle: `${presRoundPrefix}${
-            lang === 'tr' ? 'Çift tıkla: ilçeler' : 'Double-click: districts'
-          }`,
+          subtitle: ilceDrilldownEnabled
+            ? `${presRoundPrefix}${
+                lang === 'tr' ? 'Çift tıkla: ilçeler' : 'Double-click: districts'
+              }`
+            : presRoundPrefix
+            ? presRoundPrefix.replace(/ · $/, '')
+            : lang === 'tr'
+            ? 'İl geneli'
+            : 'Province-wide',
           unitBadge: lang === 'tr' ? 'İl' : 'Province',
           registeredVoters: u.registeredVoters,
           turnout: u.turnout,
@@ -1042,7 +1139,11 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           id: ilId,
           mode: 'local',
           title: `${p.id} · ${p.name}`,
-          subtitle: lang === 'tr' ? 'Çift tıkla: ilçe haritası' : 'Double-click: districts',
+          subtitle: ilceDrilldownEnabled
+            ? lang === 'tr'
+              ? 'Çift tıkla: ilçe haritası'
+              : 'Double-click: districts'
+            : prefix,
           unitBadge: prefix,
           registeredVoters: p.registeredVoters,
           turnout: p.turnout,
@@ -1468,351 +1569,141 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
   return (
     <div className="studio-panel flex flex-col overflow-hidden">
-      {/* Top Map Header: Architectural Breadcrumb + Layer & Color Controls */}
-      <div className="px-3 sm:px-4 py-2.5 border-b-[1.5px] border-[#090A0F] flex flex-wrap items-center justify-between gap-2.5 bg-white">
-        {/* Interactive Breadcrumb Trail */}
-        <div className="flex flex-wrap items-center gap-1.5 text-body font-medium">
-          <button
-            onClick={() => {
-              setZoomedProvinceId(null);
-              if (mapLayer === 'abroad_world') {
-                setMapLayer(electionMode === 'parliamentary' ? '87_district' : '81_il');
+      <MapToolbar
+        lang={lang}
+        t={t}
+        electionMode={electionMode}
+        activeArchiveId={activeArchiveId}
+        activeScope={activeScope}
+        zoomedProvinceId={zoomedProvinceId}
+        isWorldView={isWorldView}
+        mapLayer={mapLayer}
+        mapColorMode={mapColorMode}
+        mapFocusEntityId={mapFocusEntityId}
+        effectiveFocusId={effectiveFocusId}
+        focusEntityList={focusEntityList}
+        hasRunoff={hasRunoff}
+        presRoundView={presRoundView}
+        activePresBaseRound={Boolean(activePresBaseRound)}
+        ilceDrilldownEnabled={ilceDrilldownEnabled}
+        showSeatCircles={showSeatCircles}
+        hoverDockedCorner={hoverDockedCorner}
+        isMapReady={isMapReady}
+        provCount={provCount}
+        distCount={Object.keys(projection.districtResults).length || 87}
+        ilceCount={
+          (electionMode === 'presidential'
+            ? Object.keys(presidentialProjection.round1.ilceResults).length
+            : electionMode === 'local'
+            ? Object.keys(localProjection.ilceResults).length
+            : Object.keys(projection.ilceResults).length) || 973
+        }
+        compareLabel={compareLabel}
+        referenceBaseline={localProjection.referenceBaseline}
+        referenceYear={localProjection.referenceYear}
+        selectedProvResult={selectedProvResult ?? null}
+        selectedDistrictName={
+          activeScope.type === 'district'
+            ? projection.districtResults[activeScope.districtId]?.name
+            : undefined
+        }
+        selectedIlceResult={selectedIlceResult ?? null}
+        setActiveScope={setActiveScope}
+        setZoomedProvinceId={setZoomedProvinceId}
+        setMapLayer={setMapLayer}
+        setMapColorMode={setMapColorMode}
+        setMapFocusEntityId={setMapFocusEntityId}
+        setPresRoundView={setPresRoundView}
+        setShowSeatCircles={setShowSeatCircles}
+        setHoverDockedCorner={setHoverDockedCorner}
+        handleExportPng={handleExportPng}
+        multiSelectMode={multiSelectMode}
+        selectionCount={multiSelCount}
+        setMultiSelectMode={setMultiSelectMode}
+        customProvinceCount={hasCustomMapChanges(customMapConfig) ? 1 : 0}
+        onOpenCustomProvinces={() => {
+          setCustomProvInitialIlceIds(undefined);
+          setCustomProvInitialName(undefined);
+          setCustomProvInitialAction('create');
+          setCustomProvModalOpen(true);
+        }}
+        brushMode={brushMode}
+        onToggleBrushMode={handleToggleBrushMode}
+      />
+
+      {brushMode && !isWorldView && electionMode === 'parliamentary' && (
+        <DistrictBrushBar
+          lang={lang}
+          districtResults={projection.districtResults}
+          parties={parties}
+          targetDistrictId={brushTargetDistrictId}
+          brushTool={brushTool}
+          onSelectTargetDistrict={setBrushTargetDistrictId}
+          onChangeTool={setBrushTool}
+          onClose={handleToggleBrushMode}
+        />
+      )}
+
+      {(multiSelectMode || hasMultiSel) && !brushMode && !isWorldView && (
+        <CustomSelectionBar
+          lang={lang}
+          customSelection={customSelection}
+          provinceResults={activeProvinceResults}
+          districtResults={projection.districtResults}
+          ilceResults={activeIlceResults}
+          provincesGeo={activeProvincesGeo}
+          ilceDrilldownEnabled={ilceDrilldownEnabled}
+          onToggleProvince={toggleCustomSelectionProvince}
+          onToggleDistrict={toggleCustomSelectionDistrict}
+          onToggleIlce={toggleCustomSelectionIlce}
+          onSetSelection={setCustomSelection}
+          onClear={clearCustomSelection}
+          onOpenInfographic={() => {
+            window.dispatchEvent(new CustomEvent('kalkulus:open-infographic-selection'));
+          }}
+          onReassignSelectionToExisting={() => {
+            const selProvSet = new Set(customSelection.provinceIds);
+            const selDistSet = new Set(customSelection.districtIds || []);
+            const expanded = new Set<string>(customSelection.ilceIds);
+            for (const iRes of Object.values(activeIlceResults)) {
+              if (
+                selProvSet.has(iRes.ilId) ||
+                (iRes.districtId && selDistSet.has(iRes.districtId))
+              ) {
+                expanded.add(iRes.id);
               }
-              setActiveScope({ type: 'national' });
-            }}
-            className={`px-2 py-1 border transition-colors ${
-              !zoomedProvinceId && !isWorldView && activeScope.type === 'national'
-                ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                : 'border-transparent text-slate-600 hover:border-[#090A0F] hover:text-[#090A0F]'
-            }`}
-          >
-            {lang === 'tr' ? 'Türkiye' : 'Turkey'}
-          </button>
-
-          {isWorldView && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <button
-                onClick={() => setActiveScope({ type: 'abroad' })}
-                className={`px-2 py-1 border transition-colors ${
-                  activeScope.type !== 'abroadCountry'
-                    ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                    : 'border-transparent text-slate-700 hover:border-[#090A0F]'
-                }`}
-              >
-                {lang === 'tr' ? 'Yurt Dışı' : 'Abroad'}
-              </button>
-              {activeScope.type === 'abroadCountry' && ABROAD_COUNTRY_BY_ID[activeScope.countryId] && (
-                <>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="px-2 py-1 bg-[#090A0F] text-white">
-                    {lang === 'tr'
-                      ? ABROAD_COUNTRY_BY_ID[activeScope.countryId].nameTr
-                      : ABROAD_COUNTRY_BY_ID[activeScope.countryId].nameEn}
-                  </span>
-                </>
-              )}
-            </>
-          )}
-
-          {selectedProvResult && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <button
-                onClick={() => {
-                  setActiveScope({ type: 'province', ilId: selectedProvResult.id });
-                }}
-                className={`px-2 py-1 border transition-colors ${
-                  (activeScope.type === 'province' ||
-                    (activeScope.type === 'district' &&
-                      selectedProvResult.districtIds.length <= 1)) &&
-                  !selectedIlceResult
-                    ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                    : 'border-transparent text-slate-700 hover:border-[#090A0F]'
-                }`}
-              >
-                <span className="font-mono">{selectedProvResult.id}</span> · {selectedProvResult.name}
-                {electionMode === 'parliamentary' ? ` (${selectedProvResult.mpCount} MV)` : ''}
-              </button>
-            </>
-          )}
-
-          {electionMode === 'parliamentary' &&
-            activeScope.type === 'district' &&
-            selectedProvResult &&
-            selectedProvResult.districtIds.length > 1 && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                <span className="px-2 py-1 bg-[#090A0F] text-white">
-                  {projection.districtResults[activeScope.districtId]?.name}
-                </span>
-              </>
-            )}
-
-          {selectedIlceResult && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="px-2 py-1 bg-[#090A0F] text-white">
-                {selectedIlceResult.name}
-              </span>
-            </>
-          )}
-
-          {ilceDrilldownEnabled && selectedProvResult && !zoomedProvinceId && (
-            <button
-              onClick={() => setZoomedProvinceId(selectedProvResult.id)}
-              className="ml-2 studio-btn px-2.5 py-1 text-micro"
-            >
-              <ZoomIn className="w-3 h-3" />
-              <span>{lang === 'tr' ? 'İlçe sınırlarına yakınlaş' : 'Zoom to districts'}</span>
-            </button>
-          )}
-
-          {zoomedProvinceId && (
-            <div className="ml-1 inline-flex items-center gap-1">
-              <div className="inline-flex border border-[#090A0F] bg-white">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const prev = stepPlateCode(zoomedProvinceId, -1, provCount);
-                    setZoomedProvinceId(prev);
-                    setActiveScope({ type: 'province', ilId: prev });
-                  }}
-                  className="px-1.5 py-1 hover:bg-[#090A0F] hover:text-white transition-colors flex items-center gap-0.5 text-micro font-mono font-bold"
-                  title={lang === 'tr' ? 'Önceki plaka (←)' : 'Previous plate (←)'}
-                >
-                  <ChevronLeft className="w-3 h-3" />
-                  <span>{stepPlateCode(zoomedProvinceId, -1, provCount)}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = stepPlateCode(zoomedProvinceId, 1, provCount);
-                    setZoomedProvinceId(next);
-                    setActiveScope({ type: 'province', ilId: next });
-                  }}
-                  className="px-1.5 py-1 border-l border-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors flex items-center gap-0.5 text-micro font-mono font-bold"
-                  title={lang === 'tr' ? 'Sonraki plaka (→)' : 'Next plate (→)'}
-                >
-                  <span>{stepPlateCode(zoomedProvinceId, 1, provCount)}</span>
-                  <ChevronRight className="w-3 h-3" />
-                </button>
-              </div>
-              <button
-                onClick={() => setZoomedProvinceId(null)}
-                className="studio-btn px-2.5 py-1 text-micro"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>{lang === 'tr' ? 'Tüm Türkiye haritası' : 'All Turkey map'}</span>
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Right Toolbar: Layer Toggle + Round Switch + Color Mode */}
-        <div className="flex flex-wrap items-center gap-2 text-body">
-          {electionMode === 'presidential' && hasRunoff && (
-            <div className="inline-flex border-[1.5px] border-[#090A0F] bg-white text-micro font-bold">
-              {(['round1', 'round2'] as const).map((rv, idx) => (
-                <button
-                  key={rv}
-                  onClick={() => setPresRoundView(rv)}
-                  className={`px-2.5 py-1 transition-colors ${
-                    idx > 0 ? 'border-l border-[#090A0F]' : ''
-                  } ${
-                    presRoundView === rv
-                      ? 'bg-[#090A0F] text-white'
-                      : 'text-[#090A0F] hover:bg-slate-100'
-                  }`}
-                >
-                  {rv === 'round1' ? (lang === 'tr' ? '1. Tur' : 'Round 1') : lang === 'tr' ? '2. Tur' : 'Round 2'}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {isWorldView ? (
-            <div className="inline-flex items-center gap-2 border-[1.5px] border-[#090A0F] bg-[#090A0F] text-white px-2.5 py-1 text-micro font-bold">
-              <Globe2 className="w-3.5 h-3.5" />
-              <span>{lang === 'tr' ? 'Yurt Dışı & Gümrük' : 'Abroad & Customs'}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveScope({ type: 'national' });
-                  setMapLayer(electionMode === 'parliamentary' ? '87_district' : '81_il');
-                }}
-                className="ml-1 px-1.5 py-0.5 bg-white text-[#090A0F] hover:bg-slate-200 transition-colors"
-              >
-                {lang === 'tr' ? 'Türkiye Haritası' : 'Turkey Map'}
-              </button>
-            </div>
-          ) : (
-            (() => {
-              const distCount = Object.keys(projection.districtResults).length || 87;
-              const ilceCount =
-                (electionMode === 'local'
-                  ? Object.keys(localProjection.ilceResults).length
-                  : Object.keys(projection.ilceResults).length) || 973;
-              const layerOptions = (
-                electionMode === 'parliamentary'
-                  ? [
-                      ['87_district', lang === 'tr' ? `${distCount} bölge` : `${distCount} dist`],
-                      ['81_il', lang === 'tr' ? `${provCount} il` : `${provCount} prov`],
-                      ...(ilceDrilldownEnabled
-                        ? [['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`]]
-                        : []),
-                    ]
-                  : [
-                      ['81_il', lang === 'tr' ? `${provCount} il` : `${provCount} prov`],
-                      ...(ilceDrilldownEnabled
-                        ? [['973_ilce', lang === 'tr' ? `${ilceCount} ilçe` : `${ilceCount} sub`]]
-                        : []),
-                    ]
-              ) as [MapLayerMode, string][];
-              return (
-                <div className="inline-flex flex-wrap border-[1.5px] border-[#090A0F] bg-white text-micro font-medium">
-                  {layerOptions.map(([lKey, label], idx) => (
-                    <button
-                      key={lKey}
-                      onClick={() => {
-                        setMapLayer(lKey);
-                        if (lKey !== '973_ilce') setZoomedProvinceId(null);
-                      }}
-                      className={`px-2 sm:px-2.5 py-1.5 sm:py-1 transition-colors flex items-center gap-1 ${
-                        idx > 0 ? 'border-l border-[#090A0F]' : ''
-                      } ${
-                        mapLayer === lKey && !zoomedProvinceId
-                          ? 'bg-[#090A0F] text-white'
-                          : 'text-[#090A0F] hover:bg-slate-100'
-                      }`}
-                    >
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-              );
-            })()
-          )}
-
-          <select
-            value={mapColorMode}
-            onChange={(e) => setMapColorMode(e.target.value as MapColorMode)}
-            className="studio-input border-[#090A0F] px-2.5 py-1 text-micro font-medium text-[#090A0F] cursor-pointer"
-          >
-            <option value="leader">
-              {electionMode === 'presidential'
-                ? lang === 'tr'
-                  ? 'Kazanan aday'
-                  : 'Leading candidate'
-                : t.colorLeader}
-            </option>
-            <option value="runner_up">
-              {electionMode === 'presidential'
-                ? lang === 'tr'
-                  ? 'İkinci aday'
-                  : 'Runner-up candidate'
-                : lang === 'tr'
-                ? 'İkinci parti'
-                : 'Runner-up party'}
-            </option>
-            {electionMode === 'parliamentary' && <option value="alliance">{t.colorAlliance}</option>}
-            {(electionMode === 'local' || Boolean(activeArchiveId)) && (
-              <option value="flips">
-                {electionMode === 'local'
-                  ? localProjection.referenceBaseline === 'current'
-                    ? lang === 'tr'
-                      ? 'Mevcut yönetimden el değiştirenler'
-                      : 'Flipped from current control'
-                    : lang === 'tr'
-                    ? `${localProjection.referenceYear ?? 2024}'ten el değiştirenler`
-                    : `Flipped from ${localProjection.referenceYear ?? 2024}`
-                  : lang === 'tr'
-                  ? `${compareLabel}'e göre el değiştirenler`
-                  : `Flipped vs ${compareLabel}`}
-              </option>
-            )}
-            <option value="margin">{lang === 'tr' ? 'Başa baş / Fark' : 'Battleground margin'}</option>
-            <option value="party_share">
-              {electionMode === 'presidential'
-                ? lang === 'tr'
-                  ? 'Aday yoğunluğu'
-                  : 'Candidate heatmap'
-                : lang === 'tr'
-                ? 'Parti yoğunluğu'
-                : 'Party heatmap'}
-            </option>
-            {(electionMode === 'parliamentary' || Boolean(activePresBaseRound)) && (
-              <option value="swing">{lang === 'tr' ? 'Salınım (±pp)' : 'Swing (±pp)'}</option>
-            )}
-            <option value="turnout">{t.colorTurnout}</option>
-          </select>
-
-          {(mapColorMode === 'party_share' ||
-            (mapColorMode === 'swing' &&
-              (electionMode === 'parliamentary' || Boolean(activePresBaseRound)))) && (
-            <select
-              value={mapColorMode === 'party_share' ? effectiveFocusId : mapFocusEntityId || ''}
-              onChange={(e) => setMapFocusEntityId(e.target.value || null)}
-              className="studio-input border-[#090A0F] px-2 py-1 text-micro font-bold text-[#090A0F] cursor-pointer"
-              title={lang === 'tr' ? 'Haritada odaklanılacak parti/aday' : 'Focus party/candidate'}
-            >
-              {mapColorMode === 'swing' && (
-                <option value="">{lang === 'tr' ? 'En büyük artış' : 'Top positive swing'}</option>
-              )}
-              {focusEntityList.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.shortName}
-                </option>
-              ))}
-            </select>
-          )}
-
-          {electionMode === 'parliamentary' &&
-            !zoomedProvinceId &&
-            !isWorldView &&
-            (mapLayer === '87_district' || mapLayer === '81_il') && (
-              <button
-                onClick={() => setShowSeatCircles((s) => !s)}
-                className={`px-2.5 py-1 border-[1.5px] border-[#090A0F] text-micro font-medium flex items-center gap-1.5 transition-colors ${
-                  showSeatCircles
-                    ? 'bg-[#090A0F] text-white'
-                    : 'bg-white text-[#090A0F] hover:bg-slate-100'
-                }`}
-                title={lang === 'tr' ? 'Harita üzerinde MV dairelerini göster/gizle' : 'Toggle seat circles'}
-              >
-                <CircleDot className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'MV daireleri' : 'Seat circles'}</span>
-              </button>
-            )}
-
-          <button
-            onClick={() => setHoverDockedCorner((d) => !d)}
-            className={`px-2.5 py-1 border-[1.5px] border-[#090A0F] text-micro font-medium flex items-center gap-1.5 transition-colors ${
-              hoverDockedCorner
-                ? 'bg-[#090A0F] text-white'
-                : 'bg-white text-[#090A0F] hover:bg-slate-100'
-            }`}
-            title={
-              lang === 'tr'
-                ? 'Sonuç penceresi konumu: imleci takip et / köşeye sabitle'
-                : 'Hover panel mode: follow cursor / dock corner'
             }
-          >
-            {hoverDockedCorner ? <Pin className="w-3.5 h-3.5" /> : <MousePointer2 className="w-3.5 h-3.5" />}
-            <span>{hoverDockedCorner ? (lang === 'tr' ? 'Köşe' : 'Docked') : (lang === 'tr' ? 'İmleçte' : 'Cursor')}</span>
-          </button>
-
-          <button
-            onClick={handleExportPng}
-            disabled={!isMapReady}
-            className="studio-btn px-2.5 py-1 text-micro font-medium disabled:opacity-40"
-            title={lang === 'tr' ? 'Haritayı PNG olarak indir' : 'Export map as PNG'}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>{lang === 'tr' ? 'PNG indir' : 'Export PNG'}</span>
-          </button>
-        </div>
-      </div>
+            setCustomProvInitialIlceIds(Array.from(expanded));
+            setCustomProvInitialName(undefined);
+            setCustomProvInitialAction('reassign');
+            setCustomProvModalOpen(true);
+          }}
+          onCreateProvinceFromSelection={() => {
+            const selProvSet = new Set(customSelection.provinceIds);
+            const selDistSet = new Set(customSelection.districtIds || []);
+            const expanded = new Set<string>(customSelection.ilceIds);
+            for (const iRes of Object.values(activeIlceResults)) {
+              if (
+                selProvSet.has(iRes.ilId) ||
+                (iRes.districtId && selDistSet.has(iRes.districtId))
+              ) {
+                expanded.add(iRes.id);
+              }
+            }
+            const suggestedName =
+              customSelection.provinceIds.length >= 2 && customSelection.ilceIds.length === 0
+                ? customSelection.provinceIds
+                    .slice(0, 3)
+                    .map((pid) => activeProvinceResults[pid]?.name || pid)
+                    .join('–')
+                : undefined;
+            setCustomProvInitialIlceIds(Array.from(expanded));
+            setCustomProvInitialName(suggestedName);
+            setCustomProvInitialAction('create');
+            setCustomProvModalOpen(true);
+          }}
+        />
+      )}
 
       {electionMode === 'parliamentary' &&
         projection.jointListSummary &&
@@ -1854,74 +1745,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         ref={viewportRef}
         style={{ touchAction: zoom > 1 ? 'none' : 'pan-y' }}
         className="relative w-full studio-map-grid overflow-hidden select-none"
-        onPointerLeave={() => {
-          setHovered(null);
-          setIsDragging(false);
-        }}
-        onPointerDown={(e) => {
-          lastInputTouchRef.current = e.pointerType === 'touch';
-          if (e.pointerType !== 'touch' && e.button !== 0) return;
-          activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          if (activePointersRef.current.size === 2) {
-            const pts = Array.from(activePointersRef.current.values());
-            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-            pinchStartRef.current = { dist: Math.max(1, dist), zoom };
-            panAnchorRef.current = null;
-            setIsDragging(false);
-            return;
-          }
-          if (e.pointerType !== 'touch' || zoom > 1) {
-            panAnchorRef.current = {
-              x: e.clientX,
-              y: e.clientY,
-              startPanX: pan.x,
-              startPanY: pan.y,
-              moved: false,
-            };
-          }
-        }}
-        onPointerMove={(e) => {
-          if (activePointersRef.current.has(e.pointerId)) {
-            activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          }
-          if (activePointersRef.current.size === 2 && pinchStartRef.current) {
-            const pts = Array.from(activePointersRef.current.values());
-            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-            const nextZoom = Math.min(
-              6,
-              Math.max(1, Number((pinchStartRef.current.zoom * (dist / pinchStartRef.current.dist)).toFixed(2)))
-            );
-            setZoom(nextZoom);
-            if (nextZoom <= 1.02) setPan({ x: 0, y: 0 });
-            return;
-          }
-          const anchor = panAnchorRef.current;
-          if (anchor && activePointersRef.current.size === 1) {
-            const dx = e.clientX - anchor.x;
-            const dy = e.clientY - anchor.y;
-            if (!anchor.moved && Math.hypot(dx, dy) > 5) {
-              anchor.moved = true;
-              setIsDragging(true);
-            }
-            if (anchor.moved) {
-              setPan({ x: anchor.startPanX + dx, y: anchor.startPanY + dy });
-            }
-          }
-        }}
-        onPointerUp={(e) => {
-          activePointersRef.current.delete(e.pointerId);
-          if (activePointersRef.current.size < 2) pinchStartRef.current = null;
-          if (activePointersRef.current.size === 0) {
-            panAnchorRef.current = null;
-            setTimeout(() => setIsDragging(false), 0);
-          }
-        }}
-        onPointerCancel={(e) => {
-          activePointersRef.current.delete(e.pointerId);
-          pinchStartRef.current = null;
-          panAnchorRef.current = null;
-          setIsDragging(false);
-        }}
+        {...pointerHandlers}
       >
         {!isMapReady ? (
           <div className="h-[300px] sm:h-[460px] flex items-center justify-center text-body text-slate-500">
@@ -1952,135 +1776,16 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
             >
               {/* CASE 0: Abroad World Map + KKTC & Gümrük Kapıları Insets */}
               {isWorldView && worldGeo ? (
-                <g>
-                  {worldGeo.features.map((feat, idx) => {
-                    const id = feat.properties.id;
-                    const pathD = worldPathGenerator(feat as any) || '';
-                    if (!pathD) return null;
-
-                    if (feat.properties.isTurkey) {
-                      return (
-                        <path
-                          key={`world-tr-${idx}`}
-                          d={pathD}
-                          fill="#cbd5e1"
-                          fillRule="evenodd"
-                          stroke="#090a0f"
-                          strokeWidth={0.9}
-                          className="pointer-events-none"
-                        />
-                      );
-                    }
-
-                    if (!feat.properties.isBallotCountry) {
-                      return (
-                        <path
-                          key={`world-bg-${id}-${idx}`}
-                          d={pathD}
-                          fill="#f1f5f9"
-                          fillRule="evenodd"
-                          stroke="#cbd5e1"
-                          strokeWidth={0.4}
-                          className="pointer-events-none"
-                        />
-                      );
-                    }
-
-                    const view = resolveAbroadCountryMapData(id);
-                    if (!view) return null;
-                    const isSelected =
-                      activeScope.type === 'abroadCountry' && activeScope.countryId === id;
-
-                    return (
-                      <path
-                        key={`world-${id}-${idx}`}
-                        d={pathD}
-                        fill={view.fill}
-                        fillRule="evenodd"
-                        stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
-                        strokeWidth={isSelected ? 2.0 : view.isLocked ? 1.5 : 0.6}
-                        className="cursor-pointer transition-opacity hover:opacity-85"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (isDragging) return;
-                          selectMapEntity({ type: 'abroadCountry', countryId: id }, view.telemetry);
-                        }}
-                        onMouseMove={(e) => {
-                          if (isDragging) return;
-                          handleHoverEnterOrMove(view.telemetry, e.clientX, e.clientY);
-                        }}
-                      />
-                    );
-                  })}
-
-                  {/* Dedicated Corner Insets: KKTC & 46 Gümrük Kapıları */}
-                  {(
-                    [
-                      { id: 'KKTC', y: 348, title: 'KKTC', subTr: '81 bin oy', subEn: '81k votes' },
-                      {
-                        id: 'CUSTOMS',
-                        y: 404,
-                        title: lang === 'tr' ? 'Gümrük Kapıları' : 'Customs Gates',
-                        subTr: '46 kapı · 145 bin oy',
-                        subEn: '46 ports · 145k votes',
-                      },
-                    ] as const
-                  ).map((inset) => {
-                    const view = resolveAbroadCountryMapData(inset.id);
-                    if (!view) return null;
-                    const isSelected =
-                      activeScope.type === 'abroadCountry' && activeScope.countryId === inset.id;
-                    return (
-                      <g
-                        key={`inset-${inset.id}`}
-                        className="cursor-pointer"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (isDragging) return;
-                          selectMapEntity(
-                            { type: 'abroadCountry', countryId: inset.id },
-                            view.telemetry
-                          );
-                        }}
-                        onMouseMove={(e) => {
-                          if (isDragging) return;
-                          handleHoverEnterOrMove(view.telemetry, e.clientX, e.clientY);
-                        }}
-                      >
-                        <rect
-                          x={16}
-                          y={inset.y}
-                          width={168}
-                          height={46}
-                          fill="#ffffff"
-                          stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
-                          strokeWidth={isSelected ? 2.2 : 1.3}
-                        />
-                        <rect
-                          x={22}
-                          y={inset.y + 7}
-                          width={14}
-                          height={32}
-                          fill={view.fill}
-                          stroke="#090a0f"
-                          strokeWidth={0.8}
-                        />
-                        <text
-                          x={44}
-                          y={inset.y + 21}
-                          fontSize={11.5}
-                          fontWeight={700}
-                          fill="#090a0f"
-                        >
-                          {inset.title}
-                        </text>
-                        <text x={44} y={inset.y + 36} fontSize={9.5} fill="#475569">
-                          {lang === 'tr' ? inset.subTr : inset.subEn}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </g>
+                <AbroadWorldMapSvg
+                  worldGeo={worldGeo}
+                  worldPathGenerator={worldPathGenerator}
+                  resolveAbroadCountryMapData={resolveAbroadCountryMapData}
+                  activeScope={activeScope}
+                  isDragging={isDragging}
+                  lang={lang}
+                  selectMapEntity={selectMapEntity}
+                  handleHoverEnterOrMove={handleHoverEnterOrMove}
+                />
               ) : zoomedProvinceId && activeIlcelerGeo ? (
                 <g>
                   {(activeProvincesGeo?.features || [])
@@ -2106,20 +1811,32 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
                       const isSelected =
                         activeScope.type === 'ilce' && activeScope.ilceId === ilceId;
+                      const parentIlId = feat.properties.ilId || activeIlceResults[ilceId]?.ilId;
+                      const ilceDistId =
+                        feat.properties.districtId || projection.ilceResults[ilceId]?.districtId;
+                      const isMultiSelected =
+                        multiIlceSet.has(ilceId) ||
+                        Boolean(ilceDistId && multiDistSet.has(ilceDistId)) ||
+                        Boolean(parentIlId && multiProvSet.has(parentIlId));
 
                       return (
                         <path
                           key={`${ilceId}-${idx}`}
                           d={ilcePathMap.get(ilceId) || pathGenerator(feat as any) || ''}
                           fill={view.fill}
+                          fillOpacity={hasMultiSel && !isMultiSelected ? 0.25 : 1}
                           fillRule="evenodd"
-                          stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
-                          strokeWidth={isSelected ? 2.8 : view.isLocked ? 2.4 : 1.75}
+                          stroke={isMultiSelected || isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
+                          strokeWidth={isMultiSelected || isSelected ? 2.8 : view.isLocked ? 2.4 : 1.75}
                           strokeLinejoin="round"
                           className="cursor-pointer transition-opacity hover:opacity-85"
                           onClick={(e) => {
                             e.stopPropagation();
                             if (isDragging) return;
+                            if (multiSelectMode || e.shiftKey) {
+                              toggleCustomSelectionIlce(ilceId, parentIlId);
+                              return;
+                            }
                             selectMapEntity({ type: 'ilce', ilceId }, view.telemetry);
                           }}
                           onMouseMove={(e) => {
@@ -2140,19 +1857,65 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
                     const isSelected =
                       activeScope.type === 'ilce' && activeScope.ilceId === ilceId;
+                    const parentIlId = feat.properties.ilId || activeIlceResults[ilceId]?.ilId;
+                    const ilceDistId =
+                      feat.properties.districtId || projection.ilceResults[ilceId]?.districtId;
+                    const isMultiSelected =
+                      multiIlceSet.has(ilceId) ||
+                      Boolean(ilceDistId && multiDistSet.has(ilceDistId)) ||
+                      Boolean(parentIlId && multiProvSet.has(parentIlId));
+
+                    const isBrushTarget =
+                      brushMode && Boolean(brushTargetDistrictId && ilceDistId === brushTargetDistrictId);
 
                     return (
                       <path
                         key={`${ilceId}-${idx}`}
                         d={ilcePathMap.get(ilceId) || ''}
                         fill={view.fill}
+                        fillOpacity={
+                          brushMode
+                            ? isBrushTarget
+                              ? 1
+                              : 0.72
+                            : hasMultiSel && !isMultiSelected
+                            ? 0.25
+                            : 1
+                        }
                         fillRule="evenodd"
-                        stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#ffffff'}
-                        strokeWidth={isSelected ? 1.5 : 0.3}
+                        stroke={
+                          isBrushTarget || isMultiSelected || isSelected
+                            ? '#090a0f'
+                            : view.isLocked
+                            ? '#f59e0b'
+                            : '#ffffff'
+                        }
+                        strokeWidth={isBrushTarget ? 1.2 : isMultiSelected || isSelected ? 1.5 : 0.3}
                         className="cursor-pointer hover:opacity-85"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isDragging) return;
+                          if (brushMode) {
+                            if (e.altKey || brushTool === 'pick') {
+                              if (ilceDistId) setBrushTargetDistrictId(ilceDistId);
+                              setBrushTool('paint');
+                              return;
+                            }
+                            if (brushTool === 'new_district') {
+                              const newId = createBrushDistrict(ilceId);
+                              if (newId) setBrushTargetDistrictId(newId);
+                              setBrushTool('paint');
+                              return;
+                            }
+                            if (brushTargetDistrictId) {
+                              paintIlceToDistrict(ilceId, brushTargetDistrictId);
+                            }
+                            return;
+                          }
+                          if (multiSelectMode || e.shiftKey) {
+                            toggleCustomSelectionIlce(ilceId, parentIlId);
+                            return;
+                          }
                           selectMapEntity({ type: 'ilce', ilceId }, view.telemetry);
                         }}
                         onMouseMove={(e) => {
@@ -2185,24 +1948,39 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
                     const isSelected =
                       activeScope.type === 'district' && activeScope.districtId === dId;
+                    const distIlId = projection.districtResults[dId]?.ilId;
+                    const isSplitProvince = Boolean(
+                      distIlId && (projection.provinceResults[distIlId]?.districtIds.length ?? 1) > 1
+                    );
+                    const isMultiSelected =
+                      multiDistSet.has(dId) || Boolean(distIlId && multiProvSet.has(distIlId));
 
                     return (
                       <path
                         key={dId}
                         d={pathGenerator(feat as any) || ''}
                         fill={view.fill}
+                        fillOpacity={hasMultiSel && !isMultiSelected ? 0.25 : 1}
                         fillRule="evenodd"
-                        stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
-                        strokeWidth={isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
+                        stroke={isMultiSelected || isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
+                        strokeWidth={isMultiSelected || isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
                         strokeLinejoin="round"
                         className="cursor-pointer transition-opacity hover:opacity-85"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isDragging) return;
+                          if ((multiSelectMode || e.shiftKey) && distIlId) {
+                            if (isSplitProvince) {
+                              toggleCustomSelectionDistrict(dId, distIlId);
+                            } else {
+                              toggleCustomSelectionProvince(distIlId);
+                            }
+                            return;
+                          }
                           selectMapEntity(
                             { type: 'district', districtId: dId },
                             view.telemetry,
-                            projection.districtResults[dId]?.ilId
+                            distIlId
                           );
                         }}
                         onDoubleClick={() => {
@@ -2219,165 +1997,18 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                   })}
 
                   {showSeatCircles && districtSeatLayout && (
-                    <g>
-                      <g className="pointer-events-none">
-                        {districtSeatLayout.clusters.map((cluster) => (
-                          <g key={`seats-${cluster.id}`}>
-                            {cluster.leaderLine && (
-                              <line
-                                x1={cluster.leaderLine.x1}
-                                y1={cluster.leaderLine.y1}
-                                x2={cluster.leaderLine.x2}
-                                y2={cluster.leaderLine.y2}
-                                stroke="#090a0f"
-                                strokeWidth={0.75}
-                                strokeOpacity={0.55}
-                              />
-                            )}
-                            {cluster.dots.map((dot, idx) => (
-                              <circle
-                                key={`${cluster.id}-s-${idx}`}
-                                cx={dot.x}
-                                cy={dot.y}
-                                r={dot.r}
-                                fill={dot.color}
-                                stroke="#090a0f"
-                                strokeWidth={0.65}
-                              />
-                            ))}
-                          </g>
-                        ))}
-                      </g>
-
-                      {districtSeatLayout.istanbulPanel && (() => {
-                        const p = districtSeatLayout.istanbulPanel!;
-                        return (
-                          <g>
-                            <line
-                              x1={p.stem.x1}
-                              y1={p.stem.y1}
-                              x2={p.stem.x2}
-                              y2={p.stem.y2}
-                              stroke="#090A0F"
-                              strokeWidth={0.9}
-                              strokeOpacity={0.65}
-                              className="pointer-events-none"
-                            />
-                            <rect
-                              x={p.x + 2}
-                              y={p.y + 2}
-                              width={p.w}
-                              height={p.h}
-                              fill="#090A0F"
-                              fillOpacity={0.08}
-                              className="pointer-events-none"
-                            />
-                            <rect
-                              x={p.x}
-                              y={p.y}
-                              width={p.w}
-                              height={p.h}
-                              fill="#FFFFFF"
-                              stroke="#090A0F"
-                              strokeWidth={1.3}
-                            />
-                            <rect
-                              x={p.x}
-                              y={p.y}
-                              width={p.w}
-                              height={p.headerH}
-                              fill="#090A0F"
-                              className="pointer-events-none"
-                            />
-                            <text
-                              x={p.x + 4.5}
-                              y={p.y + p.headerH - 3.2}
-                              fontSize={6.8}
-                              fontWeight={700}
-                              letterSpacing={0.35}
-                              fill="#FFFFFF"
-                              className="pointer-events-none"
-                            >
-                              {lang === 'tr'
-                                ? `İSTANBUL · ${p.districtCount} BÖLGE (${p.totalMps} MV)`
-                                : `ISTANBUL · ${p.districtCount} DIST. (${p.totalMps} MPs)`}
-                            </text>
-                            {p.cells.map((cell) => {
-                              const view = resolveDistrictMapData(cell.id);
-                              const isSelected =
-                                activeScope.type === 'district' && activeScope.districtId === cell.id;
-                              const isHovered = hovered?.id === cell.id;
-                              return (
-                                <g
-                                  key={`ist-cell-${cell.id}`}
-                                  className="cursor-pointer"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    if (isDragging || !view) return;
-                                    selectMapEntity(
-                                      { type: 'district', districtId: cell.id },
-                                      view.telemetry,
-                                      '34'
-                                    );
-                                  }}
-                                  onDoubleClick={() => {
-                                    if (ilceDrilldownEnabled) setZoomedProvinceId('34');
-                                  }}
-                                  onMouseMove={(e) => {
-                                    if (isDragging || !view) return;
-                                    handleHoverEnterOrMove(view.telemetry, e.clientX, e.clientY);
-                                  }}
-                                >
-                                  <rect
-                                    x={cell.x}
-                                    y={cell.y}
-                                    width={cell.w}
-                                    height={cell.h}
-                                    fill={
-                                      isSelected
-                                        ? '#E2E8F0'
-                                        : isHovered
-                                        ? '#F1F5F9'
-                                        : '#FFFFFF'
-                                    }
-                                    stroke={
-                                      isSelected
-                                        ? '#090A0F'
-                                        : view?.isLocked
-                                        ? '#f59e0b'
-                                        : '#E2E8F0'
-                                    }
-                                    strokeWidth={isSelected ? 1.1 : 0.6}
-                                  />
-                                  <text
-                                    x={cell.x + 2.5}
-                                    y={cell.y + cell.h * 0.5 + 2.4}
-                                    fontSize={6.5}
-                                    fontWeight={700}
-                                    fill="#090A0F"
-                                    className="pointer-events-none"
-                                  >
-                                    {cell.shortLabel}
-                                  </text>
-                                  {cell.dots.map((dot, dIdx) => (
-                                    <circle
-                                      key={`ist-dot-${cell.id}-${dIdx}`}
-                                      cx={dot.x}
-                                      cy={dot.y}
-                                      r={dot.r}
-                                      fill={dot.color}
-                                      stroke="#090A0F"
-                                      strokeWidth={0.45}
-                                      className="pointer-events-none"
-                                    />
-                                  ))}
-                                </g>
-                              );
-                            })}
-                          </g>
-                        );
-                      })()}
-                    </g>
+                    <MapSeatCirclesLayer
+                      layout={districtSeatLayout}
+                      lang={lang}
+                      activeScope={activeScope}
+                      hoveredId={hovered?.id}
+                      isDragging={isDragging}
+                      ilceDrilldownEnabled={ilceDrilldownEnabled}
+                      resolveDistrictMapData={resolveDistrictMapData}
+                      selectMapEntity={selectMapEntity}
+                      setZoomedProvinceId={setZoomedProvinceId}
+                      handleHoverEnterOrMove={handleHoverEnterOrMove}
+                    />
                   )}
                 </g>
               ) : activeProvincesGeo ? (
@@ -2390,20 +2021,42 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
 
                     const isSelected =
                       activeScope.type === 'province' && activeScope.ilId === ilId;
+                    const isMultiSelected = multiProvSet.has(ilId);
+                    const isPartialMultiSelected = !isMultiSelected && multiPartialProvSet.has(ilId);
 
                     return (
                       <path
                         key={ilId}
                         d={pathGenerator(feat as any) || ''}
                         fill={view.fill}
+                        fillOpacity={
+                          hasMultiSel
+                            ? isMultiSelected
+                              ? 1
+                              : isPartialMultiSelected
+                              ? 0.65
+                              : 0.25
+                            : 1
+                        }
                         fillRule="evenodd"
-                        stroke={isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
-                        strokeWidth={isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
+                        stroke={
+                          isMultiSelected || isPartialMultiSelected || isSelected
+                            ? '#090a0f'
+                            : view.isLocked
+                            ? '#f59e0b'
+                            : '#090a0f'
+                        }
+                        strokeDasharray={isPartialMultiSelected ? '4 2' : undefined}
+                        strokeWidth={isMultiSelected || isPartialMultiSelected || isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
                         strokeLinejoin="round"
                         className="cursor-pointer transition-opacity hover:opacity-85"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isDragging) return;
+                          if (multiSelectMode || e.shiftKey) {
+                            toggleCustomSelectionProvince(ilId);
+                            return;
+                          }
                           selectMapEntity({ type: 'province', ilId }, view.telemetry, ilId);
                         }}
                         onDoubleClick={() => {
@@ -2456,24 +2109,21 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         {/* Map Zoom Controls Overlay (Top Right) */}
         <div className="absolute top-2.5 right-2.5 flex items-center bg-white border-[1.5px] border-[#090A0F] shadow-[2px_2px_0px_rgba(9,10,15,0.12)] z-10">
           <button
-            onClick={() => setZoom((z) => Math.min(6, Number((z * 1.35).toFixed(2))))}
+            onClick={zoomIn}
             className="p-2.5 sm:p-1.5 border-r border-[#090A0F] hover:bg-[#090A0F] hover:text-white text-[#090A0F] transition-colors"
             title="Yakınlaş"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
           <button
-            onClick={() => setZoom((z) => Math.max(1, Number((z / 1.35).toFixed(2))))}
+            onClick={zoomOut}
             className="p-2.5 sm:p-1.5 border-r border-[#090A0F] hover:bg-[#090A0F] hover:text-white text-[#090A0F] transition-colors"
             title="Uzaklaş"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
           <button
-            onClick={() => {
-              setZoom(1);
-              setPan({ x: 0, y: 0 });
-            }}
+            onClick={resetView}
             className="p-2.5 sm:p-1.5 hover:bg-[#090A0F] hover:text-white text-[#090A0F] transition-colors"
             title="Görünümü Sıfırla"
           >
@@ -2515,118 +2165,41 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         />
       )}
 
-      {/* Sharp Monochrome Signal Legend Bar */}
-      <div className="px-3 sm:px-4 py-2.5 bg-white border-t-[1.5px] border-[#090A0F] flex flex-wrap items-center justify-between gap-2 text-body">
-        {mapColorMode === 'margin' ? (
-          <div className="flex flex-wrap items-center gap-3 text-micro font-mono">
-            <span className="font-bold text-[#090A0F] uppercase">
-              {lang === 'tr' ? 'Fark Ölçeği:' : 'Margin Scale:'}
-            </span>
-            {[
-              ['#DC2626', '<%2 Başa baş'],
-              ['#F59E0B', '%2–5 Kritik'],
-              ['#FDE047', '%5–10 Eğilimli'],
-              ['#64748B', '%10–20 Güçlü'],
-              ['#1E293B', '>%20 Kale'],
-            ].map(([c, lbl]) => (
-              <span key={lbl} className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 border border-[#090A0F]" style={{ backgroundColor: c }} />
-                <span className="font-semibold text-[#090A0F]">{lbl}</span>
-              </span>
-            ))}
-          </div>
-        ) : mapColorMode === 'party_share' && effectiveFocusId ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {focusEntityList.find((e) => e.id === effectiveFocusId)?.shortName || effectiveFocusId}:
-            </span>
-            <span className="text-slate-500">%0</span>
-            <div
-              className="w-32 h-3 border border-[#090A0F]"
-              style={{
-                background: `linear-gradient(90deg, #F1F5F9 0%, ${
-                  focusColorById[effectiveFocusId] || '#090A0F'
-                } 100%)`,
-              }}
-            />
-            <span className="text-slate-800 font-bold">%45+</span>
-          </div>
-        ) : mapColorMode === 'swing' && mapFocusEntityId ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {focusEntityList.find((e) => e.id === mapFocusEntityId)?.shortName || mapFocusEntityId}:
-            </span>
-            <span className="text-rose-700 font-bold">-10pp</span>
-            <div
-              className="w-36 h-3 border border-[#090A0F]"
-              style={{
-                background: 'linear-gradient(90deg, #DC2626 0%, #F1F5F9 50%, #059669 100%)',
-              }}
-            />
-            <span className="text-emerald-700 font-bold">+10pp</span>
-          </div>
-        ) : mapColorMode === 'turnout' ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {lang === 'tr' ? 'Katılım:' : 'Turnout:'}
-            </span>
-            <span className="text-slate-500">%72</span>
-            <div
-              className="w-32 h-3 border border-[#090A0F]"
-              style={{ background: 'linear-gradient(90deg, #CBD5E1 0%, #090A0F 100%)' }}
-            />
-            <span className="text-[#090A0F] font-bold">%90+</span>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {mapColorMode === 'runner_up' && (
-              <span className="text-micro font-bold uppercase tracking-wider text-slate-500 mr-1">
-                {lang === 'tr' ? '2. Parti/Aday:' : 'Runner-up:'}
-              </span>
-            )}
-            {electionMode === 'presidential'
-              ? presCandidates
-                  .filter((c) => !c.isOther)
-                  .map((c) => (
-                    <div key={c.id} className="flex items-center gap-1.5">
-                      <span
-                        className="w-3 h-3 border border-[#090A0F]"
-                        style={{ backgroundColor: c.color }}
-                      />
-                      <span className="font-bold text-[#090A0F] text-micro">{c.shortName}</span>
-                    </div>
-                  ))
-              : parties
-                  .filter((p) => !p.isOther)
-                  .map((p) => (
-                    <div key={p.id} className="flex items-center gap-1.5">
-                      <span
-                        className="w-3 h-3 border border-[#090A0F]"
-                        style={{ backgroundColor: p.color }}
-                      />
-                      <span className="font-bold text-[#090A0F] text-micro">{p.shortName}</span>
-                    </div>
-                  ))}
-          </div>
-        )}
-        <span className="text-micro text-slate-500 hidden sm:inline font-mono">
-          {mapLayer === 'abroad_world'
-            ? lang === 'tr'
-              ? 'Tıkla: ülke seç ve düzenle · Esc: Ulusal'
-              : 'Click: select & edit country · Esc: National'
-            : zoomedProvinceId
-            ? lang === 'tr'
-              ? '← → Plaka · Esc Ulusal · Ctrl+K Ara · Ctrl+Z/Y'
-              : '← → Plate · Esc National · Ctrl+K Jump · Ctrl+Z/Y'
-            : ilceDrilldownEnabled
-            ? lang === 'tr'
-              ? 'Tıkla: seç · Çift tıkla: ilçe · Ctrl+K Ara · Esc Ulusal'
-              : 'Click: select · Double-click: zoom · Ctrl+K Jump · Esc National'
-            : lang === 'tr'
-            ? 'Tıkla: seç · Ctrl+K Ara · Esc Ulusal'
-            : 'Click: select · Ctrl+K Jump · Esc National'}
-        </span>
-      </div>
+      <MapLegend
+        lang={lang}
+        electionMode={electionMode}
+        mapColorMode={mapColorMode}
+        mapLayer={mapLayer}
+        mapFocusEntityId={mapFocusEntityId}
+        effectiveFocusId={effectiveFocusId}
+        focusEntityList={focusEntityList}
+        focusColorById={focusColorById}
+        parties={parties}
+        presCandidates={presCandidates}
+        zoomedProvinceId={zoomedProvinceId}
+        ilceDrilldownEnabled={ilceDrilldownEnabled}
+      />
+
+      <CustomProvincesModal
+        isOpen={customProvModalOpen}
+        onClose={() => {
+          setCustomProvModalOpen(false);
+          setCustomProvInitialIlceIds(undefined);
+          setCustomProvInitialName(undefined);
+        }}
+        initialIlceIds={customProvInitialIlceIds}
+        initialName={customProvInitialName}
+        initialAction={customProvInitialAction}
+        onCreatedFromSelection={() => {
+          clearCustomSelection();
+          setCustomProvInitialIlceIds(undefined);
+          setCustomProvInitialName(undefined);
+          setCustomProvInitialAction('create');
+        }}
+        onStartDistrictBrush={() => {
+          if (!brushMode) handleToggleBrushMode();
+        }}
+      />
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
+import { decodeTopoToGeoCollection } from '../../data/geoCache';
 import baseline2019Raw from '../../data/baseline2019.json';
 import baseline2023Raw from '../../data/baseline2023.json';
 import baseline2024Raw from '../../data/baseline2024.json';
@@ -136,15 +137,15 @@ describe('Continuous Baseline Data Integrity Suite', () => {
   });
 
   it('verifies GeoJSON features link 100% to baseline dataset', () => {
-    const geoDist = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-districts-87.geojson'), 'utf8')
-    );
-    const geoProv = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-provinces.geojson'), 'utf8')
-    );
-    const geoIlce = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-ilceler.geojson'), 'utf8')
-    );
+    const geoDist = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-districts-87.topo.json'), 'utf8')
+    ));
+    const geoProv = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-provinces.topo.json'), 'utf8')
+    ));
+    const geoIlce = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-ilceler.topo.json'), 'utf8')
+    ));
 
     expect(geoDist.features.length).toBe(87);
     expect(geoProv.features.length).toBe(81);
@@ -169,21 +170,21 @@ describe('Continuous Baseline Data Integrity Suite', () => {
     }
   });
 
-  it('verifies merged provinces in tr-provinces.geojson have zero interior seam holes and default alliances exclude millet/ata', () => {
-    const geoProv = JSON.parse(
-      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-provinces.geojson'), 'utf8')
-    );
+  it('verifies merged provinces in tr-provinces.topo.json have zero interior seam holes and default alliances exclude millet/ata', () => {
+    const geoProv = decodeTopoToGeoCollection(JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/tr-provinces.topo.json'), 'utf8')
+    ));
 
     const multiDistrictProvs = new Set(['06', '16', '34', '35']);
     for (const f of geoProv.features) {
-      const geom = f.geometry;
+      const geom = f.geometry as { type: string; coordinates: unknown[] };
       if (geom.type === 'Polygon') {
         expect(
           geom.coordinates.length,
           `Province ${f.properties.id} Polygon should have no interior hole rings`
         ).toBe(1);
       } else if (geom.type === 'MultiPolygon') {
-        for (const poly of geom.coordinates) {
+        for (const poly of geom.coordinates as unknown[][]) {
           expect(
             poly.length,
             `Province ${f.properties.id} MultiPolygon part should have no interior hole rings`

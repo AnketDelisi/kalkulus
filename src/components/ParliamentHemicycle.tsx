@@ -1,15 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { ARCHIVE_ELECTIONS, getArchiveComparisonLabel } from '../data/archiveRegistry';
 import { OFFICIAL_2023_NATIONAL_SEATS, OFFICIAL_2023_PROVINCE_SEATS } from '../data/official2023Seats';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
+import {
+  computeParliamentarySelectionSummary,
+  hasCustomSelection,
+} from '../utils/customSelection';
 import { getContrastTextColor } from '../utils/color';
 import { formatInt, formatPct } from '../utils/format';
 import { computeHemicycleSeats } from '../utils/hemicycleGeometry';
 import { PartyLogo } from './PartyLogo';
 
 export const ParliamentHemicycle: React.FC = () => {
-  const { lang, parties, projection } = useElectionStore();
+  const {
+ lang, parties, projection
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    projection: s.projection,
+  }))
+);
   const [coalitionIds, setCoalitionIds] = useState<string[]>([]);
 
   const t = translations[lang];
@@ -262,14 +275,29 @@ export const ParliamentHemicycle: React.FC = () => {
 
 export const NationalResultsTable: React.FC = () => {
   const {
+
     lang,
     parties,
     activeScope,
+    customSelection,
     activeArchiveId,
     archiveComparisonId,
     projection,
     baselineProjection,
-  } = useElectionStore();
+    clearCustomSelection,
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    activeScope: s.activeScope,
+    customSelection: s.customSelection,
+    activeArchiveId: s.activeArchiveId,
+    archiveComparisonId: s.archiveComparisonId,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    clearCustomSelection: s.clearCustomSelection,
+  }))
+);
   const [forceNational, setForceNational] = useState(false);
   const t = translations[lang];
   const activeArchiveCfg = activeArchiveId ? ARCHIVE_ELECTIONS[activeArchiveId] : undefined;
@@ -283,8 +311,9 @@ export const NationalResultsTable: React.FC = () => {
 
   useEffect(() => {
     setForceNational(false);
-  }, [activeScope]);
+  }, [activeScope, customSelection]);
 
+  const hasCustomSel = hasCustomSelection(customSelection);
   const effectiveType = forceNational ? 'national' : activeScope.type;
   const partyById = useMemo(() => {
     const m: Record<string, (typeof parties)[0]> = {};
@@ -293,6 +322,37 @@ export const NationalResultsTable: React.FC = () => {
   }, [parties]);
 
   const scopeView = useMemo(() => {
+    if (!forceNational && hasCustomSel) {
+      const sum = computeParliamentarySelectionSummary({
+        selection: customSelection,
+        projection,
+        baselineProjection,
+        parties,
+        activeArchiveId,
+        lang,
+      });
+      return {
+        isScoped: true,
+        title: sum.hasExactSeats
+          ? `${sum.label} (${sum.totalSeats} MV${sum.seatsPartial ? '*' : ''})`
+          : sum.label,
+        seatsPartialNote: sum.seatsPartial
+          ? lang === 'tr'
+            ? '* MV toplamı seçili il/seçim çevrelerine aittir; tekil ilçeler oy toplamına dahildir.'
+            : '* MP total covers selected provinces/districts; standalone ilçeler are included in vote totals.'
+          : undefined,
+        shares: sum.partyShares,
+        votes: sum.partyVotes,
+        seats: sum.partySeats,
+        baseSeats: sum.baseSeats,
+        totalSeats: sum.hasExactSeats ? sum.totalSeats || 1 : 1,
+        hasSeats: sum.hasExactSeats,
+        turnout: sum.turnout,
+        validVotes: sum.totalValidVotes,
+        flipCallouts: [],
+      };
+    }
+
     if (effectiveType === 'province' && activeScope.type === 'province') {
       const pRes = projection.provinceResults[activeScope.ilId];
       const basePRes = baselineProjection.provinceResults[activeScope.ilId];
@@ -423,7 +483,7 @@ export const NationalResultsTable: React.FC = () => {
       validVotes: projection.totalValidVotes,
       flipCallouts: [],
     };
-  }, [effectiveType, activeScope, activeArchiveId, projection, baselineProjection, lang, partyById]);
+  }, [effectiveType, forceNational, hasCustomSel, customSelection, activeScope, activeArchiveId, projection, baselineProjection, parties, lang, partyById]);
 
   return (
     <div className="studio-panel p-5 flex flex-col gap-4">
@@ -441,28 +501,50 @@ export const NationalResultsTable: React.FC = () => {
               </>
             )}
           </p>
+          {'seatsPartialNote' in scopeView && scopeView.seatsPartialNote && (
+            <p className="text-[10px] font-mono text-amber-700 mt-0.5">
+              {scopeView.seatsPartialNote}
+            </p>
+          )}
         </div>
 
-        {activeScope.type !== 'national' && (
-          <div className="inline-flex border border-[#090A0F] text-micro font-bold bg-white">
-            <button
-              type="button"
-              onClick={() => setForceNational(false)}
-              className={`px-2.5 py-1 transition-colors ${
-                !forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
-              }`}
-            >
-              {lang === 'tr' ? 'Seçili Birim' : 'Selected Unit'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setForceNational(true)}
-              className={`px-2.5 py-1 border-l border-[#090A0F] transition-colors ${
-                forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
-              }`}
-            >
-              {lang === 'tr' ? 'Ulusal' : 'National'}
-            </button>
+        {(activeScope.type !== 'national' || hasCustomSel) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {hasCustomSel && (
+              <button
+                type="button"
+                onClick={clearCustomSelection}
+                className="px-2 py-1 border border-rose-600 text-rose-700 bg-white hover:bg-rose-50 text-micro font-bold"
+              >
+                {lang === 'tr' ? 'Seçimi Temizle' : 'Clear Selection'}
+              </button>
+            )}
+            <div className="inline-flex border border-[#090A0F] text-micro font-bold bg-white">
+              <button
+                type="button"
+                onClick={() => setForceNational(false)}
+                className={`px-2.5 py-1 transition-colors ${
+                  !forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+              >
+                {hasCustomSel
+                  ? lang === 'tr'
+                    ? 'Özel Seçim'
+                    : 'Custom Set'
+                  : lang === 'tr'
+                  ? 'Seçili Birim'
+                  : 'Selected Unit'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setForceNational(true)}
+                className={`px-2.5 py-1 border-l border-[#090A0F] transition-colors ${
+                  forceNational ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+              >
+                {lang === 'tr' ? 'Ulusal' : 'National'}
+              </button>
+            </div>
           </div>
         )}
       </div>

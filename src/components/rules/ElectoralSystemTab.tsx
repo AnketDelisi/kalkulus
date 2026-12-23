@@ -198,6 +198,12 @@ export const ElectoralSystemTab: React.FC<ElectoralSystemTabProps> = ({ adapter 
             <option value="proportional">
               {lang === 'tr' ? 'Orantılı Salınım (Proportional)' : 'Proportional Swing'}
             </option>
+            <option value="log_odds">
+              {lang === 'tr' ? 'Log-Odds (Lojistik)' : 'Log-Odds (Logistic)'}
+            </option>
+            <option value="corridor">
+              {lang === 'tr' ? 'İdeolojik Akış (Koridor)' : 'Corridor Flow (Bloc)'}
+            </option>
             <option value="uniform">
               {lang === 'tr' ? 'Sabit Puan Farkı (Uniform)' : 'Uniform Swing'}
             </option>
@@ -207,6 +213,14 @@ export const ElectoralSystemTab: React.FC<ElectoralSystemTabProps> = ({ adapter 
               ? lang === 'tr'
                 ? 'Partilerin yerel güçlü/zayıf coğrafyasını koruyarak oranlar.'
                 : 'Preserves each party’s geographic strength ratios.'
+              : swingMode === 'log_odds'
+              ? lang === 'tr'
+                ? 'Rekabetçi bölgelerde daha yüksek, uç oranlarda yumuşak S-eğrisi salınımı uygular.'
+                : 'Applies bounded S-curve logit shifts that peak in competitive districts.'
+              : swingMode === 'corridor'
+              ? lang === 'tr'
+                ? 'İdeolojik koridor akışını oransal coğrafya ile harmanlar (%40 koridor + %60 oransal).'
+                : 'Blends ideological corridor voter flows with proportional geography (40% corridor + 60% proportional).'
               : lang === 'tr'
               ? 'Tüm birimlere eşit yüzde puan farkı ekler/çıkarır.'
               : 'Applies uniform percentage-point deltas nationwide.'}

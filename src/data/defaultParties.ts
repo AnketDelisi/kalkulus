@@ -73,7 +73,7 @@ export const DEFAULT_PARTIES: PartyConfig[] = [
     color: PARTY_COLORS.A,
     logoUrl: 'logos/A.svg',
     allianceId: null,
-    proxyWeights: { IYI: 0.75, AKP: 0.25 },
+    proxyWeights: { IYI: 0.45, MHP: 0.25, AKP: 0.2, ZP: 0.1 },
   },
   {
     id: 'ZP',

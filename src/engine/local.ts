@@ -94,7 +94,9 @@ function findTopTwoLocal(
   marginVotes: number;
   marginPct: number;
 } {
-  const pool = allowOther ? parties : parties.filter((p) => !p.isOther);
+  const pool = allowOther
+    ? parties.filter((p) => !p.isHidden)
+    : parties.filter((p) => !p.isOther && !p.isHidden);
   const clampedRatio = Math.max(0, Math.min(1, otherMaxRatio));
   const ranked = pool
     .map((p) => {
@@ -420,7 +422,7 @@ export function computeLocalProjection(input: LocalEngineInput): ComputedLocalPr
       turnout = mRes.turnout;
       validVotes = mRes.validVotes;
       partyVotes = { ...mRes.partyVotes };
-    } else if (countingBasis === 'province_wide' && prov.mayorPartyShares && !isProvLocked) {
+    } else if (countingBasis === 'province_wide' && prov.mayorPartyShares && !provinceOverrides[prov.id]?.partyShares) {
       const baseProv = baseProj.provinceResults[prov.id];
       regVoters = baseProv.registeredVoters;
       turnout = baseProv.turnout;

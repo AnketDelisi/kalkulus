@@ -3,6 +3,13 @@ import {
   OFFICIAL_2023_PROVINCE_SEATS,
 } from '../../data/official2023Seats';
 import { resolveCandidateLogo } from '../../data/presidentialDefaults';
+import type { CustomSelection } from '../../store/storeTypes';
+import {
+  computeLocalSelectionSummary,
+  computeParliamentarySelectionSummary,
+  computePresidentialSelectionSummary,
+  hasCustomSelection,
+} from '../../utils/customSelection';
 import {
   AllianceConfig,
   ComputedElectionProjection,
@@ -104,9 +111,274 @@ export interface BuildInfographicInput {
   localProjection: ComputedLocalProjection;
   localDefections: LocalDefectionConfig;
   activeArchiveId?: string | null;
+  customSelection?: CustomSelection;
 }
 
 export function buildInfographicDataModel(input: BuildInfographicInput): InfographicDataModel {
+  const base = buildInfographicDataModelInner(input);
+  const { config, customSelection, electionMode, lang, parties, presCandidates } = input;
+  if (config.selectionScope !== 'custom' || !hasCustomSelection(customSelection)) {
+    return base;
+  }
+  const sel = customSelection!;
+
+  if (electionMode === 'presidential') {
+    const sum = computePresidentialSelectionSummary({
+      selection: sel,
+      presidentialProjection: input.presidentialProjection,
+      presBaselineProjection: input.presBaselineProjection,
+      candidates: presCandidates,
+      parlIlceResults: input.projection.ilceResults,
+      parlDistrictResults: input.projection.districtResults,
+      lang,
+    });
+    const partyById = Object.fromEntries(parties.map((p) => [p.id, p]));
+    const mode = base.presRoundMode ?? 'round1';
+    const isR2 = mode === 'round2';
+    const activeStats = isR2 ? sum.round2 : sum.round1;
+    const activeCandIds =
+      mode === 'combined'
+        ? presCandidates.filter((c) => !c.isOther).map((c) => c.id)
+        : isR2 && input.presidentialProjection.topTwoCandidateIds.length >= 2
+        ? input.presidentialProjection.topTwoCandidateIds
+        : presCandidates.filter((c) => !c.isOther).map((c) => c.id);
+
+    const buildCandRows = (
+      stats: typeof sum.round1,
+      ids: string[]
+    ): InfographicRow[] => {
+      const rows: InfographicRow[] = [];
+      for (const cid of ids) {
+        const c = presCandidates.find((x) => x.id === cid);
+        if (!c) continue;
+        const resolved = resolveCandidateLogo(c, partyById);
+        const share = stats.candidateShares[cid] || 0;
+        const baseShare = stats.baseCandidateShares[cid] || 0;
+        const hasBase = Boolean(input.presBaselineProjection && input.presBaselineProjection !== input.presidentialProjection);
+        rows.push({
+          id: cid,
+          shortName: c.shortName,
+          fullName: c.name,
+          color: c.color,
+          logoUrl: resolved.logoUrl,
+          logoPreserveColors: resolved.logoPreserveColors,
+          votes: stats.candidateVotes[cid] || 0,
+          share,
+          primaryStat: stats.provincesWon[cid] || 0,
+          secondaryStat: stats.ilcelerWon[cid] || 0,
+          r2Votes: sum.round2.candidateVotes[cid] || 0,
+          r2Share: sum.round2.candidateShares[cid] || 0,
+          r2ProvincesWon: sum.round2.provincesWon[cid] || 0,
+          r2IlcelerWon: sum.round2.ilcelerWon[cid] || 0,
+          deltaShare: hasBase ? share - baseShare : undefined,
+          isWinner: cid === stats.winnerId,
+        });
+      }
+      rows.sort((a, b) => b.share - a.share);
+      return rows;
+    };
+
+    const r1Rows = buildCandRows(sum.round1, presCandidates.filter((c) => !c.isOther).map((c) => c.id));
+    const r2Rows =
+      input.presidentialProjection.decidedInRound === 2
+        ? buildCandRows(sum.round2, input.presidentialProjection.topTwoCandidateIds)
+        : undefined;
+    const rows = isR2 && r2Rows ? r2Rows : r1Rows;
+    const winnerCand = presCandidates.find((c) => c.id === activeStats.winnerId);
+    const winnerResolved = winnerCand ? resolveCandidateLogo(winnerCand, partyById) : undefined;
+    const winLead = winnerCand
+      ? { shortName: winnerCand.shortName, color: winnerCand.color, share: activeStats.candidateShares[winnerCand.id] || 0 }
+      : undefined;
+
+    return {
+      ...base,
+      modeBadge: lang === 'tr' ? `ÖZEL SEÇİM · ${base.modeBadge}` : `SELECTION · ${base.modeBadge}`,
+      turnoutPct: activeStats.turnout,
+      totalValidVotes: activeStats.validVotes,
+      totalPrimaryCount: sum.provinceCount || sum.ilceCount,
+      decidedLabel: `${sum.label} · ${winnerCand?.shortName || ''} (+${formatInt(Math.round(activeStats.marginVotes), lang)})`,
+      rows,
+      spotlightRows: rows,
+      spotlightProvinceName: sum.label,
+      spotlightProvinceLeader: winLead,
+      spotlightProvinceValidVotes: activeStats.validVotes,
+      spotlightProvinceTurnout: activeStats.turnout,
+      isCustomSelection: true,
+      customSelectionLabel: sum.label,
+      presSummary: base.presSummary
+        ? {
+            ...base.presSummary,
+            winnerId: activeStats.winnerId,
+            winnerShortName: winnerCand?.shortName || '',
+            winnerFullName: winnerCand?.name || '',
+            winnerColor: winnerCand?.color || '#090A0F',
+            winnerLogoUrl: winnerResolved?.logoUrl,
+            winnerLogoPreserveColors: winnerResolved?.logoPreserveColors,
+            winnerShare: activeStats.candidateShares[activeStats.winnerId] || 0,
+            winnerVotes: activeStats.candidateVotes[activeStats.winnerId] || 0,
+            marginPct: activeStats.marginPct,
+            marginVotes: activeStats.marginVotes,
+            r1Turnout: sum.round1.turnout,
+            r1ValidVotes: sum.round1.validVotes,
+            r2Turnout: sum.round2.turnout,
+            r2ValidVotes: sum.round2.validVotes,
+            r1Rows,
+            r2Rows: r2Rows ?? base.presSummary.r2Rows,
+          }
+        : undefined,
+    };
+  }
+
+  if (electionMode === 'local') {
+    const sum = computeLocalSelectionSummary({
+      selection: sel,
+      localProjection: input.localProjection,
+      parties,
+      parlIlceResults: input.projection.ilceResults,
+      parlDistrictResults: input.projection.districtResults,
+      lang,
+    });
+    const rows: InfographicRow[] = [];
+    let otherV = 0;
+    let otherS = 0;
+    for (const p of parties) {
+      const votes = sum.partyVotes[p.id] || 0;
+      const share = sum.partyShares[p.id] || 0;
+      const pWins = sum.provincesWon[p.id] || 0;
+      const iWins = sum.ilcelerWon[p.id] || 0;
+      if (!p.isOther && (share >= config.minVoteCutoffPct || pWins > 0 || iWins > 0)) {
+        rows.push({
+          id: p.id,
+          shortName: p.shortName,
+          fullName: p.fullName,
+          color: p.color,
+          logoUrl: p.logoUrl,
+          logoPreserveColors: p.logoPreserveColors,
+          votes,
+          share,
+          primaryStat: pWins,
+          secondaryStat: iWins,
+          isWinner: p.id === sum.winnerPartyId,
+        });
+      } else {
+        otherV += votes;
+        otherS += share;
+      }
+    }
+    rows.sort((a, b) => (b.primaryStat || 0) - (a.primaryStat || 0) || (b.secondaryStat || 0) - (a.secondaryStat || 0) || b.share - a.share);
+    if (otherS > 0.05) {
+      rows.push({
+        id: 'OTHER',
+        shortName: lang === 'tr' ? 'Diğer' : 'Other',
+        fullName: lang === 'tr' ? 'Diğer Partiler' : 'Other Parties',
+        color: '#94a3b8',
+        votes: otherV,
+        share: otherS,
+        primaryStat: 0,
+        secondaryStat: 0,
+      });
+    }
+    const winP = parties.find((p) => p.id === sum.winnerPartyId);
+    return {
+      ...base,
+      modeBadge: lang === 'tr' ? 'ÖZEL SEÇİM · YEREL' : 'SELECTION · LOCAL',
+      turnoutPct: sum.turnout,
+      totalValidVotes: sum.validVotes,
+      totalPrimaryCount: sum.totalProvinceWins || sum.totalIlceWins,
+      decidedLabel: `${sum.label} · ${sum.provinceCount} ${lang === 'tr' ? 'İl' : 'Prov.'} · ${sum.totalIlceWins} ${lang === 'tr' ? 'İlçe' : 'Dist.'}`,
+      rows,
+      spotlightRows: rows,
+      spotlightProvinceName: sum.label,
+      spotlightProvinceLeader: winP ? { shortName: winP.shortName, color: winP.color, share: sum.partyShares[winP.id] || 0 } : undefined,
+      spotlightProvinceValidVotes: sum.validVotes,
+      spotlightProvinceTurnout: sum.turnout,
+      isCustomSelection: true,
+      customSelectionLabel: sum.label,
+    };
+  }
+
+  // Parliamentary custom selection
+  const sum = computeParliamentarySelectionSummary({
+    selection: sel,
+    projection: input.projection,
+    baselineProjection: input.baselineProjection,
+    parties,
+    activeArchiveId: input.activeArchiveId,
+    lang,
+  });
+  const rows: InfographicRow[] = [];
+  let otherV = 0;
+  let otherS = 0;
+  let otherSeats = 0;
+  let otherBaseSeats = 0;
+  for (const p of parties) {
+    const votes = sum.partyVotes[p.id] || 0;
+    const share = sum.partyShares[p.id] || 0;
+    const baseShare = sum.basePartyShares[p.id] || 0;
+    const seats = sum.hasExactSeats ? sum.partySeats[p.id] || 0 : 0;
+    const baseSeats = sum.hasExactSeats ? sum.baseSeats[p.id] || 0 : 0;
+    if (!p.isOther && (share >= config.minVoteCutoffPct || seats > 0)) {
+      rows.push({
+        id: p.id,
+        shortName: p.shortName,
+        fullName: p.fullName,
+        color: p.color,
+        logoUrl: p.logoUrl,
+        logoPreserveColors: p.logoPreserveColors,
+        votes,
+        share,
+        primaryStat: sum.hasExactSeats ? seats : undefined,
+        deltaShare: baseShare > 0 ? share - baseShare : undefined,
+        deltaPrimary: sum.hasExactSeats ? seats - baseSeats : undefined,
+        isWinner: p.id === sum.leadingPartyId,
+      });
+    } else {
+      otherV += votes;
+      otherS += share;
+      otherSeats += seats;
+      otherBaseSeats += baseSeats;
+    }
+  }
+  rows.sort((a, b) => (b.primaryStat || 0) - (a.primaryStat || 0) || b.share - a.share);
+  if (otherS > 0.05 || otherSeats > 0) {
+    rows.push({
+      id: 'OTHER',
+      shortName: lang === 'tr' ? 'Diğer' : 'Other',
+      fullName: lang === 'tr' ? 'Diğer Partiler' : 'Other Parties',
+      color: '#94a3b8',
+      votes: otherV,
+      share: otherS,
+      primaryStat: sum.hasExactSeats ? otherSeats : undefined,
+      deltaPrimary: sum.hasExactSeats ? otherSeats - otherBaseSeats : undefined,
+    });
+  }
+  const winP = parties.find((p) => p.id === sum.leadingPartyId);
+  return {
+    ...base,
+    modeBadge: lang === 'tr' ? 'ÖZEL SEÇİM · TBMM' : 'SELECTION · PARL',
+    turnoutPct: sum.turnout,
+    totalValidVotes: sum.totalValidVotes,
+    majorityTarget: undefined,
+    totalPrimaryCount: sum.hasExactSeats ? sum.totalSeats : 0,
+    decidedLabel: sum.hasExactSeats
+      ? `${sum.label} · ${sum.totalSeats} MV${sum.seatsPartial ? '*' : ''}`
+      : `${sum.label} · ${sum.ilceCount} ${lang === 'tr' ? 'İlçe' : 'Dist.'}`,
+    rows,
+    spotlightRows: rows,
+    spotlightProvinceName: sum.label,
+    spotlightProvinceLeader: winP
+      ? { shortName: winP.shortName, color: winP.color, share: sum.partyShares[winP.id] || 0 }
+      : undefined,
+    spotlightProvinceValidVotes: sum.totalValidVotes,
+    spotlightProvinceTurnout: sum.turnout,
+    spotlightProvinceMpCount: sum.hasExactSeats ? sum.totalSeats : undefined,
+    isCustomSelection: true,
+    customSelectionLabel: sum.label,
+    customSelectionHasExactSeats: sum.hasExactSeats,
+  };
+}
+
+function buildInfographicDataModelInner(input: BuildInfographicInput): InfographicDataModel {
   const {
     config,
     lang,

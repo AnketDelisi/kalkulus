@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   GitMerge,
   Landmark,
@@ -28,6 +29,7 @@ type RulesTabId = 'system' | 'alliances' | 'parties' | 'joint' | 'seats' | 'buff
 
 export const KktcRulesModal: React.FC<KktcRulesModalProps> = ({ isOpen, onClose }) => {
   const {
+
     lang,
     baselineId,
     swingMode,
@@ -60,7 +62,42 @@ export const KktcRulesModal: React.FC<KktcRulesModalProps> = ({ isOpen, onClose 
     updateLocalBuff,
     removeLocalBuff,
     toggleLocalBuff,
-  } = useKktcStore();
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    baselineId: s.baselineId,
+    swingMode: s.swingMode,
+    dhondtMode: s.dhondtMode,
+    thresholdPct: s.thresholdPct,
+    majorityBonus: s.majorityBonus,
+    parties: s.parties,
+    alliances: s.alliances,
+    jointListRules: s.jointListRules,
+    localBuffs: s.localBuffs,
+    projection: s.projection,
+    setBaselineId: s.setBaselineId,
+    setSwingMode: s.setSwingMode,
+    setDHondtMode: s.setDHondtMode,
+    setThresholdPct: s.setThresholdPct,
+    setMajorityBonus: s.setMajorityBonus,
+    addCustomParty: s.addCustomParty,
+    updatePartyConfig: s.updatePartyConfig,
+    removeCustomParty: s.removeCustomParty,
+    togglePartyHidden: s.togglePartyHidden,
+    resetPartyColors: s.resetPartyColors,
+    addAlliance: s.addAlliance,
+    updateAlliance: s.updateAlliance,
+    removeAlliance: s.removeAlliance,
+    addJointListRule: s.addJointListRule,
+    updateJointListRule: s.updateJointListRule,
+    removeJointListRule: s.removeJointListRule,
+    updateDistrictMpCount: s.updateDistrictMpCount,
+    addLocalBuff: s.addLocalBuff,
+    updateLocalBuff: s.updateLocalBuff,
+    removeLocalBuff: s.removeLocalBuff,
+    toggleLocalBuff: s.toggleLocalBuff,
+  }))
+);
 
   const [activeTab, setActiveTab] = useState<RulesTabId>('system');
 

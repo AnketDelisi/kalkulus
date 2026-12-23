@@ -482,4 +482,156 @@ describe('Milestone 1 Remediation & Quality Suite', () => {
       expect(sum).toBeCloseTo(100, 1);
     });
   });
+
+  describe('8. Audit & Debug Regressions', () => {
+    it('preserves presCandidateTurnoutMultipliers on finalist swap and cleans up removed candidate state', async () => {
+      await useElectionStore.getState().initBaselines();
+      useElectionStore.getState().resetPresidential();
+
+      const store = useElectionStore.getState();
+      const otherCandId = store.presCandidates.find((c) => c.isOther)?.id;
+      store.setPresCandidateTurnoutMultiplier('erdogan', 1.25);
+      store.setPresCandidateTurnoutMultiplier('erbakan', 1.15);
+      store.setPresProvinceTurnoutMultiplier('34', 'erbakan', 1.1);
+      store.addLocalBuff({
+        enabled: true,
+        mode: 'presidential',
+        unitType: 'province',
+        unitId: '06',
+        targetId: 'erbakan',
+        bonusPp: 2,
+      });
+
+      const flippedShares: Record<string, number> = {
+        erdogan: 45,
+        imamoglu: 40,
+        dervisoglu: 5,
+        erbakan: 5,
+        agiralioglu: 3,
+      };
+      if (otherCandId) flippedShares[otherCandId] = 2;
+
+      useElectionStore.getState().setPresSharesBulk(flippedShares);
+      const afterFlip = useElectionStore.getState();
+      expect(afterFlip.presTransferFinalists).toEqual(['erdogan', 'imamoglu']);
+      const votesWithBoost =
+        afterFlip.presidentialProjection.round1.candidateSummaries.find(
+          (s) => s.candidateId === 'erdogan'
+        )?.votes ?? 0;
+
+      useElectionStore.getState().setPresCandidateTurnoutMultiplier('erdogan', 1.0);
+      const votesWithoutBoost =
+        useElectionStore
+          .getState()
+          .presidentialProjection.round1.candidateSummaries.find(
+            (s) => s.candidateId === 'erdogan'
+          )?.votes ?? 0;
+      expect(votesWithBoost).toBeGreaterThan(votesWithoutBoost);
+
+      useElectionStore.getState().removePresCandidate('erbakan');
+      const afterRemove = useElectionStore.getState();
+      expect(afterRemove.presCandidates.some((c) => c.id === 'erbakan')).toBe(false);
+      expect(afterRemove.presCandidateTurnoutMultipliers['erbakan']).toBeUndefined();
+      expect(afterRemove.presProvinceTurnoutMultipliers['34']).toBeUndefined();
+      expect(
+        afterRemove.localBuffs.some((b) => b.mode === 'presidential' && b.targetId === 'erbakan')
+      ).toBe(false);
+      expect('erbakan' in afterRemove.presTransferMatrix).toBe(false);
+
+      useElectionStore.getState().resetPresidential();
+    });
+
+    it('rejects KKTC/malformed scenarios and clears archive state on valid importScenarioJson', async () => {
+      await useElectionStore.getState().initBaselines();
+      useElectionStore.getState().setElectionMode('parliamentary');
+      useElectionStore.getState().resetAllToBaseline();
+      const validJson = useElectionStore.getState().exportScenarioJson();
+
+      expect(
+        useElectionStore
+          .getState()
+          .importScenarioJson(JSON.stringify({ region: 'KKTC', nationalTargetShares: { UBP: 40 } }))
+      ).toBe(false);
+      expect(useElectionStore.getState().importScenarioJson(JSON.stringify({ invalid: true }))).toBe(
+        false
+      );
+
+      await useElectionStore.getState().enterArchiveElection('2023_general');
+      expect(useElectionStore.getState().activeArchiveId).toBe('2023_general');
+
+      const importedOk = useElectionStore.getState().importScenarioJson(validJson);
+      expect(importedOk).toBe(true);
+      const restored = useElectionStore.getState();
+      expect(restored.activeArchiveId).toBeNull();
+      expect(restored.customBaseline).toBeNull();
+      expect(restored.preArchiveSnapshot).toBeNull();
+    });
+
+    it('zeroes localTargetShares when hiding a party and excludes hidden parties in computeLocalProjection', async () => {
+      await useElectionStore.getState().initBaselines();
+      useElectionStore.getState().resetAllToBaseline();
+      useElectionStore.getState().resetLocal();
+
+      useElectionStore.getState().togglePartyHidden('AKP');
+      const hiddenState = useElectionStore.getState();
+      expect(hiddenState.parties.find((p) => p.id === 'AKP')?.isHidden).toBe(true);
+      expect(hiddenState.localTargetShares['AKP']).toBe(0);
+      expect(
+        Object.values(hiddenState.localProjection.provinceResults).some(
+          (r) => r.winnerPartyId === 'AKP'
+        )
+      ).toBe(false);
+
+      const hiddenParties = DEFAULT_PARTIES.map((p) =>
+        p.id === 'AKP' ? { ...p, isHidden: true } : p
+      );
+      const localProj = computeLocalProjection({
+        baseline: baseline2024,
+        parties: hiddenParties,
+        swingMode: 'proportional',
+        localProvinceMode: 'merkez_ilce',
+        targetShares: { ...baseline2024.nationalBaseShares },
+        targetTurnout: baseline2024.nationalBaseTurnout,
+        voterScaleFactor: 1.0,
+        provinceOverrides: {},
+        ilceOverrides: {},
+      });
+      for (const res of Object.values(localProj.provinceResults)) {
+        expect(res.winnerPartyId).not.toBe('AKP');
+        expect(res.runnerUpPartyId).not.toBe('AKP');
+      }
+
+      useElectionStore.getState().togglePartyHidden('AKP');
+      useElectionStore.getState().resetAllToBaseline();
+      useElectionStore.getState().resetLocal();
+    });
+
+    it('clears turnout multipliers on resetAllToBaseline, resetPresidential, and resetLocal', async () => {
+      await useElectionStore.getState().initBaselines();
+      useElectionStore.getState().setElectionMode('parliamentary');
+
+      useElectionStore.getState().setPartyTurnoutMultiplier('CHP', 1.15);
+      useElectionStore.getState().setProvinceTurnoutMultiplier('34', 'CHP', 1.1);
+      useElectionStore.getState().resetAllToBaseline();
+      expect(useElectionStore.getState().partyTurnoutMultipliers).toEqual({});
+      expect(useElectionStore.getState().provinceTurnoutMultipliers).toEqual({});
+
+      useElectionStore.getState().setPresCandidateTurnoutMultiplier('erdogan', 1.2);
+      useElectionStore.getState().setPresProvinceTurnoutMultiplier('34', 'erdogan', 1.1);
+      useElectionStore.getState().resetPresidential();
+      expect(useElectionStore.getState().presCandidateTurnoutMultipliers).toEqual({});
+      expect(useElectionStore.getState().presProvinceTurnoutMultipliers).toEqual({});
+
+      useElectionStore.getState().setLocalPartyTurnoutMultiplier('CHP', 1.15);
+      useElectionStore.getState().setLocalProvinceTurnoutMultiplier('34', 'CHP', 1.1);
+      useElectionStore.getState().resetLocal();
+      expect(useElectionStore.getState().localPartyTurnoutMultipliers).toEqual({});
+      expect(useElectionStore.getState().localProvinceTurnoutMultipliers).toEqual({});
+      expect(useElectionStore.getState().canUndo).toBe(true);
+
+      useElectionStore.getState().undo();
+      expect(useElectionStore.getState().localPartyTurnoutMultipliers).toEqual({ CHP: 1.15 });
+      useElectionStore.getState().resetLocal();
+    });
+  });
 });

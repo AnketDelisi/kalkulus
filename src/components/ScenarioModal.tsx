@@ -1,30 +1,155 @@
-import React, { useState } from 'react';
-import { Check, Copy, Download, FileUp, Upload, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { BookmarkPlus, Check, Copy, Download, FileUp, FolderOpen, Trash2, Upload, X } from 'lucide-react';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
+import { hasCustomSelection } from '../utils/customSelection';
+import {
+  SavedScenarioSlot,
+  buildCustomSelectionCsv,
+  buildLocalCsv,
+  buildParliamentaryCsv,
+  buildPresidentialCsv,
+  clearAutoSaveDraft,
+  deleteSavedScenarioSlot,
+  loadAutoSaveDraft,
+  loadAutoSaveEnabled,
+  loadSavedScenarioSlots,
+  saveAutoSaveDraft,
+  saveAutoSaveEnabled,
+  saveNamedScenarioSlot,
+} from '../utils/scenarioPersistence';
 
 interface ScenarioModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+function downloadCsvFile(csv: string, filename: string) {
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose }) => {
   const {
     lang,
+    electionMode,
     parties,
+    presCandidates,
+    presRoundView,
     projection,
+    baselineProjection,
+    presidentialProjection,
+    localProjection,
+    customSelection,
     exportScenarioJson,
     importScenarioJson,
     loadCustomBaseline,
-  } = useElectionStore();
+  } = useElectionStore(
+    useShallow((s) => ({
+      lang: s.lang,
+      electionMode: s.electionMode,
+      parties: s.parties,
+      presCandidates: s.presCandidates,
+      presRoundView: s.presRoundView,
+      projection: s.projection,
+      baselineProjection: s.baselineProjection,
+      presidentialProjection: s.presidentialProjection,
+      localProjection: s.localProjection,
+      customSelection: s.customSelection,
+      exportScenarioJson: s.exportScenarioJson,
+      importScenarioJson: s.importScenarioJson,
+      loadCustomBaseline: s.loadCustomBaseline,
+    }))
+  );
 
   const [jsonText, setJsonText] = useState('');
+  const [slotName, setSlotName] = useState('');
+  const [slots, setSlots] = useState<SavedScenarioSlot[]>([]);
   const [copied, setCopied] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [statusIsError, setStatusIsError] = useState(false);
+  const [autoSaveEnabled, setAutoSaveEnabled] = useState<boolean>(() => loadAutoSaveEnabled());
+  const [hasDraft, setHasDraft] = useState<boolean>(() => Boolean(loadAutoSaveDraft()));
+
+  useEffect(() => {
+    if (isOpen) {
+      setSlots(loadSavedScenarioSlots());
+      setAutoSaveEnabled(loadAutoSaveEnabled());
+      setHasDraft(Boolean(loadAutoSaveDraft()));
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
   const t = translations[lang];
   const districtCount = Object.keys(projection.districtResults).length || 87;
+  const hasSel = hasCustomSelection(customSelection);
+
+  const handleSaveSlot = () => {
+    const json = exportScenarioJson();
+    const next = saveNamedScenarioSlot(slotName, electionMode, json);
+    setSlots(next);
+    setSlotName('');
+    setStatusIsError(false);
+    setStatusMsg(lang === 'tr' ? 'Senaryo tarayıcıya kaydedildi.' : 'Scenario saved to browser.');
+  };
+
+  const handleLoadSlot = (slot: SavedScenarioSlot) => {
+    const ok = importScenarioJson(slot.json);
+    if (ok) {
+      setStatusIsError(false);
+      setStatusMsg(
+        lang === 'tr' ? `"${slot.name}" yüklendi.` : `Loaded "${slot.name}".`
+      );
+      setTimeout(() => {
+        setStatusMsg(null);
+        onClose();
+      }, 700);
+    } else {
+      setStatusIsError(true);
+      setStatusMsg(lang === 'tr' ? 'Kayıtlı senaryo okunamadı.' : 'Failed to load saved slot.');
+    }
+  };
+
+  const handleDeleteSlot = (id: string) => {
+    setSlots(deleteSavedScenarioSlot(id));
+  };
+
+  const handleToggleAutoSave = () => {
+    const next = !autoSaveEnabled;
+    saveAutoSaveEnabled(next);
+    setAutoSaveEnabled(next);
+    if (next) {
+      saveAutoSaveDraft(exportScenarioJson());
+      setHasDraft(true);
+      setStatusIsError(false);
+      setStatusMsg(lang === 'tr' ? 'Otomatik kayıt açıldı.' : 'Auto-save enabled.');
+    } else {
+      setHasDraft(false);
+      setStatusIsError(false);
+      setStatusMsg(
+        lang === 'tr'
+          ? 'Otomatik kayıt kapatıldı ve taslak temizlendi.'
+          : 'Auto-save disabled and draft cleared.'
+      );
+    }
+  };
+
+  const handleClearDraft = () => {
+    clearAutoSaveDraft();
+    setHasDraft(false);
+    setStatusIsError(false);
+    setStatusMsg(
+      lang === 'tr'
+        ? 'Otomatik kayıt taslağı temizlendi.'
+        : 'Auto-save draft cleared.'
+    );
+  };
 
   const handleCopyScenario = () => {
     const data = exportScenarioJson();
@@ -45,50 +170,70 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
     URL.revokeObjectURL(url);
   };
 
-  const handleDownloadCsv = () => {
-    const nonOther = parties.filter((p) => !p.isOther);
-    const headers = [
-      'BolgeKodu',
-      'SecimCevresi',
-      'MV_Sayisi',
-      'Secmen',
-      'Katilim_Pct',
-      'Gecerli_Oy',
-      ...nonOther.map((p) => `${p.shortName}_Pct`),
-      ...nonOther.map((p) => `${p.shortName}_MV`),
-    ];
-    const rows = Object.values(projection.districtResults).map((d) => [
-      d.id,
-      `"${d.name}"`,
-      d.mpCount,
-      d.registeredVoters,
-      d.turnout.toFixed(2),
-      d.totalValidVotes,
-      ...nonOther.map((p) => (d.partyShares[p.id] || 0).toFixed(2)),
-      ...nonOther.map((p) => d.partySeats[p.id] || 0),
-    ]);
-
-    const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `kalkulus-${districtCount}-bolge-sonuclar.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleDownloadModeCsv = () => {
+    if (electionMode === 'presidential') {
+      const { csv, filename } = buildPresidentialCsv(
+        presidentialProjection,
+        presCandidates,
+        presRoundView
+      );
+      downloadCsvFile(csv, filename);
+      return;
+    }
+    if (electionMode === 'local') {
+      const { csv, filename } = buildLocalCsv(localProjection, parties);
+      downloadCsvFile(csv, filename);
+      return;
+    }
+    const { csv, filename } = buildParliamentaryCsv(projection, parties);
+    downloadCsvFile(csv, filename);
   };
+
+  const handleDownloadCustomCsv = () => {
+    const res = buildCustomSelectionCsv({
+      customSelection,
+      electionMode,
+      projection,
+      baselineProjection,
+      presidentialProjection,
+      localProjection,
+      parties,
+      presCandidates,
+      roundView: presRoundView,
+    });
+    if (res) downloadCsvFile(res.csv, res.filename);
+  };
+
+  const modeCsvLabel =
+    electionMode === 'presidential'
+      ? lang === 'tr'
+        ? '81 il CB (.csv)'
+        : '81 prov. Pres (.csv)'
+      : electionMode === 'local'
+      ? lang === 'tr'
+        ? '81 il Yerel (.csv)'
+        : '81 prov. Local (.csv)'
+      : lang === 'tr'
+      ? `${districtCount} bölge (.csv)`
+      : `${districtCount} districts (.csv)`;
 
   const handleImportScenario = () => {
     if (!jsonText.trim()) return;
     const ok = importScenarioJson(jsonText);
     if (ok) {
+      setStatusIsError(false);
       setStatusMsg(lang === 'tr' ? 'Senaryo başarıyla yüklendi.' : 'Scenario loaded successfully.');
       setTimeout(() => {
         setStatusMsg(null);
         onClose();
       }, 900);
     } else {
-      setStatusMsg(lang === 'tr' ? 'Hata: geçersiz JSON formatı.' : 'Error: invalid JSON format.');
+      setStatusIsError(true);
+      setStatusMsg(
+        lang === 'tr'
+          ? 'Hata: geçersiz Türkiye senaryosu JSON formatı.'
+          : 'Error: invalid Turkey scenario JSON format.'
+      );
     }
   };
 
@@ -101,27 +246,39 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
         const parsed = JSON.parse(String(ev.target?.result || ''));
         if (parsed && parsed.ilceler && parsed.districts) {
           loadCustomBaseline(parsed);
+          setStatusIsError(false);
           setStatusMsg(lang === 'tr' ? 'Özel baz veri seti yüklendi.' : 'Custom baseline loaded.');
         } else if (parsed && parsed.nationalTargetShares) {
-          importScenarioJson(JSON.stringify(parsed));
-          setStatusMsg(lang === 'tr' ? 'Senaryo dosyası yüklendi.' : 'Scenario file loaded.');
+          const ok = importScenarioJson(JSON.stringify(parsed));
+          if (ok) {
+            setStatusIsError(false);
+            setStatusMsg(lang === 'tr' ? 'Senaryo dosyası yüklendi.' : 'Scenario file loaded.');
+          } else {
+            setStatusIsError(true);
+            setStatusMsg(
+              lang === 'tr'
+                ? 'Hata: uyumsuz veya geçersiz senaryo dosyası.'
+                : 'Error: incompatible or invalid scenario file.'
+            );
+          }
         } else {
+          setStatusIsError(true);
           setStatusMsg(lang === 'tr' ? 'Dosya formatı tanınmadı.' : 'Unrecognized file format.');
         }
       } catch {
+        setStatusIsError(true);
         setStatusMsg(lang === 'tr' ? 'Dosya okunamadı.' : 'Failed to read file.');
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
   };
 
   return (
     <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
-      <div className="studio-panel w-full max-w-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
-          <h2 className="text-title font-bold">
-            {t.exportImportBtn}
-          </h2>
+      <div className="studio-panel w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
+          <h2 className="text-title font-bold">{t.exportImportBtn}</h2>
           <button
             onClick={onClose}
             className="p-1 border border-white/25 hover:bg-white hover:text-[#090A0F] transition-colors"
@@ -130,12 +287,117 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
           </button>
         </div>
 
-        <div className="p-5 space-y-4 text-body bg-white">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button
-              onClick={handleCopyScenario}
-              className="studio-btn studio-btn-primary py-2.5 px-3"
-            >
+        <div className="p-5 space-y-4 text-body bg-white overflow-y-auto">
+          {/* Named Saved Scenario Slots */}
+          <div className="bg-[#F4F5F7] border-[1.5px] border-[#090A0F] p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="eyebrow">
+                {lang === 'tr' ? 'Kayıtlı Senaryolarım (Otomatik + Yerel)' : 'Saved Scenario Slots'}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleToggleAutoSave}
+                  className={`px-2 py-0.5 border text-[11px] font-mono font-bold transition-colors ${
+                    autoSaveEnabled
+                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                      : 'bg-white text-slate-600 border-[#090A0F]/40 hover:border-[#090A0F]'
+                  }`}
+                >
+                  {lang === 'tr'
+                    ? `Otomatik Kayıt: ${autoSaveEnabled ? 'Açık' : 'Kapalı'}`
+                    : `Auto-save: ${autoSaveEnabled ? 'On' : 'Off'}`}
+                </button>
+                {autoSaveEnabled && hasDraft && (
+                  <button
+                    type="button"
+                    onClick={handleClearDraft}
+                    className="px-2 py-0.5 border border-[#090A0F]/40 bg-white text-slate-700 hover:bg-slate-100 hover:border-[#090A0F] text-[11px] font-mono font-bold transition-colors"
+                  >
+                    {lang === 'tr' ? 'Taslağı Sil' : 'Clear Draft'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={slotName}
+                onChange={(e) => setSlotName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleSaveSlot();
+                }}
+                placeholder={
+                  lang === 'tr'
+                    ? 'Senaryo adı (ör. CHP %34, İttifaksız)...'
+                    : 'Scenario name...'
+                }
+                className="flex-1 studio-input px-2.5 py-1.5 text-micro"
+              />
+              <button
+                type="button"
+                onClick={handleSaveSlot}
+                className="studio-btn studio-btn-primary px-3 py-1.5 text-micro font-bold whitespace-nowrap"
+              >
+                <BookmarkPlus className="w-3.5 h-3.5" />
+                <span>{lang === 'tr' ? 'Kaydet' : 'Save'}</span>
+              </button>
+            </div>
+
+            {slots.length === 0 ? (
+              <p className="text-micro text-slate-500">
+                {autoSaveEnabled
+                  ? lang === 'tr'
+                    ? 'Henüz kayıtlı senaryo yok. Mevcut çalışmanız sayfa yenilense bile otomatik korunur.'
+                    : 'No saved slots yet. Your current draft auto-saves across reloads.'
+                  : lang === 'tr'
+                  ? 'Otomatik kayıt kapalı. Değişiklikleri saklamak için yukarıdan isimlendirip kaydedin veya JSON dışa aktarın.'
+                  : 'Auto-save is off. Save a named slot above or export JSON to keep your work.'}
+              </p>
+            ) : (
+              <div className="max-h-36 overflow-y-auto divide-y divide-slate-200 border border-[#090A0F]/25 bg-white">
+                {slots.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-micro"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#090A0F] truncate">{slot.name}</div>
+                      <div className="text-[10px] font-mono text-slate-500">
+                        {slot.electionMode.toUpperCase()} ·{' '}
+                        {new Date(slot.savedAt).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', {
+                          dateStyle: 'short',
+                          timeStyle: 'short',
+                        })}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleLoadSlot(slot)}
+                        className="studio-btn px-2 py-1 text-[11px] font-bold"
+                      >
+                        <FolderOpen className="w-3 h-3" />
+                        <span>{lang === 'tr' ? 'Yükle' : 'Load'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteSlot(slot.id)}
+                        className="studio-btn p-1 text-rose-700 hover:bg-rose-600 hover:text-white"
+                        title={lang === 'tr' ? 'Sil' : 'Delete'}
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <button onClick={handleCopyScenario} className="studio-btn studio-btn-primary py-2.5 px-3">
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>
                 {copied
@@ -153,13 +415,25 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
               <span>{lang === 'tr' ? 'Senaryo (.json) indir' : 'Download (.json)'}</span>
             </button>
 
-            <button onClick={handleDownloadCsv} className="studio-btn py-2.5 px-3">
+            <button onClick={handleDownloadModeCsv} className="studio-btn py-2.5 px-3">
               <Download className="w-4 h-4 text-emerald-700" />
-              <span>{lang === 'tr' ? `${districtCount} bölge (.csv)` : `${districtCount} districts (.csv)`}</span>
+              <span>{modeCsvLabel}</span>
             </button>
+
+            {hasSel && (
+              <button
+                onClick={handleDownloadCustomCsv}
+                className="studio-btn py-2.5 px-3 sm:col-span-2 lg:col-span-3"
+              >
+                <Download className="w-4 h-4 text-emerald-700" />
+                <span>
+                  {lang === 'tr' ? 'Özel Seçim Sonuçları (.csv)' : 'Custom Selection (.csv)'}
+                </span>
+              </button>
+            )}
           </div>
 
-          <div className="bg-[#F4F5F7] border-[1.5px] border-[#090A0F] p-3.5 flex items-center justify-between">
+          <div className="bg-[#F4F5F7] border-[1.5px] border-[#090A0F] p-3.5 flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2.5">
               <FileUp className="w-4 h-4 text-[#090A0F]" />
               <span className="text-[#090A0F] font-bold text-body">
@@ -187,7 +461,7 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
                 : 'Scenario JSON text (paste to load)'}
             </label>
             <textarea
-              rows={6}
+              rows={5}
               value={jsonText}
               onChange={(e) => setJsonText(e.target.value)}
               placeholder='{"version": "1.0", "nationalTargetShares": ...}'
@@ -195,16 +469,16 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
             />
             <div className="flex items-center justify-between pt-1">
               {statusMsg ? (
-                <span className="font-bold text-emerald-700">{statusMsg}</span>
+                <span
+                  className={`font-bold ${statusIsError ? 'text-rose-700' : 'text-emerald-700'}`}
+                >
+                  {statusMsg}
+                </span>
               ) : (
                 <span />
               )}
-              <button
-                onClick={handleImportScenario}
-                className="studio-btn studio-btn-primary px-4 py-2"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>{lang === 'tr' ? 'Metinden senaryoyu yükle' : 'Load scenario from text'}</span>
+              <button onClick={handleImportScenario} className="studio-btn studio-btn-primary px-4 py-2">
+                {lang === 'tr' ? 'Metinden Yükle' : 'Load from JSON'}
               </button>
             </div>
           </div>

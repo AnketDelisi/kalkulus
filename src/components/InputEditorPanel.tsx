@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { BatchedRangeSlider } from './BatchedRangeSlider';
 import {
   ArrowDownToLine,
   CheckCircle2,
@@ -30,6 +32,7 @@ import {
   SwingMode,
 } from '../types/election';
 import { formatInt, formatPct } from '../utils/format';
+import { applyCustomMapToBaseline, hasCustomMapChanges } from '../utils/customProvinces';
 import { LocationSearchCombobox } from './LocationSearchCombobox';
 import { PartyLogo } from './PartyLogo';
 import { PollQuickEntryModal } from './PollQuickEntryModal';
@@ -38,9 +41,14 @@ import { UnitBuffDrawer } from './UnitBuffDrawer';
 
 export const InputEditorPanel: React.FC = () => {
   const {
+
     lang,
     activeArchiveId,
     archiveWhatIfParl,
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
     electionMode,
     baselineId,
     swingMode,
@@ -121,7 +129,97 @@ export const InputEditorPanel: React.FC = () => {
     resetLocalPartyTurnoutMultipliers,
     setLocalProvinceTurnoutMultiplier,
     resetLocalProvinceTurnoutMultipliers,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    archiveWhatIfParl: s.archiveWhatIfParl,
+    customProvinces: s.customProvinces,
+    ilceReassignments: s.ilceReassignments,
+    customDistrictSplits: s.customDistrictSplits,
+    autoSplitLargeProvinces: s.autoSplitLargeProvinces,
+    electionMode: s.electionMode,
+    baselineId: s.baselineId,
+    swingMode: s.swingMode,
+    customBaseline: s.customBaseline,
+    parties: s.parties,
+    activeScope: s.activeScope,
+    nationalTargetShares: s.nationalTargetShares,
+    nationalTargetTurnout: s.nationalTargetTurnout,
+    abroadConfig: s.abroadConfig,
+    provinceOverrides: s.provinceOverrides,
+    districtOverrides: s.districtOverrides,
+    ilceOverrides: s.ilceOverrides,
+    abroadCountryOverrides: s.abroadCountryOverrides,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    official2023Projection: s.official2023Projection,
+    enterArchiveElection: s.enterArchiveElection,
+    localBaselineId: s.localBaselineId,
+    localSwingMode: s.localSwingMode,
+    localProvinceMode: s.localProvinceMode,
+    localTargetShares: s.localTargetShares,
+    localTargetTurnout: s.localTargetTurnout,
+    localProvinceOverrides: s.localProvinceOverrides,
+    localIlceOverrides: s.localIlceOverrides,
+    localAllianceRules: s.localAllianceRules,
+    localProjection: s.localProjection,
+    partyTurnoutMultipliers: s.partyTurnoutMultipliers,
+    provinceTurnoutMultipliers: s.provinceTurnoutMultipliers,
+    localPartyTurnoutMultipliers: s.localPartyTurnoutMultipliers,
+    localProvinceTurnoutMultipliers: s.localProvinceTurnoutMultipliers,
+    setBaselineId: s.setBaselineId,
+    setSwingMode: s.setSwingMode,
+    setActiveScope: s.setActiveScope,
+    setMapLayer: s.setMapLayer,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+    updateNationalPartyShare: s.updateNationalPartyShare,
+    setNationalSharesBulk: s.setNationalSharesBulk,
+    normalizeActiveScopeShares: s.normalizeActiveScopeShares,
+    sendActiveScopeRemainderToOther: s.sendActiveScopeRemainderToOther,
+    setNationalTurnout: s.setNationalTurnout,
+    setNationalRegisteredVoters: s.setNationalRegisteredVoters,
+    updateAbroadConfig: s.updateAbroadConfig,
+    updateAbroadPartyShare: s.updateAbroadPartyShare,
+    updateAbroadCountryShare: s.updateAbroadCountryShare,
+    updateAbroadCountryTurnoutAndVoters: s.updateAbroadCountryTurnoutAndVoters,
+    unlockAbroadCountry: s.unlockAbroadCountry,
+    updateProvinceShare: s.updateProvinceShare,
+    updateProvinceTurnoutAndVoters: s.updateProvinceTurnoutAndVoters,
+    unlockProvince: s.unlockProvince,
+    updateDistrictShare: s.updateDistrictShare,
+    updateDistrictTurnoutAndVoters: s.updateDistrictTurnoutAndVoters,
+    unlockDistrict: s.unlockDistrict,
+    updateIlceShare: s.updateIlceShare,
+    updateIlceTurnoutAndVoters: s.updateIlceTurnoutAndVoters,
+    unlockIlce: s.unlockIlce,
+    setLocalBaselineId: s.setLocalBaselineId,
+    setLocalSwingMode: s.setLocalSwingMode,
+    setLocalProvinceMode: s.setLocalProvinceMode,
+    updateLocalPartyShare: s.updateLocalPartyShare,
+    normalizeLocalShares: s.normalizeLocalShares,
+    sendLocalRemainderToOther: s.sendLocalRemainderToOther,
+    setLocalTurnout: s.setLocalTurnout,
+    setLocalRegisteredVoters: s.setLocalRegisteredVoters,
+    setLocalSharesBulk: s.setLocalSharesBulk,
+    syncLocalFromParliamentary: s.syncLocalFromParliamentary,
+    updateLocalProvinceShare: s.updateLocalProvinceShare,
+    updateLocalProvinceTurnoutAndVoters: s.updateLocalProvinceTurnoutAndVoters,
+    unlockLocalProvince: s.unlockLocalProvince,
+    updateLocalIlceShare: s.updateLocalIlceShare,
+    updateLocalIlceTurnoutAndVoters: s.updateLocalIlceTurnoutAndVoters,
+    unlockLocalIlce: s.unlockLocalIlce,
+    toggleLocalAllianceRule: s.toggleLocalAllianceRule,
+    setPartyTurnoutMultiplier: s.setPartyTurnoutMultiplier,
+    resetPartyTurnoutMultipliers: s.resetPartyTurnoutMultipliers,
+    setProvinceTurnoutMultiplier: s.setProvinceTurnoutMultiplier,
+    resetProvinceTurnoutMultipliers: s.resetProvinceTurnoutMultipliers,
+    setLocalPartyTurnoutMultiplier: s.setLocalPartyTurnoutMultiplier,
+    resetLocalPartyTurnoutMultipliers: s.resetLocalPartyTurnoutMultipliers,
+    setLocalProvinceTurnoutMultiplier: s.setLocalProvinceTurnoutMultiplier,
+    resetLocalProvinceTurnoutMultipliers: s.resetLocalProvinceTurnoutMultipliers,
+  }))
+);
 
   const [showVoterDetails, setShowVoterDetails] = useState(false);
   const [showMinorParties, setShowMinorParties] = useState(false);
@@ -129,12 +227,21 @@ export const InputEditorPanel: React.FC = () => {
 
   const isLocal = electionMode === 'local';
   const t = translations[lang];
-  const activeDataset =
+  const rawActiveDataset =
     activeArchiveId && customBaseline
       ? customBaseline
       : isLocal
       ? getCachedLocalBaseline(localBaselineId)
       : getCachedBaseline(baselineId, customBaseline);
+  const customMapCfg = {
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
+  };
+  const activeDataset = hasCustomMapChanges(customMapCfg)
+    ? applyCustomMapToBaseline(rawActiveDataset, customMapCfg)
+    : rawActiveDataset;
   const parlBaseRef = activeArchiveId ? baselineProjection : official2023Projection;
 
   const scopeData = useMemo(() => {
@@ -192,12 +299,16 @@ export const InputEditorPanel: React.FC = () => {
 
       const shares = localTargetShares;
       const sum = Object.values(shares).reduce((a, b) => a + (Number(b) || 0), 0);
+      const provList = Object.values(localProjection.provinceResults);
+      const buyuksehirCount = provList.filter((p) => p.isBuyuksehir).length;
+      const ilMerkeziCount = provList.filter((p) => !p.isBuyuksehir).length;
+      const ilceCount = Object.keys(localProjection.ilceResults).length || activeDataset.ilceler.length;
       return {
         title: t.nationalScope,
         subtitle:
           lang === 'tr'
-            ? '30 Büyükşehir + 51 İl Merkezi + 973 İlçe'
-            : '30 Metropolitans + 51 Provincial + 973 Districts',
+            ? `${buyuksehirCount} Büyükşehir + ${ilMerkeziCount} İl Merkezi + ${ilceCount} İlçe`
+            : `${buyuksehirCount} Metropolitans + ${ilMerkeziCount} Provincial + ${ilceCount} Districts`,
         isLocked: false,
         canLock: false,
         registeredVoters: localProjection.totalRegisteredVoters,
@@ -360,7 +471,6 @@ export const InputEditorPanel: React.FC = () => {
     provinceOverrides,
     districtOverrides,
     ilceOverrides,
-    abroadCountryOverrides,
     abroadCountryOverrides,
     projection,
     parlBaseRef,
@@ -549,6 +659,8 @@ export const InputEditorPanel: React.FC = () => {
             className="studio-input border-[#090A0F] px-2 py-1.5 text-body font-bold text-[#090A0F] cursor-pointer"
           >
             <option value="proportional">{lang === 'tr' ? 'Oransal (PS)' : 'Proportional (PS)'}</option>
+            <option value="log_odds">{lang === 'tr' ? 'Log-Odds (Lojistik)' : 'Log-Odds (Logistic)'}</option>
+            <option value="corridor">{lang === 'tr' ? 'İdeolojik Akış (Koridor)' : 'Corridor Flow'}</option>
             <option value="uniform">{lang === 'tr' ? 'Tekdüze (UNS)' : 'Uniform (UNS)'}</option>
           </select>
         </div>
@@ -662,7 +774,7 @@ export const InputEditorPanel: React.FC = () => {
       <LocationSearchCombobox dataset={activeDataset} isLocal={isLocal} />
 
       {/* Active Unit Monochrome Banner */}
-      <div className="bg-[#090A0F] text-white p-3 flex items-center justify-between gap-2">
+      <div className="studio-dark-surface bg-[#090A0F] text-white p-3 flex items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -853,13 +965,12 @@ export const InputEditorPanel: React.FC = () => {
 
               {/* Precision Range Slider */}
               <div className="flex-1 flex items-center">
-                <input
-                  type="range"
+                <BatchedRangeSlider
                   min={0}
                   max={70}
                   step={0.1}
                   value={Math.min(70, val)}
-                  onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
+                  onCommit={(nextVal) => handleShareChange(party.id, nextVal)}
                   className="w-full studio-slider"
                 />
               </div>

@@ -1,10 +1,20 @@
 import React from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Building2, MapPin } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 
 export const LocalMayoralSummaryCard: React.FC = () => {
-  const { lang, parties, localProjection, localProvinceMode, localDefections } =
-    useElectionStore();
+  const {
+ lang, parties, localProjection, localProvinceMode, localDefections
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    localProjection: s.localProjection,
+    localProvinceMode: s.localProvinceMode,
+    localDefections: s.localDefections,
+  }))
+);
   const refYear = localProjection.referenceYear ?? 2024;
 
   const orderedParties = parties

@@ -32,6 +32,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('polygon-clipping')) {
+              return 'vendor-polyclip';
+            }
             if (id.includes('d3-') || id.includes('topojson-client')) {
               return 'vendor-geo';
             }
@@ -41,6 +44,15 @@ export default defineConfig({
             if (id.includes('react') || id.includes('zustand')) {
               return 'vendor-react';
             }
+          }
+          if (id.includes('/src/data/historicalElectoralRegions')) {
+            return 'data-historical-regions';
+          }
+          if (id.includes('/src/data/archiveRegistry')) {
+            return 'data-archive-registry';
+          }
+          if (id.includes('/src/data/localDefections')) {
+            return 'data-local-defections';
           }
           return undefined;
         },

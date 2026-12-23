@@ -11,10 +11,11 @@ export interface LogoCatalogEntry {
 }
 
 export const LOGO_CATALOG: readonly LogoCatalogEntry[] = [
-  // Current Parties (19)
+  // Current Parties (21)
   { id: 'AKP', logoUrl: 'logos/AKP.svg', shortLabel: 'AKP', nameTr: 'Adalet ve Kalkınma Partisi', nameEn: 'AK Party', category: 'current', keywords: 'ak parti akp ampul' },
   { id: 'CHP', logoUrl: 'logos/CHP.svg', shortLabel: 'CHP', nameTr: 'Cumhuriyet Halk Partisi', nameEn: 'CHP', category: 'current', keywords: 'chp altı ok altılı' },
   { id: 'YENI', logoUrl: 'logos/YENI.svg', shortLabel: 'YENİ', nameTr: 'Yeni / Ortak Liste Amblemi', nameEn: 'New / Joint Emblem', category: 'current', keywords: 'yeni yeni parti' },
+  { id: 'YENI2', logoUrl: 'logos/YENI2.svg', shortLabel: 'YENİ DEĞİŞİM', nameTr: 'Yeni Değişim Partisi', nameEn: 'New Change Party', category: 'current', keywords: 'yeni değişim partisi yeni2 ydp' },
   { id: 'MHP', logoUrl: 'logos/MHP.svg', shortLabel: 'MHP', nameTr: 'Milliyetçi Hareket Partisi', nameEn: 'MHP', category: 'current', keywords: 'mhp üç hilal' },
   { id: 'DEM', logoUrl: 'logos/DEM.svg', shortLabel: 'DEM', nameTr: 'DEM Parti', nameEn: 'DEM Party', category: 'current', keywords: 'dem halkların eşitlik ysp' },
   { id: 'IYI', logoUrl: 'logos/IYI.svg', shortLabel: 'İYİ', nameTr: 'İYİ Parti', nameEn: 'İYİ Party', category: 'current', keywords: 'iyi parti güneş' },
@@ -31,6 +32,7 @@ export const LOGO_CATALOG: readonly LogoCatalogEntry[] = [
   { id: 'TKP', logoUrl: 'logos/TKP.svg', shortLabel: 'TKP', nameTr: 'Türkiye Komünist Partisi', nameEn: 'Communist Party of Turkey', category: 'current', keywords: 'tkp komünist' },
   { id: 'BTP', logoUrl: 'logos/BTP.svg', shortLabel: 'BTP', nameTr: 'Bağımsız Türkiye Partisi', nameEn: 'Independent Turkey Party', category: 'current', keywords: 'btp bağımsız türkiye' },
   { id: 'VP', logoUrl: 'logos/VP.svg', shortLabel: 'VATAN', nameTr: 'Vatan Partisi', nameEn: 'Patriotic Party', category: 'current', keywords: 'vatan vp perinçek' },
+  { id: 'ABP', logoUrl: 'logos/ABP.svg', shortLabel: 'ABP', nameTr: 'Anadolu Birliği Partisi', nameEn: 'Anatolian Union Party', category: 'current', keywords: 'abp anadolu birliği el sıkışma tokalaşma' },
 
   // Historical Parties (27)
   { id: 'AP', logoUrl: 'logos/AP.svg', shortLabel: 'AP', nameTr: 'Adalet Partisi', nameEn: 'Justice Party', category: 'historical', keywords: 'ap adalet kırat 1961 1977' },

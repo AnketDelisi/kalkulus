@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   AlertTriangle,
   Building2,
@@ -29,6 +30,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
   onSelectAndGoToMap,
 }) => {
   const {
+
     lang,
     activeArchiveId,
     parties,
@@ -37,7 +39,18 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
     districtOverrides,
     setActiveScope,
     setZoomedProvinceId,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    parties: s.parties,
+    projection: s.projection,
+    ilceOverrides: s.ilceOverrides,
+    districtOverrides: s.districtOverrides,
+    setActiveScope: s.setActiveScope,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+  }))
+);
 
   const ilceDrilldownEnabled = isArchiveIlceDrilldownEnabled(activeArchiveId);
   const abroadUiEnabled = isArchiveAbroadUiEnabled(activeArchiveId);

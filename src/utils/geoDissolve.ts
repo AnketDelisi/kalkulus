@@ -8,7 +8,8 @@ import type {
 import type { ArchiveElectionConfig } from '../data/archiveRegistry';
 import { ARCHIVE_ELECTIONS } from '../data/archiveRegistry';
 import type { GeoCollection, GeoFeature } from '../data/geoCache';
-import type { ArchiveElectionId } from '../types/election';
+import type { ArchiveElectionId, BaselineDataset, CustomProvinceDef } from '../types/election';
+import { getCustomProvincesCacheKey } from './customProvinces';
 
 type PCModule = typeof polygonClippingMod & { default?: typeof polygonClippingMod };
 const pcUnion = ((polygonClippingMod as PCModule).default ?? polygonClippingMod).union;
@@ -687,13 +688,418 @@ export function resolveIlceMergeTarget(id: string, ilceMerge?: Record<string, st
   return cur;
 }
 
+export function buildDynamicCustomProvincesGeo(params: {
+  customProvinces: CustomProvinceDef[];
+  provincesGeo?: GeoCollection | null;
+  districts87Geo?: GeoCollection | null;
+  ilcelerGeo?: GeoCollection | null;
+}): {
+  provincesGeo: GeoCollection | null;
+  districts87Geo: GeoCollection | null;
+  ilcelerGeo: GeoCollection | null;
+} {
+  const {
+    customProvinces,
+    provincesGeo = null,
+    districts87Geo = null,
+    ilcelerGeo = null,
+  } = params;
+
+  if (!customProvinces || customProvinces.length === 0 || !ilcelerGeo) {
+    return { provincesGeo, districts87Geo, ilcelerGeo };
+  }
+
+  const cacheKey = `custom::${getCustomProvincesCacheKey(customProvinces)}`;
+  const cached = dynamicGeoCache.get(cacheKey);
+  if (
+    cached &&
+    cached.provincesGeo === provincesGeo &&
+    cached.districts87Geo === districts87Geo &&
+    cached.ilcelerGeo === ilcelerGeo
+  ) {
+    return cached.result;
+  }
+
+  const ilceToCustom = new Map<string, CustomProvinceDef>();
+  for (const cp of customProvinces) {
+    for (const ilceId of cp.ilceIds) {
+      ilceToCustom.set(ilceId, cp);
+    }
+  }
+
+  const touchedOrigProvs = new Set<string>();
+  const touchedOrigDists = new Set<string>();
+  const customIlceBuckets = new Map<string, GeoFeature[]>();
+  for (const cp of customProvinces) customIlceBuckets.set(cp.id, []);
+
+  const nextIlceFeatures: GeoFeature[] = [];
+  const ilcesByProv = new Map<string, GeoFeature[]>();
+  const ilcesByDist = new Map<string, GeoFeature[]>();
+  const parentRegionByCustom = new Map<string, string>();
+
+  for (const feat of ilcelerGeo.features) {
+    const id = feat.properties.id;
+    const origIl = feat.properties.ilId || '';
+    const origDist = feat.properties.districtId || origIl;
+    const targetCp = ilceToCustom.get(id);
+
+    if (targetCp) {
+      touchedOrigProvs.add(origIl);
+      touchedOrigDists.add(origDist);
+      const updatedFeat: GeoFeature = {
+        ...feat,
+        properties: {
+          ...feat.properties,
+          ilId: targetCp.id,
+          districtId: targetCp.id,
+        },
+      };
+      nextIlceFeatures.push(updatedFeat);
+      customIlceBuckets.get(targetCp.id)!.push(updatedFeat);
+      if (!ilcesByProv.has(targetCp.id)) ilcesByProv.set(targetCp.id, []);
+      ilcesByProv.get(targetCp.id)!.push(updatedFeat);
+      if (!ilcesByDist.has(targetCp.id)) ilcesByDist.set(targetCp.id, []);
+      ilcesByDist.get(targetCp.id)!.push(updatedFeat);
+      if (!parentRegionByCustom.has(targetCp.id) && feat.properties.region) {
+        parentRegionByCustom.set(targetCp.id, feat.properties.region);
+      }
+    } else {
+      nextIlceFeatures.push(feat);
+      if (!ilcesByProv.has(origIl)) ilcesByProv.set(origIl, []);
+      ilcesByProv.get(origIl)!.push(feat);
+      if (!ilcesByDist.has(origDist)) ilcesByDist.set(origDist, []);
+      ilcesByDist.get(origDist)!.push(feat);
+    }
+  }
+
+  const outIlcelerGeo: GeoCollection = {
+    type: 'FeatureCollection',
+    features: nextIlceFeatures,
+  };
+
+  let outDistrictsGeo: GeoCollection | null = districts87Geo;
+  if (districts87Geo) {
+    const nextDistFeatures: GeoFeature[] = [];
+    for (const dFeat of districts87Geo.features) {
+      const dId = dFeat.properties.id;
+      if (touchedOrigDists.has(dId)) {
+        const group = ilcesByDist.get(dId);
+        if (group && group.length > 0) {
+          nextDistFeatures.push(
+            dissolveGeoFeatures(group, {
+              ...dFeat.properties,
+              id: dId,
+              districtId: dId,
+            })
+          );
+        }
+      } else {
+        nextDistFeatures.push(dFeat);
+      }
+    }
+    for (const cp of customProvinces) {
+      const group = customIlceBuckets.get(cp.id);
+      if (!group || group.length === 0) continue;
+      nextDistFeatures.push(
+        dissolveGeoFeatures(group, {
+          id: cp.id,
+          name: cp.name,
+          ilId: cp.id,
+          districtId: cp.id,
+          plateCode: cp.plateCode,
+          region: parentRegionByCustom.get(cp.id) || 'Marmara',
+          lat: group[0].properties.lat ?? 39.0,
+          lng: group[0].properties.lng ?? 35.0,
+        })
+      );
+    }
+    outDistrictsGeo = {
+      type: 'FeatureCollection',
+      features: pruneNonEnclaveHoles(nextDistFeatures),
+    };
+  }
+
+  const activeDistIdsByProv = new Map<string, string[]>();
+  if (outDistrictsGeo) {
+    for (const df of outDistrictsGeo.features) {
+      const ilId = df.properties.ilId || '';
+      if (!activeDistIdsByProv.has(ilId)) activeDistIdsByProv.set(ilId, []);
+      activeDistIdsByProv.get(ilId)!.push(df.properties.id);
+    }
+  }
+
+  let outProvincesGeo: GeoCollection | null = provincesGeo;
+  if (provincesGeo) {
+    const provRegionById = new Map<string, string>();
+    for (const pf of provincesGeo.features) {
+      if (pf.properties.region) provRegionById.set(pf.properties.id, pf.properties.region);
+    }
+
+    const nextProvFeatures: GeoFeature[] = [];
+    for (const pFeat of provincesGeo.features) {
+      const pId = pFeat.properties.id;
+      const updatedDistIds = activeDistIdsByProv.get(pId) || pFeat.properties.districtIds;
+      if (touchedOrigProvs.has(pId)) {
+        const group = ilcesByProv.get(pId);
+        if (group && group.length > 0) {
+          nextProvFeatures.push(
+            dissolveGeoFeatures(group, {
+              ...pFeat.properties,
+              districtIds: updatedDistIds,
+            })
+          );
+        }
+      } else {
+        nextProvFeatures.push(pFeat);
+      }
+    }
+
+    for (const cp of customProvinces) {
+      const group = customIlceBuckets.get(cp.id);
+      if (!group || group.length === 0) continue;
+      const origIlId =
+        ilcelerGeo.features.find((f) => f.properties.id === group[0].properties.id)?.properties
+          .ilId || '';
+      nextProvFeatures.push(
+        dissolveGeoFeatures(group, {
+          id: cp.id,
+          name: cp.name,
+          plateCode: cp.plateCode,
+          region:
+            parentRegionByCustom.get(cp.id) || provRegionById.get(origIlId) || 'Marmara',
+          districtIds: [cp.id],
+          lat: group[0].properties.lat ?? 39.0,
+          lng: group[0].properties.lng ?? 35.0,
+        })
+      );
+    }
+
+    outProvincesGeo = {
+      type: 'FeatureCollection',
+      features: pruneNonEnclaveHoles(nextProvFeatures),
+    };
+  }
+
+  const result = {
+    provincesGeo: outProvincesGeo,
+    districts87Geo: outDistrictsGeo,
+    ilcelerGeo: outIlcelerGeo,
+  };
+  if (dynamicGeoCache.size > 24) {
+    const oldestKey = dynamicGeoCache.keys().next().value;
+    if (oldestKey) dynamicGeoCache.delete(oldestKey);
+  }
+  dynamicGeoCache.set(cacheKey, {
+    provincesGeo,
+    districts87Geo,
+    ilcelerGeo,
+    result,
+  });
+  return result;
+}
+
+/**
+ * Builds dynamically dissolved GeoJSON collections directly from a resolved live BaselineDataset
+ * (supports custom provinces, in-place ilçe reassignments, manual district splits, and YSK auto-splits).
+ */
+export function buildDynamicCustomMapGeo(params: {
+  resolvedBaseline: BaselineDataset;
+  cacheKey: string;
+  provincesGeo?: GeoCollection | null;
+  districts87Geo?: GeoCollection | null;
+  ilcelerGeo?: GeoCollection | null;
+}): {
+  provincesGeo: GeoCollection | null;
+  districts87Geo: GeoCollection | null;
+  ilcelerGeo: GeoCollection | null;
+} {
+  const {
+    resolvedBaseline,
+    cacheKey: rawKey,
+    provincesGeo = null,
+    districts87Geo = null,
+    ilcelerGeo = null,
+  } = params;
+
+  if (!rawKey || !ilcelerGeo) {
+    return { provincesGeo, districts87Geo, ilcelerGeo };
+  }
+
+  const cacheKey = `cmap::${rawKey}`;
+  const cached = dynamicGeoCache.get(cacheKey);
+  if (
+    cached &&
+    cached.provincesGeo === provincesGeo &&
+    cached.districts87Geo === districts87Geo &&
+    cached.ilcelerGeo === ilcelerGeo
+  ) {
+    return cached.result;
+  }
+
+  const targetIlceById = new Map(resolvedBaseline.ilceler.map((i) => [i.id, i]));
+  const targetProvById = new Map(resolvedBaseline.provinces.map((p) => [p.id, p]));
+  const targetDistById = new Map(resolvedBaseline.districts.map((d) => [d.id, d]));
+
+  const touchedProvs = new Set<string>();
+  const touchedDists = new Set<string>();
+  const ilcesByProv = new Map<string, GeoFeature[]>();
+  const ilcesByDist = new Map<string, GeoFeature[]>();
+  const nextIlceFeatures: GeoFeature[] = [];
+
+  for (const feat of ilcelerGeo.features) {
+    const id = feat.properties.id;
+    const origIl = feat.properties.ilId || '';
+    const origDist = feat.properties.districtId || origIl;
+    const mapped = targetIlceById.get(id);
+    const finalIl = mapped?.ilId ?? origIl;
+    const finalDist = mapped?.districtId ?? origDist;
+
+    if (finalIl !== origIl) {
+      touchedProvs.add(origIl);
+      touchedProvs.add(finalIl);
+    }
+    if (finalDist !== origDist) {
+      touchedDists.add(origDist);
+      touchedDists.add(finalDist);
+    }
+
+    const updatedFeat =
+      finalIl !== origIl || finalDist !== origDist
+        ? {
+            ...feat,
+            properties: {
+              ...feat.properties,
+              ilId: finalIl,
+              districtId: finalDist,
+            },
+          }
+        : feat;
+    nextIlceFeatures.push(updatedFeat);
+
+    if (!ilcesByProv.has(finalIl)) ilcesByProv.set(finalIl, []);
+    ilcesByProv.get(finalIl)!.push(updatedFeat);
+    if (!ilcesByDist.has(finalDist)) ilcesByDist.set(finalDist, []);
+    ilcesByDist.get(finalDist)!.push(updatedFeat);
+  }
+
+  const outIlcelerGeo: GeoCollection = {
+    type: 'FeatureCollection',
+    features: nextIlceFeatures,
+  };
+
+  let outDistrictsGeo: GeoCollection | null = districts87Geo;
+  if (districts87Geo) {
+    const origDistById = new Map(districts87Geo.features.map((f) => [f.properties.id, f]));
+    const nextDistFeatures: GeoFeature[] = [];
+
+    for (const d of resolvedBaseline.districts) {
+      const origFeat = origDistById.get(d.id);
+      const group = ilcesByDist.get(d.id);
+      if (origFeat && !touchedDists.has(d.id) && origFeat.properties.ilId === d.ilId) {
+        nextDistFeatures.push(origFeat);
+        continue;
+      }
+      if (!group || group.length === 0) continue;
+      const prov = targetProvById.get(d.ilId);
+      nextDistFeatures.push(
+        dissolveGeoFeatures(group, {
+          ...(origFeat?.properties || {}),
+          id: d.id,
+          name: d.name,
+          ilId: d.ilId,
+          districtId: d.id,
+          plateCode: prov?.plateCode ?? origFeat?.properties.plateCode,
+          region: prov?.region ?? origFeat?.properties.region ?? group[0].properties.region ?? 'Marmara',
+          lat: origFeat?.properties.lat ?? group[0].properties.lat ?? 39.0,
+          lng: origFeat?.properties.lng ?? group[0].properties.lng ?? 35.0,
+        })
+      );
+    }
+
+    outDistrictsGeo = {
+      type: 'FeatureCollection',
+      features: pruneNonEnclaveHoles(nextDistFeatures),
+    };
+  }
+
+  let outProvincesGeo: GeoCollection | null = provincesGeo;
+  if (provincesGeo) {
+    const origProvById = new Map(provincesGeo.features.map((f) => [f.properties.id, f]));
+    const nextProvFeatures: GeoFeature[] = [];
+
+    for (const p of resolvedBaseline.provinces) {
+      const origFeat = origProvById.get(p.id);
+      const group = ilcesByProv.get(p.id);
+      if (origFeat && !touchedProvs.has(p.id)) {
+        const origDIds = origFeat.properties.districtIds || [];
+        const sameDists =
+          origDIds.length === p.districtIds.length &&
+          origDIds.every((id, idx) => id === p.districtIds[idx]);
+        nextProvFeatures.push(
+          sameDists
+            ? origFeat
+            : {
+                ...origFeat,
+                properties: {
+                  ...origFeat.properties,
+                  districtIds: p.districtIds,
+                },
+              }
+        );
+        continue;
+      }
+      if (!group || group.length === 0) continue;
+      nextProvFeatures.push(
+        dissolveGeoFeatures(group, {
+          ...(origFeat?.properties || {}),
+          id: p.id,
+          name: p.name,
+          plateCode: p.plateCode,
+          region: p.region || group[0].properties.region || 'Marmara',
+          districtIds: p.districtIds,
+          lat: origFeat?.properties.lat ?? group[0].properties.lat ?? 39.0,
+          lng: origFeat?.properties.lng ?? group[0].properties.lng ?? 35.0,
+        })
+      );
+    }
+
+    // Ensure any untouched target district check stays clean
+    void targetDistById;
+
+    outProvincesGeo = {
+      type: 'FeatureCollection',
+      features: pruneNonEnclaveHoles(nextProvFeatures),
+    };
+  }
+
+  const result = {
+    provincesGeo: outProvincesGeo,
+    districts87Geo: outDistrictsGeo,
+    ilcelerGeo: outIlcelerGeo,
+  };
+  if (dynamicGeoCache.size > 24) {
+    const oldestKey = dynamicGeoCache.keys().next().value;
+    if (oldestKey) dynamicGeoCache.delete(oldestKey);
+  }
+  dynamicGeoCache.set(cacheKey, {
+    provincesGeo,
+    districts87Geo,
+    ilcelerGeo,
+    result,
+  });
+  return result;
+}
+
 /**
  * Computes dynamically merged and boundary-adjusted GeoJSON collections for an
- * archive election, cached by archive id and input collection object references.
+ * archive election (or custom map / custom provinces in live mode), cached by key and input references.
  */
 export function buildDynamicArchiveGeo(params: {
   archiveId: ArchiveElectionId | null;
   archive?: ArchiveElectionConfig;
+  customProvinces?: CustomProvinceDef[];
+  resolvedCustomBaseline?: BaselineDataset | null;
+  customMapCacheKey?: string;
   provincesGeo?: GeoCollection | null;
   districts87Geo?: GeoCollection | null;
   ilcelerGeo?: GeoCollection | null;
@@ -704,12 +1110,32 @@ export function buildDynamicArchiveGeo(params: {
 } {
   const {
     archiveId,
+    customProvinces,
+    resolvedCustomBaseline,
+    customMapCacheKey,
     provincesGeo = null,
     districts87Geo = null,
     ilcelerGeo = null,
   } = params;
   const archive = params.archive ?? (archiveId ? ARCHIVE_ELECTIONS[archiveId] : null);
   if (!archive) {
+    if (resolvedCustomBaseline && customMapCacheKey) {
+      return buildDynamicCustomMapGeo({
+        resolvedBaseline: resolvedCustomBaseline,
+        cacheKey: customMapCacheKey,
+        provincesGeo,
+        districts87Geo,
+        ilcelerGeo,
+      });
+    }
+    if (customProvinces && customProvinces.length > 0) {
+      return buildDynamicCustomProvincesGeo({
+        customProvinces,
+        provincesGeo,
+        districts87Geo,
+        ilcelerGeo,
+      });
+    }
     return { provincesGeo, districts87Geo, ilcelerGeo };
   }
 
@@ -721,6 +1147,15 @@ export function buildDynamicArchiveGeo(params: {
     cached.districts87Geo === districts87Geo &&
     cached.ilcelerGeo === ilcelerGeo
   ) {
+    if (resolvedCustomBaseline && customMapCacheKey) {
+      return buildDynamicCustomMapGeo({
+        resolvedBaseline: resolvedCustomBaseline,
+        cacheKey: `${archive.id}::${customMapCacheKey}`,
+        provincesGeo: cached.result.provincesGeo,
+        districts87Geo: cached.result.districts87Geo,
+        ilcelerGeo: cached.result.ilcelerGeo,
+      });
+    }
     return cached.result;
   }
 
@@ -1008,5 +1443,14 @@ export function buildDynamicArchiveGeo(params: {
     ilcelerGeo,
     result,
   });
+  if (resolvedCustomBaseline && customMapCacheKey) {
+    return buildDynamicCustomMapGeo({
+      resolvedBaseline: resolvedCustomBaseline,
+      cacheKey: `${archive.id}::${customMapCacheKey}`,
+      provincesGeo: result.provincesGeo,
+      districts87Geo: result.districts87Geo,
+      ilcelerGeo: result.ilcelerGeo,
+    });
+  }
   return result;
 }

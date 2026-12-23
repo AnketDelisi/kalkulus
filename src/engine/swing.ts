@@ -19,6 +19,11 @@ import {
 import { computeAndDistributeAbroadVotes, getProxyShare } from './abroad';
 import { applyLocalBuffsToShares, resolveMatchingBuffs } from './buffs';
 import {
+  CorridorFlowPlan,
+  applyCorridorSwingToUnit,
+  computeNationalCorridorFlowPlan,
+} from './corridorFlow';
+import {
   allocateDistrictSeatsDHondt,
   DistrictVoteBundle,
   evaluateNationalThreshold,
@@ -166,9 +171,149 @@ export function sendRemainderToOther(
   }
 }
 
+function logit(p01: number): number {
+  const clamped = Math.max(0.0005, Math.min(0.9995, p01));
+  return Math.log(clamped / (1 - clamped));
+}
+
+function invLogit(x: number): number {
+  return 1 / (1 + Math.exp(-x));
+}
+
+export function applyLogOddsTurnout(
+  unitBaseTurnout: number,
+  parentBaseTurnout: number,
+  parentTargetTurnout: number
+): number {
+  if (Math.abs(parentTargetTurnout - parentBaseTurnout) < 1e-6) {
+    return unitBaseTurnout;
+  }
+  if (parentTargetTurnout <= 0.01) return 0;
+  if (parentTargetTurnout >= 99.99) return 100;
+  const deltaLogit =
+    logit(parentTargetTurnout / 100) - logit(parentBaseTurnout / 100);
+  return invLogit(logit(unitBaseTurnout / 100) + deltaLogit) * 100;
+}
+
+export interface RakeableUnit {
+  weight: number;
+  shares: Record<string, number>;
+}
+
 /**
- * Applies Uniform Swing (UNS) or Proportional Swing (PS) from a base share distribution
- * to a target aggregate share distribution.
+ * Iterative Proportional Fitting (IPF / RAS raking):
+ * Adjusts per-party scaling multipliers across units until the weight-averaged
+ * aggregate shares match `targetShares` within `tolerancePp`, preserving local ratios.
+ */
+export function rakeUnitSharesToTarget(
+  units: RakeableUnit[],
+  targetShares: Record<string, number>,
+  partyIds: string[],
+  maxIterations = 12,
+  tolerancePp = 0.005
+): void {
+  if (units.length === 0 || partyIds.length === 0) return;
+  let totalWeight = 0;
+  for (const u of units) totalWeight += Math.max(0, u.weight);
+  if (totalWeight <= 0) return;
+
+  for (let iter = 0; iter < maxIterations; iter++) {
+    const agg: Record<string, number> = {};
+    for (const pid of partyIds) agg[pid] = 0;
+
+    for (const u of units) {
+      const w = Math.max(0, u.weight);
+      if (w <= 0) continue;
+      for (const pid of partyIds) {
+        agg[pid] += w * ((u.shares[pid] ?? 0) / 100);
+      }
+    }
+
+    let maxErr = 0;
+    const factors: Record<string, number> = {};
+    const seedUniform: Record<string, number> = {};
+
+    for (const pid of partyIds) {
+      const aggPct = (agg[pid] / totalWeight) * 100;
+      const targetPct = Math.max(0, targetShares[pid] ?? 0);
+      const err = Math.abs(targetPct - aggPct);
+      if (err > maxErr) maxErr = err;
+
+      if (targetPct <= 1e-6) {
+        factors[pid] = 0;
+      } else if (aggPct <= 1e-6) {
+        seedUniform[pid] = targetPct;
+        factors[pid] = 1;
+      } else {
+        factors[pid] = Math.max(0.25, Math.min(4.0, targetPct / aggPct));
+      }
+    }
+
+    if (maxErr <= tolerancePp) break;
+
+    for (const u of units) {
+      let sum = 0;
+      for (const pid of partyIds) {
+        const base =
+          seedUniform[pid] !== undefined ? seedUniform[pid] : Math.max(0, u.shares[pid] ?? 0);
+        const scaled = base * factors[pid];
+        u.shares[pid] = scaled;
+        sum += scaled;
+      }
+      if (sum > 0) {
+        for (const pid of partyIds) {
+          u.shares[pid] = (u.shares[pid] / sum) * 100;
+        }
+      }
+    }
+  }
+}
+
+const CORRIDOR_HYBRID_WEIGHT = 0.4;
+
+function blendCorridorWithProportional(
+  unitBaseShares: Record<string, number>,
+  parentBaseShares: Record<string, number>,
+  parentTargetShares: Record<string, number>,
+  flowPlan: CorridorFlowPlan,
+  parties: PartyConfig[],
+  maxMinorOutlierMultiplier?: number
+): Record<string, number> {
+  const corShares = applyCorridorSwingToUnit(
+    unitBaseShares,
+    parentBaseShares,
+    parentTargetShares,
+    flowPlan,
+    parties,
+    getProxyShare
+  );
+  const propShares = swingShareVector(
+    unitBaseShares,
+    parentBaseShares,
+    parentTargetShares,
+    'proportional',
+    parties,
+    maxMinorOutlierMultiplier
+  );
+  const blended: Record<string, number> = {};
+  for (const p of parties) {
+    const pBase = parentBaseShares[p.id] ?? 0;
+    const pTarget = parentTargetShares[p.id] ?? pBase;
+    let val =
+      CORRIDOR_HYBRID_WEIGHT * (corShares[p.id] ?? 0) +
+      (1 - CORRIDOR_HYBRID_WEIGHT) * (propShares[p.id] ?? 0);
+    if (maxMinorOutlierMultiplier && p.id !== 'HUDAPAR' && pBase < 1.6 && pTarget > 0) {
+      val = Math.min(val, pTarget * maxMinorOutlierMultiplier);
+    }
+    blended[p.id] = val;
+  }
+  return normalizeSharesTo100(blended, parties);
+}
+
+/**
+ * Applies Uniform Swing (UNS), Proportional Swing (PS), Log-Odds Swing, or
+ * Hybrid Corridor Flow (40% Corridor + 60% Proportional) from a base share
+ * distribution to a target aggregate share distribution.
  */
 export function swingShareVector(
   unitBaseShares: Record<string, number>,
@@ -178,6 +323,22 @@ export function swingShareVector(
   parties: PartyConfig[],
   maxMinorOutlierMultiplier?: number
 ): Record<string, number> {
+  if (swingMode === 'corridor') {
+    const plan = computeNationalCorridorFlowPlan(
+      parentBaseShares,
+      parentTargetShares,
+      parties.map((p) => p.id)
+    );
+    return blendCorridorWithProportional(
+      unitBaseShares,
+      parentBaseShares,
+      parentTargetShares,
+      plan,
+      parties,
+      maxMinorOutlierMultiplier
+    );
+  }
+
   const raw: Record<string, number> = {};
 
   for (const p of parties) {
@@ -205,11 +366,24 @@ export function swingShareVector(
       }
     }
 
-    if (swingMode === 'proportional') {
+    if (swingMode === 'log_odds') {
+      if (pTarget <= 0.001) {
+        raw[p.id] = 0;
+      } else if (pBase <= 0.05) {
+        raw[p.id] = Math.max(0, uBase + delta);
+      } else if (uBase <= 0.001) {
+        raw[p.id] = 0;
+      } else {
+        const u01 = Math.max(0.0005, Math.min(0.9995, uBase / 100));
+        const pb01 = Math.max(0.0005, Math.min(0.9995, pBase / 100));
+        const pt01 = Math.max(0.0005, Math.min(0.9995, pTarget / 100));
+        raw[p.id] = invLogit(logit(u01) + (logit(pt01) - logit(pb01))) * 100;
+      }
+    } else if (swingMode === 'proportional') {
       if (pBase > 0.01) {
         // Proportional scaling where party has an existing baseline
         let projected = uBase * (pTarget / pBase);
-        if (maxMinorOutlierMultiplier && p.id !== 'HUDAPAR' && pBase < 1.0 && pTarget > 0) {
+        if (maxMinorOutlierMultiplier && p.id !== 'HUDAPAR' && pBase < 1.6 && pTarget > 0) {
           projected = Math.min(projected, pTarget * maxMinorOutlierMultiplier);
         }
         raw[p.id] = Math.max(0, projected);
@@ -418,7 +592,6 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     }
   }
 
-  const turnoutSwingDelta = nationalTargetTurnout - baseline.nationalBaseTurnout;
   const normalizedNationalTarget = normalizeSharesTo100(
     foldMpIfNeeded(nationalTargetShares),
     parties
@@ -433,7 +606,35 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
   const domesticPartyVotes: Record<string, number> = {};
   for (const p of parties) domesticPartyVotes[p.id] = 0;
 
-  const minorOutlierCap = baseline.id === 'blended_90_10' ? 7.0 : undefined;
+  const minorOutlierCap = baseline.id === 'blended_90_10' ? 6.0 : undefined;
+
+  type LockSource = 'none' | 'ilce' | 'district' | 'province';
+  interface IlceDraft {
+    ilce: IlceData;
+    effectiveVoters: number;
+    effectiveTurnout: number;
+    effectiveShares: Record<string, number>;
+    lockSource: LockSource;
+    weight: number;
+  }
+
+  const ilceDrafts: IlceDraft[] = [];
+  let preRakeDomesticValidVotes = 0;
+  let hasAnyLockedOverride = false;
+  const lockedDistTargetShares: Record<string, Record<string, number>> = {};
+  const lockedProvTargetShares: Record<string, Record<string, number>> = {};
+  const distHasLockedChildIlce = new Set<string>();
+  const provHasLockedChildUnit = new Set<string>();
+  const nationalFlowPlan: CorridorFlowPlan | null =
+    swingMode === 'corridor'
+      ? computeNationalCorridorFlowPlan(
+          effectiveNationalBaseShares,
+          normalizedNationalTarget,
+          partyIds
+        )
+      : null;
+  const distFlowPlans: Record<string, CorridorFlowPlan> = {};
+  const provFlowPlans: Record<string, CorridorFlowPlan> = {};
 
   for (const ilce of baseline.ilceler) {
     const ilceBaseShares = ilceBaseSharesById[ilce.id] || ilce.partyShares;
@@ -442,13 +643,20 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     const provOvr = provinceOverrides[ilce.ilId];
 
     let effectiveVoters = Math.round(ilce.registeredVoters * nationalVoterScaleFactor);
-    let effectiveTurnout = Math.min(100, Math.max(0, ilce.turnout + turnoutSwingDelta));
+    let effectiveTurnout = applyLogOddsTurnout(
+      ilce.turnout,
+      baseline.nationalBaseTurnout,
+      nationalTargetTurnout
+    );
     let effectiveShares: Record<string, number>;
-    let isLocked = false;
+    let lockSource: LockSource = 'none';
 
     if (ilceOvr && ilceOvr.isLocked) {
       // Layer 3 Lock: İlçe directly locked by user
-      isLocked = true;
+      lockSource = 'ilce';
+      hasAnyLockedOverride = true;
+      distHasLockedChildIlce.add(ilce.districtId);
+      provHasLockedChildUnit.add(ilce.ilId);
       if (ilceOvr.registeredVoters !== undefined) effectiveVoters = Math.max(0, Math.round(ilceOvr.registeredVoters));
       if (ilceOvr.turnout !== undefined) effectiveTurnout = Math.min(100, Math.max(0, ilceOvr.turnout));
       effectiveShares = ilceOvr.partyShares
@@ -456,59 +664,205 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
         : normalizeSharesTo100(ilceBaseShares, parties);
     } else if (distOvr && distOvr.isLocked) {
       // Layer 2a Lock: Parent Electoral District locked by user -> swing unlocked child ilçeler
-      isLocked = true;
+      lockSource = 'district';
+      hasAnyLockedOverride = true;
+      provHasLockedChildUnit.add(ilce.ilId);
       const dBase = districtBaseAgg[ilce.districtId];
       if (distOvr.registeredVoters !== undefined && dBase && dBase.voters > 0) {
         effectiveVoters = Math.round(ilce.registeredVoters * (distOvr.registeredVoters / dBase.voters));
       }
       if (distOvr.turnout !== undefined && dBase) {
-        const dTurnoutDelta = distOvr.turnout - dBase.turnout;
-        effectiveTurnout = Math.min(100, Math.max(0, ilce.turnout + dTurnoutDelta));
+        effectiveTurnout = applyLogOddsTurnout(ilce.turnout, dBase.turnout, distOvr.turnout);
       }
       const targetDistShares = distOvr.partyShares
         ? normalizeSharesTo100(distOvr.partyShares, parties)
         : dBase.shares;
-      effectiveShares = swingShareVector(
-        ilceBaseShares,
-        dBase ? dBase.shares : effectiveNationalBaseShares,
-        targetDistShares,
-        swingMode,
-        parties,
-        minorOutlierCap
-      );
+      lockedDistTargetShares[ilce.districtId] = targetDistShares;
+      if (swingMode === 'corridor') {
+        const dRef = dBase ? dBase.shares : effectiveNationalBaseShares;
+        if (!distFlowPlans[ilce.districtId]) {
+          distFlowPlans[ilce.districtId] = computeNationalCorridorFlowPlan(
+            dRef,
+            targetDistShares,
+            partyIds
+          );
+        }
+        effectiveShares = blendCorridorWithProportional(
+          ilceBaseShares,
+          dRef,
+          targetDistShares,
+          distFlowPlans[ilce.districtId],
+          parties,
+          minorOutlierCap
+        );
+      } else {
+        effectiveShares = swingShareVector(
+          ilceBaseShares,
+          dBase ? dBase.shares : effectiveNationalBaseShares,
+          targetDistShares,
+          swingMode,
+          parties,
+          minorOutlierCap
+        );
+      }
     } else if (provOvr && provOvr.isLocked) {
       // Layer 2b Lock: Parent Province (İl) locked by user -> swing unlocked child ilçeler
-      isLocked = true;
+      lockSource = 'province';
+      hasAnyLockedOverride = true;
       const pBase = provinceBaseAgg[ilce.ilId];
       if (provOvr.registeredVoters !== undefined && pBase && pBase.voters > 0) {
         effectiveVoters = Math.round(ilce.registeredVoters * (provOvr.registeredVoters / pBase.voters));
       }
       if (provOvr.turnout !== undefined && pBase) {
-        const pTurnoutDelta = provOvr.turnout - pBase.turnout;
-        effectiveTurnout = Math.min(100, Math.max(0, ilce.turnout + pTurnoutDelta));
+        effectiveTurnout = applyLogOddsTurnout(ilce.turnout, pBase.turnout, provOvr.turnout);
       }
       const targetProvShares = provOvr.partyShares
         ? normalizeSharesTo100(provOvr.partyShares, parties)
         : pBase.shares;
-      effectiveShares = swingShareVector(
-        ilceBaseShares,
-        pBase ? pBase.shares : effectiveNationalBaseShares,
-        targetProvShares,
-        swingMode,
-        parties,
-        minorOutlierCap
-      );
+      lockedProvTargetShares[ilce.ilId] = targetProvShares;
+      if (swingMode === 'corridor') {
+        const pRef = pBase ? pBase.shares : effectiveNationalBaseShares;
+        if (!provFlowPlans[ilce.ilId]) {
+          provFlowPlans[ilce.ilId] = computeNationalCorridorFlowPlan(
+            pRef,
+            targetProvShares,
+            partyIds
+          );
+        }
+        effectiveShares = blendCorridorWithProportional(
+          ilceBaseShares,
+          pRef,
+          targetProvShares,
+          provFlowPlans[ilce.ilId],
+          parties,
+          minorOutlierCap
+        );
+      } else {
+        effectiveShares = swingShareVector(
+          ilceBaseShares,
+          pBase ? pBase.shares : effectiveNationalBaseShares,
+          targetProvShares,
+          swingMode,
+          parties,
+          minorOutlierCap
+        );
+      }
     } else {
       // Layer 1 (Unlocked): Swing from National Baseline to National Target
-      effectiveShares = swingShareVector(
-        ilceBaseShares,
-        effectiveNationalBaseShares,
-        normalizedNationalTarget,
-        swingMode,
-        parties,
-        minorOutlierCap
-      );
+      if (nationalFlowPlan) {
+        effectiveShares = blendCorridorWithProportional(
+          ilceBaseShares,
+          effectiveNationalBaseShares,
+          normalizedNationalTarget,
+          nationalFlowPlan,
+          parties,
+          minorOutlierCap
+        );
+      } else {
+        effectiveShares = swingShareVector(
+          ilceBaseShares,
+          effectiveNationalBaseShares,
+          normalizedNationalTarget,
+          swingMode,
+          parties,
+          minorOutlierCap
+        );
+      }
     }
+
+    const estValid = Math.round(
+      Math.round(effectiveVoters * (effectiveTurnout / 100)) * (ilce.validVoteRatio / 100)
+    );
+    preRakeDomesticValidVotes += estValid;
+    districtDomesticValidVotes[ilce.districtId] =
+      (districtDomesticValidVotes[ilce.districtId] || 0) + estValid;
+
+    ilceDrafts.push({
+      ilce,
+      effectiveVoters,
+      effectiveTurnout,
+      effectiveShares,
+      lockSource,
+      weight: estValid,
+    });
+  }
+
+  // Step 2: Compute Yurt Dışı & Gümrük votes and distribute across the 87 electoral districts
+  const abroadResult = computeAndDistributeAbroadVotes(
+    effectiveAbroadConfig,
+    effectiveBaseAbroadShares,
+    effectiveNationalBaseShares,
+    normalizedNationalTarget,
+    swingMode,
+    districtDomesticValidVotes,
+    preRakeDomesticValidVotes,
+    parties,
+    abroadCountryOverrides
+  );
+
+  // Step 2.1: IPF / RAS raking so national (when target shares change) and locked district/province
+  // aggregates match their exact target shares with minimal distortion of local geography.
+  const nationalSharesModified = parties.some(
+    (p) =>
+      Math.abs((normalizedNationalTarget[p.id] ?? 0) - (effectiveNationalBaseShares[p.id] ?? 0)) >
+      0.01
+  );
+  if (!hasAnyLockedOverride && nationalSharesModified) {
+    let domesticTargetShares = normalizedNationalTarget;
+    if (effectiveAbroadConfig.enabled && abroadResult.abroadValidVotes > 0) {
+      const totalEstValid = preRakeDomesticValidVotes + abroadResult.abroadValidVotes;
+      const domTargetRaw: Record<string, number> = {};
+      let domTargetSum = 0;
+      for (const p of parties) {
+        const targetTotalVotes = totalEstValid * ((normalizedNationalTarget[p.id] ?? 0) / 100);
+        const abrVotes = abroadResult.abroadPartyVotes[p.id] || 0;
+        const domVotes = Math.max(0, targetTotalVotes - abrVotes);
+        domTargetRaw[p.id] = domVotes;
+        domTargetSum += domVotes;
+      }
+      if (domTargetSum > 0) {
+        domesticTargetShares = {};
+        for (const p of parties) {
+          domesticTargetShares[p.id] = (domTargetRaw[p.id] / domTargetSum) * 100;
+        }
+      }
+    }
+    rakeUnitSharesToTarget(
+      ilceDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+      domesticTargetShares,
+      partyIds
+    );
+  } else if (hasAnyLockedOverride) {
+    for (const [dId, targetDistShares] of Object.entries(lockedDistTargetShares)) {
+      if (distHasLockedChildIlce.has(dId) || !districtOverrides[dId]?.partyShares) continue;
+      const distUnits = ilceDrafts
+        .filter((d) => d.lockSource === 'district' && d.ilce.districtId === dId)
+        .map((d) => ({ weight: d.weight, shares: d.effectiveShares }));
+      if (distUnits.length > 0) {
+        rakeUnitSharesToTarget(distUnits, targetDistShares, partyIds);
+      }
+    }
+    for (const [ilId, targetProvShares] of Object.entries(lockedProvTargetShares)) {
+      if (provHasLockedChildUnit.has(ilId) || !provinceOverrides[ilId]?.partyShares) continue;
+      const provUnits = ilceDrafts
+        .filter((d) => d.lockSource === 'province' && d.ilce.ilId === ilId)
+        .map((d) => ({ weight: d.weight, shares: d.effectiveShares }));
+      if (provUnits.length > 0) {
+        rakeUnitSharesToTarget(provUnits, targetProvShares, partyIds);
+      }
+    }
+  }
+
+  // Recompute district domestic valid votes after optional buffs/turnout multipliers below
+  for (const dId of Object.keys(districtDomesticValidVotes)) {
+    districtDomesticValidVotes[dId] = 0;
+  }
+
+  for (const draft of ilceDrafts) {
+    const { ilce, effectiveVoters } = draft;
+    let effectiveTurnout = draft.effectiveTurnout;
+    let effectiveShares = draft.effectiveShares;
+    const isLocked = draft.lockSource !== 'none';
 
     if (!isLocked && localBuffs.length > 0) {
       const matchingBuffs = resolveMatchingBuffs(
@@ -593,19 +947,6 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     districtDomesticValidVotes[ilce.districtId] =
       (districtDomesticValidVotes[ilce.districtId] || 0) + validVotes;
   }
-
-  // Step 2: Compute Yurt Dışı & Gümrük votes and distribute across the 87 electoral districts
-  const abroadResult = computeAndDistributeAbroadVotes(
-    effectiveAbroadConfig,
-    effectiveBaseAbroadShares,
-    effectiveNationalBaseShares,
-    normalizedNationalTarget,
-    swingMode,
-    districtDomesticValidVotes,
-    domesticValidVotes,
-    parties,
-    abroadCountryOverrides
-  );
 
   // Step 2.5: Apply enabled Joint Lists directly to district/ilçe/abroad ballots so
   // ballot totals, map colors, hover cards, threshold evaluation & tables stay unified.
@@ -804,7 +1145,7 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     domesticRegisteredVoters > 0 ? (domesticVotesCast / domesticRegisteredVoters) * 100 : 0;
   const totalTurnout =
     totalRegisteredVoters > 0
-      ? ((domesticVotesCast + abroadResult.abroadValidVotes) / totalRegisteredVoters) * 100
+      ? ((domesticVotesCast + abroadResult.abroadVotesCast) / totalRegisteredVoters) * 100
       : 0;
 
   // Step 3: Aggregate National Totals & Evaluate National Threshold (Baraj)

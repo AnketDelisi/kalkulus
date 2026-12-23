@@ -34,7 +34,7 @@ export function downloadSvgElement(svgEl: SVGSVGElement, filename: string): void
 export function renderSvgElementToPngBlob(
   svgEl: SVGSVGElement,
   scale = 2,
-  backgroundColor = '#ffffff'
+  backgroundColor: string | null = '#ffffff'
 ): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const viewBox = svgEl.getAttribute('viewBox');
@@ -63,8 +63,10 @@ export function renderSvgElementToPngBlob(
         reject(new Error('Canvas 2D context unavailable'));
         return;
       }
-      ctx.fillStyle = backgroundColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (backgroundColor && backgroundColor !== 'transparent') {
+        ctx.fillStyle = backgroundColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
 
@@ -92,7 +94,7 @@ export async function downloadSvgElementAsPng(
   svgEl: SVGSVGElement,
   filename: string,
   scale = 2,
-  backgroundColor = '#ffffff'
+  backgroundColor: string | null = '#ffffff'
 ): Promise<void> {
   const blob = await renderSvgElementToPngBlob(svgEl, scale, backgroundColor);
   const url = URL.createObjectURL(blob);
@@ -108,7 +110,7 @@ export async function downloadSvgElementAsPng(
 export async function copySvgElementAsPng(
   svgEl: SVGSVGElement,
   scale = 2,
-  backgroundColor = '#ffffff'
+  backgroundColor: string | null = '#ffffff'
 ): Promise<boolean> {
   if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
     return false;

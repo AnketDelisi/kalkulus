@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { BatchedRangeSlider } from './BatchedRangeSlider';
 import {
   ArrowDownToLine,
   CheckCircle2,
@@ -24,6 +26,7 @@ import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { ArchiveElectionId, BaselineId, SwingMode } from '../types/election';
 import { formatInt, formatPct } from '../utils/format';
+import { applyCustomMapToBaseline, hasCustomMapChanges } from '../utils/customProvinces';
 import { ColorPicker } from './ColorPicker';
 import { LocationSearchCombobox } from './LocationSearchCombobox';
 import { LogoPicker } from './LogoPicker';
@@ -34,6 +37,7 @@ import { UnitBuffDrawer } from './UnitBuffDrawer';
 
 export const PresidentialInputPanel: React.FC = () => {
   const {
+
     lang,
     parties,
     customBaseline,
@@ -50,6 +54,10 @@ export const PresidentialInputPanel: React.FC = () => {
     presCandidateTurnoutMultipliers,
     presProvinceTurnoutMultipliers,
     activeArchiveId,
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
     activeScope,
     setActiveScope,
     setMapLayer,
@@ -70,16 +78,74 @@ export const PresidentialInputPanel: React.FC = () => {
     assignPartyToCandidate,
     syncPresidentialFromParliamentary,
     updatePresProvinceShare,
+    updatePresProvinceTurnoutAndVoters,
     unlockPresProvince,
     updatePresIlceShare,
+    updatePresIlceTurnoutAndVoters,
     unlockPresIlce,
     updatePresAbroadCountryShare,
+    updatePresAbroadCountryTurnoutAndVoters,
     unlockPresAbroadCountry,
     setPresCandidateTurnoutMultiplier,
     resetPresCandidateTurnoutMultipliers,
     setPresProvinceTurnoutMultiplier,
     resetPresProvinceTurnoutMultipliers,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    customBaseline: s.customBaseline,
+    presBaselineId: s.presBaselineId,
+    presSwingMode: s.presSwingMode,
+    presCandidates: s.presCandidates,
+    presTargetShares: s.presTargetShares,
+    presTargetTurnout: s.presTargetTurnout,
+    presAbroadConfig: s.presAbroadConfig,
+    presProvinceOverrides: s.presProvinceOverrides,
+    presIlceOverrides: s.presIlceOverrides,
+    presAbroadCountryOverrides: s.presAbroadCountryOverrides,
+    presidentialProjection: s.presidentialProjection,
+    presCandidateTurnoutMultipliers: s.presCandidateTurnoutMultipliers,
+    presProvinceTurnoutMultipliers: s.presProvinceTurnoutMultipliers,
+    activeArchiveId: s.activeArchiveId,
+    customProvinces: s.customProvinces,
+    ilceReassignments: s.ilceReassignments,
+    customDistrictSplits: s.customDistrictSplits,
+    autoSplitLargeProvinces: s.autoSplitLargeProvinces,
+    activeScope: s.activeScope,
+    setActiveScope: s.setActiveScope,
+    setMapLayer: s.setMapLayer,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+    enterArchiveElection: s.enterArchiveElection,
+    setPresBaselineId: s.setPresBaselineId,
+    setPresSwingMode: s.setPresSwingMode,
+    updatePresCandidateShare: s.updatePresCandidateShare,
+    setPresSharesBulk: s.setPresSharesBulk,
+    normalizePresCandidateShares: s.normalizePresCandidateShares,
+    sendPresRemainderToOther: s.sendPresRemainderToOther,
+    setPresTurnout: s.setPresTurnout,
+    setPresRegisteredVoters: s.setPresRegisteredVoters,
+    updatePresAbroadConfig: s.updatePresAbroadConfig,
+    addPresCandidate: s.addPresCandidate,
+    updatePresCandidate: s.updatePresCandidate,
+    removePresCandidate: s.removePresCandidate,
+    assignPartyToCandidate: s.assignPartyToCandidate,
+    syncPresidentialFromParliamentary: s.syncPresidentialFromParliamentary,
+    updatePresProvinceShare: s.updatePresProvinceShare,
+    updatePresProvinceTurnoutAndVoters: s.updatePresProvinceTurnoutAndVoters,
+    unlockPresProvince: s.unlockPresProvince,
+    updatePresIlceShare: s.updatePresIlceShare,
+    updatePresIlceTurnoutAndVoters: s.updatePresIlceTurnoutAndVoters,
+    unlockPresIlce: s.unlockPresIlce,
+    updatePresAbroadCountryShare: s.updatePresAbroadCountryShare,
+    updatePresAbroadCountryTurnoutAndVoters: s.updatePresAbroadCountryTurnoutAndVoters,
+    unlockPresAbroadCountry: s.unlockPresAbroadCountry,
+    setPresCandidateTurnoutMultiplier: s.setPresCandidateTurnoutMultiplier,
+    resetPresCandidateTurnoutMultipliers: s.resetPresCandidateTurnoutMultipliers,
+    setPresProvinceTurnoutMultiplier: s.setPresProvinceTurnoutMultiplier,
+    resetPresProvinceTurnoutMultipliers: s.resetPresProvinceTurnoutMultipliers,
+  }))
+);
 
   const [showVoterDetails, setShowVoterDetails] = useState(false);
   const [pollModalOpen, setPollModalOpen] = useState(false);
@@ -115,8 +181,8 @@ export const PresidentialInputPanel: React.FC = () => {
         title: `${pRes?.plateCode || activeScope.ilId} · ${pRes?.name || ''}`,
         subtitle: lang === 'tr' ? 'Cumhurbaşkanlığı 1. Tur il girişi' : '1st round province input',
         isLocked: Boolean(ovr?.isLocked),
-        registeredVoters: pRes?.registeredVoters ?? 0,
-        turnout: pRes?.turnout ?? presTargetTurnout,
+        registeredVoters: ovr?.registeredVoters ?? pRes?.registeredVoters ?? 0,
+        turnout: ovr?.turnout ?? pRes?.turnout ?? presTargetTurnout,
         validVotes: pRes?.validVotes ?? 0,
         shares,
       };
@@ -132,8 +198,8 @@ export const PresidentialInputPanel: React.FC = () => {
         title: iRes?.name || activeScope.ilceId,
         subtitle: lang === 'tr' ? '1. Tur ilçe girişi' : '1st round district input',
         isLocked: Boolean(ovr?.isLocked),
-        registeredVoters: iRes?.registeredVoters ?? 0,
-        turnout: iRes?.turnout ?? presTargetTurnout,
+        registeredVoters: ovr?.registeredVoters ?? iRes?.registeredVoters ?? 0,
+        turnout: ovr?.turnout ?? iRes?.turnout ?? presTargetTurnout,
         validVotes: iRes?.validVotes ?? 0,
         shares,
       };
@@ -207,13 +273,23 @@ export const PresidentialInputPanel: React.FC = () => {
     t.abroadScope,
   ]);
 
-  const activeDataset = getCachedBaseline(presBaselineId, customBaseline);
+  const rawActiveDataset = getCachedBaseline(presBaselineId, customBaseline);
+  const customMapCfg = {
+    customProvinces,
+    ilceReassignments,
+    customDistrictSplits,
+    autoSplitLargeProvinces,
+  };
+  const activeDataset = hasCustomMapChanges(customMapCfg)
+    ? applyCustomMapToBaseline(rawActiveDataset, customMapCfg)
+    : rawActiveDataset;
 
   const totalSum = Object.values(scopeInfo.shares).reduce((a, b) => a + (Number(b) || 0), 0);
   const sumDiff = Math.abs(totalSum - 100);
   const isSumValid = sumDiff <= 0.15;
 
   const handleShareChange = (candidateId: string, val: number) => {
+    if (scopeInfo.type === 'abroad') return;
     if (scopeInfo.type === 'province') {
       updatePresProvinceShare(scopeInfo.id, candidateId, val);
     } else if (scopeInfo.type === 'ilce') {
@@ -316,16 +392,24 @@ export const PresidentialInputPanel: React.FC = () => {
           )}
 
           <div className="inline-flex border border-[#090A0F] text-micro font-mono font-semibold">
-            {(['proportional', 'uniform'] as SwingMode[]).map((m) => (
+            {(['proportional', 'log_odds', 'corridor', 'uniform'] as SwingMode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => setPresSwingMode(m)}
                 className={`px-2 py-1 transition-colors ${
                   presSwingMode === m ? 'bg-[#090A0F] text-white' : 'bg-white text-[#090A0F] hover:bg-slate-100'
                 }`}
-                title={m === 'proportional' ? t.swingProportional : t.swingUniform}
+                title={
+                  m === 'proportional'
+                    ? t.swingProportional
+                    : m === 'log_odds'
+                    ? t.swingLogOdds
+                    : m === 'corridor'
+                    ? t.swingCorridor
+                    : t.swingUniform
+                }
               >
-                {m === 'proportional' ? 'PS' : 'UNS'}
+                {m === 'proportional' ? 'PS' : m === 'log_odds' ? 'LO' : m === 'corridor' ? 'CF' : 'UNS'}
               </button>
             ))}
           </div>
@@ -455,10 +539,29 @@ export const PresidentialInputPanel: React.FC = () => {
               <input
                 type="number"
                 step="0.1"
-                min="10"
+                min="0"
                 max="100"
-                value={Number(presTargetTurnout.toFixed(2))}
-                onChange={(e) => setPresTurnout(parseFloat(e.target.value) || 0)}
+                value={
+                  scopeInfo.type === 'abroad'
+                    ? Number(presAbroadConfig.turnout.toFixed(2))
+                    : scopeInfo.type === 'national'
+                    ? Number(presTargetTurnout.toFixed(2))
+                    : Number(scopeInfo.turnout.toFixed(2))
+                }
+                onChange={(e) => {
+                  const v = Math.max(0, Math.min(100, parseFloat(e.target.value) || 0));
+                  if (scopeInfo.type === 'abroad') {
+                    updatePresAbroadConfig({ turnout: v });
+                  } else if (scopeInfo.type === 'abroadCountry') {
+                    updatePresAbroadCountryTurnoutAndVoters(scopeInfo.id, v, undefined);
+                  } else if (scopeInfo.type === 'province') {
+                    updatePresProvinceTurnoutAndVoters(scopeInfo.id, v, undefined);
+                  } else if (scopeInfo.type === 'ilce') {
+                    updatePresIlceTurnoutAndVoters(scopeInfo.id, v, undefined);
+                  } else {
+                    setPresTurnout(v);
+                  }
+                }}
                 className="w-full px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
               />
             </div>
@@ -467,8 +570,27 @@ export const PresidentialInputPanel: React.FC = () => {
               <input
                 type="number"
                 step="10000"
-                value={r1.totalRegisteredVoters}
-                onChange={(e) => setPresRegisteredVoters(parseInt(e.target.value, 10) || 0)}
+                value={
+                  scopeInfo.type === 'abroad'
+                    ? presAbroadConfig.registeredVoters
+                    : scopeInfo.type === 'national'
+                    ? r1.totalRegisteredVoters
+                    : Math.round(scopeInfo.registeredVoters)
+                }
+                onChange={(e) => {
+                  const v = Math.max(0, parseInt(e.target.value, 10) || 0);
+                  if (scopeInfo.type === 'abroad') {
+                    updatePresAbroadConfig({ registeredVoters: v });
+                  } else if (scopeInfo.type === 'abroadCountry') {
+                    updatePresAbroadCountryTurnoutAndVoters(scopeInfo.id, undefined, v);
+                  } else if (scopeInfo.type === 'province') {
+                    updatePresProvinceTurnoutAndVoters(scopeInfo.id, undefined, v);
+                  } else if (scopeInfo.type === 'ilce') {
+                    updatePresIlceTurnoutAndVoters(scopeInfo.id, undefined, v);
+                  } else {
+                    setPresRegisteredVoters(v);
+                  }
+                }}
                 className="w-full px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
               />
             </div>
@@ -492,6 +614,14 @@ export const PresidentialInputPanel: React.FC = () => {
           </div>
         )}
       </div>
+
+      {scopeInfo.type === 'abroad' && (
+        <div className="px-4 py-2 bg-slate-50 border-b border-slate-200 text-micro text-slate-600">
+          {lang === 'tr'
+            ? 'Aday oy oranlarını düzenlemek için dünya haritasından bir ülke veya Gümrük Kapılarını seçin.'
+            : 'Select a country or Customs Ports on the world map to override abroad candidate shares.'}
+        </div>
+      )}
 
       {/* Candidate List */}
       <div className="divide-y divide-slate-200 max-h-[430px] overflow-y-auto px-4">
@@ -549,9 +679,10 @@ export const PresidentialInputPanel: React.FC = () => {
                     min="0"
                     max="100"
                     step="0.1"
+                    disabled={scopeInfo.type === 'abroad'}
                     value={Number(val.toFixed(2))}
                     onChange={(e) => handleShareChange(cand.id, parseFloat(e.target.value) || 0)}
-                    className="w-full pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none"
+                    className="w-full pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
                   />
                   <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-micro font-mono text-slate-400">
                     %
@@ -561,15 +692,15 @@ export const PresidentialInputPanel: React.FC = () => {
 
               {/* Slider */}
               <div className="mt-1.5 flex items-center gap-2">
-                <input
-                  type="range"
+                <BatchedRangeSlider
                   min="0"
                   max="80"
                   step="0.1"
+                  disabled={scopeInfo.type === 'abroad'}
                   value={Math.min(80, val)}
-                  onChange={(e) => handleShareChange(cand.id, parseFloat(e.target.value))}
+                  onCommit={(nextVal) => handleShareChange(cand.id, nextVal)}
                   style={{ accentColor: cand.color }}
-                  className="flex-1 h-1.5 cursor-pointer"
+                  className="flex-1 h-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 />
               </div>
 

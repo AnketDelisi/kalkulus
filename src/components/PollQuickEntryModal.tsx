@@ -145,7 +145,7 @@ export const PollQuickEntryModal: React.FC<PollQuickEntryModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-2 sm:p-4">
       <div className="studio-panel w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden bg-white">
-        <div className="flex items-center justify-between px-4 py-3 bg-[#090A0F] text-white shrink-0">
+        <div className="studio-dark-surface flex items-center justify-between px-4 py-3 bg-[#090A0F] text-white shrink-0">
           <div className="min-w-0">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
               {scopeTitle}

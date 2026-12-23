@@ -33,7 +33,7 @@ export type BaselineId = 'blended_90_10' | '2023_general' | 'custom';
 export type LocalBaselineId = '2024_local' | 'local_50_30_20' | 'local_50_50';
 export type LocalProvinceMode = 'merkez_ilce' | 'province_wide';
 export type PresidentialRoundView = 'round1' | 'round2';
-export type SwingMode = 'proportional' | 'uniform';
+export type SwingMode = 'proportional' | 'uniform' | 'log_odds' | 'corridor';
 export type DHondtMode =
   | '2022_separate'
   | '2018_alliance'
@@ -153,6 +153,34 @@ export interface ElectoralDistrictConfig {
   lockedRegisteredVoters?: number;
   independentSplitWeights?: Record<string, number[]>;
 }
+
+export interface CustomProvinceDef {
+  id: string; // e.g. '82', '83'
+  plateCode: number; // 82, 83, ...
+  name: string; // e.g. 'Tarsus'
+  ilceIds: string[]; // 1+ ilçe IDs reassigned from original provinces
+  merkezIlceId?: string;
+}
+
+export interface CustomDistrictSpec {
+  id: string; // e.g. '82-1', '06-1'
+  name: string; // e.g. 'Marmara 1. Bölge'
+  ilceIds: string[];
+}
+
+export interface CustomMapConfig {
+  customProvinces: CustomProvinceDef[];
+  ilceReassignments: Record<string, string>; // ilceId -> existing target ilId ('01'..'81')
+  customDistrictSplits: Record<string, CustomDistrictSpec[]>; // ilId -> custom districts
+  autoSplitLargeProvinces: boolean;
+}
+
+export type FullTurkeyMapPresetId =
+  | '100_il'
+  | '7_bolge'
+  | '67_il'
+  | 'dar_bolge_fptp'
+  | 'daraltilmis_bolge';
 
 export interface ProvinceConfig {
   id: string; // "01".."81"

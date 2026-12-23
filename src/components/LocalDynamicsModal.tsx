@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   ArrowRightLeft,
   Award,
@@ -29,6 +30,7 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
   initialTab = 'tactical',
 }) => {
   const {
+
     lang,
     parties,
     localIncumbency,
@@ -45,7 +47,26 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
     addLocalDefectionEntry,
     removeLocalDefectionEntry,
     resetLocalDefections,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    localIncumbency: s.localIncumbency,
+    localDefections: s.localDefections,
+    setLocalIncumbencyIntensity: s.setLocalIncumbencyIntensity,
+    setLocalProvinceIncumbencyBonus: s.setLocalProvinceIncumbencyBonus,
+    removeLocalProvinceIncumbencyBonus: s.removeLocalProvinceIncumbencyBonus,
+    resetLocalIncumbency: s.resetLocalIncumbency,
+    setLocalReferenceBaseline: s.setLocalReferenceBaseline,
+    setLocalIncludeKayyim: s.setLocalIncludeKayyim,
+    setLocalDefectionCarryover: s.setLocalDefectionCarryover,
+    setLocalDefectionBacklash: s.setLocalDefectionBacklash,
+    toggleLocalDefectionEntry: s.toggleLocalDefectionEntry,
+    addLocalDefectionEntry: s.addLocalDefectionEntry,
+    removeLocalDefectionEntry: s.removeLocalDefectionEntry,
+    resetLocalDefections: s.resetLocalDefections,
+  }))
+);
 
   const [activeTab, setActiveTab] = useState<'incumbency' | 'defections' | 'tactical' | 'buffs'>(initialTab);
   const [newProvId, setNewProvId] = useState('06');
@@ -103,7 +124,7 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
     <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
       <div className="studio-panel w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
           <div className="flex items-center gap-2.5">
             <SlidersHorizontal className="w-4 h-4 text-white" />
             <h2 className="text-title font-bold">

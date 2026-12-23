@@ -68,13 +68,13 @@ describe('SVG logo utilities & catalog completeness', () => {
     expect(getColoredPartyLogoDataUri(pngUri, '#F25F5C', false)).toBe(pngUri);
   });
 
-  it('keeps LOGO_CATALOG in 1-to-1 sync with all 57 files in public/logos/', () => {
+  it('keeps LOGO_CATALOG in 1-to-1 sync with all 59 files in public/logos/', () => {
     const diskFiles = readdirSync(publicLogosDir)
       .filter((f) => f.toLowerCase().endsWith('.svg'))
       .map((f) => `logos/${f}`)
       .sort();
     const catalogFiles = LOGO_CATALOG.map((e) => e.logoUrl).sort();
-    expect(diskFiles.length).toBe(57);
+    expect(diskFiles.length).toBe(59);
     expect(catalogFiles).toEqual(diskFiles);
   });
 });

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { ArrowRight, Building2, MapPin, RefreshCw, Search, ZoomIn } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
@@ -10,8 +11,17 @@ interface LocalRacesTableProps {
 }
 
 export const LocalRacesTable: React.FC<LocalRacesTableProps> = ({ onSelectAndGoToMap }) => {
-  const { lang, parties, localProjection, setActiveScope, setZoomedProvinceId } =
-    useElectionStore();
+  const {
+ lang, parties, localProjection, setActiveScope, setZoomedProvinceId
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    localProjection: s.localProjection,
+    setActiveScope: s.setActiveScope,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+  }))
+);
 
   const [tab, setTab] = useState<LocalTableTab>('buyuksehir');
   const [search, setSearch] = useState('');

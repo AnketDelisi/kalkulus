@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Globe2, MapPin, Search, Table2, ZoomIn } from 'lucide-react';
 import {
   ARCHIVE_ELECTIONS,
@@ -19,6 +20,7 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
   onSelectAndGoToMap,
 }) => {
   const {
+
     lang,
     activeArchiveId,
     presCandidates,
@@ -26,7 +28,17 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
     presidentialProjection,
     setActiveScope,
     setZoomedProvinceId,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    activeArchiveId: s.activeArchiveId,
+    presCandidates: s.presCandidates,
+    presRoundView: s.presRoundView,
+    presidentialProjection: s.presidentialProjection,
+    setActiveScope: s.setActiveScope,
+    setZoomedProvinceId: s.setZoomedProvinceId,
+  }))
+);
 
   const isReferendum = Boolean(
     activeArchiveId && ARCHIVE_ELECTIONS[activeArchiveId]?.category === 'referendum'

@@ -5,21 +5,21 @@ import * as polygonClippingMod from 'polygon-clipping';
 import type { MultiPolygon as PCMultiPolygon, Pair as PCPair } from 'polygon-clipping';
 import { describe, expect, it } from 'vitest';
 import { ARCHIVE_ELECTIONS } from '../../data/archiveRegistry';
-import type { GeoCollection, GeoFeature } from '../../data/geoCache';
+import { decodeTopoToGeoCollection, type GeoCollection, type GeoFeature } from '../../data/geoCache';
 import type { ArchiveElectionId } from '../../types/election';
 import { buildDynamicArchiveGeo, signedArea2D } from '../geoDissolve';
 
 type PCMod = typeof polygonClippingMod & { default?: typeof polygonClippingMod };
 const pcUnion = ((polygonClippingMod as PCMod).default ?? polygonClippingMod).union;
 
-const provincesGeo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-provinces.geojson'), 'utf8')
+const provincesGeo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-provinces.topo.json'), 'utf8'))
 ) as GeoCollection;
-const districts87Geo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-districts-87.geojson'), 'utf8')
+const districts87Geo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-districts-87.topo.json'), 'utf8'))
 ) as GeoCollection;
-const ilcelerGeo = JSON.parse(
-  fs.readFileSync(path.resolve('public/tr-ilceler.geojson'), 'utf8')
+const ilcelerGeo = decodeTopoToGeoCollection(
+  JSON.parse(fs.readFileSync(path.resolve('public/tr-ilceler.topo.json'), 'utf8'))
 ) as GeoCollection;
 const origGeometryRefs = new Set<unknown>([
   ...provincesGeo.features.map((f) => f.geometry),

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Check, Copy, Download, Upload, X } from 'lucide-react';
 import { useKktcStore } from './useKktcStore';
 
@@ -8,10 +9,21 @@ interface KktcScenarioModalProps {
 }
 
 export const KktcScenarioModal: React.FC<KktcScenarioModalProps> = ({ isOpen, onClose }) => {
-  const { lang, parties, projection, exportScenarioJson, importScenarioJson } = useKktcStore();
+  const {
+ lang, parties, projection, exportScenarioJson, importScenarioJson
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    projection: s.projection,
+    exportScenarioJson: s.exportScenarioJson,
+    importScenarioJson: s.importScenarioJson,
+  }))
+);
   const [jsonText, setJsonText] = useState('');
   const [copied, setCopied] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [statusIsError, setStatusIsError] = useState(false);
 
   if (!isOpen) return null;
 
@@ -71,13 +83,19 @@ export const KktcScenarioModal: React.FC<KktcScenarioModalProps> = ({ isOpen, on
   const handleImport = () => {
     if (!jsonText.trim()) return;
     if (importScenarioJson(jsonText)) {
+      setStatusIsError(false);
       setStatusMsg(lang === 'tr' ? 'Senaryo başarıyla yüklendi.' : 'Scenario loaded.');
       setTimeout(() => {
         setStatusMsg(null);
         onClose();
       }, 900);
     } else {
-      setStatusMsg(lang === 'tr' ? 'Geçersiz JSON formatı.' : 'Invalid JSON format.');
+      setStatusIsError(true);
+      setStatusMsg(
+        lang === 'tr'
+          ? 'Hata: geçersiz veya uyumsuz KKTC senaryo JSON formatı.'
+          : 'Error: invalid or incompatible TRNC scenario JSON format.'
+      );
     }
   };
 
@@ -137,7 +155,13 @@ export const KktcScenarioModal: React.FC<KktcScenarioModalProps> = ({ isOpen, on
           </div>
 
           {statusMsg && (
-            <div className="px-3 py-2 border border-[#090A0F] bg-[#F4F5F7] font-bold text-micro">
+            <div
+              className={`px-3 py-2 border font-bold text-micro ${
+                statusIsError
+                  ? 'border-rose-700 bg-rose-50 text-rose-700'
+                  : 'border-[#090A0F] bg-[#F4F5F7] text-emerald-700'
+              }`}
+            >
               {statusMsg}
             </div>
           )}

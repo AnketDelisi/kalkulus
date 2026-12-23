@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { geoMercator, geoPath } from 'd3-geo';
 import {
   CircleDot,
@@ -41,6 +42,7 @@ interface KktcMapPanelProps {
 
 export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) => {
   const {
+
     lang,
     parties,
     alliances,
@@ -53,7 +55,22 @@ export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) 
     setMapColorMode,
     setMapFocusPartyId,
     setActiveScope,
-  } = useKktcStore();
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    alliances: s.alliances,
+    mapColorMode: s.mapColorMode,
+    mapFocusPartyId: s.mapFocusPartyId,
+    activeScope: s.activeScope,
+    districtOverrides: s.districtOverrides,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+    setMapColorMode: s.setMapColorMode,
+    setMapFocusPartyId: s.setMapFocusPartyId,
+    setActiveScope: s.setActiveScope,
+  }))
+);
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
-import { runMultiLayerProjection } from '../../engine/swing';
+import { decodeTopoToGeoCollection } from '../../data/geoCache';
 import { DHondtMode } from '../../types/election';
 import {
   computeHemicycleSeats,
@@ -366,10 +366,10 @@ describe('KKTC Cumhuriyet Meclisi (50 MPs) Engine & Data', () => {
     useKktcStore.getState().resetToBaseline();
   });
 
-  it('ships valid watertight public/kktc-districts.geojson with 6 KKTC districts, 2026 apportionment & Erenköy exclave', () => {
-    const geoPath = path.resolve(process.cwd(), 'public/kktc-districts.geojson');
+  it('ships valid watertight public/kktc-districts.topo.json with 6 KKTC districts, 2026 apportionment & Erenköy exclave', () => {
+    const geoPath = path.resolve(process.cwd(), 'public/kktc-districts.topo.json');
     expect(fs.existsSync(geoPath)).toBe(true);
-    const geo = JSON.parse(fs.readFileSync(geoPath, 'utf8'));
+    const geo = decodeTopoToGeoCollection(JSON.parse(fs.readFileSync(geoPath, 'utf8')));
     expect(geo.type).toBe('FeatureCollection');
     expect(geo.features.length).toBe(6);
 
@@ -381,13 +381,14 @@ describe('KKTC Cumhuriyet Meclisi (50 MPs) Engine & Data', () => {
     const ids = kktcFeatures.map((f: { properties: { id: string } }) => f.properties.id).sort();
     expect(ids).toEqual(['01', '02', '03', '04', '05', '06']);
 
-    const gazimagusa = kktcFeatures.find((f: { properties: { id: string } }) => f.properties.id === '02');
-    const girne = kktcFeatures.find((f: { properties: { id: string } }) => f.properties.id === '03');
-    const lefke = kktcFeatures.find((f: { properties: { id: string } }) => f.properties.id === '06');
+    const gazimagusa = kktcFeatures.find((f) => f.properties.id === '02')!;
+    const girne = kktcFeatures.find((f) => f.properties.id === '03')!;
+    const lefke = kktcFeatures.find((f) => f.properties.id === '06')!;
     expect(gazimagusa.properties.mpCount).toBe(12);
     expect(girne.properties.mpCount).toBe(12);
-    expect(lefke.geometry.type).toBe('MultiPolygon');
-    expect(lefke.geometry.coordinates.length).toBe(2);
+    const lefkeGeom = lefke.geometry as { type: string; coordinates: unknown[] };
+    expect(lefkeGeom.type).toBe('MultiPolygon');
+    expect(lefkeGeom.coordinates.length).toBe(2);
   });
 
   it('lays out 50 KKTC MPs in Wikimedia 4-row [8, 11, 14, 17] non-overlapping hemicycle geometry', () => {
@@ -452,6 +453,25 @@ describe('KKTC Cumhuriyet Meclisi (50 MPs) Engine & Data', () => {
     expect(mobProj.nationalPartyVotes['CTP']).toBeGreaterThan(ctpBeforeMobilization);
 
     useKktcStore.getState().resetPartyTurnoutMultipliers();
+    useKktcStore.getState().resetToBaseline();
+  });
+
+  it('rejects non-KKTC scenario payloads in importScenarioJson and creates ASCII slugs for Turkish alliance names', () => {
+    expect(
+      useKktcStore
+        .getState()
+        .importScenarioJson(JSON.stringify({ nationalTargetShares: { AKP: 50, CHP: 50 } }))
+    ).toBe(false);
+    expect(
+      useKktcStore
+        .getState()
+        .importScenarioJson(JSON.stringify({ region: 'TR', nationalTargetShares: { AKP: 50 } }))
+    ).toBe(false);
+
+    useKktcStore.getState().addAlliance('Özgürlük İttifakı', 'ÖZGÜR', '#123456');
+    expect(useKktcStore.getState().alliances.some((a) => a.id === 'ozgur')).toBe(true);
+
+    useKktcStore.getState().removeAlliance('ozgur');
     useKktcStore.getState().resetToBaseline();
   });
 });

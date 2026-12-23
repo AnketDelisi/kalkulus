@@ -20,6 +20,25 @@ import {
   getKktcBaseline,
 } from './kktcData';
 
+function toAsciiSlug(input: string): string {
+  return input
+    .replace(/ğ/g, 'g')
+    .replace(/Ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/Ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/Ş/g, 's')
+    .replace(/ı/g, 'i')
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/Ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/Ç/g, 'c')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
 export type KktcMapColorMode =
   | 'leader'
   | 'runner_up'
@@ -759,7 +778,7 @@ export const useKktcStore = create<KktcStoreState>((set, get) => {
 
     addAlliance: (name, shortName, color) =>
       commit((state) => {
-        const id = shortName.toLowerCase().replace(/[^a-z0-9]/g, '') || `alliance_${Date.now()}`;
+        const id = toAsciiSlug(shortName) || `alliance_${Date.now()}`;
         if (state.alliances.some((a) => a.id === id)) return state;
         const alliances = [...state.alliances, { id, name, shortName, color }];
         const next = { ...state, alliances };
@@ -913,7 +932,15 @@ export const useKktcStore = create<KktcStoreState>((set, get) => {
     importScenarioJson: (jsonStr) => {
       try {
         const parsed = JSON.parse(jsonStr);
-        if (!parsed || typeof parsed !== 'object') return false;
+        if (
+          !parsed ||
+          typeof parsed !== 'object' ||
+          parsed.region !== 'KKTC' ||
+          !parsed.nationalTargetShares ||
+          typeof parsed.nationalTargetShares !== 'object'
+        ) {
+          return false;
+        }
         commit((state) => {
           const validBaselines: KktcBaselineId[] = [
             'kktc_2026_tek_bolge',

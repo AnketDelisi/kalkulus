@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Check, Copy, Download, FileCode2, Image as ImageIcon, RefreshCw } from 'lucide-react';
 import { InfographicSvgCanvas } from '../components/infographic/InfographicSvgCanvas';
 import { buildInfographicDataModel } from '../components/infographic/infographicData';
@@ -122,7 +123,18 @@ function defaultTexts(lang: Language, totalSeats: number, baselineId: KktcBaseli
 }
 
 export const KktcInfographicStudio: React.FC = () => {
-  const { lang, baselineId, parties, alliances, projection, baselineProjection } = useKktcStore();
+  const {
+ lang, baselineId, parties, alliances, projection, baselineProjection
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    baselineId: s.baselineId,
+    parties: s.parties,
+    alliances: s.alliances,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+  }))
+);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [kktcGeo, setKktcGeo] = useState<GeoCollection | null>(() => getCachedGeoLayer('kktc'));
   const [logosLoadedTick, setLogosLoadedTick] = useState(0);

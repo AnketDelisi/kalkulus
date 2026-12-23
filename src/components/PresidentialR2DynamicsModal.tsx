@@ -1,4 +1,5 @@
 import React from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { Globe, RotateCcw, SlidersHorizontal, TrendingUp, Users, X } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 
@@ -12,6 +13,7 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
   onClose,
 }) => {
   const {
+
     lang,
     presCandidates,
     presR2Dynamics,
@@ -19,7 +21,17 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
     setPresR2Dynamics,
     setPresFinalistR2Dynamic,
     resetPresR2Dynamics,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    presCandidates: s.presCandidates,
+    presR2Dynamics: s.presR2Dynamics,
+    presidentialProjection: s.presidentialProjection,
+    setPresR2Dynamics: s.setPresR2Dynamics,
+    setPresFinalistR2Dynamic: s.setPresFinalistR2Dynamic,
+    resetPresR2Dynamics: s.resetPresR2Dynamics,
+  }))
+);
 
   if (!isOpen) return null;
 
@@ -33,7 +45,7 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
     <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
       <div className="studio-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
           <div className="flex items-center gap-2.5">
             <SlidersHorizontal className="w-4 h-4 text-white" />
             <h2 className="text-title font-bold">

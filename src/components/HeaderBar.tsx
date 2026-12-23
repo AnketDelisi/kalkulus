@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   BarChart3,
   Download,
@@ -7,9 +8,12 @@ import {
   Image as ImageIcon,
   Lock,
   Map,
+  Moon,
+  Radio,
   Redo2,
   RotateCcw,
   Settings2,
+  Sun,
   Undo2,
 } from 'lucide-react';
 import { translations } from '../i18n/translations';
@@ -17,7 +21,7 @@ import { useElectionStore } from '../store/useElectionStore';
 import { ElectionMode } from '../types/election';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
-export type WorkspaceTab = 'studio' | 'tables' | 'infographic';
+export type WorkspaceTab = 'studio' | 'tables' | 'infographic' | 'night';
 
 interface HeaderBarProps {
   activeTab: WorkspaceTab;
@@ -33,7 +37,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onOpenScenarioModal,
 }) => {
   const {
+
     lang,
+    theme,
     electionMode,
     provinceOverrides,
     districtOverrides,
@@ -50,38 +56,40 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     undo,
     redo,
     setLanguage,
+    toggleTheme,
     setElectionMode,
     enterArchiveElection,
     exitArchiveMode,
     resetAllLocks,
     resetAllToBaseline,
-  } = useElectionStore();
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInput =
-        target &&
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
-      if (isInput) return;
-
-      const mod = e.ctrlKey || e.metaKey;
-      if (!mod) return;
-      if (e.key.toLowerCase() === 'z' && !e.shiftKey) {
-        if (useElectionStore.getState().canUndo) {
-          e.preventDefault();
-          useElectionStore.getState().undo();
-        }
-      } else if (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey)) {
-        if (useElectionStore.getState().canRedo) {
-          e.preventDefault();
-          useElectionStore.getState().redo();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    theme: s.theme,
+    electionMode: s.electionMode,
+    provinceOverrides: s.provinceOverrides,
+    districtOverrides: s.districtOverrides,
+    ilceOverrides: s.ilceOverrides,
+    abroadCountryOverrides: s.abroadCountryOverrides,
+    presProvinceOverrides: s.presProvinceOverrides,
+    presIlceOverrides: s.presIlceOverrides,
+    presAbroadCountryOverrides: s.presAbroadCountryOverrides,
+    localProvinceOverrides: s.localProvinceOverrides,
+    localIlceOverrides: s.localIlceOverrides,
+    canUndo: s.canUndo,
+    canRedo: s.canRedo,
+    activeArchiveId: s.activeArchiveId,
+    undo: s.undo,
+    redo: s.redo,
+    setLanguage: s.setLanguage,
+    toggleTheme: s.toggleTheme,
+    setElectionMode: s.setElectionMode,
+    enterArchiveElection: s.enterArchiveElection,
+    exitArchiveMode: s.exitArchiveMode,
+    resetAllLocks: s.resetAllLocks,
+    resetAllToBaseline: s.resetAllToBaseline,
+  }))
+);
 
   const t = translations[lang];
 
@@ -206,6 +214,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
             <button
+              onClick={toggleTheme}
+              className="studio-btn p-1.5"
+              title={theme === 'dark' ? (lang === 'tr' ? 'Açık tema' : 'Light mode') : (lang === 'tr' ? 'Koyu tema' : 'Dark mode')}
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+            <button
               onClick={() => setLanguage(lang === 'tr' ? 'en' : 'tr')}
               className="studio-btn px-1.5 py-1 text-[11px] font-mono font-bold"
               title="Dil / Language"
@@ -216,7 +232,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         </div>
 
         {/* Center / Mobile Row 2: Workspace Tabs */}
-        <nav className="grid grid-cols-4 md:flex items-center border-[1.5px] border-[#090A0F] bg-white text-micro sm:text-body font-medium w-full md:w-auto shrink-0">
+        <nav className="grid grid-cols-5 md:flex items-center border-[1.5px] border-[#090A0F] bg-white text-micro sm:text-body font-medium w-full md:w-auto shrink-0">
           <button
             onClick={() => {
               if (activeArchiveId) exitArchiveMode();
@@ -254,6 +270,18 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           >
             <ImageIcon className="w-3.5 h-3.5" />
             <span>{lang === 'tr' ? 'İnfografik' : 'Infographic'}</span>
+          </button>
+
+          <button
+            onClick={() => onChangeTab('night')}
+            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
+              activeTab === 'night'
+                ? 'bg-[#090A0F] text-white'
+                : 'text-[#090A0F] hover:bg-slate-100'
+            }`}
+          >
+            <Radio className="w-3.5 h-3.5" />
+            <span>{lang === 'tr' ? 'Seçim Gecesi' : 'Election Night'}</span>
           </button>
 
           <button
@@ -349,6 +377,15 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden xl:inline">{lang === 'tr' ? 'Sıfırla' : 'Reset'}</span>
+          </button>
+
+          <button
+            onClick={toggleTheme}
+            className="studio-btn px-2 py-1 text-micro whitespace-nowrap"
+            title={theme === 'dark' ? (lang === 'tr' ? 'Açık tema' : 'Light mode') : (lang === 'tr' ? 'Koyu tema' : 'Dark mode')}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
 
           <button

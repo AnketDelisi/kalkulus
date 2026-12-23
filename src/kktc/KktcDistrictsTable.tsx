@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { AlertTriangle, Lock, Search, Table2, ZoomIn } from 'lucide-react';
 import { getContrastTextColor } from '../utils/color';
 import { formatInt, formatPct } from '../utils/format';
@@ -11,6 +12,7 @@ export const KktcDistrictsTable: React.FC<{ onSelectAndGoToMap?: () => void }> =
   onSelectAndGoToMap,
 }) => {
   const {
+
     lang,
     baselineId,
     parties,
@@ -18,7 +20,17 @@ export const KktcDistrictsTable: React.FC<{ onSelectAndGoToMap?: () => void }> =
     districtOverrides,
     projection,
     setActiveScope,
-  } = useKktcStore();
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    baselineId: s.baselineId,
+    parties: s.parties,
+    baselineProjection: s.baselineProjection,
+    districtOverrides: s.districtOverrides,
+    projection: s.projection,
+    setActiveScope: s.setActiveScope,
+  }))
+);
 
   const [activeTab, setActiveTab] = useState<DistrictsTab>('districts');
   const [searchQuery, setSearchQuery] = useState('');

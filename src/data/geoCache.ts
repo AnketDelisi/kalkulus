@@ -1,3 +1,5 @@
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
 export interface GeoFeature {
@@ -30,12 +32,21 @@ export interface GeoCollection {
 export type GeoLayerKind = 'provinces' | 'districts87' | 'ilceler' | 'world' | 'kktc';
 
 const FILE_MAP: Record<GeoLayerKind, string> = {
-  provinces: 'tr-provinces.geojson',
-  districts87: 'tr-districts-87.geojson',
-  ilceler: 'tr-ilceler.geojson',
-  world: 'world-countries.geojson',
-  kktc: 'kktc-districts.geojson',
+  provinces: 'tr-provinces.topo.json',
+  districts87: 'tr-districts-87.topo.json',
+  ilceler: 'tr-ilceler.topo.json',
+  world: 'world-countries.topo.json',
+  kktc: 'kktc-districts.topo.json',
 };
+
+export function decodeTopoToGeoCollection(topo: unknown, objectName = 'layer'): GeoCollection {
+  const t = topo as Topology<Record<string, GeometryCollection>>;
+  const obj = t?.objects?.[objectName];
+  if (!obj) {
+    throw new Error(`TopoJSON missing object "${objectName}"`);
+  }
+  return feature(t, obj) as unknown as GeoCollection;
+}
 
 const geoPromiseCache: Partial<Record<GeoLayerKind, Promise<GeoCollection>>> = {};
 const geoValueCache: Partial<Record<GeoLayerKind, GeoCollection>> = {};
@@ -47,9 +58,10 @@ export function loadGeoLayer(kind: GeoLayerKind): Promise<GeoCollection> {
   const promise = fetch(resolveAssetUrl(FILE_MAP[kind]))
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status} loading ${FILE_MAP[kind]}`);
-      return r.json() as Promise<GeoCollection>;
+      return r.json() as Promise<unknown>;
     })
-    .then((data) => {
+    .then((raw) => {
+      const data = decodeTopoToGeoCollection(raw);
       geoValueCache[kind] = data;
       return data;
     })

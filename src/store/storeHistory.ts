@@ -2,6 +2,8 @@ import {
   AbroadVoteConfig,
   AllianceConfig,
   BaselineId,
+  CustomDistrictSpec,
+  CustomProvinceDef,
   DHondtMode,
   ElectionMode,
   JointListRule,
@@ -39,6 +41,10 @@ export interface ScenarioHistorySnapshot {
   abroadCountryOverrides: Record<string, ProvinceOverride>;
   jointListRules: JointListRule[];
   localBuffs: LocalBuffRule[];
+  customProvinces: CustomProvinceDef[];
+  ilceReassignments: Record<string, string>;
+  customDistrictSplits: Record<string, CustomDistrictSpec[]>;
+  autoSplitLargeProvinces: boolean;
 
   presBaselineId: BaselineId;
   presSwingMode: SwingMode;
@@ -96,6 +102,10 @@ export function captureScenarioSnapshot(s: ScenarioHistorySnapshot): ScenarioHis
     abroadCountryOverrides: s.abroadCountryOverrides,
     jointListRules: s.jointListRules,
     localBuffs: s.localBuffs,
+    customProvinces: s.customProvinces,
+    ilceReassignments: s.ilceReassignments,
+    customDistrictSplits: s.customDistrictSplits,
+    autoSplitLargeProvinces: s.autoSplitLargeProvinces,
     presBaselineId: s.presBaselineId,
     presSwingMode: s.presSwingMode,
     presCandidates: s.presCandidates,

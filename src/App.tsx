@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { HeaderBar, WorkspaceTab } from './components/HeaderBar';
 import { ArchiveBanner } from './components/ArchiveBanner';
 import { InputEditorPanel } from './components/InputEditorPanel';
@@ -7,6 +7,11 @@ import { NationalResultsTable, ParliamentHemicycle } from './components/Parliame
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useElectionStore } from './store/useElectionStore';
 import { stepPlateCode } from './utils/plateNavigation';
+import {
+  loadAutoSaveDraft,
+  loadAutoSaveEnabled,
+  saveAutoSaveDraft,
+} from './utils/scenarioPersistence';
 
 const AllianceAndRulesModal = lazy(() =>
   import('./components/AllianceAndRulesModal').then((m) => ({ default: m.AllianceAndRulesModal }))
@@ -60,6 +65,11 @@ const HistoricalTrendCard = lazy(() =>
     default: m.HistoricalTrendCard,
   }))
 );
+const ElectionNightStudio = lazy(() =>
+  import('./components/ElectionNightStudio').then((m) => ({
+    default: m.ElectionNightStudio,
+  }))
+);
 
 const PanelFallback: React.FC = () => (
   <div className="bg-white border border-[#090A0F] p-6 text-center font-mono text-xs text-slate-500 uppercase tracking-wider">
@@ -72,10 +82,56 @@ export const App: React.FC = () => {
   const activeArchiveId = useElectionStore((s) => s.activeArchiveId);
   const baselinesReady = useElectionStore((s) => s.baselinesReady);
   const lang = useElectionStore((s) => s.lang);
+  const theme = useElectionStore((s) => s.theme);
+  const restoredDraftRef = useRef(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
   const [mobileStudioView, setMobileStudioView] = useState<'map' | 'inputs' | 'summary'>('map');
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
+
+  // Sync Studio Dark Mode class on <html>
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  // Restore last auto-saved draft once baselines finish loading, then auto-save changes (debounced)
+  useEffect(() => {
+    if (!baselinesReady) return;
+    if (!restoredDraftRef.current) {
+      restoredDraftRef.current = true;
+      if (loadAutoSaveEnabled()) {
+        const draft = loadAutoSaveDraft();
+        if (draft) {
+          try {
+            useElectionStore.getState().importScenarioJson(draft);
+          } catch {
+            // Ignore invalid draft
+          }
+        }
+      }
+    }
+    let timer: number | null = null;
+    const unsub = useElectionStore.subscribe((state) => {
+      if (!state.baselinesReady || state.activeArchiveId || !loadAutoSaveEnabled()) {
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+        return;
+      }
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        const latest = useElectionStore.getState();
+        if (!latest.baselinesReady || latest.activeArchiveId || !loadAutoSaveEnabled()) return;
+        saveAutoSaveDraft(latest.exportScenarioJson());
+      }, 1200);
+    });
+    return () => {
+      if (timer !== null) window.clearTimeout(timer);
+      unsub();
+    };
+  }, [baselinesReady]);
 
   useEffect(() => {
     const onFocusMap = () => {
@@ -87,6 +143,12 @@ export const App: React.FC = () => {
       });
     };
     window.addEventListener('kalkulus:focus-map', onFocusMap);
+
+    const onOpenInfographicSelection = () => {
+      setActiveTab('infographic');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('kalkulus:open-infographic-selection', onOpenInfographicSelection);
 
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -136,7 +198,13 @@ export const App: React.FC = () => {
         if (st.zoomedProvinceId) {
           e.preventDefault();
           const delta: 1 | -1 = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-          const maxPlate = Object.keys(st.projection.provinceResults).length || 81;
+          const activeProvs =
+            st.electionMode === 'presidential'
+              ? st.presidentialProjection.round1.provinceResults
+              : st.electionMode === 'local'
+              ? st.localProjection.provinceResults
+              : st.projection.provinceResults;
+          const maxPlate = Object.keys(activeProvs).length || 81;
           const nextIlId = stepPlateCode(st.zoomedProvinceId, delta, maxPlate);
           st.setZoomedProvinceId(nextIlId);
           st.setActiveScope({ type: 'province', ilId: nextIlId });
@@ -151,38 +219,31 @@ export const App: React.FC = () => {
         e.preventDefault();
         window.dispatchEvent(new CustomEvent('kalkulus:open-jump-search'));
       } else if (key === 'z' && !e.shiftKey) {
-        e.preventDefault();
-        useElectionStore.getState().undo();
+        const st = useElectionStore.getState();
+        if (st.canUndo) {
+          e.preventDefault();
+          st.undo();
+        }
       } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
-        e.preventDefault();
-        useElectionStore.getState().redo();
+        const st = useElectionStore.getState();
+        if (st.canRedo) {
+          e.preventDefault();
+          st.redo();
+        }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('kalkulus:focus-map', onFocusMap);
+      window.removeEventListener('kalkulus:open-infographic-selection', onOpenInfographicSelection);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [rulesModalOpen, scenarioModalOpen]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const modeTitle =
-      lang === 'tr'
-        ? electionMode === 'presidential'
-          ? 'Cumhurbaşkanlığı Seçim Simülatörü'
-          : electionMode === 'local'
-          ? 'Yerel Seçim Simülatörü'
-          : 'Genel Seçim & D’Hondt Simülatörü'
-        : electionMode === 'presidential'
-        ? 'Presidential Election Simulator'
-        : electionMode === 'local'
-        ? 'Local Election Simulator'
-        : 'Parliamentary & D’Hondt Simulator';
-
-    const suffix = activeTab === 'infographic' ? (lang === 'tr' ? ' · İnfografik' : ' · Infographic') : '';
-    document.title = `KALKÜLÜS — ${modeTitle}${suffix}`;
+    document.title = 'KALKÜLÜS - Türkiye Seçim Projeksiyonu';
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
@@ -193,7 +254,7 @@ export const App: React.FC = () => {
           : "Interactive Turkey election simulator: 81 provinces, 87 electoral districts, 973 ilçeler and abroad votes with D'Hondt seat allocation, Presidential runoff and local election projections."
       );
     }
-  }, [lang, electionMode, activeTab]);
+  }, [lang]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#090A0F]">
@@ -334,6 +395,12 @@ export const App: React.FC = () => {
               {activeTab === 'infographic' && (
                 <Suspense fallback={<PanelFallback />}>
                   <InfographicStudio />
+                </Suspense>
+              )}
+
+              {activeTab === 'night' && (
+                <Suspense fallback={<PanelFallback />}>
+                  <ElectionNightStudio />
                 </Suspense>
               )}
             </>

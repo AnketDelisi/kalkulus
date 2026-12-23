@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import {
   GitMerge,
   Landmark,
@@ -32,6 +33,7 @@ export const AllianceAndRulesModal: React.FC<AllianceAndRulesModalProps> = ({
   onClose,
 }) => {
   const {
+
     lang,
     electionMode,
     baselineId,
@@ -60,7 +62,38 @@ export const AllianceAndRulesModal: React.FC<AllianceAndRulesModalProps> = ({
     updateJointListRule,
     removeJointListRule,
     updateDistrictMpCount,
-  } = useElectionStore();
+} = useElectionStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    electionMode: s.electionMode,
+    baselineId: s.baselineId,
+    swingMode: s.swingMode,
+    dhondtMode: s.dhondtMode,
+    thresholdPct: s.thresholdPct,
+    majorityBonus: s.majorityBonus,
+    parties: s.parties,
+    alliances: s.alliances,
+    jointListRules: s.jointListRules,
+    projection: s.projection,
+    setBaselineId: s.setBaselineId,
+    setSwingMode: s.setSwingMode,
+    setDHondtMode: s.setDHondtMode,
+    setThresholdPct: s.setThresholdPct,
+    setMajorityBonus: s.setMajorityBonus,
+    addCustomParty: s.addCustomParty,
+    updatePartyConfig: s.updatePartyConfig,
+    removeCustomParty: s.removeCustomParty,
+    togglePartyHidden: s.togglePartyHidden,
+    resetPartyColors: s.resetPartyColors,
+    addAlliance: s.addAlliance,
+    updateAlliance: s.updateAlliance,
+    removeAlliance: s.removeAlliance,
+    addJointListRule: s.addJointListRule,
+    updateJointListRule: s.updateJointListRule,
+    removeJointListRule: s.removeJointListRule,
+    updateDistrictMpCount: s.updateDistrictMpCount,
+  }))
+);
 
   const [activeTab, setActiveTab] = useState<RulesTabId>('system');
 
@@ -203,7 +236,7 @@ export const AllianceAndRulesModal: React.FC<AllianceAndRulesModalProps> = ({
     <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-3 sm:p-4">
       <div className="studio-panel w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
           <div className="flex items-center gap-2.5">
             <Shield className="w-4 h-4 text-white" />
             <h2 className="text-title font-bold">{t.rulesAndAlliancesBtn}</h2>

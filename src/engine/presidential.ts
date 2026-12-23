@@ -193,7 +193,7 @@ export function computePresidentialProjection(
   const ilceBaseCandShares: Record<string, Record<string, number>> = {};
   const provBaseAgg: Record<
     string,
-    { validVotes: number; candVotes: Record<string, number>; shares: Record<string, number> }
+    { validVotes: number; candVotes: Record<string, number>; shares: Record<string, number>; voters: number; turnout: number }
   > = {};
 
   let baseTotalValid = 0;
@@ -214,8 +214,10 @@ export function computePresidentialProjection(
     baseTotalValid += valid;
 
     if (!provBaseAgg[ilce.ilId]) {
-      provBaseAgg[ilce.ilId] = { validVotes: 0, candVotes: {}, shares: {} };
+      provBaseAgg[ilce.ilId] = { validVotes: 0, candVotes: {}, shares: {}, voters: 0, turnout: 0 };
     }
+    provBaseAgg[ilce.ilId].voters += ilce.registeredVoters;
+    provBaseAgg[ilce.ilId].turnout += cast;
     provBaseAgg[ilce.ilId].validVotes += valid;
 
     for (const c of candidates) {
@@ -226,6 +228,7 @@ export function computePresidentialProjection(
   }
 
   for (const pAgg of Object.values(provBaseAgg)) {
+    pAgg.turnout = pAgg.voters > 0 ? (pAgg.turnout / pAgg.voters) * 100 : 85;
     for (const c of candidates) {
       pAgg.shares[c.id] =
         pAgg.validVotes > 0 ? ((pAgg.candVotes[c.id] || 0) / pAgg.validVotes) * 100 : 0;
@@ -380,9 +383,19 @@ export function computePresidentialProjection(
         ? normalizeCandidateVector(ilceOvr.partyShares, candidates)
         : swingShareVector(ilceBase, nationalBaseCandShares, effectiveSwingTarget, swingMode, pseudoParties);
     } else if (provOvr?.isLocked) {
-      if (provOvr.turnout !== undefined) turnout = Math.min(100, Math.max(0, provOvr.turnout));
+      const pAgg = provBaseAgg[ilce.ilId];
+      if (provOvr.registeredVoters !== undefined && pAgg && pAgg.voters > 0) {
+        voters = Math.round(ilce.registeredVoters * (provOvr.registeredVoters / pAgg.voters));
+      }
+      if (provOvr.turnout !== undefined) {
+        if (pAgg) {
+          const pTurnoutDelta = provOvr.turnout - pAgg.turnout;
+          turnout = Math.min(100, Math.max(0, ilce.turnout + pTurnoutDelta));
+        } else {
+          turnout = Math.min(100, Math.max(0, provOvr.turnout));
+        }
+      }
       if (provOvr.partyShares) {
-        const pAgg = provBaseAgg[ilce.ilId];
         shares = swingShareVector(
           ilceBase,
           pAgg ? pAgg.shares : nationalBaseCandShares,

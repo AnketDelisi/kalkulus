@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { PartyLogo } from '../components/PartyLogo';
 import { translations } from '../i18n/translations';
 import { getContrastTextColor } from '../utils/color';
@@ -7,7 +8,15 @@ import { computeHemicycleSeats, getHemicycleLayoutPreset } from '../utils/hemicy
 import { useKktcStore } from './useKktcStore';
 
 export const KktcHemicycleCard: React.FC = () => {
-  const { lang, parties, projection } = useKktcStore();
+  const {
+ lang, parties, projection
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    parties: s.parties,
+    projection: s.projection,
+  }))
+);
   const [coalitionIds, setCoalitionIds] = useState<string[]>([]);
 
   const visibleParties = useMemo(() => parties.filter((p) => !p.isHidden), [parties]);
@@ -225,7 +234,18 @@ export const KktcHemicycleCard: React.FC = () => {
 };
 
 export const KktcResultsTable: React.FC = () => {
-  const { lang, baselineId, parties, activeScope, projection, baselineProjection } = useKktcStore();
+  const {
+ lang, baselineId, parties, activeScope, projection, baselineProjection
+} = useKktcStore(
+  useShallow((s) => ({
+    lang: s.lang,
+    baselineId: s.baselineId,
+    parties: s.parties,
+    activeScope: s.activeScope,
+    projection: s.projection,
+    baselineProjection: s.baselineProjection,
+  }))
+);
   const [forceNational, setForceNational] = useState(false);
   const t = translations[lang];
 

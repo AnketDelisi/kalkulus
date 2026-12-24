@@ -170,7 +170,13 @@ export const DEFAULT_TARGET_SHARES: Record<string, number> = {
   OTHER: 0.72,
 };
 
-export function recomputePresidential(state: {
+export interface PresidentialRecomputeResult {
+  projection: ComputedPresidentialProjection;
+  presTransferMatrix: Record<string, PresidentialTransferSplit>;
+  presTransferFinalists: [string, string];
+}
+
+export type PresidentialRecomputeInput = {
   presBaselineId: BaselineId;
   customBaseline: BaselineDataset | null;
   activeArchiveId?: ArchiveElectionId | null;
@@ -195,7 +201,15 @@ export function recomputePresidential(state: {
   presTransferMatrix: Record<string, PresidentialTransferSplit>;
   presTransferFinalists: [string, string] | null;
   presR2Dynamics: PresidentialRound2Dynamics;
-}): ComputedPresidentialProjection {
+};
+
+/**
+ * Pure presidential projection helper: computes R1/R2 and returns any updated
+ * transfer matrix / finalist pair without mutating the input state object.
+ */
+export function recomputePresidentialWithMeta(
+  state: PresidentialRecomputeInput
+): PresidentialRecomputeResult {
   const rawBaseline = getActiveBaseline(state.presBaselineId, state.customBaseline);
   const cfg = {
     customProvinces: state.customProvinces || [],
@@ -249,9 +263,7 @@ export function recomputePresidential(state: {
           abstainPct: split.abstainPct,
         };
       }
-      state.presTransferMatrix = swappedMatrix;
-      state.presTransferFinalists = [newFirstId, newSecondId];
-      return computePresidentialProjection({
+      const nextProj = computePresidentialProjection({
         baseline,
         parties: state.parties,
         candidates: state.presCandidates,
@@ -273,12 +285,15 @@ export function recomputePresidential(state: {
         empiricalData,
         isArchiveMode,
       });
+      return {
+        projection: nextProj,
+        presTransferMatrix: swappedMatrix,
+        presTransferFinalists: [newFirstId, newSecondId],
+      };
     } else {
       // A new candidate entered the top 2: regenerate default matrix
       const defaultMatrix = buildDefaultTransferMatrix(state.presCandidates, newFirstId, newSecondId);
-      state.presTransferMatrix = defaultMatrix;
-      state.presTransferFinalists = [newFirstId, newSecondId];
-      return computePresidentialProjection({
+      const nextProj = computePresidentialProjection({
         baseline,
         parties: state.parties,
         candidates: state.presCandidates,
@@ -300,11 +315,25 @@ export function recomputePresidential(state: {
         empiricalData,
         isArchiveMode,
       });
+      return {
+        projection: nextProj,
+        presTransferMatrix: defaultMatrix,
+        presTransferFinalists: [newFirstId, newSecondId],
+      };
     }
   }
 
-  state.presTransferFinalists = [newFirstId, newSecondId];
-  return proj;
+  return {
+    projection: proj,
+    presTransferMatrix: transferMatrix,
+    presTransferFinalists: [newFirstId, newSecondId],
+  };
+}
+
+export function recomputePresidential(
+  state: PresidentialRecomputeInput
+): ComputedPresidentialProjection {
+  return recomputePresidentialWithMeta(state).projection;
 }
 
 /**

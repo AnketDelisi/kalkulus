@@ -14,6 +14,7 @@ import {
   TableProperties,
   Unlock,
   Users,
+  Zap,
 } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../data/abroadCountries';
 import {
@@ -75,12 +76,18 @@ export const InputEditorPanel: React.FC = () => {
     localIlceOverrides,
     localAllianceRules,
     localProjection,
+    localBuffs,
+    thresholdPct,
+    dhondtMode,
     partyTurnoutMultipliers,
     provinceTurnoutMultipliers,
     localPartyTurnoutMultipliers,
     localProvinceTurnoutMultipliers,
     setBaselineId,
     setSwingMode,
+    setThresholdPct,
+    setDHondtMode,
+    setAllLocalBuffsEnabled,
     setActiveScope,
     setMapLayer,
     setZoomedProvinceId,
@@ -164,12 +171,18 @@ export const InputEditorPanel: React.FC = () => {
     localIlceOverrides: s.localIlceOverrides,
     localAllianceRules: s.localAllianceRules,
     localProjection: s.localProjection,
+    localBuffs: s.localBuffs,
+    thresholdPct: s.thresholdPct,
+    dhondtMode: s.dhondtMode,
     partyTurnoutMultipliers: s.partyTurnoutMultipliers,
     provinceTurnoutMultipliers: s.provinceTurnoutMultipliers,
     localPartyTurnoutMultipliers: s.localPartyTurnoutMultipliers,
     localProvinceTurnoutMultipliers: s.localProvinceTurnoutMultipliers,
     setBaselineId: s.setBaselineId,
     setSwingMode: s.setSwingMode,
+    setThresholdPct: s.setThresholdPct,
+    setDHondtMode: s.setDHondtMode,
+    setAllLocalBuffsEnabled: s.setAllLocalBuffsEnabled,
     setActiveScope: s.setActiveScope,
     setMapLayer: s.setMapLayer,
     setZoomedProvinceId: s.setZoomedProvinceId,
@@ -666,6 +679,110 @@ export const InputEditorPanel: React.FC = () => {
         </div>
       </div>
 
+      {/* Active Local Buff Chip & Quick 2026-2027 Presets (Live Mode) */}
+      {!activeArchiveId && (() => {
+        const modeBuffs = localBuffs.filter((b) => b.mode === electionMode);
+        const activeCount = modeBuffs.filter((b) => b.enabled).length;
+        const hasActiveBuffs = activeCount > 0;
+        const isPure = !hasActiveBuffs;
+        return (
+          <div className="space-y-2">
+            {modeBuffs.length > 0 && (
+              <div className="flex items-center justify-between gap-2 border border-[#090A0F]/25 bg-slate-50 px-2.5 py-1.5 text-micro">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#090A0F]">
+                  <Zap
+                    className={`w-3 h-3 ${
+                      hasActiveBuffs ? 'text-amber-500' : 'text-slate-400'
+                    }`}
+                  />
+                  {hasActiveBuffs
+                    ? lang === 'tr'
+                      ? `${activeCount} yerel güç aktif`
+                      : `${activeCount} local buffs active`
+                    : lang === 'tr'
+                    ? "Saf salınım (Buff'sız)"
+                    : 'Pure swing (no buffs)'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAllLocalBuffsEnabled(electionMode, !hasActiveBuffs)}
+                  className="px-2 py-0.5 font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors whitespace-nowrap"
+                >
+                  {hasActiveBuffs
+                    ? lang === 'tr'
+                      ? "Buff'ları Kapat"
+                      : 'Disable Buffs'
+                    : lang === 'tr'
+                    ? "Buff'ları Aç"
+                    : 'Enable Buffs'}
+                </button>
+              </div>
+            )}
+
+            {!isLocal && (
+              <div className="flex flex-wrap items-center gap-1.5 text-micro">
+                <span className="font-mono font-bold uppercase text-slate-500 mr-0.5">
+                  {lang === 'tr' ? 'Hazır:' : 'Presets:'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setThresholdPct(7);
+                    setDHondtMode('2022_separate');
+                  }}
+                  className={`px-2 py-0.5 border font-bold transition-colors ${
+                    thresholdPct === 7 && dhondtMode === '2022_separate'
+                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
+                  }`}
+                >
+                  {lang === 'tr' ? '%7 Standart' : '7% Standard'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setThresholdPct(5);
+                    setDHondtMode('2022_separate');
+                  }}
+                  className={`px-2 py-0.5 border font-bold transition-colors ${
+                    thresholdPct === 5 && dhondtMode === '2022_separate'
+                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
+                  }`}
+                >
+                  {lang === 'tr' ? '%5 Baraj' : '5% Threshold'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDHondtMode('2018_alliance');
+                    setThresholdPct(7);
+                  }}
+                  className={`px-2 py-0.5 border font-bold transition-colors ${
+                    dhondtMode === '2018_alliance' && thresholdPct === 7
+                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
+                  }`}
+                >
+                  {lang === 'tr' ? '2018 İttifak' : '2018 Alliance'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAllLocalBuffsEnabled('parliamentary', false)}
+                  className={`px-2 py-0.5 border font-bold transition-colors ${
+                    isPure
+                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
+                  }`}
+                >
+                  {lang === 'tr' ? 'Saf Salınım' : 'Pure Swing'}
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
       {/* Local-specific controls: 51 İl Mode + Sync from Parliamentary + Ortak Aday pills */}
       {isLocal ? (
         <div className="space-y-2 border border-slate-300 bg-slate-50 p-2.5">
@@ -924,7 +1041,7 @@ export const InputEditorPanel: React.FC = () => {
               title={lang === 'tr' ? 'Hızlı yüzde yapıştır veya tablodan gir' : 'Paste or enter percentages quickly'}
             >
               <TableProperties className="w-3 h-3" />
-              <span>{lang === 'tr' ? 'Yapıştır' : 'Paste'}</span>
+              <span>{lang === 'tr' ? 'Anket Yapıştır' : 'Paste Poll'}</span>
             </button>
           )}
           <button

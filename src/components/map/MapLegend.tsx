@@ -101,6 +101,23 @@ export const MapLegend: React.FC<MapLegendProps> = ({
         />
         <span className="text-[#090A0F] font-bold">%90+</span>
       </div>
+    ) : mapColorMode === 'flips' ? (
+      <div className="flex flex-wrap items-center gap-3 text-micro font-mono">
+        <span className="font-bold text-[#090A0F] uppercase">
+          {lang === 'tr' ? 'El Değişimleri:' : 'Flips:'}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-3 border border-[#090A0F] bg-[#e2e8f0]" />
+          <span className="text-slate-600">
+            {lang === 'tr' ? 'Değişmedi' : 'Unchanged'}
+          </span>
+        </span>
+        <span className="text-slate-700 font-semibold">
+          {lang === 'tr'
+            ? 'Renkli: el değiştiren (kazanan parti)'
+            : 'Colored: flipped (winning party)'}
+        </span>
+      </div>
     ) : mapColorMode === 'runner_up' ? (
       <span className="text-micro font-bold uppercase tracking-wider text-slate-500">
         {lang === 'tr' ? '2. Parti/Aday Haritası' : 'Runner-up Map'}

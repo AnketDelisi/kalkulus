@@ -101,6 +101,7 @@ interface MapHoverCardProps {
   containerSize: { width: number; height: number };
   dockedCorner: boolean;
   dockedMobileSheet?: boolean;
+  externalPositioning?: boolean;
   onCloseSheet?: () => void;
   onEditUnit?: () => void;
   onZoomProvince?: () => void;
@@ -113,6 +114,7 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
   containerSize,
   dockedCorner,
   dockedMobileSheet = false,
+  externalPositioning = false,
   onCloseSheet,
   onEditUnit,
   onZoomProvince,
@@ -123,9 +125,10 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
   const shownShareSum = barItems.reduce((s, e) => s + e.share, 0);
   const otherPct = Math.max(0, 100 - shownShareSum);
 
-  const posStyle: React.CSSProperties = dockedMobileSheet
-    ? {}
-    : !dockedCorner && cursorPos && containerSize.width > 0
+  const posStyle: React.CSSProperties =
+    dockedMobileSheet || externalPositioning
+      ? {}
+      : !dockedCorner && cursorPos && containerSize.width > 0
       ? (() => {
           const estimatedHeight = 96 + topFour.length * 25;
           const { left, top } = clampHoverPosition(
@@ -156,6 +159,8 @@ export const MapHoverCard: React.FC<MapHoverCardProps> = ({
       className={
         dockedMobileSheet
           ? 'studio-dark-surface w-full bg-[#090A0F] text-white border-t-[1.5px] border-[#090A0F] p-3 text-body'
+          : externalPositioning
+          ? 'studio-dark-surface w-[324px] bg-[#090A0F] text-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.24)] p-3 pointer-events-none text-body'
           : 'studio-dark-surface absolute z-20 w-[324px] bg-[#090A0F] text-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.24)] p-3 pointer-events-none text-body'
       }
     >

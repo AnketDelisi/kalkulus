@@ -253,6 +253,7 @@ export interface ElectionStoreState {
   toggleLocalBuff: (id: string) => void;
   clearLocalBuffsForUnit: (mode: ElectionMode, unitType: LocalBuffRule['unitType'], unitId: string) => void;
   setLocalBuffsEnabledForTarget: (mode: ElectionMode, targetId: string, enabled: boolean) => void;
+  setAllLocalBuffsEnabled: (mode: ElectionMode, enabled: boolean) => void;
   setBuffPreserveNational: (enabled: boolean) => void;
   resetLocalBuffsToDefault: () => void;
 

@@ -79,9 +79,52 @@ for (const [a, b, w] of CORRIDOR_AFFINITY_PAIRS) {
   AFFINITY_MAP.set(`${b}|${a}`, w);
 }
 
+/**
+ * 2D ideological coordinates used to derive fallback transfer affinity when a pair
+ * is not explicitly listed in `CORRIDOR_AFFINITY_PAIRS`:
+ *   x: -1 (secular / left)  → +1 (conservative / right)
+ *   y: -1 (Kurdish / pluralist) → +1 (Turkish nationalist)
+ */
+const PARTY_IDEOLOGY_COORDS: Record<string, [number, number]> = {
+  AKP: [0.65, 0.25],
+  YRP: [0.95, 0.35],
+  SAADET: [0.75, 0.1],
+  BBP: [0.85, 0.85],
+  HUDAPAR: [1.0, -0.55],
+  MHP: [0.65, 0.9],
+  IYI: [0.1, 0.65],
+  ZP: [0.35, 1.0],
+  A: [0.25, 0.85],
+  DEVA: [0.3, 0.0],
+  DP: [0.35, 0.2],
+  CHP: [-0.75, 0.25],
+  YENI: [-0.85, 0.25],
+  TIP: [-1.0, -0.25],
+  MP: [-0.55, 0.55],
+  DEM: [-0.65, -0.95],
+  HDP: [-0.65, -0.95],
+  TKP: [-1.0, -0.1],
+  DSP: [-0.5, 0.45],
+  ANAP: [0.45, 0.3],
+  DYP: [0.4, 0.35],
+  RP: [0.95, 0.25],
+  FP: [0.9, 0.25],
+  SHP: [-0.7, 0.05],
+};
+
 export function getPartyCorridorAffinity(fromId: string, toId: string): number {
   if (fromId === toId) return 1.0;
-  return AFFINITY_MAP.get(`${fromId}|${toId}`) ?? 0.45;
+  const explicit = AFFINITY_MAP.get(`${fromId}|${toId}`);
+  if (explicit !== undefined) return explicit;
+  const a = PARTY_IDEOLOGY_COORDS[fromId];
+  const b = PARTY_IDEOLOGY_COORDS[toId];
+  if (a && b) {
+    const dx = a[0] - b[0];
+    const dy = a[1] - b[1];
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    return Math.max(0.08, Math.min(0.92, Math.exp(-dist * 1.15)));
+  }
+  return 0.28;
 }
 
 export interface CorridorFlowPlan {
@@ -129,13 +172,17 @@ export function computeNationalCorridorFlowPlan(
     gainers.map((g) => Math.max(1e-6, losses[l] * gains[g] * resolveAffinity(l, g)))
   );
 
-  // 12 Sinkhorn / biproportional scaling iterations
-  for (let iter = 0; iter < 12; iter++) {
+  // Up to 30 Sinkhorn / biproportional scaling iterations with early convergence exit
+  for (let iter = 0; iter < 30; iter++) {
+    let maxRelErr = 0;
     for (let i = 0; i < losers.length; i++) {
       let rowSum = 0;
       for (let j = 0; j < gainers.length; j++) rowSum += matrix[i][j];
       if (rowSum > 0) {
-        const scale = losses[losers[i]] / rowSum;
+        const target = losses[losers[i]];
+        const relErr = target > 0 ? Math.abs(rowSum - target) / target : 0;
+        if (relErr > maxRelErr) maxRelErr = relErr;
+        const scale = target / rowSum;
         for (let j = 0; j < gainers.length; j++) matrix[i][j] *= scale;
       }
     }
@@ -143,20 +190,25 @@ export function computeNationalCorridorFlowPlan(
       let colSum = 0;
       for (let i = 0; i < losers.length; i++) colSum += matrix[i][j];
       if (colSum > 0) {
-        const scale = gains[gainers[j]] / colSum;
+        const target = gains[gainers[j]];
+        const relErr = target > 0 ? Math.abs(colSum - target) / target : 0;
+        if (relErr > maxRelErr) maxRelErr = relErr;
+        const scale = target / colSum;
         for (let i = 0; i < losers.length; i++) matrix[i][j] *= scale;
       }
     }
+    if (maxRelErr < 1e-5) break;
   }
 
   for (let i = 0; i < losers.length; i++) {
     const l = losers[i];
     const bL = Math.max(0, parentBaseShares[l] ?? 0);
     rates[l] = {};
-    if (bL <= 0.05) continue;
+    if (bL <= 1e-4) continue;
+    const maxOutflow = (parentTargetShares[l] ?? 0) <= 1e-4 ? 1.0 : 0.98;
     for (let j = 0; j < gainers.length; j++) {
       const g = gainers[j];
-      rates[l][g] = Math.min(0.98, Math.max(0, matrix[i][j] / bL));
+      rates[l][g] = Math.min(maxOutflow, Math.max(0, matrix[i][j] / bL));
     }
   }
 
@@ -192,7 +244,8 @@ export function applyCorridorSwingToUnit(
     }
     if (outSum <= 0) continue;
 
-    const scale = outSum > 0.98 ? 0.98 / outSum : 1.0;
+    const outCap = (parentTargetShares[l] ?? 0) <= 1e-4 ? 1.0 : 0.98;
+    const scale = outSum > outCap ? outCap / outSum : 1.0;
     const totalMoved = uL * outSum * scale;
     raw[l] = Math.max(0, raw[l] - totalMoved);
 

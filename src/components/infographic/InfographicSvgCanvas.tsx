@@ -4590,14 +4590,27 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
       ) : (
         config.showWatermark &&
         (kalkulusLogoUri ? (
-          <image
-            href={kalkulusLogoUri}
-            x={width - padX - 96}
-            y={footerTop + 1}
-            width={96}
-            height={20.5}
-            preserveAspectRatio="xMaxYMid meet"
-          />
+          <g>
+            <text
+              x={width - padX - 104}
+              y={footerTop + 15.5}
+              textAnchor="end"
+              fontSize={11}
+              fontWeight={700}
+              letterSpacing={0.2}
+              fill={palette.muted}
+            >
+              kalkulus.org
+            </text>
+            <image
+              href={kalkulusLogoUri}
+              x={width - padX - 96}
+              y={footerTop + 1}
+              width={96}
+              height={20.5}
+              preserveAspectRatio="xMaxYMid meet"
+            />
+          </g>
         ) : (
           <text
             x={width - padX}
@@ -4605,10 +4618,10 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             textAnchor="end"
             fontSize={12}
             fontWeight={800}
-            letterSpacing={1.4}
+            letterSpacing={1.1}
             fill={palette.ink}
           >
-            KALKÜLÜS
+            KALKÜLÜS · kalkulus.org
           </text>
         ))
       )}

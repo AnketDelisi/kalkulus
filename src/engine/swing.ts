@@ -16,7 +16,12 @@ import {
   PartyConfig,
   SwingMode,
 } from '../types/election';
-import { computeAndDistributeAbroadVotes, getProxyShare } from './abroad';
+import {
+  allocateVotesLargestRemainder,
+  computeAndDistributeAbroadVotes,
+  distributeAbroadVotesAcrossDistricts,
+  getProxyShare,
+} from './abroad';
 import { applyLocalBuffsToShares, resolveMatchingBuffs } from './buffs';
 import {
   CorridorFlowPlan,
@@ -835,36 +840,152 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     return domesticTargetShares;
   };
 
+  const computeResidualTargetShares = (
+    targetShares: Record<string, number>,
+    totalWeight: number,
+    fixedVotesByParty: Record<string, number>
+  ): Record<string, number> | null => {
+    const rem: Record<string, number> = {};
+    let remSum = 0;
+    for (const pid of partyIds) {
+      const targetVotes = totalWeight * ((targetShares[pid] ?? 0) / 100);
+      const val = Math.max(0, targetVotes - (fixedVotesByParty[pid] || 0));
+      rem[pid] = val;
+      remSum += val;
+    }
+    if (remSum <= 1e-6) return null;
+    const out: Record<string, number> = {};
+    for (const pid of partyIds) {
+      out[pid] = (rem[pid] / remSum) * 100;
+    }
+    return out;
+  };
+
+  const rakeUnlockedNationalDrafts = () => {
+    const unlockedDrafts = ilceDrafts.filter((d) => d.lockSource === 'none');
+    if (unlockedDrafts.length === 0) return;
+    if (!hasAnyLockedOverride) {
+      rakeUnitSharesToTarget(
+        unlockedDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+        computeDomesticTargetShares(),
+        partyIds
+      );
+      return;
+    }
+    const totalEstValid =
+      preRakeDomesticValidVotes +
+      (effectiveAbroadConfig.enabled ? abroadResult.abroadValidVotes : 0);
+    const fixedVotes: Record<string, number> = {};
+    if (effectiveAbroadConfig.enabled && abroadResult.abroadValidVotes > 0) {
+      for (const pid of partyIds) {
+        fixedVotes[pid] = (fixedVotes[pid] || 0) + (abroadResult.abroadPartyVotes[pid] || 0);
+      }
+    }
+    for (const d of ilceDrafts) {
+      if (d.lockSource === 'none') continue;
+      for (const pid of partyIds) {
+        fixedVotes[pid] = (fixedVotes[pid] || 0) + d.weight * ((d.effectiveShares[pid] ?? 0) / 100);
+      }
+    }
+    const residualTarget = computeResidualTargetShares(
+      normalizedNationalTarget,
+      totalEstValid,
+      fixedVotes
+    );
+    if (residualTarget) {
+      rakeUnitSharesToTarget(
+        unlockedDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+        residualTarget,
+        partyIds
+      );
+    }
+  };
+
   const nationalSharesModified = parties.some(
     (p) =>
       Math.abs((normalizedNationalTarget[p.id] ?? 0) - (effectiveNationalBaseShares[p.id] ?? 0)) >
       0.01
   );
-  if (!hasAnyLockedOverride && nationalSharesModified) {
-    rakeUnitSharesToTarget(
-      ilceDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
-      computeDomesticTargetShares(),
-      partyIds
-    );
-  } else if (hasAnyLockedOverride) {
+
+  // First honor locked district/province aggregate targets on unlocked child units (subtracting locked children).
+  if (hasAnyLockedOverride) {
     for (const [dId, targetDistShares] of Object.entries(lockedDistTargetShares)) {
-      if (distHasLockedChildIlce.has(dId) || !districtOverrides[dId]?.partyShares) continue;
-      const distUnits = ilceDrafts
-        .filter((d) => d.lockSource === 'district' && d.ilce.districtId === dId)
-        .map((d) => ({ weight: d.weight, shares: d.effectiveShares }));
-      if (distUnits.length > 0) {
-        rakeUnitSharesToTarget(distUnits, targetDistShares, partyIds);
+      if (!districtOverrides[dId]?.partyShares) continue;
+      const distDrafts = ilceDrafts.filter((d) => d.ilce.districtId === dId);
+      const distUnlocked = distDrafts.filter((d) => d.lockSource === 'district');
+      if (distUnlocked.length === 0) continue;
+      if (!distHasLockedChildIlce.has(dId)) {
+        rakeUnitSharesToTarget(
+          distUnlocked.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+          targetDistShares,
+          partyIds
+        );
+      } else {
+        const totalDistWeight = distDrafts.reduce((s, d) => s + d.weight, 0);
+        const fixedDistVotes: Record<string, number> = {};
+        for (const d of distDrafts) {
+          if (d.lockSource === 'ilce') {
+            for (const pid of partyIds) {
+              fixedDistVotes[pid] =
+                (fixedDistVotes[pid] || 0) + d.weight * ((d.effectiveShares[pid] ?? 0) / 100);
+            }
+          }
+        }
+        const resTarget = computeResidualTargetShares(
+          targetDistShares,
+          totalDistWeight,
+          fixedDistVotes
+        );
+        if (resTarget) {
+          rakeUnitSharesToTarget(
+            distUnlocked.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+            resTarget,
+            partyIds
+          );
+        }
       }
     }
     for (const [ilId, targetProvShares] of Object.entries(lockedProvTargetShares)) {
-      if (provHasLockedChildUnit.has(ilId) || !provinceOverrides[ilId]?.partyShares) continue;
-      const provUnits = ilceDrafts
-        .filter((d) => d.lockSource === 'province' && d.ilce.ilId === ilId)
-        .map((d) => ({ weight: d.weight, shares: d.effectiveShares }));
-      if (provUnits.length > 0) {
-        rakeUnitSharesToTarget(provUnits, targetProvShares, partyIds);
+      if (!provinceOverrides[ilId]?.partyShares) continue;
+      const provDrafts = ilceDrafts.filter((d) => d.ilce.ilId === ilId);
+      const provUnlocked = provDrafts.filter((d) => d.lockSource === 'province');
+      if (provUnlocked.length === 0) continue;
+      if (!provHasLockedChildUnit.has(ilId)) {
+        rakeUnitSharesToTarget(
+          provUnlocked.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+          targetProvShares,
+          partyIds
+        );
+      } else {
+        const totalProvWeight = provDrafts.reduce((s, d) => s + d.weight, 0);
+        const fixedProvVotes: Record<string, number> = {};
+        for (const d of provDrafts) {
+          if (d.lockSource === 'ilce' || d.lockSource === 'district') {
+            for (const pid of partyIds) {
+              fixedProvVotes[pid] =
+                (fixedProvVotes[pid] || 0) + d.weight * ((d.effectiveShares[pid] ?? 0) / 100);
+            }
+          }
+        }
+        const resTarget = computeResidualTargetShares(
+          targetProvShares,
+          totalProvWeight,
+          fixedProvVotes
+        );
+        if (resTarget) {
+          rakeUnitSharesToTarget(
+            provUnlocked.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
+            resTarget,
+            partyIds
+          );
+        }
       }
     }
+  }
+
+  // Next rake unlocked national drafts against the remaining residual budget (total - abroad - locked).
+  if (nationalSharesModified) {
+    rakeUnlockedNationalDrafts();
   }
 
   // Recompute district domestic valid votes after optional buffs/turnout multipliers below
@@ -892,12 +1013,8 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     }
   }
 
-  if (buffPreserveNational && anyBuffApplied && !hasAnyLockedOverride) {
-    rakeUnitSharesToTarget(
-      ilceDrafts.map((d) => ({ weight: d.weight, shares: d.effectiveShares })),
-      computeDomesticTargetShares(),
-      partyIds
-    );
+  if (buffPreserveNational && anyBuffApplied) {
+    rakeUnlockedNationalDrafts();
   }
 
   for (const draft of ilceDrafts) {
@@ -924,16 +1041,14 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     const totalVotesCast = Math.round(effectiveVoters * (effectiveTurnout / 100));
     const validVotes = Math.round(totalVotesCast * (ilce.validVoteRatio / 100));
 
-    const partyVotes: Record<string, number> = {};
+    const partyVotes = allocateVotesLargestRemainder(validVotes, effectiveShares, partyIds);
     let leadingPartyId = parties[0]?.id || '';
     let runnerUpPartyId = parties[1]?.id || '';
     let maxVotes = -1;
     let secondVotes = -1;
 
     for (const p of parties) {
-      const share = effectiveShares[p.id] ?? 0;
-      const votes = Math.round(validVotes * (share / 100));
-      partyVotes[p.id] = votes;
+      const votes = partyVotes[p.id] ?? 0;
       domesticPartyVotes[p.id] = (domesticPartyVotes[p.id] || 0) + votes;
 
       if (!p.isOther && !p.isHidden) {
@@ -975,6 +1090,23 @@ export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedE
     domesticValidVotes += validVotes;
     districtDomesticValidVotes[ilce.districtId] =
       (districtDomesticValidVotes[ilce.districtId] || 0) + validVotes;
+  }
+
+  // Re-distribute abroad votes across districts using post-turnout domestic valid votes (Law No. 2839 Art. 94/B).
+  if (
+    effectiveAbroadConfig.enabled &&
+    abroadResult.abroadValidVotes > 0 &&
+    (partyTurnoutMultipliers ||
+      (provinceTurnoutMultipliers && Object.keys(provinceTurnoutMultipliers).length > 0))
+  ) {
+    const redist = distributeAbroadVotesAcrossDistricts(
+      abroadResult.abroadPartyVotes,
+      districtDomesticValidVotes,
+      domesticValidVotes,
+      parties
+    );
+    abroadResult.districtAbroadPartyVotes = redist.districtAbroadPartyVotes;
+    abroadResult.districtAbroadTotalVotes = redist.districtAbroadTotalVotes;
   }
 
   // Step 2.5: Apply enabled Joint Lists directly to district/ilçe/abroad ballots so

@@ -13,6 +13,7 @@ import {
   Redo2,
   RotateCcw,
   Settings2,
+  Share2,
   Sun,
   Undo2,
 } from 'lucide-react';
@@ -360,6 +361,15 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               </span>
             </button>
           )}
+
+          <button
+            onClick={onOpenScenarioModal}
+            className="studio-btn px-2 py-1 text-micro sm:text-body bg-[#090A0F] text-white border-[#090A0F] hover:opacity-90 whitespace-nowrap"
+            title={lang === 'tr' ? 'Kısa linkle paylaş (/s/:id)' : 'Share short link (/s/:id)'}
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{lang === 'tr' ? 'Paylaş' : 'Share'}</span>
+          </button>
 
           <button
             onClick={onOpenScenarioModal}

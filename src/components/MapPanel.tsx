@@ -22,7 +22,7 @@ import {
 } from '../utils/color';
 import { computeMapSeatLayouts } from '../utils/seatCirclesGeometry';
 import { renderSvgElementToPngBlob } from '../utils/svgExport';
-import { HoverTelemetryData, MapHoverCard } from './MapHoverCard';
+import { clampHoverPosition, HoverTelemetryData, MapHoverCard } from './MapHoverCard';
 import { AbroadWorldMapSvg } from './map/AbroadWorldMapSvg';
 import { CustomSelectionBar } from './map/CustomSelectionBar';
 import { DistrictBrushBar, type DistrictBrushTool } from './map/DistrictBrushBar';
@@ -32,7 +32,11 @@ import { MapToolbar } from './map/MapToolbar';
 import { useMapGeoLayers } from './map/useMapGeoLayers';
 import { useMapPanZoom } from './map/useMapPanZoom';
 import { hasCustomSelection } from '../utils/customSelection';
-import { CustomProvincesModal, type CustomProvinceActionMode } from './CustomProvincesModal';
+import type { CustomProvinceActionMode } from './CustomProvincesModal';
+
+const CustomProvincesModal = React.lazy(() =>
+  import('./CustomProvincesModal').then((m) => ({ default: m.CustomProvincesModal }))
+);
 
 function blendHexWithWhite(hex: string, alpha: number): string {
   const clean = hex.replace('#', '');
@@ -169,12 +173,26 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     data: HoverTelemetryData;
     zoomProvinceId?: string;
   } | null>(null);
-  const [hoverCursor, setHoverCursor] = useState<{ x: number; y: number } | null>(null);
-  const [hoverContainerSize, setHoverContainerSize] = useState<{ width: number; height: number }>({
+  const hoverContainerSizeRef = useRef<{ width: number; height: number }>({
     width: 0,
     height: 0,
   });
+  const hoverCardWrapperRef = useRef<HTMLDivElement | null>(null);
+  const lastHoverCoordsRef = useRef<{ x: number; y: number } | null>(null);
   const [hoverDockedCorner, setHoverDockedCorner] = useState(false);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const syncSize = () => {
+      hoverContainerSizeRef.current = { width: el.clientWidth, height: el.clientHeight };
+    };
+    syncSize();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [showSeatCircles, setShowSeatCircles] = useState(true);
   const prevMassDistrictRef = useRef(false);
   const distCountForCircles = Object.keys(projection.districtResults).length;
@@ -534,6 +552,24 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     return map;
   }, [activeIlcelerGeo, pathGenerator]);
 
+  const provincePathMap = useMemo(() => {
+    if (!activeProvincesGeo) return new Map<string, string>();
+    const map = new Map<string, string>();
+    for (const feat of activeProvincesGeo.features) {
+      map.set(feat.properties.id, pathGenerator(feat as any) || '');
+    }
+    return map;
+  }, [activeProvincesGeo, pathGenerator]);
+
+  const districtPathMap = useMemo(() => {
+    if (!activeDistricts87Geo) return new Map<string, string>();
+    const map = new Map<string, string>();
+    for (const feat of activeDistricts87Geo.features) {
+      map.set(feat.properties.id, pathGenerator(feat as any) || '');
+    }
+    return map;
+  }, [activeDistricts87Geo, pathGenerator]);
+
   const worldPathGenerator = useMemo(() => {
     const width = 980;
     const height = 470;
@@ -562,7 +598,11 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     const baseHex = leader?.color || '#64748b';
 
     if (mapColorMode === 'flips') {
-      const flipped = Boolean(baseLeaderId && baseLeaderId !== leadingPartyId);
+      const effectiveBaseLeader =
+        !activeArchiveId && baseLeaderId === 'CHP' && leadingPartyId === 'YENI'
+          ? 'YENI'
+          : baseLeaderId;
+      const flipped = Boolean(effectiveBaseLeader && effectiveBaseLeader !== leadingPartyId);
       return flipped ? blendHexWithWhite(baseHex, 0.96) : '#e2e8f0';
     }
 
@@ -1509,18 +1549,70 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     partyColorMap,
   ]);
 
+  const applyHoverCardTransform = (
+    cursorX: number,
+    cursorY: number,
+    containerW: number,
+    containerH: number,
+    entryCount = 4
+  ) => {
+    const wrapper = hoverCardWrapperRef.current;
+    if (!wrapper) return;
+    if (hoverDockedCorner) {
+      const left =
+        containerW > 0 && cursorX > containerW / 2 ? 14 : Math.max(14, containerW - 324 - 14);
+      const top = Math.max(14, containerH - (96 + entryCount * 25) - 14);
+      wrapper.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      return;
+    }
+    const { left, top } = clampHoverPosition(
+      cursorX,
+      cursorY,
+      containerW,
+      containerH,
+      324,
+      96 + entryCount * 25
+    );
+    wrapper.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  };
+
+  useEffect(() => {
+    if (!hovered || !lastHoverCoordsRef.current) return;
+    const size = hoverContainerSizeRef.current;
+    if (size.width <= 0) return;
+    applyHoverCardTransform(
+      lastHoverCoordsRef.current.x,
+      lastHoverCoordsRef.current.y,
+      size.width,
+      size.height,
+      Math.min(4, hovered.topEntries.length)
+    );
+  }, [hovered, hoverDockedCorner]);
+
   const handleHoverEnterOrMove = (
     telemetry: HoverTelemetryData,
     clientX: number,
     clientY: number
   ) => {
     if (lastInputTouchRef.current) return;
-    if (viewportRef.current) {
-      const rect = viewportRef.current.getBoundingClientRect();
-      setHoverCursor({ x: clientX - rect.left, y: clientY - rect.top });
-      setHoverContainerSize({ width: rect.width, height: rect.height });
+    const el = viewportRef.current;
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      const cursorX = clientX - rect.left;
+      const cursorY = clientY - rect.top;
+      lastHoverCoordsRef.current = { x: cursorX, y: cursorY };
+      if (hoverContainerSizeRef.current.width === 0) {
+        hoverContainerSizeRef.current = { width: rect.width, height: rect.height };
+      }
+      applyHoverCardTransform(
+        cursorX,
+        cursorY,
+        hoverContainerSizeRef.current.width || rect.width,
+        hoverContainerSizeRef.current.height || rect.height,
+        Math.min(4, telemetry.topEntries.length)
+      );
     }
-    setHovered((prev) => (prev?.id === telemetry.id && prev === telemetry ? prev : telemetry));
+    setHovered((prev) => (prev?.id === telemetry.id ? prev : telemetry));
   };
 
   const selectMapEntity = (
@@ -1793,7 +1885,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                     .map((f) => (
                       <path
                         key={`ctx-${f.properties.id}`}
-                        d={pathGenerator(f as any) || ''}
+                        d={provincePathMap.get(f.properties.id) || ''}
                         fill="#dfe3ea"
                         fillRule="evenodd"
                         stroke="#cbd5e1"
@@ -1927,10 +2019,14 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                   })}
                   {/* Crisp Region Borders Overlay */}
                   {((electionMode === 'parliamentary' && activeDistricts87Geo ? activeDistricts87Geo : activeProvincesGeo)?.features || []).map((bFeat) => (
-                    <path
-                      key={`dborder-${bFeat.properties.id}`}
-                      d={pathGenerator(bFeat as any) || ''}
-                      fill="none"
+                      <path
+                        key={`dborder-${bFeat.properties.id}`}
+                        d={
+                          (electionMode === 'parliamentary' && activeDistricts87Geo
+                            ? districtPathMap.get(bFeat.properties.id)
+                            : provincePathMap.get(bFeat.properties.id)) || ''
+                        }
+                        fill="none"
                       stroke="#090a0f"
                       strokeWidth={0.75}
                       strokeLinejoin="round"
@@ -1958,7 +2054,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                     return (
                       <path
                         key={dId}
-                        d={pathGenerator(feat as any) || ''}
+                        d={districtPathMap.get(dId) || ''}
                         fill={view.fill}
                         fillOpacity={hasMultiSel && !isMultiSelected ? 0.25 : 1}
                         fillRule="evenodd"
@@ -2027,7 +2123,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                     return (
                       <path
                         key={ilId}
-                        d={pathGenerator(feat as any) || ''}
+                        d={provincePathMap.get(ilId) || ''}
                         fill={view.fill}
                         fillOpacity={
                           hasMultiSel
@@ -2131,15 +2227,21 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           </button>
         </div>
 
-        {/* High-Contrast Monochrome Telemetry Hover Card (Desktop Hover) */}
+        {/* High-Contrast Monochrome Telemetry Hover Card (Desktop Hover, Ref-Positioned) */}
         {hovered && !lastInputTouchRef.current && (
-          <MapHoverCard
-            data={hovered}
-            lang={lang}
-            cursorPos={hoverCursor}
-            containerSize={hoverContainerSize}
-            dockedCorner={hoverDockedCorner}
-          />
+          <div
+            ref={hoverCardWrapperRef}
+            className="absolute top-0 left-0 z-20 pointer-events-none will-change-transform"
+          >
+            <MapHoverCard
+              data={hovered}
+              lang={lang}
+              cursorPos={null}
+              containerSize={hoverContainerSizeRef.current}
+              dockedCorner={hoverDockedCorner}
+              externalPositioning={true}
+            />
+          </div>
         )}
       </div>
 
@@ -2149,7 +2251,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           data={touchTelemetry.data}
           lang={lang}
           cursorPos={null}
-          containerSize={hoverContainerSize}
+          containerSize={hoverContainerSizeRef.current}
           dockedCorner={true}
           dockedMobileSheet={true}
           onCloseSheet={() => setTouchTelemetry(null)}
@@ -2180,26 +2282,30 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
         ilceDrilldownEnabled={ilceDrilldownEnabled}
       />
 
-      <CustomProvincesModal
-        isOpen={customProvModalOpen}
-        onClose={() => {
-          setCustomProvModalOpen(false);
-          setCustomProvInitialIlceIds(undefined);
-          setCustomProvInitialName(undefined);
-        }}
-        initialIlceIds={customProvInitialIlceIds}
-        initialName={customProvInitialName}
-        initialAction={customProvInitialAction}
-        onCreatedFromSelection={() => {
-          clearCustomSelection();
-          setCustomProvInitialIlceIds(undefined);
-          setCustomProvInitialName(undefined);
-          setCustomProvInitialAction('create');
-        }}
-        onStartDistrictBrush={() => {
-          if (!brushMode) handleToggleBrushMode();
-        }}
-      />
+      {customProvModalOpen && (
+        <React.Suspense fallback={null}>
+          <CustomProvincesModal
+            isOpen={customProvModalOpen}
+            onClose={() => {
+              setCustomProvModalOpen(false);
+              setCustomProvInitialIlceIds(undefined);
+              setCustomProvInitialName(undefined);
+            }}
+            initialIlceIds={customProvInitialIlceIds}
+            initialName={customProvInitialName}
+            initialAction={customProvInitialAction}
+            onCreatedFromSelection={() => {
+              clearCustomSelection();
+              setCustomProvInitialIlceIds(undefined);
+              setCustomProvInitialName(undefined);
+              setCustomProvInitialAction('create');
+            }}
+            onStartDistrictBrush={() => {
+              if (!brushMode) handleToggleBrushMode();
+            }}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 };

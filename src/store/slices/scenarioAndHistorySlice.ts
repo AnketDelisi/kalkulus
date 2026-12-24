@@ -12,6 +12,7 @@ import {
   loadLocalBaseline,
   loadRawBaseline,
 } from '../../data/baselineCache';
+import { loadDistricts87Geo, loadProvincesGeo } from '../../data/geoCache';
 import {
   ARCHIVE_ELECTIONS,
   ARCHIVE_ELECTION_LIST,
@@ -146,7 +147,12 @@ export function createScenarioAndHistorySlice({
     }),
 
   initBaselines: async () => {
-    await Promise.all([initCoreBaselines(), ensurePresidentialEmpiricalData()]);
+    // Preload base TopoJSON layers in parallel with core baselines to break the startup waterfall.
+    if (typeof window !== 'undefined') {
+      void loadProvincesGeo().catch(() => {});
+      void loadDistricts87Geo().catch(() => {});
+    }
+    await initCoreBaselines();
     if (get().baselinesReady) return;
     set((state) => {
       const base = getCachedBaseline(state.baselineId, state.customBaseline);
@@ -195,6 +201,14 @@ export function createScenarioAndHistorySlice({
         localProjection: recomputeLocal(nextState),
       };
     });
+    // Hydrate the 430 KB presidential empirical anchors in the background after first paint.
+    void ensurePresidentialEmpiricalData()
+      .then(() => {
+        set((s) => ({
+          presidentialProjection: recomputePresidential(s),
+        }));
+      })
+      .catch(() => {});
   },
 
   loadCustomBaseline: (dataset) =>

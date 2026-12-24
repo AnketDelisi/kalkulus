@@ -157,6 +157,62 @@ export interface AbroadComputedResult {
 }
 
 /**
+ * Distributes abroad party votes proportionally across domestic electoral districts
+ * using Hare-Niemeyer largest remainder (Law No. 2839 Art. 94/B).
+ */
+export function distributeAbroadVotesAcrossDistricts(
+  abroadPartyVotes: Record<string, number>,
+  districtDomesticValidVotes: Record<string, number>,
+  totalDomesticValidVotes: number,
+  parties: PartyConfig[]
+): {
+  districtAbroadPartyVotes: Record<string, Record<string, number>>;
+  districtAbroadTotalVotes: Record<string, number>;
+} {
+  const districtAbroadPartyVotes: Record<string, Record<string, number>> = {};
+  const districtAbroadTotalVotes: Record<string, number> = {};
+  for (const dId of Object.keys(districtDomesticValidVotes)) {
+    districtAbroadPartyVotes[dId] = {};
+    districtAbroadTotalVotes[dId] = 0;
+  }
+
+  if (totalDomesticValidVotes > 0) {
+    for (const p of parties) {
+      const totalPVotes = abroadPartyVotes[p.id] || 0;
+      if (totalPVotes <= 0) {
+        for (const dId of Object.keys(districtDomesticValidVotes)) {
+          districtAbroadPartyVotes[dId][p.id] = 0;
+        }
+        continue;
+      }
+
+      const allocations: { dId: string; votes: number; remainder: number }[] = [];
+      let allocatedSum = 0;
+
+      for (const [dId, domValid] of Object.entries(districtDomesticValidVotes)) {
+        const exact = totalPVotes * (domValid / totalDomesticValidVotes);
+        const floorVotes = Math.floor(exact);
+        allocations.push({ dId, votes: floorVotes, remainder: exact - floorVotes });
+        allocatedSum += floorVotes;
+      }
+
+      const remainderVotes = totalPVotes - allocatedSum;
+      allocations.sort((a, b) => b.remainder - a.remainder || a.dId.localeCompare(b.dId));
+      for (let i = 0; i < remainderVotes; i++) {
+        allocations[i].votes += 1;
+      }
+
+      for (const alloc of allocations) {
+        districtAbroadPartyVotes[alloc.dId][p.id] = alloc.votes;
+        districtAbroadTotalVotes[alloc.dId] = (districtAbroadTotalVotes[alloc.dId] || 0) + alloc.votes;
+      }
+    }
+  }
+
+  return { districtAbroadPartyVotes, districtAbroadTotalVotes };
+}
+
+/**
  * Computes Yurt Dışı & Gümrük (Abroad & Customs) valid votes across all ~74 countries +
  * Customs ports (with optional per-country locks), sums exact party ballots, and
  * distributes them proportionally across the 87 domestic districts (Law No. 2839 Art. 94/B).
@@ -466,38 +522,12 @@ export function computeAndDistributeAbroadVotes(
   }
 
   // Distribute abroad party votes to each of the 87 electoral districts with exact conservation (Hare-Niemeyer)
-  if (totalDomesticValidVotes > 0) {
-    for (const p of parties) {
-      const totalPVotes = abroadPartyVotes[p.id] || 0;
-      if (totalPVotes <= 0) {
-        for (const dId of Object.keys(districtDomesticValidVotes)) {
-          districtAbroadPartyVotes[dId][p.id] = 0;
-        }
-        continue;
-      }
-
-      const allocations: { dId: string; votes: number; remainder: number }[] = [];
-      let allocatedSum = 0;
-
-      for (const [dId, domValid] of Object.entries(districtDomesticValidVotes)) {
-        const exact = totalPVotes * (domValid / totalDomesticValidVotes);
-        const floorVotes = Math.floor(exact);
-        allocations.push({ dId, votes: floorVotes, remainder: exact - floorVotes });
-        allocatedSum += floorVotes;
-      }
-
-      const remainderVotes = totalPVotes - allocatedSum;
-      allocations.sort((a, b) => b.remainder - a.remainder || a.dId.localeCompare(b.dId));
-      for (let i = 0; i < remainderVotes; i++) {
-        allocations[i].votes += 1;
-      }
-
-      for (const alloc of allocations) {
-        districtAbroadPartyVotes[alloc.dId][p.id] = alloc.votes;
-        districtAbroadTotalVotes[alloc.dId] = (districtAbroadTotalVotes[alloc.dId] || 0) + alloc.votes;
-      }
-    }
-  }
+  const distributed = distributeAbroadVotesAcrossDistricts(
+    abroadPartyVotes,
+    districtDomesticValidVotes,
+    totalDomesticValidVotes,
+    parties
+  );
 
   return {
     abroadRegisteredVoters: Math.max(0, abroadConfig.registeredVoters + countryRegisteredDelta),
@@ -506,7 +536,7 @@ export function computeAndDistributeAbroadVotes(
     abroadPartyVotes,
     abroadPartyShares,
     abroadCountryResults,
-    districtAbroadPartyVotes,
-    districtAbroadTotalVotes,
+    districtAbroadPartyVotes: distributed.districtAbroadPartyVotes,
+    districtAbroadTotalVotes: distributed.districtAbroadTotalVotes,
   };
 }

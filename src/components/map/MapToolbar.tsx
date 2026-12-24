@@ -392,7 +392,9 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
               : 'Runner-up party'}
           </option>
           {electionMode === 'parliamentary' && <option value="alliance">{t.colorAlliance}</option>}
-          {(electionMode === 'local' || Boolean(activeArchiveId)) && (
+          {(electionMode === 'local' ||
+            electionMode === 'parliamentary' ||
+            Boolean(activeArchiveId)) && (
             <option value="flips">
               {electionMode === 'local'
                 ? referenceBaseline === 'current'
@@ -402,6 +404,10 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
                   : lang === 'tr'
                   ? `${referenceYear ?? 2024}'ten el değiştirenler`
                   : `Flipped from ${referenceYear ?? 2024}`
+                : !activeArchiveId && electionMode === 'parliamentary'
+                ? lang === 'tr'
+                  ? "2023'ten el değiştirenler"
+                  : 'Flipped from 2023'
                 : lang === 'tr'
                 ? `${compareLabel}'e göre el değiştirenler`
                 : `Flipped vs ${compareLabel}`}

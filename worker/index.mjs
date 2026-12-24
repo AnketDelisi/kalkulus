@@ -18,6 +18,19 @@ function isAllowedShareOrigin(originHeader) {
   return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader);
 }
 
+function decodeBase64ToBytes(b64) {
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes;
+  } catch {
+    return null;
+  }
+}
+
 async function readStreamWithByteLimit(stream, maxBytes) {
   if (!stream) return '';
   const reader = stream.getReader();
@@ -530,11 +543,21 @@ export default {
           ? payload.title.trim().slice(0, 80)
           : 'Kalkülüs Seçim Projeksiyonu';
       const summary = sanitizeShareSummary(payload.summary);
+      let ogBytes = null;
+      if (
+        typeof payload.ogPngBase64 === 'string' &&
+        payload.ogPngBase64.length > 0 &&
+        payload.ogPngBase64.length <= 180000 &&
+        payload.ogPngBase64.startsWith('iVBORw0KGgo')
+      ) {
+        ogBytes = decodeBase64ToBytes(payload.ogPngBase64);
+      }
 
       const record = {
         id,
         title,
         summary,
+        hasOgPng: Boolean(ogBytes),
         scenario: payload.scenario,
         createdAt: new Date().toISOString(),
       };
@@ -543,6 +566,11 @@ export default {
         await env.SCENARIOS.put(`s:${id}`, JSON.stringify(record), {
           expirationTtl: ONE_YEAR_SECONDS,
         });
+        if (ogBytes) {
+          await env.SCENARIOS.put(`og:${id}`, ogBytes, {
+            expirationTtl: ONE_YEAR_SECONDS,
+          });
+        }
       } catch (err) {
         console.error(JSON.stringify({ event: 'kv_put_error', route: '/api/share', msg: String(err) }));
         return jsonResponse({ error: 'STORAGE_UNAVAILABLE' }, 503);
@@ -576,6 +604,32 @@ export default {
           ...SECURITY_HEADERS,
         },
       });
+    }
+
+    // GET/HEAD /og/:id.png — dynamic raster OpenGraph card for X/WhatsApp/Telegram
+    const ogPngMatch = pathname.match(/^\/og\/([a-zA-Z0-9_-]{4,24})\.png$/);
+    if (ogPngMatch && isRead) {
+      const id = ogPngMatch[1];
+      if (env.SCENARIOS) {
+        try {
+          const buf = await env.SCENARIOS.get(`og:${id}`, 'arrayBuffer');
+          if (buf && buf.byteLength > 0) {
+            return new Response(isHead ? null : buf, {
+              status: 200,
+              headers: {
+                'Content-Type': 'image/png',
+                'Cache-Control': 'public, max-age=31536000, immutable',
+                ...SECURITY_HEADERS,
+              },
+            });
+          }
+        } catch (err) {
+          console.error(JSON.stringify({ event: 'kv_get_error', route: '/og/:id.png', id, msg: String(err) }));
+        }
+      }
+      return env.ASSETS.fetch(
+        new Request(new URL('/og-image.png', request.url), { method: request.method })
+      );
     }
 
     // GET/HEAD /og/:id.svg
@@ -641,7 +695,9 @@ export default {
       if (record) {
         const ogTitle = `${record.title} — KALKÜLÜS`;
         const ogDesc = buildDescription(record);
-        const ogImg = `${origin}/og-image.png?v=2`;
+        const ogImg = record.hasOgPng
+          ? `${origin}/og/${id}.png`
+          : `${origin}/og-image.png?v=2`;
 
         html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>`);
         html = replaceMetaTag(html, 'property', 'og:title', ogTitle);

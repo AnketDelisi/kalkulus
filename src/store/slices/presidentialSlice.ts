@@ -83,6 +83,7 @@ import {
   recompute,
   recomputeLocal,
   recomputePresidential,
+  recomputePresidentialWithMeta,
   remapArchiveScopeAndZoom,
   toAsciiSlug,
 } from '../storeHelpers';
@@ -216,12 +217,12 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
   setPresSwingMode: (mode) =>
     set((state) => {
       const next = { ...state, presSwingMode: mode };
-      const presidentialProjection = recomputePresidential(next);
+      const res = recomputePresidentialWithMeta(next);
       return {
         presSwingMode: mode,
-        presTransferMatrix: next.presTransferMatrix,
-        presTransferFinalists: next.presTransferFinalists,
-        presidentialProjection,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
       };
     }),
 
@@ -237,13 +238,13 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
       const clamped = Math.max(0, Math.min(100, Number(share) || 0));
       const presTargetShares = { ...state.presTargetShares, [candidateId]: clamped };
       const next = { ...state, presTargetShares };
-      const proj = recomputePresidential(next);
+      const res = recomputePresidentialWithMeta(next);
       return {
         ...next,
         presTargetShares,
-        presTransferMatrix: next.presTransferMatrix,
-        presTransferFinalists: next.presTransferFinalists,
-        presidentialProjection: proj,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
       };
     }, `pres-share:${candidateId}`),
 
@@ -251,13 +252,13 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
     commit((state) => {
       const presTargetShares = { ...shares };
       const next = { ...state, presTargetShares };
-      const proj = recomputePresidential(next);
+      const res = recomputePresidentialWithMeta(next);
       return {
         ...next,
         presTargetShares,
-        presTransferMatrix: next.presTransferMatrix,
-        presTransferFinalists: next.presTransferFinalists,
-        presidentialProjection: proj,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
       };
     }),
 
@@ -277,13 +278,13 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
         rounded[c.id] = Number((normalized[c.id] || 0).toFixed(2));
       }
       const next = { ...state, presTargetShares: rounded };
-      const proj = recomputePresidential(next);
+      const res = recomputePresidentialWithMeta(next);
       return {
         ...next,
         presTargetShares: rounded,
-        presTransferMatrix: next.presTransferMatrix,
-        presTransferFinalists: next.presTransferFinalists,
-        presidentialProjection: proj,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
       };
     }),
 
@@ -299,13 +300,13 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
       }));
       const filled = sendRemainderToOther(state.presTargetShares, pseudo);
       const next = { ...state, presTargetShares: filled };
-      const proj = recomputePresidential(next);
+      const res = recomputePresidentialWithMeta(next);
       return {
         ...next,
         presTargetShares: filled,
-        presTransferMatrix: next.presTransferMatrix,
-        presTransferFinalists: next.presTransferFinalists,
-        presidentialProjection: proj,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
       };
     }),
 
@@ -418,8 +419,18 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
         localBuffs,
         presTransferMatrix,
       };
-      const presidentialProjection = recomputePresidential(next);
-      return { ...next, presidentialProjection };
+      const res = recomputePresidentialWithMeta(next);
+      return {
+        ...next,
+        presCandidates,
+        presTargetShares,
+        presCandidateTurnoutMultipliers,
+        presProvinceTurnoutMultipliers,
+        localBuffs,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
+      };
     }),
 
   assignPartyToCandidate: (partyId, targetCandidateId) =>
@@ -432,8 +443,14 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
         return { ...c, backingPartyIds: filtered };
       });
       const next = { ...state, presCandidates };
-      const presidentialProjection = recomputePresidential(next);
-      return { ...next, presCandidates, presidentialProjection };
+      const res = recomputePresidentialWithMeta(next);
+      return {
+        ...next,
+        presCandidates,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
+      };
     }),
 
   syncPresidentialFromParliamentary: () =>
@@ -443,8 +460,14 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
         state.nationalTargetShares
       );
       const next = { ...state, presTargetShares };
-      const presidentialProjection = recomputePresidential(next);
-      return { ...next, presTargetShares, presidentialProjection };
+      const res = recomputePresidentialWithMeta(next);
+      return {
+        ...next,
+        presTargetShares,
+        presTransferMatrix: res.presTransferMatrix,
+        presTransferFinalists: res.presTransferFinalists,
+        presidentialProjection: res.projection,
+      };
     }),
 
   updatePresTransfer: (eliminatedId, partial) =>

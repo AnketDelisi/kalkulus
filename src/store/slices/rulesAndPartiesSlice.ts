@@ -121,6 +121,7 @@ type RulesAndPartiesKeys =
   | 'toggleLocalBuff'
   | 'clearLocalBuffsForUnit'
   | 'setLocalBuffsEnabledForTarget'
+  | 'setAllLocalBuffsEnabled'
   | 'setBuffPreserveNational'
   | 'resetLocalBuffsToDefault'
   | 'addCustomProvince'
@@ -195,16 +196,27 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
       };
     }),
 
-  updatePartyConfig: (partyId, partial) =>
-    commit((state) => {
-      const parties = state.parties.map((p) => (p.id === partyId ? { ...p, ...partial } : p));
-      const next = { ...state, parties };
-      return {
-        parties,
-        projection: recompute(next),
-        localProjection: recomputeLocal(next),
-      };
-    }),
+  updatePartyConfig: (partyId, partial) => {
+    const keys = Object.keys(partial);
+    const isCosmeticOnly =
+      keys.length > 0 &&
+      keys.every((k) => k === 'name' || k === 'shortName' || k === 'color' || k === 'logoUrl');
+    commit(
+      (state) => {
+        const parties = state.parties.map((p) => (p.id === partyId ? { ...p, ...partial } : p));
+        if (isCosmeticOnly) {
+          return { parties };
+        }
+        const next = { ...state, parties };
+        return {
+          parties,
+          projection: recompute(next),
+          localProjection: recomputeLocal(next),
+        };
+      },
+      isCosmeticOnly ? `party-cosmetic-${partyId}` : undefined
+    );
+  },
 
   removeCustomParty: (partyId) =>
     commit((state) => {
@@ -484,6 +496,21 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
     commit((state) => {
       const localBuffs = state.localBuffs.map((b) =>
         b.mode === mode && b.targetId === targetId ? { ...b, enabled } : b
+      );
+      const next = { ...state, localBuffs };
+      if (mode === 'presidential') {
+        return { localBuffs, presidentialProjection: recomputePresidential(next) };
+      }
+      if (mode === 'local') {
+        return { localBuffs, localProjection: recomputeLocal(next) };
+      }
+      return { localBuffs, projection: recompute(next) };
+    }),
+
+  setAllLocalBuffsEnabled: (mode, enabled) =>
+    commit((state) => {
+      const localBuffs = state.localBuffs.map((b) =>
+        b.mode === mode ? { ...b, enabled } : b
       );
       const next = { ...state, localBuffs };
       if (mode === 'presidential') {

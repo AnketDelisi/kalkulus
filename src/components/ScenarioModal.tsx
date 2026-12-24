@@ -4,6 +4,7 @@ import { BookmarkPlus, Check, Copy, Download, FileUp, FolderOpen, Share2, Trash2
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { hasCustomSelection } from '../utils/customSelection';
+import { renderShareOgPngBase64 } from '../utils/ogCardRenderer';
 import {
   SavedScenarioSlot,
   buildCustomSelectionCsv,
@@ -214,12 +215,19 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
           ? 'Genel Seçim Projeksiyonu'
           : 'General Election Projection';
 
+      const finalTitle = shareTitle.trim() || defaultTitle;
+      const ogPngBase64 = renderShareOgPngBase64(finalTitle, {
+        mode: electionMode,
+        items,
+      });
+
       const res = await fetch('/api/share', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title: shareTitle.trim() || defaultTitle,
+          title: finalTitle,
           summary: { mode: electionMode, items },
+          ...(ogPngBase64 ? { ogPngBase64 } : {}),
           scenario,
         }),
       });
@@ -248,7 +256,17 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
         return;
       }
 
-      setShareUrl(String(data.url));
+      const nextUrl = String(data.url);
+      setShareUrl(nextUrl);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard
+          .writeText(nextUrl)
+          .then(() => {
+            setShareCopied(true);
+            setTimeout(() => setShareCopied(false), 2500);
+          })
+          .catch(() => {});
+      }
     } catch {
       setShareError(
         lang === 'tr'
@@ -448,22 +466,46 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
               </button>
             </div>
             {shareUrl && (
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="text"
-                  readOnly
-                  value={shareUrl}
-                  onFocus={(e) => e.currentTarget.select()}
-                  className="flex-1 min-w-0 px-2.5 py-1.5 text-micro font-mono font-bold bg-[#F4F5F7] border border-[#090A0F]/40 text-[#090A0F]"
-                />
-                <button
-                  type="button"
-                  onClick={handleCopyShareUrl}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-micro font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors shrink-0"
-                >
-                  {shareCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{shareCopied ? (lang === 'tr' ? 'Kopyalandı' : 'Copied') : lang === 'tr' ? 'Kopyala' : 'Copy'}</span>
-                </button>
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    readOnly
+                    value={shareUrl}
+                    onFocus={(e) => e.currentTarget.select()}
+                    className="flex-1 min-w-0 px-2.5 py-1.5 text-micro font-mono font-bold bg-[#F4F5F7] border border-[#090A0F]/40 text-[#090A0F]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCopyShareUrl}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-micro font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors shrink-0"
+                  >
+                    {shareCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{shareCopied ? (lang === 'tr' ? 'Kopyalandı' : 'Copied') : lang === 'tr' ? 'Kopyala' : 'Copy'}</span>
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <a
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
+                      (shareTitle.trim() || 'Kalkülüs Seçim Projeksiyonu') + ' — kalkulus.org'
+                    )}&url=${encodeURIComponent(shareUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-micro font-bold bg-[#090A0F] text-white hover:opacity-85 transition-opacity"
+                  >
+                    <span>{lang === 'tr' ? "X'te Paylaş" : 'Share on X'}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `${shareTitle.trim() || 'Kalkülüs Seçim Projeksiyonu'} — ${shareUrl}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-micro font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             )}
             {shareError && (

@@ -720,48 +720,61 @@ export function computePresidentialProjection(
     );
   }
 
-  if (!hasLocks && buffPreserveNational && anyBuffApplied) {
-    const domValidEst = r1Drafts.reduce(
-      (sum, d) => sum + Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
-      0
-    );
-    const totalEstValid = domValidEst + abroadValid;
-    const abEstShares =
-      abroadValid > 0
-        ? abroadConfig.syncWithNationalSwing
-          ? swingShareVector(
-              abroadBaseCandShares,
-              nationalBaseCandShares,
-              effectiveSwingTarget,
-              swingMode,
-              pseudoParties,
-              undefined,
-              candidateAffinityFn
-            )
-          : deriveCandidateBaseSharesForUnit(
-              abroadConfig.partyShares,
-              candidates,
-              partyById,
-              referencePartyWeights
-            )
-        : {};
-    const desiredDomRaw: Record<string, number> = {};
-    for (const c of candidates) {
-      const natGoal = totalEstValid * ((normalizedTarget[c.id] ?? 0) / 100);
-      const abGoal = abroadValid * ((abEstShares[c.id] ?? 0) / 100);
-      desiredDomRaw[c.id] = Math.max(0, natGoal - abGoal);
+  const candIds = candidates.map((c) => c.id);
+
+  if (buffPreserveNational && anyBuffApplied) {
+    const unlockedDrafts = r1Drafts.filter((d) => !d.isLocked);
+    if (unlockedDrafts.length > 0) {
+      const domValidEst = r1Drafts.reduce(
+        (sum, d) => sum + Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
+        0
+      );
+      const totalEstValid = domValidEst + abroadValid;
+      const abEstShares =
+        abroadValid > 0
+          ? abroadConfig.syncWithNationalSwing
+            ? swingShareVector(
+                abroadBaseCandShares,
+                nationalBaseCandShares,
+                effectiveSwingTarget,
+                swingMode,
+                pseudoParties,
+                undefined,
+                candidateAffinityFn
+              )
+            : deriveCandidateBaseSharesForUnit(
+                abroadConfig.partyShares,
+                candidates,
+                partyById,
+                referencePartyWeights
+              )
+          : {};
+      const lockedVotes: Record<string, number> = {};
+      for (const d of r1Drafts) {
+        if (!d.isLocked) continue;
+        const w = Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100));
+        for (const c of candidates) {
+          lockedVotes[c.id] = (lockedVotes[c.id] || 0) + w * ((d.shares[c.id] ?? 0) / 100);
+        }
+      }
+      const desiredDomRaw: Record<string, number> = {};
+      for (const c of candidates) {
+        const natGoal = totalEstValid * ((normalizedTarget[c.id] ?? 0) / 100);
+        const abGoal = abroadValid * ((abEstShares[c.id] ?? 0) / 100);
+        desiredDomRaw[c.id] = Math.max(0, natGoal - abGoal - (lockedVotes[c.id] || 0));
+      }
+      const desiredDomShares = normalizeCandidateVector(desiredDomRaw, candidates);
+      rakeUnitSharesToTarget(
+        unlockedDrafts.map((d) => ({
+          shares: d.shares,
+          weight: Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
+        })),
+        desiredDomShares,
+        candIds,
+        10,
+        0.005
+      );
     }
-    const desiredDomShares = normalizeCandidateVector(desiredDomRaw, candidates);
-    rakeUnitSharesToTarget(
-      r1Drafts.map((d) => ({
-        shares: d.shares,
-        weight: Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
-      })),
-      desiredDomShares,
-      candidates.map((c) => c.id),
-      10,
-      0.005
-    );
   }
 
   for (const draft of r1Drafts) {
@@ -785,10 +798,9 @@ export function computePresidentialProjection(
 
     const cast = Math.round(voters * (turnout / 100));
     const valid = Math.round(cast * (ilce.validVoteRatio / 100));
-    const candVotes: Record<string, number> = {};
+    const candVotes = allocateVotesLargestRemainder(valid, shares, candIds);
     for (const c of candidates) {
-      const v = Math.round(valid * ((shares[c.id] ?? 0) / 100));
-      candVotes[c.id] = v;
+      const v = candVotes[c.id] ?? 0;
       r1DomesticCandVotes[c.id] += v;
       r1ProvinceAccum[ilce.ilId].candVotes[c.id] += v;
     }
@@ -825,7 +837,6 @@ export function computePresidentialProjection(
   const r1AbroadCandVotes: Record<string, number> = {};
   for (const c of candidates) r1AbroadCandVotes[c.id] = 0;
 
-  const candIds = candidates.map((c) => c.id);
   const manualAbroadCandShares = !abroadConfig.syncWithNationalSwing
     ? deriveCandidateBaseSharesForUnit(
         abroadConfig.partyShares,
@@ -1176,6 +1187,21 @@ export function computePresidentialProjection(
   let r2DomV2 = 0;
   const r2IlcesWon: Record<string, number> = { [firstId]: 0, [secondId]: 0 };
 
+  // Center empirical 2023 R1->R2 turnout deltas around the national weighted mean so the curve
+  // captures relative geographic turnout elasticity without double-counting abstentionPct.
+  let meanEmpDeltaPp = 0;
+  if (useEmpirical && empCurveStrength > 0.001 && empiricalData) {
+    let wSum = 0;
+    let dSum = 0;
+    for (const u of r1IlceList) {
+      const w = u.validVotes;
+      if (w <= 0) continue;
+      wSum += w;
+      dSum += w * (empiricalData.r2TurnoutDeltaByIlce[u.id] ?? 0);
+    }
+    if (wSum > 0) meanEmpDeltaPp = dSum / wSum;
+  }
+
   for (const ilceRes of r1IlceList) {
     const f1R1 = ilceRes.candidateVotes[firstId] || 0;
     const f2R1 = ilceRes.candidateVotes[secondId] || 0;
@@ -1194,13 +1220,16 @@ export function computePresidentialProjection(
       mobVotes2 *= capScale;
     }
 
-    const empDeltaPp =
-      useEmpirical && empCurveStrength > 0.001
-        ? empiricalData?.r2TurnoutDeltaByIlce[ilceRes.id] ?? 0
+    const centeredDeltaPp =
+      useEmpirical && empCurveStrength > 0.001 && empiricalData
+        ? (empiricalData.r2TurnoutDeltaByIlce[ilceRes.id] ?? 0) - meanEmpDeltaPp
         : 0;
     const turnoutFactor =
       empCurveStrength > 0.001 && ilceRes.turnout > 1
-        ? Math.max(0.75, Math.min(1.08, (ilceRes.turnout + empDeltaPp * empCurveStrength) / ilceRes.turnout))
+        ? Math.max(
+            0.75,
+            Math.min(1.08, (ilceRes.turnout + centeredDeltaPp * empCurveStrength) / ilceRes.turnout)
+          )
         : 1.0;
 
     let v1 = Math.round(f1R1 * ret1 * turnoutFactor + mobVotes1);
@@ -1212,18 +1241,34 @@ export function computePresidentialProjection(
       const tr = resolvedTransfers[c.id];
       const activeRatio = (tr.toFirstPct + tr.toSecondPct) / 100;
       const p1 = calibratedTiltedFirstShare[c.id]?.[ilceRes.id] ?? (activeRatio > 0 ? tr.toFirstPct / (tr.toFirstPct + tr.toSecondPct) : 0.5);
-      const totalTransferred = cv * activeRatio;
+      const totalTransferred = cv * activeRatio * turnoutFactor;
       const add1 = Math.round(totalTransferred * p1);
       const add2 = Math.max(0, Math.round(totalTransferred) - add1);
       v1 += add1;
       v2 += add2;
     }
 
+    if (ilceRes.registeredVoters > 0 && v1 + v2 > ilceRes.registeredVoters) {
+      const rawTotal = v1 + v2;
+      const exact1 = (v1 / rawTotal) * ilceRes.registeredVoters;
+      const fl1 = Math.floor(exact1);
+      const exact2 = (v2 / rawTotal) * ilceRes.registeredVoters;
+      const fl2 = Math.floor(exact2);
+      const rem = ilceRes.registeredVoters - fl1 - fl2;
+      if (rem > 0 && exact1 - fl1 >= exact2 - fl2) {
+        v1 = fl1 + rem;
+        v2 = fl2;
+      } else {
+        v1 = fl1;
+        v2 = fl2 + rem;
+      }
+    }
+
     const r2Valid = Math.max(1, v1 + v2);
     const r2Turnout =
       ilceRes.validVotes > 0 && ilceRes.registeredVoters > 0
         ? Math.min(
-            98,
+            100,
             Math.max(0, ilceRes.turnout * (r2Valid / ilceRes.validVotes))
           )
         : ilceRes.turnout;
@@ -1290,6 +1335,20 @@ export function computePresidentialProjection(
     if (!abroadConfig.enabled) {
       cv1 = 0;
       cv2 = 0;
+    } else if (!country.isCustoms && cReg > 0 && cv1 + cv2 > cReg) {
+      const rawTotal = cv1 + cv2;
+      const exact1 = (cv1 / rawTotal) * cReg;
+      const fl1 = Math.floor(exact1);
+      const exact2 = (cv2 / rawTotal) * cReg;
+      const fl2 = Math.floor(exact2);
+      const rem = cReg - fl1 - fl2;
+      if (rem > 0 && exact1 - fl1 >= exact2 - fl2) {
+        cv1 = fl1 + rem;
+        cv2 = fl2;
+      } else {
+        cv1 = fl1;
+        cv2 = fl2 + rem;
+      }
     }
     const cValid = cv1 + cv2;
     const leaderId = cv1 >= cv2 ? firstId : secondId;

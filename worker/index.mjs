@@ -254,6 +254,15 @@ export default {
       const assetRes = await env.ASSETS.fetch(new Request(new URL('/', request.url), request));
       let html = await assetRes.text();
 
+      // Ensure relative Vite assets (./assets/*, ./logos/*, ./tr-*.topo.json) resolve from root "/"
+      if (!/<base\s/i.test(html)) {
+        html = html.replace(/<head([^>]*)>/i, '<head$1>\n    <base href="/" />');
+      }
+      html = html.replace(
+        /<meta[^>]*name=["']kalkulus-root["'][^>]*>/i,
+        '<meta name="kalkulus-root" content="/" />'
+      );
+
       let record = null;
       if (env.SCENARIOS) {
         try {

@@ -15,7 +15,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="KALKÜLÜS" />
     <meta name="theme-color" content="#090A0F" />
-    <meta name="kalkulus-root" content="./" />
+    <meta name="kalkulus-root" content="/" />
 
     <link rel="canonical" href="https://kalkulus.org/" />
     <link rel="alternate" hreflang="tr" href="https://kalkulus.org/" />
@@ -166,6 +166,39 @@
         <p>Bu uygulamayı kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
       </main>
     </noscript>
+    <script>
+      (function () {
+        function showBootError(msg) {
+          var root = document.getElementById('root');
+          if (!root || root.hasChildNodes()) return;
+          var box = document.createElement('div');
+          box.style.cssText =
+            'max-width:520px;margin:48px auto;padding:24px;background:#fff;border:2px solid #090A0F;font-family:ui-monospace,SFMono-Regular,monospace;color:#090A0F;';
+          var h = document.createElement('h1');
+          h.textContent = 'KALKÜLÜS yüklenemedi';
+          h.style.cssText = 'font-size:16px;font-weight:700;margin:0 0 8px 0;text-transform:uppercase;letter-spacing:0.06em;';
+          var p = document.createElement('p');
+          p.textContent = String(msg || 'Bilinmeyen bir başlatma hatası oluştu.');
+          p.style.cssText = 'font-size:12px;color:#475569;margin:0 0 16px 0;word-break:break-word;';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Sayfayı Yenile';
+          btn.style.cssText = 'padding:8px 14px;background:#090A0F;color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;';
+          btn.onclick = function () { location.reload(); };
+          box.appendChild(h);
+          box.appendChild(p);
+          box.appendChild(btn);
+          root.appendChild(box);
+        }
+        window.addEventListener('error', function (e) {
+          showBootError(e && (e.message || (e.error && e.error.message)));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e && e.reason;
+          showBootError(r && (r.message || String(r)));
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

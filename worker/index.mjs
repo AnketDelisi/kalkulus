@@ -155,7 +155,18 @@ function replaceMetaTag(html, attrName, attrValue, content) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const { pathname, origin } = url;
+    const { pathname, origin, hostname } = url;
+
+    // Enforce HTTPS for production hostnames
+    if (
+      url.protocol === 'http:' &&
+      (hostname === 'kalkulus.org' || hostname === 'www.kalkulus.org')
+    ) {
+      return Response.redirect(`https://${url.host}${url.pathname}${url.search}`, 301);
+    }
+
+    const isRead = request.method === 'GET' || request.method === 'HEAD';
+    const isHead = request.method === 'HEAD';
 
     // POST /api/share
     if (pathname === '/api/share' && request.method === 'POST') {
@@ -205,9 +216,9 @@ export default {
       return jsonResponse({ id, url: `${origin}/s/${id}` }, 201);
     }
 
-    // GET /api/share/:id
+    // GET/HEAD /api/share/:id
     const apiMatch = pathname.match(/^\/api\/share\/([a-zA-Z0-9_-]{4,24})\/?$/);
-    if (apiMatch && request.method === 'GET') {
+    if (apiMatch && isRead) {
       if (!env.SCENARIOS) {
         return jsonResponse({ error: 'KV_NOT_CONFIGURED' }, 503);
       }
@@ -216,7 +227,7 @@ export default {
       if (!stored) {
         return jsonResponse({ error: 'NOT_FOUND' }, 404);
       }
-      return new Response(stored, {
+      return new Response(isHead ? null : stored, {
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -225,9 +236,9 @@ export default {
       });
     }
 
-    // GET /og/:id.svg
+    // GET/HEAD /og/:id.svg
     const ogMatch = pathname.match(/^\/og\/([a-zA-Z0-9_-]{4,24})\.svg$/);
-    if (ogMatch && request.method === 'GET') {
+    if (ogMatch && isRead) {
       const id = ogMatch[1];
       let record = null;
       if (env.SCENARIOS) {
@@ -238,7 +249,7 @@ export default {
           record = null;
         }
       }
-      return new Response(buildOgSvg(record, record ? id : ''), {
+      return new Response(isHead ? null : buildOgSvg(record, record ? id : ''), {
         status: 200,
         headers: {
           'Content-Type': 'image/svg+xml; charset=utf-8',
@@ -247,11 +258,13 @@ export default {
       });
     }
 
-    // GET /s/:id — serve SPA index.html with injected OpenGraph metadata
+    // GET/HEAD /s/:id — serve SPA index.html with injected OpenGraph metadata
     const sharePageMatch = pathname.match(/^\/s\/([a-zA-Z0-9_-]{4,24})\/?$/);
-    if (sharePageMatch && request.method === 'GET') {
+    if (sharePageMatch && isRead) {
       const id = sharePageMatch[1];
-      const assetRes = await env.ASSETS.fetch(new Request(new URL('/', request.url), request));
+      const assetRes = await env.ASSETS.fetch(
+        new Request(new URL('/', request.url), { method: 'GET' })
+      );
       let html = await assetRes.text();
 
       // Ensure relative Vite assets (./assets/*, ./logos/*, ./tr-*.topo.json) resolve from root "/"
@@ -277,7 +290,7 @@ export default {
         const ogTitle = `${record.title} — KALKÜLÜS`;
         const ogDesc = buildDescription(record);
         const ogUrl = `${origin}/s/${id}`;
-        const ogImg = `${origin}/og/${id}.svg`;
+        const ogImg = `${origin}/og-image.png?v=2`;
 
         html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>`);
         html = replaceMetaTag(html, 'property', 'og:title', ogTitle);
@@ -289,7 +302,7 @@ export default {
         html = replaceMetaTag(html, 'name', 'twitter:image', ogImg);
       }
 
-      return new Response(html, {
+      return new Response(isHead ? null : html, {
         status: 200,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',

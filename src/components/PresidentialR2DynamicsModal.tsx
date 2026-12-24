@@ -189,7 +189,44 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
             </p>
           </div>
 
-          {/* 3. Abroad Round 2 Turnout Multiplier */}
+          {/* 3. Empirical 2023 R1->R2 Turnout Curve */}
+          <div className="p-3.5 bg-[#F4F5F7] border border-[#090A0F] space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 font-bold text-[#090A0F]">
+                <SlidersHorizontal className="w-4 h-4 text-[#090A0F]" />
+                <span>
+                  {lang === 'tr'
+                    ? '2. Tur Katılım Eğrisi (2023 Bazlı)'
+                    : 'Round 2 Turnout Curve (2023 Empirical)'}
+                </span>
+              </div>
+              <span className="font-mono font-bold text-[#090A0F] tabular-nums">
+                {lang === 'tr'
+                  ? `%${presR2Dynamics.empiricalTurnoutCurvePct ?? 65}`
+                  : `${presR2Dynamics.empiricalTurnoutCurvePct ?? 65}%`}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={presR2Dynamics.empiricalTurnoutCurvePct ?? 65}
+              onChange={(e) =>
+                setPresR2Dynamics({
+                  empiricalTurnoutCurvePct: parseInt(e.target.value, 10) || 0,
+                })
+              }
+              className="w-full accent-[#090A0F]"
+            />
+            <p className="text-micro text-slate-600">
+              {lang === 'tr'
+                ? 'Her ilçedeki 2. tur katılım değişimini 2023 CB 1.→2. tur gerçek katılım farkı eğrisine göre ölçekler (%0 = düz / nötr katılım).'
+                : 'Scales each district’s R2 turnout shift using the empirical 2023 Presidential R1→R2 turnout-delta curve (0% = flat / neutral turnout).'}
+            </p>
+          </div>
+
+          {/* 4. Abroad Round 2 Turnout Multiplier */}
           <div className="p-3.5 bg-[#F4F5F7] border border-[#090A0F] space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 font-bold text-[#090A0F]">

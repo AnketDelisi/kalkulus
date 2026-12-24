@@ -1,7 +1,75 @@
 const SHORT_ID_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const SHORT_ID_LENGTH = 8;
 const MAX_PAYLOAD_BYTES = 512 * 1024;
+const MAX_POLLS_CSV_BYTES = 2 * 1024 * 1024;
 const ONE_YEAR_SECONDS = 31536000;
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+const ALLOWED_SHARE_ORIGINS = new Set([
+  'https://kalkulus.org',
+  'https://www.kalkulus.org',
+]);
+
+function isAllowedShareOrigin(originHeader) {
+  if (!originHeader) return true;
+  if (ALLOWED_SHARE_ORIGINS.has(originHeader)) return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader);
+}
+
+async function readStreamWithByteLimit(stream, maxBytes) {
+  if (!stream) return '';
+  const reader = stream.getReader();
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const c of chunks) {
+    merged.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder('utf-8').decode(merged);
+}
+
+function sanitizeShareSummary(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const mode =
+    raw.mode === 'presidential' || raw.mode === 'local' || raw.mode === 'parliamentary'
+      ? raw.mode
+      : 'parliamentary';
+  const items = Array.isArray(raw.items)
+    ? raw.items.slice(0, 8).map((it) => {
+        if (!it || typeof it !== 'object') return null;
+        const shareNum = Number(it.share);
+        const seatsNum = it.seats !== undefined ? Number(it.seats) : undefined;
+        return {
+          label: String(it.label ?? it.shortName ?? '').slice(0, 24),
+          shortName: String(it.shortName ?? it.label ?? '').slice(0, 24),
+          color: safeColor(it.color),
+          share: Number.isFinite(shareNum) ? Math.max(0, Math.min(100, Number(shareNum.toFixed(2)))) : 0,
+          ...(seatsNum !== undefined && Number.isFinite(seatsNum)
+            ? { seats: Math.max(0, Math.min(600, Math.round(seatsNum))) }
+            : {}),
+        };
+      }).filter(Boolean)
+    : [];
+  return { mode, items };
+}
 
 function generateShortId() {
   const bytes = new Uint8Array(SHORT_ID_LENGTH);
@@ -41,6 +109,7 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      ...SECURITY_HEADERS,
       ...extraHeaders,
     },
   });
@@ -139,6 +208,151 @@ function buildDescription(record) {
     .join(' · ');
 }
 
+const POLL_PARTY_COLUMNS = [
+  'AKP',
+  'YENI',
+  'DEM',
+  'MHP',
+  'IYI',
+  'CHP',
+  'A',
+  'ZP',
+  'YRP',
+  'TIP',
+  'BBP',
+  'SAADET',
+  'OTHER',
+];
+
+function parseCsvRows(rawText) {
+  const text = String(rawText ?? '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r') {
+      if (text[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else if (ch === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function parsePollNumber(val) {
+  const cleaned = String(val ?? '')
+    .trim()
+    .replace(/%/g, '')
+    .replace(/\s+/g, '')
+    .replace(/,/g, '.');
+  if (!cleaned) return undefined;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+function csvToPollRecords(csvText) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return [];
+  const header = rows[0].map((h) => String(h ?? '').trim().toLowerCase());
+  const idx = new Map();
+  header.forEach((h, i) => {
+    if (h) idx.set(h, i);
+  });
+
+  const getCol = (r, name) => {
+    const i = idx.get(name.toLowerCase());
+    return i !== undefined ? String(r[i] ?? '').trim() : '';
+  };
+
+  const polls = [];
+  for (let rIdx = 1; rIdx < rows.length; rIdx++) {
+    const r = rows[rIdx];
+    const pollsterId = getCol(r, 'pollsterId');
+    if (!pollsterId) continue;
+
+    const shares = {};
+    for (const pid of POLL_PARTY_COLUMNS) {
+      const val = parsePollNumber(getCol(r, pid));
+      if (val !== undefined && val >= 0) {
+        shares[pid] = val;
+      }
+    }
+    if (Object.keys(shares).length === 0) continue;
+
+    const id = getCol(r, 'id') || `${pollsterId}_${rIdx}`;
+    const startDate = getCol(r, 'startDate');
+    const endDate = getCol(r, 'endDate');
+    const publishedDate = getCol(r, 'publishedDate') || endDate;
+    const sampleSize = Math.round(parsePollNumber(getCol(r, 'sampleSize')) ?? 0);
+    const provinceCount = Math.round(parsePollNumber(getCol(r, 'provinceCount')) ?? 0);
+    const method = getCol(r, 'method') || 'CATI';
+    const undecidedPct = parsePollNumber(getCol(r, 'undecidedPct'));
+    const rawHandling = getCol(r, 'undecidedHandling');
+    const undecidedHandling =
+      rawHandling === 'kalkulus_distributed' || rawHandling === 'firm_distributed'
+        ? rawHandling
+        : undefined;
+    const sourceName = getCol(r, 'sourceName') || pollsterId;
+    const sourceUrl = getCol(r, 'sourceUrl') || undefined;
+    const notesTr = getCol(r, 'notesTr') || undefined;
+
+    const record = {
+      id,
+      pollsterId,
+      startDate,
+      endDate,
+      publishedDate,
+      sampleSize,
+      provinceCount,
+      method,
+      sourceName,
+      shares,
+    };
+    if (undecidedPct !== undefined) record.undecidedPct = undecidedPct;
+    if (undecidedHandling) record.undecidedHandling = undecidedHandling;
+    if (sourceUrl) record.sourceUrl = sourceUrl;
+    if (notesTr) record.notesTr = notesTr;
+    polls.push(record);
+  }
+  return polls;
+}
+
 function replaceMetaTag(html, attrName, attrValue, content) {
   const escaped = escapeHtmlAttr(content);
   const re = new RegExp(
@@ -160,7 +374,9 @@ export default {
     // Enforce HTTPS for production hostnames
     if (
       url.protocol === 'http:' &&
-      (hostname === 'kalkulus.org' || hostname === 'www.kalkulus.org')
+      (hostname === 'kalkulus.org' ||
+        hostname === 'www.kalkulus.org' ||
+        hostname === 'anket.kalkulus.org')
     ) {
       return Response.redirect(`https://${url.host}${url.pathname}${url.search}`, 301);
     }
@@ -168,13 +384,128 @@ export default {
     const isRead = request.method === 'GET' || request.method === 'HEAD';
     const isHead = request.method === 'HEAD';
 
+    // Subdomain routing: anket.kalkulus.org -> /anket/index.html (gated noindex until launch)
+    if (
+      (hostname === 'anket.kalkulus.org' && isRead && (pathname === '/' || pathname === '/index.html')) ||
+      (isRead && (pathname === '/anket' || pathname === '/anket/' || pathname === '/anket/index.html'))
+    ) {
+      const assetRes = await env.ASSETS.fetch(
+        new Request(new URL('/anket/index.html', request.url), { method: 'GET' })
+      );
+      if (!assetRes.ok) {
+        return new Response(isHead ? null : 'Not found', {
+          status: 404,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', ...SECURITY_HEADERS },
+        });
+      }
+      const html = await assetRes.text();
+      return new Response(isHead ? null : html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          'X-Robots-Tag': 'noindex, nofollow',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    // GET/HEAD /api/polls — live Google Sheet CSV feed with 15-min edge cache & fallback
+    if (pathname === '/api/polls' && isRead) {
+      if (!env.POLLS_CSV_URL) {
+        return isHead
+          ? new Response(null, {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'public, max-age=60',
+              },
+            })
+          : jsonResponse(
+              { source: 'bundled', polls: null },
+              200,
+              { 'Cache-Control': 'public, max-age=60' }
+            );
+      }
+
+      try {
+        const sheetRes = await fetch(env.POLLS_CSV_URL, {
+          cf: { cacheTtl: 900, cacheEverything: true },
+        });
+        if (!sheetRes.ok) {
+          throw new Error(`SHEET_HTTP_${sheetRes.status}`);
+        }
+        const csvText = await readStreamWithByteLimit(sheetRes.body, MAX_POLLS_CSV_BYTES);
+        if (csvText === null) {
+          throw new Error('SHEET_CSV_TOO_LARGE');
+        }
+        const polls = csvToPollRecords(csvText);
+        if (polls.length === 0) {
+          return isHead
+            ? new Response(null, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json; charset=utf-8',
+                  'Cache-Control': 'no-store',
+                },
+              })
+            : jsonResponse(
+                { source: 'fallback', polls: null },
+                200,
+                { 'Cache-Control': 'no-store' }
+              );
+        }
+        const headers = {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=900',
+        };
+        if (isHead) return new Response(null, { status: 200, headers });
+        return jsonResponse(
+          {
+            source: 'sheet',
+            updatedAt: new Date().toISOString(),
+            count: polls.length,
+            polls,
+          },
+          200,
+          headers
+        );
+      } catch {
+        return isHead
+          ? new Response(null, {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'no-store',
+              },
+            })
+          : jsonResponse(
+              { source: 'fallback', polls: null },
+              200,
+              { 'Cache-Control': 'no-store' }
+            );
+      }
+    }
+
     // POST /api/share
     if (pathname === '/api/share' && request.method === 'POST') {
       if (!env.SCENARIOS) {
         return jsonResponse({ error: 'KV_NOT_CONFIGURED' }, 503);
       }
-      const rawText = await request.text();
-      if (rawText.length > MAX_PAYLOAD_BYTES) {
+      const originHeader = request.headers.get('Origin');
+      if (!isAllowedShareOrigin(originHeader)) {
+        return jsonResponse({ error: 'FORBIDDEN_ORIGIN' }, 403);
+      }
+      const contentType = (request.headers.get('Content-Type') || '').toLowerCase();
+      if (!contentType.startsWith('application/json')) {
+        return jsonResponse({ error: 'UNSUPPORTED_MEDIA_TYPE' }, 415);
+      }
+      const contentLength = Number(request.headers.get('Content-Length'));
+      if (Number.isFinite(contentLength) && contentLength > MAX_PAYLOAD_BYTES) {
+        return jsonResponse({ error: 'PAYLOAD_TOO_LARGE' }, 413);
+      }
+      const rawText = await readStreamWithByteLimit(request.body, MAX_PAYLOAD_BYTES);
+      if (rawText === null) {
         return jsonResponse({ error: 'PAYLOAD_TOO_LARGE' }, 413);
       }
       let payload;
@@ -198,8 +529,7 @@ export default {
         typeof payload.title === 'string' && payload.title.trim()
           ? payload.title.trim().slice(0, 80)
           : 'Kalkülüs Seçim Projeksiyonu';
-      const summary =
-        payload.summary && typeof payload.summary === 'object' ? payload.summary : null;
+      const summary = sanitizeShareSummary(payload.summary);
 
       const record = {
         id,
@@ -209,9 +539,14 @@ export default {
         createdAt: new Date().toISOString(),
       };
 
-      await env.SCENARIOS.put(`s:${id}`, JSON.stringify(record), {
-        expirationTtl: ONE_YEAR_SECONDS,
-      });
+      try {
+        await env.SCENARIOS.put(`s:${id}`, JSON.stringify(record), {
+          expirationTtl: ONE_YEAR_SECONDS,
+        });
+      } catch (err) {
+        console.error(JSON.stringify({ event: 'kv_put_error', route: '/api/share', msg: String(err) }));
+        return jsonResponse({ error: 'STORAGE_UNAVAILABLE' }, 503);
+      }
 
       return jsonResponse({ id, url: `${origin}/s/${id}` }, 201);
     }
@@ -223,7 +558,13 @@ export default {
         return jsonResponse({ error: 'KV_NOT_CONFIGURED' }, 503);
       }
       const id = apiMatch[1];
-      const stored = await env.SCENARIOS.get(`s:${id}`);
+      let stored = null;
+      try {
+        stored = await env.SCENARIOS.get(`s:${id}`);
+      } catch (err) {
+        console.error(JSON.stringify({ event: 'kv_get_error', route: '/api/share/:id', id, msg: String(err) }));
+        return jsonResponse({ error: 'STORAGE_UNAVAILABLE' }, 503);
+      }
       if (!stored) {
         return jsonResponse({ error: 'NOT_FOUND' }, 404);
       }
@@ -231,7 +572,8 @@ export default {
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=3600',
+          'Cache-Control': 'public, max-age=86400, immutable',
+          ...SECURITY_HEADERS,
         },
       });
     }
@@ -286,16 +628,25 @@ export default {
         }
       }
 
+      const shareUrl = `${origin}/s/${id}`;
+      html = html.replace(
+        /<meta[^>]*name=["']robots["'][^>]*>/i,
+        '<meta name="robots" content="noindex, follow" />'
+      );
+      html = html.replace(
+        /<link[^>]*rel=["']canonical["'][^>]*>/i,
+        `<link rel="canonical" href="${escapeHtmlAttr(shareUrl)}" />`
+      );
+
       if (record) {
         const ogTitle = `${record.title} — KALKÜLÜS`;
         const ogDesc = buildDescription(record);
-        const ogUrl = `${origin}/s/${id}`;
         const ogImg = `${origin}/og-image.png?v=2`;
 
         html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>`);
         html = replaceMetaTag(html, 'property', 'og:title', ogTitle);
         html = replaceMetaTag(html, 'property', 'og:description', ogDesc);
-        html = replaceMetaTag(html, 'property', 'og:url', ogUrl);
+        html = replaceMetaTag(html, 'property', 'og:url', shareUrl);
         html = replaceMetaTag(html, 'property', 'og:image', ogImg);
         html = replaceMetaTag(html, 'name', 'twitter:title', ogTitle);
         html = replaceMetaTag(html, 'name', 'twitter:description', ogDesc);
@@ -303,10 +654,12 @@ export default {
       }
 
       return new Response(isHead ? null : html, {
-        status: 200,
+        status: record ? 200 : 404,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
+          'Cache-Control': 'no-cache',
+          'X-Robots-Tag': 'noindex, follow',
+          ...SECURITY_HEADERS,
         },
       });
     }

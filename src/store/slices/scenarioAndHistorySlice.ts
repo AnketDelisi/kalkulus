@@ -2,6 +2,7 @@ import { captureScenarioSnapshot } from '../storeHistory';
 import { upgradeLegacyDefaultBuff } from '../../data/localBuffDefaults';
 import { clearAutoSaveDraft } from '../../utils/scenarioPersistence';
 import {
+  ensurePresidentialEmpiricalData,
   getCachedBaseline,
   getCachedLocalBaseline,
   getCachedRaw2023,
@@ -145,7 +146,7 @@ export function createScenarioAndHistorySlice({
     }),
 
   initBaselines: async () => {
-    await initCoreBaselines();
+    await Promise.all([initCoreBaselines(), ensurePresidentialEmpiricalData()]);
     if (get().baselinesReady) return;
     set((state) => {
       const base = getCachedBaseline(state.baselineId, state.customBaseline);

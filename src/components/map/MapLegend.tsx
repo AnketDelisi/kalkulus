@@ -36,7 +36,10 @@ export const MapLegend: React.FC<MapLegendProps> = ({
   presCandidates,
   zoomedProvinceId,
   ilceDrilldownEnabled,
-}) => (
+}) => {
+  void parties;
+  void presCandidates;
+  return (
   <div className="px-3 sm:px-4 py-2.5 bg-white border-t-[1.5px] border-[#090A0F] flex flex-wrap items-center justify-between gap-2 text-body">
     {mapColorMode === 'margin' ? (
       <div className="flex flex-wrap items-center gap-3 text-micro font-mono">
@@ -98,37 +101,12 @@ export const MapLegend: React.FC<MapLegendProps> = ({
         />
         <span className="text-[#090A0F] font-bold">%90+</span>
       </div>
+    ) : mapColorMode === 'runner_up' ? (
+      <span className="text-micro font-bold uppercase tracking-wider text-slate-500">
+        {lang === 'tr' ? '2. Parti/Aday Haritası' : 'Runner-up Map'}
+      </span>
     ) : (
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        {mapColorMode === 'runner_up' && (
-          <span className="text-micro font-bold uppercase tracking-wider text-slate-500 mr-1">
-            {lang === 'tr' ? '2. Parti/Aday:' : 'Runner-up:'}
-          </span>
-        )}
-        {electionMode === 'presidential'
-          ? presCandidates
-              .filter((c) => !c.isOther)
-              .map((c) => (
-                <div key={c.id} className="flex items-center gap-1.5">
-                  <span
-                    className="w-3 h-3 border border-[#090A0F]"
-                    style={{ backgroundColor: c.color }}
-                  />
-                  <span className="font-bold text-[#090A0F] text-micro">{c.shortName}</span>
-                </div>
-              ))
-          : parties
-              .filter((p) => !p.isOther)
-              .map((p) => (
-                <div key={p.id} className="flex items-center gap-1.5">
-                  <span
-                    className="w-3 h-3 border border-[#090A0F]"
-                    style={{ backgroundColor: p.color }}
-                  />
-                  <span className="font-bold text-[#090A0F] text-micro">{p.shortName}</span>
-                </div>
-              ))}
-      </div>
+      <div />
     )}
     <span className="text-micro text-slate-500 hidden sm:inline font-mono">
       {mapLayer === 'abroad_world'
@@ -148,4 +126,5 @@ export const MapLegend: React.FC<MapLegendProps> = ({
         : 'Click: select · Ctrl+K Jump · Esc National'}
     </span>
   </div>
-);
+  );
+};

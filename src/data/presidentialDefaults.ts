@@ -163,6 +163,24 @@ export function buildDefaultTransferMatrix(
   return matrix;
 }
 
+export const DEFAULT_CANDIDATE_TICKET_SPLITS: Record<string, Record<string, number>> = {
+  imamoglu: { YENI: 0.95, DEM: 0.85, TIP: 0.9, IYI: 0.15, CHP: 0.05, AKP: 0.02, ZP: 0.06, DP: 0.1, SAADET: 0.04, DEVA: 0.18 },
+  erdogan: { AKP: 0.94, MHP: 0.9, BBP: 0.88, HUDAPAR: 0.95, YRP: 0.12, A: 0.08, DEM: 0.05, DP: 0.05, SAADET: 0.08, DEVA: 0.1 },
+  dervisoglu: { IYI: 0.77, ZP: 0.82, DP: 0.85, MHP: 0.05 },
+  agiralioglu: { A: 0.92, IYI: 0.08, BBP: 0.12, MHP: 0.05, ZP: 0.12 },
+  erbakan: { YRP: 0.88, SAADET: 0.88, DEVA: 0.72, AKP: 0.04, HUDAPAR: 0.05 },
+  kilicdaroglu: { CHP: 0.95, YENI: 0.05, DEM: 0.1, TIP: 0.1 },
+};
+
+export const DEFAULT_CANDIDATE_2023_ANCHORS: Record<string, Record<string, number>> = {
+  imamoglu: { KILICDAROGLU: 1.0 },
+  erdogan: { ERDOGAN: 1.0 },
+  dervisoglu: { OGAN: 1.0 },
+  agiralioglu: { OGAN: 1.0 },
+  erbakan: { ERDOGAN: 0.65, OGAN: 0.35 },
+  kilicdaroglu: { KILICDAROGLU: 1.0 },
+};
+
 export function buildDefaultPresidentialR2Dynamics(
   candidates: PresidentialCandidateConfig[],
   neutral = false
@@ -178,5 +196,6 @@ export function buildDefaultPresidentialR2Dynamics(
     finalistDynamics,
     geographicTransferTilt: neutral ? 0 : 30,
     abroadRound2TurnoutMultiplier: neutral ? 1.0 : 1.04,
+    empiricalTurnoutCurvePct: neutral ? 0 : 65,
   };
 }

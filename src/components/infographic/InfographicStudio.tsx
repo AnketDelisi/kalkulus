@@ -380,26 +380,36 @@ export const InfographicStudio: React.FC = () => {
   const [comparisonArchiveData, setComparisonArchiveData] =
     useState<ResolvedComparisonArchive | null>(null);
   const [comparisonLoading, setComparisonLoading] = useState(false);
+  const [comparisonError, setComparisonError] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const effectiveComparisonId: ArchiveElectionId =
     config.comparisonArchiveId ?? getDefaultComparisonArchiveId(electionMode, activeArchiveId);
 
-  useEffect(() => {
-    if (config.template !== 'comparison') return;
-    const cached = comparisonCacheRef.current.get(effectiveComparisonId);
+  const loadComparisonArchive = (id: ArchiveElectionId) => {
+    const cached = comparisonCacheRef.current.get(id);
     if (cached) {
+      setComparisonError(null);
       setComparisonArchiveData(cached);
-      return;
+      return () => {};
     }
     let cancelled = false;
     setComparisonLoading(true);
-    void computeOfficialArchiveProjection(effectiveComparisonId)
+    setComparisonError(null);
+    void computeOfficialArchiveProjection(id)
       .then((res) => {
-        comparisonCacheRef.current.set(effectiveComparisonId, res);
+        comparisonCacheRef.current.set(id, res);
         if (!cancelled) setComparisonArchiveData(res);
       })
       .catch(() => {
-        if (!cancelled) setComparisonArchiveData(null);
+        if (!cancelled) {
+          setComparisonArchiveData(null);
+          setComparisonError(
+            lang === 'tr'
+              ? 'Karşılaştırma seçimi verisi yüklenemedi.'
+              : 'Failed to load comparison election data.'
+          );
+        }
       })
       .finally(() => {
         if (!cancelled) setComparisonLoading(false);
@@ -407,6 +417,11 @@ export const InfographicStudio: React.FC = () => {
     return () => {
       cancelled = true;
     };
+  };
+
+  useEffect(() => {
+    if (config.template !== 'comparison') return;
+    return loadComparisonArchive(effectiveComparisonId);
   }, [config.template, effectiveComparisonId]);
 
   useEffect(() => {
@@ -583,6 +598,7 @@ export const InfographicStudio: React.FC = () => {
     if (
       (config.mapLayer === '973_ilce' ||
         config.mapLayer === 'dual_il_ilce' ||
+        config.template === 'dual_summary' ||
         config.template === 'province_spotlight' ||
         comparisonNeedsIlceGeo ||
         hasCustomMap ||
@@ -871,32 +887,56 @@ export const InfographicStudio: React.FC = () => {
       ? `kalkulus-${electionMode}-${isPresR2Archive ? 'round2' : config.presRoundMode ?? 'round1'}-${config.template}`
       : `kalkulus-${electionMode}-${config.template}`;
 
+  const exportBlocked =
+    !provincesGeo ||
+    (config.template === 'dual_summary' && !ilcelerGeo) ||
+    (config.template === 'comparison' && (comparisonLoading || !comparisonArchiveData));
+
   const handleDownloadPng = async () => {
-    if (!svgRef.current) return;
+    if (!svgRef.current || exportBlocked) return;
     setIsExporting(true);
+    setExportError(null);
     try {
       await downloadSvgElementAsPng(svgRef.current, `${slugBase}-${exportScale}x.png`, exportScale, exportBg);
+    } catch {
+      setExportError(
+        lang === 'tr'
+          ? 'PNG oluşturulamadı. Mobil tarayıcıda 3x dikey dışa aktarma bellek sınırını aşabilir; 2x veya SVG deneyin.'
+          : 'PNG export failed. 3x vertical exports may exceed mobile canvas limits; try 2x or SVG.'
+      );
     } finally {
       setIsExporting(false);
     }
   };
 
   const handleDownloadSvg = () => {
-    if (!svgRef.current) return;
+    if (!svgRef.current || exportBlocked) return;
+    setExportError(null);
     downloadSvgElement(svgRef.current, `${slugBase}.svg`);
   };
 
   const handleCopyClipboard = async () => {
-    if (!svgRef.current) return;
+    if (!svgRef.current || exportBlocked) return;
     setIsExporting(true);
+    setExportError(null);
     try {
       const ok = await copySvgElementAsPng(svgRef.current, exportScale, exportBg);
       if (ok) {
         setCopiedBanner(true);
         setTimeout(() => setCopiedBanner(false), 2000);
+      } else {
+        setExportError(
+          lang === 'tr'
+            ? 'Tarayıcı panoya PNG kopyalamayı engelledi. Lütfen PNG İndir kullanın.'
+            : 'Clipboard PNG copy was blocked by your browser. Please use Download PNG.'
+        );
       }
     } catch {
-      // Fallback: silent no-op if clipboard API restricted
+      setExportError(
+        lang === 'tr'
+          ? 'Panoya kopyalama başarısız oldu. Lütfen PNG İndir kullanın.'
+          : 'Failed to copy to clipboard. Please use Download PNG.'
+      );
     } finally {
       setIsExporting(false);
     }
@@ -1962,7 +2002,7 @@ export const InfographicStudio: React.FC = () => {
 
             <button
               onClick={handleDownloadPng}
-              disabled={isExporting}
+              disabled={isExporting || exportBlocked}
               className="studio-btn-solid px-3 py-1.5 text-body inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
@@ -1971,7 +2011,8 @@ export const InfographicStudio: React.FC = () => {
 
             <button
               onClick={handleDownloadSvg}
-              className="studio-btn px-3 py-1.5 text-body"
+              disabled={exportBlocked}
+              className="studio-btn px-3 py-1.5 text-body disabled:opacity-50"
               title={lang === 'tr' ? 'Wikimedia uyumlu vektör SVG indir' : 'Download vector SVG'}
             >
               <FileCode2 className="w-3.5 h-3.5" />
@@ -1980,7 +2021,7 @@ export const InfographicStudio: React.FC = () => {
 
             <button
               onClick={handleCopyClipboard}
-              disabled={isExporting}
+              disabled={isExporting || exportBlocked}
               className="studio-btn px-3 py-1.5 text-body disabled:opacity-50"
             >
               {copiedBanner ? (
@@ -1998,8 +2039,43 @@ export const InfographicStudio: React.FC = () => {
           </div>
         </div>
 
+        {exportError && (
+          <div className="px-3 py-2 border border-rose-600 bg-rose-50 text-rose-800 text-micro font-medium flex items-center justify-between gap-2">
+            <span>{exportError}</span>
+            <button
+              type="button"
+              onClick={() => setExportError(null)}
+              className="font-bold underline shrink-0"
+            >
+              {lang === 'tr' ? 'Kapat' : 'Dismiss'}
+            </button>
+          </div>
+        )}
+
         {/* SVG Stage Container */}
-        <div className="studio-panel p-4 studio-map-grid flex items-center justify-center overflow-hidden">
+        <div className="studio-panel p-4 studio-map-grid relative flex items-center justify-center overflow-hidden min-h-[260px]">
+          {config.template === 'comparison' && (comparisonLoading || comparisonError || !comparisonArchiveData) && (
+            <div className="absolute inset-0 z-10 bg-white/90 flex flex-col items-center justify-center gap-2 p-6 text-center">
+              {comparisonError ? (
+                <>
+                  <p className="text-body font-bold text-rose-700">{comparisonError}</p>
+                  <button
+                    type="button"
+                    onClick={() => loadComparisonArchive(effectiveComparisonId)}
+                    className="studio-btn px-3 py-1.5 text-micro font-bold"
+                  >
+                    {lang === 'tr' ? 'Tekrar Dene' : 'Retry'}
+                  </button>
+                </>
+              ) : (
+                <p className="text-body font-mono font-semibold text-[#090A0F]">
+                  {lang === 'tr'
+                    ? 'Geçmiş seçim verisi yükleniyor...'
+                    : 'Loading historical election data...'}
+                </p>
+              )}
+            </div>
+          )}
           <div
             style={
               config.transparentBg

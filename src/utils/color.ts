@@ -103,7 +103,7 @@ export interface PartyBoxTheme {
  * - Others: party color background with WCAG-contrast white/dark ink
  */
 export function getDynamicPartyBoxTheme(_partyId: string, partyColor: string): PartyBoxTheme {
-  return { bg: partyColor, fg: '#FFFFFF', border: partyColor };
+  return { bg: partyColor, fg: getContrastTextColor(partyColor), border: partyColor };
 }
 
 /**

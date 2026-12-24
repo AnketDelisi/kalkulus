@@ -116,9 +116,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   return (
     <header className="bg-white border-b-[1.5px] border-[#090A0F] sticky top-0 z-30">
-      <div className="max-w-[1720px] mx-auto px-2.5 sm:px-5 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2">
-        {/* Top Row (Mobile: Row 1; Desktop: Left + Right combined cleanly) */}
-        <div className="flex items-center justify-between gap-2 w-full md:w-auto">
+      <div className="max-w-[1720px] mx-auto px-2.5 sm:px-5 py-1.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-1.5 xl:gap-2">
+        {/* Top Row (Mobile/Tablet: Row 1; Desktop xl+: Left + Right combined cleanly) */}
+        <div className="flex flex-wrap items-center justify-between gap-y-1.5 gap-x-2 w-full xl:w-auto">
           <div className="flex items-center gap-2 shrink-0">
             <img
               src={resolveAssetUrl('kalkulus-logo.png')}
@@ -170,8 +170,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             </div>
           </div>
 
-          {/* Mobile compact action icons on Row 1 right */}
-          <div className="flex md:hidden items-center gap-1 shrink-0">
+          {/* Mobile/Tablet compact action icons on Row 1 right */}
+          <div className="flex xl:hidden items-center gap-1 shrink-0">
             <button
               onClick={undo}
               disabled={!canUndo}
@@ -231,56 +231,56 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           </div>
         </div>
 
-        {/* Center / Mobile Row 2: Workspace Tabs */}
-        <nav className="grid grid-cols-5 md:flex items-center border-[1.5px] border-[#090A0F] bg-white text-micro sm:text-body font-medium w-full md:w-auto shrink-0">
+        {/* Center / Mobile+Tablet Row 2: Workspace Tabs */}
+        <nav className="flex items-center overflow-x-auto border-[1.5px] border-[#090A0F] bg-white text-micro sm:text-body font-medium w-full xl:w-auto shrink-0">
           <button
             onClick={() => {
               if (activeArchiveId) exitArchiveMode();
               onChangeTab('studio');
             }}
-            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 xl:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
               activeTab === 'studio' && !activeArchiveId
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-slate-100'
             }`}
           >
-            <Map className="w-3.5 h-3.5" />
+            <Map className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === 'tr' ? 'Harita' : 'Map'}</span>
           </button>
 
           <button
             onClick={() => onChangeTab('tables')}
-            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 xl:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
               activeTab === 'tables'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-slate-100'
             }`}
           >
-            <BarChart3 className="w-3.5 h-3.5" />
+            <BarChart3 className="w-3.5 h-3.5 shrink-0" />
             <span>{tablesTabLabel}</span>
           </button>
 
           <button
             onClick={() => onChangeTab('infographic')}
-            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 xl:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
               activeTab === 'infographic'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-slate-100'
             }`}
           >
-            <ImageIcon className="w-3.5 h-3.5" />
+            <ImageIcon className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === 'tr' ? 'İnfografik' : 'Infographic'}</span>
           </button>
 
           <button
             onClick={() => onChangeTab('night')}
-            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 xl:py-1 border-r border-[#090A0F] whitespace-nowrap transition-colors ${
               activeTab === 'night'
                 ? 'bg-[#090A0F] text-white'
                 : 'text-[#090A0F] hover:bg-slate-100'
             }`}
           >
-            <Radio className="w-3.5 h-3.5" />
+            <Radio className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === 'tr' ? 'Seçim Gecesi' : 'Election Night'}</span>
           </button>
 
@@ -291,7 +291,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 void enterArchiveElection('2023_general');
               }
             }}
-            className={`flex items-center justify-center gap-1.5 px-2.5 py-2 md:py-1 whitespace-nowrap transition-colors ${
+            className={`flex-1 flex items-center justify-center gap-1 px-2 py-2 xl:py-1 whitespace-nowrap transition-colors ${
               activeArchiveId && activeTab === 'studio'
                 ? 'bg-[#090A0F] text-white font-semibold'
                 : activeArchiveId
@@ -299,7 +299,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 : 'text-[#090A0F] hover:bg-slate-100'
             }`}
           >
-            <History className="w-3.5 h-3.5" />
+            <History className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === 'tr' ? 'Arşiv' : 'Archive'}</span>
             {activeArchiveId && activeTab !== 'studio' && (
               <span className="w-1.5 h-1.5 bg-[#090A0F] inline-block" />
@@ -308,7 +308,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         </nav>
 
         {/* Desktop Right: Undo/Redo + Action Controls */}
-        <div className="hidden md:flex items-center gap-1.5 text-micro sm:text-body shrink-0">
+        <div className="hidden xl:flex items-center gap-1.5 text-micro sm:text-body shrink-0">
           <div className="inline-flex border-[1.5px] border-[#090A0F] bg-white">
             <button
               onClick={undo}
@@ -401,7 +401,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
       {/* Mobile Lock Clear Banner when locks exist */}
       {totalLocks > 0 && (
-        <div className="md:hidden px-2.5 py-1 bg-amber-300 border-t border-[#090A0F] flex items-center justify-between text-micro font-bold text-[#090A0F]">
+        <div className="xl:hidden px-2.5 py-1 bg-amber-300 border-t border-[#090A0F] flex items-center justify-between text-micro font-bold text-[#090A0F]">
           <span className="flex items-center gap-1 font-mono">
             <Lock className="w-3 h-3" />
             {totalLocks} {lang === 'tr' ? 'kilitli birim aktif' : 'locked units'}

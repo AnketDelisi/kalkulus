@@ -98,7 +98,8 @@ export interface CorridorFlowPlan {
 export function computeNationalCorridorFlowPlan(
   parentBaseShares: Record<string, number>,
   parentTargetShares: Record<string, number>,
-  partyIds: string[]
+  partyIds: string[],
+  affinityFn?: (fromId: string, toId: string) => number
 ): CorridorFlowPlan {
   const losers: string[] = [];
   const gainers: string[] = [];
@@ -123,8 +124,9 @@ export function computeNationalCorridorFlowPlan(
     return { losers, gainers, rates };
   }
 
+  const resolveAffinity = affinityFn ?? getPartyCorridorAffinity;
   const matrix: number[][] = losers.map((l) =>
-    gainers.map((g) => Math.max(1e-6, losses[l] * gains[g] * getPartyCorridorAffinity(l, g)))
+    gainers.map((g) => Math.max(1e-6, losses[l] * gains[g] * resolveAffinity(l, g)))
   );
 
   // 12 Sinkhorn / biproportional scaling iterations

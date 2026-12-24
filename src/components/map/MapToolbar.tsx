@@ -521,7 +521,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
             aria-haspopup="menu"
             className={`px-2.5 py-1 border-[1.5px] border-[#090A0F] text-micro font-medium flex items-center gap-1.5 transition-colors ${
               viewMenuOpen
-                ? 'bg-[#090A0F] text-white'
+                ? 'bg-[#090A0F] text-white studio-dark-surface hover:bg-slate-800'
                 : 'bg-white text-[#090A0F] hover:bg-slate-100'
             }`}
             title={
@@ -547,7 +547,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
           {viewMenuOpen && (
             <div
               role="menu"
-              className="absolute right-0 top-full mt-1.5 w-64 bg-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.16)] z-40 py-1"
+              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-64 bg-white border-[1.5px] border-[#090A0F] shadow-[4px_4px_0px_rgba(9,10,15,0.16)] z-40 py-1"
             >
               <div className="px-3 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">
                 {lang === 'tr' ? 'Harita Görünümü' : 'Map Display'}

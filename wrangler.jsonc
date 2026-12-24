@@ -5,12 +5,15 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/s/*", "/og/*"]
+    "run_worker_first": ["/", "/anket*", "/api/*", "/s/*", "/og/*"]
   },
   "kv_namespaces": [
     {
       "binding": "SCENARIOS",
       "id": "f0403dc82a834e0aa018d7fbd3e22671"
     }
-  ]
+  ],
+  "observability": {
+    "enabled": true
+  }
 }

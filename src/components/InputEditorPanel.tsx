@@ -954,28 +954,88 @@ export const InputEditorPanel: React.FC = () => {
           return (
             <div
               key={party.id}
-              className="group flex items-center gap-2.5 py-2 px-1 hover:bg-slate-50 transition-colors"
+              className="group flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 py-2 px-1 hover:bg-slate-50 transition-colors"
             >
-              {/* Party Logo (tinted with party color) + Party Code */}
-              <div className="flex items-center gap-2 w-24 shrink-0">
-                <PartyLogo
-                  logoUrl={party.logoUrl}
-                  color={party.color}
-                  preserveColors={party.logoPreserveColors}
-                  alt={party.shortName}
-                  className="w-5 h-5"
-                  fallbackSwatch
-                />
-                <span
-                  className="font-bold text-body text-[#090A0F] truncate"
-                  title={party.fullName}
-                >
-                  {party.shortName}
-                </span>
+              {/* Party Logo + Name (top-left on mobile, left on desktop) */}
+              <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
+                <div className="flex items-center gap-2 w-24 shrink-0">
+                  <PartyLogo
+                    logoUrl={party.logoUrl}
+                    color={party.color}
+                    preserveColors={party.logoPreserveColors}
+                    alt={party.shortName}
+                    className="w-5 h-5"
+                    fallbackSwatch
+                  />
+                  <span
+                    className="font-bold text-body text-[#090A0F] truncate"
+                    title={party.fullName}
+                  >
+                    {party.shortName}
+                  </span>
+                </div>
+
+                {/* Desktop inline Precision Range Slider */}
+                <div className="hidden sm:flex flex-1 items-center min-w-[60px]">
+                  <BatchedRangeSlider
+                    min={0}
+                    max={70}
+                    step={0.1}
+                    value={Math.min(70, val)}
+                    onCommit={(nextVal) => handleShareChange(party.id, nextVal)}
+                    className="w-full studio-slider"
+                    aria-label={party.shortName}
+                  />
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {/* Delta Badge */}
+                  <span
+                    className={`w-12 text-right text-micro font-bold shrink-0 ${
+                      delta > 0.05
+                        ? 'text-emerald-600'
+                        : delta < -0.05
+                        ? 'text-rose-600'
+                        : 'text-slate-400'
+                    }`}
+                  >
+                    {delta >= 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)}
+                  </span>
+
+                  {/* Sharp Numeric Input */}
+                  <div className="relative flex items-center shrink-0">
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      step={0.1}
+                      value={val}
+                      onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
+                      aria-label={`${party.shortName} %`}
+                      className="w-[74px] studio-input border-[#090A0F] pr-5 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <span className="absolute right-1.5 text-micro text-slate-400 pointer-events-none">
+                      %
+                    </span>
+                  </div>
+
+                  {/* Projected Seats Pill */}
+                  {seats !== undefined && (
+                    <span
+                      className={`w-14 text-center py-1 text-micro font-bold shrink-0 border ${
+                        seats > 0
+                          ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                          : 'bg-slate-100 text-slate-400 border-slate-200'
+                      }`}
+                    >
+                      {seats} {lang === 'tr' ? 'MV' : 'MP'}
+                    </span>
+                  )}
+                </div>
               </div>
 
-              {/* Precision Range Slider */}
-              <div className="flex-1 flex items-center">
+              {/* Mobile full-width Precision Range Slider */}
+              <div className="flex sm:hidden items-center w-full px-0.5 pt-0.5">
                 <BatchedRangeSlider
                   min={0}
                   max={70}
@@ -983,50 +1043,9 @@ export const InputEditorPanel: React.FC = () => {
                   value={Math.min(70, val)}
                   onCommit={(nextVal) => handleShareChange(party.id, nextVal)}
                   className="w-full studio-slider"
+                  aria-label={party.shortName}
                 />
               </div>
-
-              {/* Delta Badge */}
-              <span
-                className={`w-12 text-right text-micro font-bold shrink-0 ${
-                  delta > 0.05
-                    ? 'text-emerald-600'
-                    : delta < -0.05
-                    ? 'text-rose-600'
-                    : 'text-slate-400'
-                }`}
-              >
-                {delta >= 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)}
-              </span>
-
-              {/* Sharp Numeric Input */}
-              <div className="relative flex items-center shrink-0">
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  step={0.1}
-                  value={val}
-                  onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
-                  className="w-16 studio-input border-[#090A0F] pr-4 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F]"
-                />
-                <span className="absolute right-1.5 text-micro text-slate-400 pointer-events-none">
-                  %
-                </span>
-              </div>
-
-              {/* Projected Seats Pill */}
-              {seats !== undefined && (
-                <span
-                  className={`w-14 text-center py-1 text-micro font-bold shrink-0 border ${
-                    seats > 0
-                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                      : 'bg-slate-100 text-slate-400 border-slate-200'
-                  }`}
-                >
-                  {seats} {lang === 'tr' ? 'MV' : 'MP'}
-                </span>
-              )}
             </div>
           );
         };

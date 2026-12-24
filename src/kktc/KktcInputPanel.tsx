@@ -398,7 +398,7 @@ export const KktcInputPanel: React.FC = () => {
                   step={0.1}
                   value={val}
                   onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
-                  className="w-16 studio-input border-[#090A0F] pr-4 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F]"
+                  className="w-[74px] studio-input border-[#090A0F] pr-5 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <span className="absolute right-1.5 text-micro text-slate-400 pointer-events-none">
                   %

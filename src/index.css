@@ -448,6 +448,15 @@ html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface) {
   color: #090a0f;
 }
 
+html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface) .text-slate-300,
+html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface) .text-slate-400 {
+  color: #475569;
+}
+
+html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface) .text-white {
+  color: #090a0f;
+}
+
 html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface):hover,
 html.dark .bg-\[\#090A0F\].text-white:not(.studio-dark-surface).hover\:bg-slate-800:hover {
   background-color: #e2e8f0;

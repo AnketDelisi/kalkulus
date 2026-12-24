@@ -145,7 +145,7 @@ type PresidentialKeys =
 export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pick<ElectionStoreState, PresidentialKeys> {
   return {
     presBaselineId: 'blended_90_10',
-    presSwingMode: 'log_odds',
+    presSwingMode: 'corridor',
     presCandidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
     presTargetShares: initialPresTargetShares,
     presTargetTurnout: initialBaseline.nationalBaseTurnout,
@@ -697,7 +697,7 @@ export function createPresidentialSlice({ set, commit }: StoreSliceContext): Pic
       const presR2Dynamics = buildDefaultPresidentialR2Dynamics(presCandidates);
       const next = {
         ...state,
-        presSwingMode: 'log_odds' as SwingMode,
+        presSwingMode: 'corridor' as SwingMode,
         presCandidates,
         presTargetShares,
         presTargetTurnout: base.nationalBaseTurnout,

@@ -245,14 +245,16 @@ export const PresidentialRunoffCard: React.FC = () => {
         {hasRunoff && firstCand && secondCand && firstR2 && secondR2 && (
           <div>
             <div className="flex items-center justify-between text-micro mb-1 font-mono tabular-nums">
-              <span className="font-bold" style={{ color: firstCand.color }}>
-                {firstCand.shortName} {formatPct(firstR2.share, lang, 2)}
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#090A0F]">
+                <span className="w-2.5 h-2.5 shrink-0 border border-[#090A0F]/30" style={{ backgroundColor: firstCand.color }} />
+                <span>{firstCand.shortName} {formatPct(firstR2.share, lang, 2)}</span>
               </span>
               <span className="text-slate-500">
                 {lang === 'tr' ? '2. Tur Düellosu' : '2nd Round Duel'}
               </span>
-              <span className="font-bold" style={{ color: secondCand.color }}>
-                {formatPct(secondR2.share, lang, 2)} {secondCand.shortName}
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#090A0F]">
+                <span>{formatPct(secondR2.share, lang, 2)} {secondCand.shortName}</span>
+                <span className="w-2.5 h-2.5 shrink-0 border border-[#090A0F]/30" style={{ backgroundColor: secondCand.color }} />
               </span>
             </div>
             <div className="relative h-5 border border-[#090A0F] flex overflow-hidden">

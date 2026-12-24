@@ -418,6 +418,8 @@ export interface PresidentialRound2Dynamics {
   geographicTransferTilt: number;
   /** 0.50..1.50: independent Round 2 multiplier for abroad turnout */
   abroadRound2TurnoutMultiplier: number;
+  /** 0..100: empirical 2023 R1->R2 ilçe turnout-delta curve intensity (default 65; 0 = flat) */
+  empiricalTurnoutCurvePct?: number;
 }
 
 export interface PresidentialCandidateSummary {

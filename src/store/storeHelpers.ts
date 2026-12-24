@@ -2,6 +2,7 @@ import { ScenarioHistoryManager } from './storeHistory';
 import {
   getCachedBaseline,
   getCachedLocalBaseline,
+  getCachedPresidentialEmpiricalData,
   getCachedRaw2023,
   getCachedRawBaseline,
   loadRawBaseline,
@@ -208,6 +209,9 @@ export function recomputePresidential(state: {
   const transferMatrix = state.presTransferMatrix;
   const finalists = state.presTransferFinalists || ['imamoglu', 'erdogan'];
 
+  const empiricalData = state.activeArchiveId ? null : getCachedPresidentialEmpiricalData();
+  const isArchiveMode = Boolean(state.activeArchiveId);
+
   const proj = computePresidentialProjection({
     baseline,
     parties: state.parties,
@@ -227,6 +231,8 @@ export function recomputePresidential(state: {
     transferMatrix,
     round2Dynamics: state.presR2Dynamics,
     referencePartyWeights: DEFAULT_TARGET_SHARES,
+    empiricalData,
+    isArchiveMode,
   });
 
   const newFirstId = proj.round1.leadingCandidateId || 'imamoglu';
@@ -264,6 +270,8 @@ export function recomputePresidential(state: {
         transferMatrix: swappedMatrix,
         round2Dynamics: state.presR2Dynamics,
         referencePartyWeights: DEFAULT_TARGET_SHARES,
+        empiricalData,
+        isArchiveMode,
       });
     } else {
       // A new candidate entered the top 2: regenerate default matrix
@@ -289,6 +297,8 @@ export function recomputePresidential(state: {
         transferMatrix: defaultMatrix,
         round2Dynamics: state.presR2Dynamics,
         referencePartyWeights: DEFAULT_TARGET_SHARES,
+        empiricalData,
+        isArchiveMode,
       });
     }
   }
@@ -629,7 +639,7 @@ export const initialPresidentialProjection = computePresidentialProjection({
   baseline: initialBaseline,
   parties: DEFAULT_PARTIES,
   candidates: DEFAULT_PRESIDENTIAL_CANDIDATES,
-  swingMode: 'log_odds',
+  swingMode: 'corridor',
   candidateTargetShares: initialPresTargetShares,
   targetTurnout: initialBaseline.nationalBaseTurnout,
   voterScaleFactor: 1.0,

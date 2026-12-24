@@ -272,6 +272,8 @@ export function rakeUnitSharesToTarget(
 
 const CORRIDOR_HYBRID_WEIGHT = 0.4;
 
+const MINOR_OUTLIER_CAP_PARTIES = new Set(['SAADET', 'DEVA', 'DP', 'A']);
+
 function blendCorridorWithProportional(
   unitBaseShares: Record<string, number>,
   parentBaseShares: Record<string, number>,
@@ -293,8 +295,7 @@ function blendCorridorWithProportional(
     parentBaseShares,
     parentTargetShares,
     'proportional',
-    parties,
-    maxMinorOutlierMultiplier
+    parties
   );
   const blended: Record<string, number> = {};
   for (const p of parties) {
@@ -303,7 +304,12 @@ function blendCorridorWithProportional(
     let val =
       CORRIDOR_HYBRID_WEIGHT * (corShares[p.id] ?? 0) +
       (1 - CORRIDOR_HYBRID_WEIGHT) * (propShares[p.id] ?? 0);
-    if (maxMinorOutlierMultiplier && p.id !== 'HUDAPAR' && pBase < 1.6 && pTarget > 0) {
+    if (
+      maxMinorOutlierMultiplier &&
+      MINOR_OUTLIER_CAP_PARTIES.has(p.id) &&
+      pBase < 1.6 &&
+      pTarget > 0
+    ) {
       val = Math.min(val, pTarget * maxMinorOutlierMultiplier);
     }
     blended[p.id] = val;
@@ -322,13 +328,15 @@ export function swingShareVector(
   parentTargetShares: Record<string, number>,
   swingMode: SwingMode,
   parties: PartyConfig[],
-  maxMinorOutlierMultiplier?: number
+  maxMinorOutlierMultiplier?: number,
+  affinityFn?: (fromId: string, toId: string) => number
 ): Record<string, number> {
   if (swingMode === 'corridor') {
     const plan = computeNationalCorridorFlowPlan(
       parentBaseShares,
       parentTargetShares,
-      parties.map((p) => p.id)
+      parties.map((p) => p.id),
+      affinityFn
     );
     return blendCorridorWithProportional(
       unitBaseShares,

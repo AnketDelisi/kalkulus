@@ -172,15 +172,17 @@ export const ParliamentHemicycle: React.FC = () => {
         <div className="flex flex-wrap gap-1.5">
           {seatParties.map((p) => {
             const active = coalitionIds.includes(p.id);
-            const fg = active ? getContrastTextColor(p.color) : '#090A0F';
+            const fg = active ? getContrastTextColor(p.color) : undefined;
             return (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => toggleCoalitionParty(p.id)}
-                className="inline-flex items-center gap-1.5 px-2 py-1 text-micro font-bold border transition-all"
+                className={`inline-flex items-center gap-1.5 px-2 py-1 text-micro font-bold border transition-all ${
+                  active ? '' : 'bg-white text-[#090A0F] hover:bg-slate-50'
+                }`}
                 style={{
-                  backgroundColor: active ? p.color : '#FFFFFF',
+                  backgroundColor: active ? p.color : undefined,
                   color: fg,
                   borderColor: active ? p.color : 'rgba(9,10,15,0.28)',
                 }}

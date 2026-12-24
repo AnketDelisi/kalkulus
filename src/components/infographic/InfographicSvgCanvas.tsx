@@ -3845,7 +3845,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                         {/* Vote % & Optional Delta */}
                         {showDelta && (
                           <text
-                            x={rightEdge - 58}
+                            x={rightEdge - (pctDecimals === 2 ? 70 : 62)}
                             y={labelY}
                             textAnchor="end"
                             fontSize={Math.max(9.5, Math.min(11, voteRowH * 0.27))}
@@ -4271,7 +4271,11 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 isRightSide && config.showDeltaColumn && row.deltaShare !== undefined;
               const deltaVal = row.deltaShare ?? 0;
               const deltaPrim = row.deltaPrimary ?? 0;
-              const primRightOffset = showStat ? (isRightSide ? 116 : 92) : 56;
+              const statReserve = showStat ? (isRightSide ? 86 : 58) : 0;
+              const pctX = showStat ? rightEdge - statReserve - 10 : rightEdge;
+              const deltaX = pctX - (pctDecimals === 2 ? 68 : 58);
+              const nameAvailW = Math.max(48, (showDelta ? deltaX - 42 : pctX - 58) - contentX);
+              const maxNameChars = Math.max(6, Math.min(18, Math.floor(nameAvailW / 7.2)));
 
               return (
                 <g key={`${keyPrefix}-${row.id}`}>
@@ -4316,13 +4320,13 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     fontWeight={row.isWinner ? 800 : 700}
                     fill={palette.ink}
                   >
-                    {truncateText(row.shortName, 16)}
+                    {truncateText(row.shortName, maxNameChars)}
                   </text>
 
                   {/* Optional Share Delta */}
                   {showDelta && (
                     <text
-                      x={rightEdge - primRightOffset}
+                      x={deltaX}
                       y={labelY}
                       textAnchor="end"
                       fontSize={Math.max(9.5, Math.min(11, rowH * 0.27))}
@@ -4341,7 +4345,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
 
                   {/* Bold Vote % */}
                   <text
-                    x={showStat ? rightEdge - (isRightSide ? 64 : 46) : rightEdge}
+                    x={pctX}
                     y={labelY}
                     textAnchor="end"
                     fontSize={Math.max(11, Math.min(14, rowH * 0.35))}

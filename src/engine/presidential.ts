@@ -1,5 +1,11 @@
 import { ABROAD_COUNTRIES_2023 } from '../data/abroadCountries';
-import { getDefaultTransferForCandidate } from '../data/presidentialDefaults';
+import type { PresidentialEmpiricalData } from '../data/baselineCache';
+import {
+  DEFAULT_CANDIDATE_2023_ANCHORS,
+  DEFAULT_CANDIDATE_TICKET_SPLITS,
+  DEFAULT_PRESIDENTIAL_CANDIDATES,
+  getDefaultTransferForCandidate,
+} from '../data/presidentialDefaults';
 import {
   AbroadVoteConfig,
   BaselineDataset,
@@ -16,7 +22,14 @@ import {
 } from '../types/election';
 import { allocateVotesLargestRemainder } from './abroad';
 import { applyLocalBuffsToShares, resolveMatchingBuffs } from './buffs';
-import { IlceOverride, ProvinceOverride, applyTurnoutMultipliers, swingShareVector } from './swing';
+import { getPartyCorridorAffinity } from './corridorFlow';
+import {
+  IlceOverride,
+  ProvinceOverride,
+  applyTurnoutMultipliers,
+  rakeUnitSharesToTarget,
+  swingShareVector,
+} from './swing';
 
 export interface PresidentialEngineInput {
   baseline: BaselineDataset;
@@ -39,6 +52,159 @@ export interface PresidentialEngineInput {
   round2Dynamics?: PresidentialRound2Dynamics;
   /** Reference party weights used only when splitting a proxy-backed party (e.g. YENI & CHP split across different candidates) */
   referencePartyWeights?: Record<string, number>;
+  /** Empirical 2023 Presidential R1 shares & R1->R2 turnout delta curve (live mode only) */
+  empiricalData?: PresidentialEmpiricalData | null;
+  /** True when projecting an official historical archive (disables hybrid anchor & empirical curve) */
+  isArchiveMode?: boolean;
+}
+
+function buildCandidateCorridorAffinityFn(
+  candidates: PresidentialCandidateConfig[],
+  referencePartyWeights: Record<string, number>
+): (fromId: string, toId: string) => number {
+  const byId = new Map(candidates.map((c) => [c.id, c]));
+  const cache = new Map<string, number>();
+  return (fromId: string, toId: string): number => {
+    if (fromId === toId) return 1.0;
+    const key = `${fromId}|${toId}`;
+    const hit = cache.get(key);
+    if (hit !== undefined) return hit;
+
+    const cA = byId.get(fromId);
+    const cB = byId.get(toId);
+    if (!cA || !cB || cA.backingPartyIds.length === 0 || cB.backingPartyIds.length === 0) {
+      cache.set(key, 0.45);
+      return 0.45;
+    }
+
+    let wSum = 0;
+    let aSum = 0;
+    for (const pA of cA.backingPartyIds) {
+      const wA = Math.max(0.2, referencePartyWeights[pA] ?? 1);
+      for (const pB of cB.backingPartyIds) {
+        const wB = Math.max(0.2, referencePartyWeights[pB] ?? 1);
+        const w = wA * wB;
+        wSum += w;
+        aSum += w * getPartyCorridorAffinity(pA, pB);
+      }
+    }
+    const res = wSum > 0 ? aSum / wSum : 0.45;
+    cache.set(key, res);
+    return res;
+  };
+}
+
+const DEFAULT_PRIMARY_BY_PARTY: Record<string, string> = {};
+for (const dc of DEFAULT_PRESIDENTIAL_CANDIDATES) {
+  for (const pid of dc.backingPartyIds) {
+    if (!DEFAULT_PRIMARY_BY_PARTY[pid]) {
+      DEFAULT_PRIMARY_BY_PARTY[pid] = dc.id;
+    }
+  }
+}
+
+const DEFAULT_SPLIT_TARGETS_BY_PARTY: Record<
+  string,
+  Array<{ candidateId: string; weight: number }>
+> = {};
+for (const [cid, splitMap] of Object.entries(DEFAULT_CANDIDATE_TICKET_SPLITS)) {
+  for (const [pid, weight] of Object.entries(splitMap)) {
+    if (weight <= 0) continue;
+    if (!DEFAULT_SPLIT_TARGETS_BY_PARTY[pid]) DEFAULT_SPLIT_TARGETS_BY_PARTY[pid] = [];
+    DEFAULT_SPLIT_TARGETS_BY_PARTY[pid].push({ candidateId: cid, weight });
+  }
+}
+
+function deriveHybridPartySharesForUnit(
+  unitPartyShares: Record<string, number>,
+  candidates: PresidentialCandidateConfig[],
+  partyById: Record<string, PartyConfig>,
+  _referencePartyWeights: Record<string, number>
+): Record<string, number> {
+  const candIdSet = new Set(candidates.map((c) => c.id));
+  const currentPrimaryByParty: Record<string, string> = {};
+  const explicitClaimantsByParty: Record<string, string[]> = {};
+
+  for (const c of candidates) {
+    for (const pid of c.backingPartyIds) {
+      if (!currentPrimaryByParty[pid]) currentPrimaryByParty[pid] = c.id;
+      if (!explicitClaimantsByParty[pid]) explicitClaimantsByParty[pid] = [];
+      explicitClaimantsByParty[pid].push(c.id);
+    }
+  }
+
+  const out: Record<string, number> = {};
+  for (const c of candidates) out[c.id] = 0;
+  const otherCand = candidates.find((c) => c.isOther) || candidates[candidates.length - 1];
+
+  const allocatePartyShare = (pid: string, share: number) => {
+    const defPrimary = DEFAULT_PRIMARY_BY_PARTY[pid];
+    const curPrimary = currentPrimaryByParty[pid];
+    const defSplits = DEFAULT_SPLIT_TARGETS_BY_PARTY[pid];
+
+    if (
+      defPrimary &&
+      curPrimary === defPrimary &&
+      defSplits &&
+      defSplits.length > 0 &&
+      defSplits.every((s) => candIdSet.has(s.candidateId))
+    ) {
+      const totalW = defSplits.reduce((s, cl) => s + cl.weight, 0);
+      const denom = totalW > 0 ? totalW : 1;
+      for (const cl of defSplits) {
+        out[cl.candidateId] += share * (cl.weight / denom);
+      }
+      return;
+    }
+
+    const claimants = explicitClaimantsByParty[pid];
+    if (claimants && claimants.length > 0) {
+      const perCand = share / claimants.length;
+      for (const cid of claimants) out[cid] += perCand;
+      return;
+    }
+
+    const p = partyById[pid];
+    if (p?.proxyWeights) {
+      const entries = Object.entries(p.proxyWeights).filter(([, pw]) => pw > 0);
+      const pwSum = entries.reduce((s, [, pw]) => s + pw, 0);
+      if (pwSum > 0) {
+        for (const [proxyPid, pw] of entries) {
+          const proxyClaimants = explicitClaimantsByParty[proxyPid];
+          if (proxyClaimants && proxyClaimants.length > 0) {
+            const perCand = (share * (pw / pwSum)) / proxyClaimants.length;
+            for (const cid of proxyClaimants) out[cid] += perCand;
+          } else if (otherCand) {
+            out[otherCand.id] += share * (pw / pwSum);
+          }
+        }
+        return;
+      }
+    }
+
+    if (otherCand) out[otherCand.id] += share;
+  };
+
+  for (const [pid, share] of Object.entries(unitPartyShares)) {
+    if (share <= 0) continue;
+    allocatePartyShare(pid, share);
+  }
+
+  return normalizeCandidateVector(out, candidates);
+}
+
+function getEmpiricalAnchorValue(
+  empShares: Record<string, number> | undefined,
+  candidateId: string
+): number | null {
+  if (!empShares) return null;
+  const anchor = DEFAULT_CANDIDATE_2023_ANCHORS[candidateId];
+  if (!anchor) return null;
+  let sum = 0;
+  for (const [key, w] of Object.entries(anchor)) {
+    sum += (empShares[key] ?? 0) * w;
+  }
+  return sum;
 }
 
 function toCandidatePseudoParties(candidates: PresidentialCandidateConfig[]): PartyConfig[] {
@@ -179,36 +345,79 @@ export function computePresidentialProjection(
     ilceOverrides,
     abroadCountryOverrides = {},
     localBuffs = [],
+    buffPreserveNational = true,
     transferMatrix,
     referencePartyWeights = {},
+    empiricalData = null,
+    isArchiveMode = false,
   } = input;
+  const useEmpirical = !isArchiveMode && Boolean(empiricalData);
   const provRegionById = new Map(baseline.provinces.map((p) => [p.id, p.region]));
 
   const partyById: Record<string, PartyConfig> = {};
   for (const p of parties) partyById[p.id] = p;
 
   const pseudoParties = toCandidatePseudoParties(candidates);
+  const candidateAffinityFn = buildCandidateCorridorAffinityFn(candidates, referencePartyWeights);
   const normalizedTarget = normalizeCandidateVector(candidateTargetShares, candidates);
   const turnoutDelta = targetTurnout - baseline.nationalBaseTurnout;
 
   // 1. Pre-compute candidate baseline shares per ilçe, province, abroad, and national aggregate
+  const ilcePartyCandShares: Record<string, Record<string, number>> = {};
   const ilceBaseCandShares: Record<string, Record<string, number>> = {};
+  const empSumParty: Record<string, number> = {};
+  const empSumAnchor: Record<string, number> = {};
+  let empWeightTotal = 0;
+  for (const c of candidates) {
+    empSumParty[c.id] = 0;
+    empSumAnchor[c.id] = 0;
+  }
+
+  for (const ilce of baseline.ilceler) {
+    const pShares = useEmpirical
+      ? deriveHybridPartySharesForUnit(ilce.partyShares, candidates, partyById, referencePartyWeights)
+      : deriveCandidateBaseSharesForUnit(ilce.partyShares, candidates, partyById, referencePartyWeights);
+    ilcePartyCandShares[ilce.id] = pShares;
+    if (useEmpirical && empiricalData?.r1SharesByIlce[ilce.id]) {
+      const empUnit = empiricalData.r1SharesByIlce[ilce.id];
+      const w = Math.max(0, ilce.registeredVoters);
+      empWeightTotal += w;
+      for (const c of candidates) {
+        const anchorVal = getEmpiricalAnchorValue(empUnit, c.id);
+        if (anchorVal !== null) {
+          empSumParty[c.id] += (pShares[c.id] ?? 0) * w;
+          empSumAnchor[c.id] += anchorVal * w;
+        }
+      }
+    }
+  }
+
   const provBaseAgg: Record<
     string,
     { validVotes: number; candVotes: Record<string, number>; shares: Record<string, number>; voters: number; turnout: number }
   > = {};
-
   let baseTotalValid = 0;
   const baseCandVotes: Record<string, number> = {};
   for (const c of candidates) baseCandVotes[c.id] = 0;
 
   for (const ilce of baseline.ilceler) {
-    const candShares = deriveCandidateBaseSharesForUnit(
-      ilce.partyShares,
-      candidates,
-      partyById,
-      referencePartyWeights
-    );
+    const pShares = ilcePartyCandShares[ilce.id];
+    let candShares = pShares;
+    if (useEmpirical && empWeightTotal > 0 && empiricalData?.r1SharesByIlce[ilce.id]) {
+      const empUnit = empiricalData.r1SharesByIlce[ilce.id];
+      const blended: Record<string, number> = {};
+      for (const c of candidates) {
+        const anchorVal = getEmpiricalAnchorValue(empUnit, c.id);
+        const avgP = empSumParty[c.id] / empWeightTotal;
+        const avgE = empSumAnchor[c.id] / empWeightTotal;
+        if (anchorVal !== null && avgE > 0.05 && avgP > 0.05) {
+          blended[c.id] = 0.6 * (pShares[c.id] ?? 0) + 0.4 * (anchorVal * (avgP / avgE));
+        } else {
+          blended[c.id] = pShares[c.id] ?? 0;
+        }
+      }
+      candShares = normalizeCandidateVector(blended, candidates);
+    }
     ilceBaseCandShares[ilce.id] = candShares;
 
     const cast = Math.round(ilce.registeredVoters * (ilce.turnout / 100));
@@ -237,12 +446,24 @@ export function computePresidentialProjection(
     }
   }
 
-  const abroadBaseCandShares = deriveCandidateBaseSharesForUnit(
-    baseline.abroad.partyShares,
-    candidates,
-    partyById,
-    referencePartyWeights
-  );
+  const abroadPartyBaseShares = useEmpirical
+    ? deriveHybridPartySharesForUnit(baseline.abroad.partyShares, candidates, partyById, referencePartyWeights)
+    : deriveCandidateBaseSharesForUnit(baseline.abroad.partyShares, candidates, partyById, referencePartyWeights);
+  let abroadBaseCandShares = abroadPartyBaseShares;
+  if (useEmpirical && empWeightTotal > 0 && empiricalData?.r1AbroadShares) {
+    const blendedAb: Record<string, number> = {};
+    for (const c of candidates) {
+      const anchorVal = getEmpiricalAnchorValue(empiricalData.r1AbroadShares, c.id);
+      const avgP = empSumParty[c.id] / empWeightTotal;
+      const avgE = empSumAnchor[c.id] / empWeightTotal;
+      if (anchorVal !== null && avgE > 0.05 && avgP > 0.05) {
+        blendedAb[c.id] = 0.6 * (abroadPartyBaseShares[c.id] ?? 0) + 0.4 * (anchorVal * (avgP / avgE));
+      } else {
+        blendedAb[c.id] = abroadPartyBaseShares[c.id] ?? 0;
+      }
+    }
+    abroadBaseCandShares = normalizeCandidateVector(blendedAb, candidates);
+  }
 
   if (baseline.abroad.enabled && baseline.abroad.registeredVoters > 0) {
     const abValid =
@@ -291,7 +512,9 @@ export function computePresidentialProjection(
           nationalBaseCandShares,
           effectiveSwingTarget,
           swingMode,
-          pseudoParties
+          pseudoParties,
+          undefined,
+          candidateAffinityFn
         );
         simTotalValid += valid;
         for (const c of candidates) {
@@ -306,7 +529,9 @@ export function computePresidentialProjection(
               nationalBaseCandShares,
               effectiveSwingTarget,
               swingMode,
-              pseudoParties
+              pseudoParties,
+              undefined,
+              candidateAffinityFn
             )
           : deriveCandidateBaseSharesForUnit(
               abroadConfig.partyShares,
@@ -367,6 +592,16 @@ export function computePresidentialProjection(
   const r1DomesticCandVotes: Record<string, number> = {};
   for (const c of candidates) r1DomesticCandVotes[c.id] = 0;
 
+  interface R1IlceDraft {
+    ilce: (typeof baseline.ilceler)[number];
+    voters: number;
+    turnout: number;
+    shares: Record<string, number>;
+    isLocked: boolean;
+  }
+  const r1Drafts: R1IlceDraft[] = [];
+  let anyBuffApplied = false;
+
   for (const ilce of baseline.ilceler) {
     const ilceOvr = ilceOverrides[ilce.id];
     const provOvr = provinceOverrides[ilce.ilId];
@@ -383,7 +618,15 @@ export function computePresidentialProjection(
       if (ilceOvr.turnout !== undefined) turnout = Math.min(100, Math.max(0, ilceOvr.turnout));
       shares = ilceOvr.partyShares
         ? normalizeCandidateVector(ilceOvr.partyShares, candidates)
-        : swingShareVector(ilceBase, nationalBaseCandShares, effectiveSwingTarget, swingMode, pseudoParties);
+        : swingShareVector(
+            ilceBase,
+            nationalBaseCandShares,
+            effectiveSwingTarget,
+            swingMode,
+            pseudoParties,
+            undefined,
+            candidateAffinityFn
+          );
     } else if (provOvr?.isLocked) {
       const pAgg = provBaseAgg[ilce.ilId];
       if (provOvr.registeredVoters !== undefined && pAgg && pAgg.voters > 0) {
@@ -398,12 +641,15 @@ export function computePresidentialProjection(
         }
       }
       if (provOvr.partyShares) {
+        isLocked = true;
         shares = swingShareVector(
           ilceBase,
           pAgg ? pAgg.shares : nationalBaseCandShares,
           normalizeCandidateVector(provOvr.partyShares, candidates),
           swingMode,
-          pseudoParties
+          pseudoParties,
+          undefined,
+          candidateAffinityFn
         );
       } else {
         shares = swingShareVector(
@@ -411,7 +657,9 @@ export function computePresidentialProjection(
           nationalBaseCandShares,
           effectiveSwingTarget,
           swingMode,
-          pseudoParties
+          pseudoParties,
+          undefined,
+          candidateAffinityFn
         );
       }
     } else {
@@ -420,7 +668,9 @@ export function computePresidentialProjection(
         nationalBaseCandShares,
         effectiveSwingTarget,
         swingMode,
-        pseudoParties
+        pseudoParties,
+        undefined,
+        candidateAffinityFn
       );
     }
 
@@ -434,6 +684,7 @@ export function computePresidentialProjection(
         provRegionById.get(ilce.ilId)
       );
       if (matchingBuffs.length > 0) {
+        anyBuffApplied = true;
         shares = applyLocalBuffsToShares(
           shares,
           matchingBuffs,
@@ -441,6 +692,81 @@ export function computePresidentialProjection(
         );
       }
     }
+
+    r1Drafts.push({ ilce, voters, turnout, shares, isLocked });
+  }
+
+  // Rake unlocked child ilçeler inside locked provinces (when no child ilçe is individually locked)
+  const lockedProvWithChildLock = new Set<string>();
+  for (const d of r1Drafts) {
+    if (ilceOverrides[d.ilce.id]?.isLocked) {
+      lockedProvWithChildLock.add(d.ilce.ilId);
+    }
+  }
+  const candIdList = candidates.map((c) => c.id);
+  for (const [provId, provOvr] of Object.entries(provinceOverrides)) {
+    if (!provOvr?.isLocked || !provOvr.partyShares || lockedProvWithChildLock.has(provId)) continue;
+    const provDrafts = r1Drafts.filter((d) => d.ilce.ilId === provId);
+    if (provDrafts.length === 0) continue;
+    rakeUnitSharesToTarget(
+      provDrafts.map((d) => ({
+        shares: d.shares,
+        weight: Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
+      })),
+      normalizeCandidateVector(provOvr.partyShares, candidates),
+      candIdList,
+      10,
+      0.005
+    );
+  }
+
+  if (!hasLocks && buffPreserveNational && anyBuffApplied) {
+    const domValidEst = r1Drafts.reduce(
+      (sum, d) => sum + Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
+      0
+    );
+    const totalEstValid = domValidEst + abroadValid;
+    const abEstShares =
+      abroadValid > 0
+        ? abroadConfig.syncWithNationalSwing
+          ? swingShareVector(
+              abroadBaseCandShares,
+              nationalBaseCandShares,
+              effectiveSwingTarget,
+              swingMode,
+              pseudoParties,
+              undefined,
+              candidateAffinityFn
+            )
+          : deriveCandidateBaseSharesForUnit(
+              abroadConfig.partyShares,
+              candidates,
+              partyById,
+              referencePartyWeights
+            )
+        : {};
+    const desiredDomRaw: Record<string, number> = {};
+    for (const c of candidates) {
+      const natGoal = totalEstValid * ((normalizedTarget[c.id] ?? 0) / 100);
+      const abGoal = abroadValid * ((abEstShares[c.id] ?? 0) / 100);
+      desiredDomRaw[c.id] = Math.max(0, natGoal - abGoal);
+    }
+    const desiredDomShares = normalizeCandidateVector(desiredDomRaw, candidates);
+    rakeUnitSharesToTarget(
+      r1Drafts.map((d) => ({
+        shares: d.shares,
+        weight: Math.round(d.voters * (d.turnout / 100) * (d.ilce.validVoteRatio / 100)),
+      })),
+      desiredDomShares,
+      candidates.map((c) => c.id),
+      10,
+      0.005
+    );
+  }
+
+  for (const draft of r1Drafts) {
+    const { ilce, voters, isLocked } = draft;
+    let { turnout, shares } = draft;
 
     const provMults = input.provinceTurnoutMultipliers?.[ilce.ilId];
     if (input.candidateTurnoutMultipliers || provMults) {
@@ -578,14 +904,18 @@ export function computePresidentialProjection(
             nationalBaseCandShares,
             effectiveSwingTarget,
             swingMode,
-            pseudoParties
+            pseudoParties,
+            undefined,
+            candidateAffinityFn
           )
         : swingShareVector(
             countryBaseCand,
             abroadBaseCandShares,
             manualAbroadCandShares,
             swingMode,
-            pseudoParties
+            pseudoParties,
+            undefined,
+            candidateAffinityFn
           );
 
     const cValid = countryR1ValidMap[country.id] || 0;
@@ -762,6 +1092,7 @@ export function computePresidentialProjection(
   const mob1 = Math.min(0.25, Math.max(0, dyn1.mobilizationPct / 100));
   const mob2 = Math.min(0.25, Math.max(0, dyn2.mobilizationPct / 100));
   const tiltStrength = Math.min(1, Math.max(0, (r2Dyn?.geographicTransferTilt ?? 0) / 100));
+  const empCurveStrength = Math.min(1, Math.max(0, (r2Dyn?.empiricalTurnoutCurvePct ?? 0) / 100));
   const abroadR2Mult = Math.min(1.5, Math.max(0.5, r2Dyn?.abroadRound2TurnoutMultiplier ?? 1.0));
 
   const r1IlceList = Object.values(r1IlceResults);
@@ -863,8 +1194,17 @@ export function computePresidentialProjection(
       mobVotes2 *= capScale;
     }
 
-    let v1 = Math.round(f1R1 * ret1 + mobVotes1);
-    let v2 = Math.round(f2R1 * ret2 + mobVotes2);
+    const empDeltaPp =
+      useEmpirical && empCurveStrength > 0.001
+        ? empiricalData?.r2TurnoutDeltaByIlce[ilceRes.id] ?? 0
+        : 0;
+    const turnoutFactor =
+      empCurveStrength > 0.001 && ilceRes.turnout > 1
+        ? Math.max(0.75, Math.min(1.08, (ilceRes.turnout + empDeltaPp * empCurveStrength) / ilceRes.turnout))
+        : 1.0;
+
+    let v1 = Math.round(f1R1 * ret1 * turnoutFactor + mobVotes1);
+    let v2 = Math.round(f2R1 * ret2 * turnoutFactor + mobVotes2);
 
     for (const c of candidates) {
       if (c.id === firstId || c.id === secondId) continue;

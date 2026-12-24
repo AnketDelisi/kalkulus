@@ -44,21 +44,26 @@ describe('Color utilities & map scales', () => {
     expect(getContrastTextColor('#FDE047')).toBe('#090A0F');
   });
 
-  it('builds uniform party box themes with party color bg and white ink', () => {
+  it('builds party box themes with party color bg and WCAG-contrast ink', () => {
     expect(getDynamicPartyBoxTheme('YENI', '#ED1C24')).toEqual({
       bg: '#ED1C24',
-      fg: '#FFFFFF',
+      fg: '#090A0F',
       border: '#ED1C24',
     });
     expect(getDynamicPartyBoxTheme('IYI', '#0EA5E9')).toEqual({
       bg: '#0EA5E9',
-      fg: '#FFFFFF',
+      fg: '#090A0F',
       border: '#0EA5E9',
     });
     expect(getDynamicPartyBoxTheme('AKP', '#F59300')).toEqual({
       bg: '#F59300',
-      fg: '#FFFFFF',
+      fg: '#090A0F',
       border: '#F59300',
+    });
+    expect(getDynamicPartyBoxTheme('DARK', '#090A0F')).toEqual({
+      bg: '#090A0F',
+      fg: '#FFFFFF',
+      border: '#090A0F',
     });
   });
 

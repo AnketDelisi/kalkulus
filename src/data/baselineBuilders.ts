@@ -712,7 +712,17 @@ export function buildLocal5050Blend(
   base23: BaselineDataset,
   base24Local: BaselineDataset
 ): BaselineDataset {
-  const blended = buildBlendedBaseline(base23, base24Local, 0.5, 0.5);
+  const ilce24Map = new Map(base24Local.ilceler.map((i) => [i.id, i]));
+  const split23Ilceler: IlceData[] = base23.ilceler.map((i23) => ({
+    ...i23,
+    partyShares: splitChpIntoYeniAndChp(dealias2023IlceShares(i23, ilce24Map.get(i23.id))),
+  }));
+  const split23: BaselineDataset = {
+    ...base23,
+    ilceler: split23Ilceler,
+    nationalBaseShares: splitChpIntoYeniAndChp(base23.nationalBaseShares),
+  };
+  const blended = buildBlendedBaseline(split23, base24Local, 0.5, 0.5);
   return {
     ...blended,
     id: 'local_50_50',
@@ -812,7 +822,16 @@ export function buildThreeWayLocalBlend(
 
   const ilce23Map = new Map(base23.ilceler.map((i) => [i.id, i]));
   const ilce19Map = new Map(base19.ilceler.map((i) => [i.id, i]));
-  const w24_23Sum = w24 + w23;
+  const absentIn23Nat = new Set<string>();
+  const absentIn19Nat = new Set<string>();
+  for (const pid of Object.keys(base24Local.nationalBaseShares)) {
+    if ((base23.nationalBaseShares[pid] ?? 0) <= 0.01) absentIn23Nat.add(pid);
+    if ((base19.nationalBaseShares[pid] ?? 0) <= 0.01) absentIn19Nat.add(pid);
+  }
+  const split23Nat = splitChpIntoYeniAndChp(base23.nationalBaseShares);
+  const split19Nat = splitChpIntoYeniAndChp(base19.nationalBaseShares);
+  if ((split23Nat.YENI ?? 0) > 0.01) absentIn23Nat.delete('YENI');
+  if ((split19Nat.YENI ?? 0) > 0.01) absentIn19Nat.delete('YENI');
 
   const blendedIlceler: IlceData[] = base24Local.ilceler.map((i24) => {
     const i23 = ilce23Map.get(i24.id);
@@ -820,7 +839,7 @@ export function buildThreeWayLocalBlend(
     if (!i23 || !i19) return i24;
 
     const s24Map = i24.partyShares;
-    const s23Map = dealias2023IlceShares(i23);
+    const s23Map = splitChpIntoYeniAndChp(dealias2023IlceShares(i23, i24));
     const raw19 = { ...i19.partyShares };
 
     const cumSplit = cumSplitByProv[i24.ilId];
@@ -850,13 +869,17 @@ export function buildThreeWayLocalBlend(
       const v24 = s24Map[pid] ?? 0;
       const v23 = s23Map[pid] ?? 0;
       const v19 = s19Map[pid] ?? 0;
-      const skip2019 =
-        PARTIES_ABSENT_2019.has(pid) || (pid === 'DEM' && demAbsentIn2019.has(i24.ilId));
+      const skip23 = absentIn23Nat.has(pid);
+      const skip19 =
+        PARTIES_ABSENT_2019.has(pid) ||
+        absentIn19Nat.has(pid) ||
+        (pid === 'DEM' && demAbsentIn2019.has(i24.ilId));
 
+      const wSum = w24 + (skip23 ? 0 : w23) + (skip19 ? 0 : w19);
       const val =
-        skip2019 && w24_23Sum > 0
-          ? (w24 * v24 + w23 * v23) / w24_23Sum
-          : w24 * v24 + w23 * v23 + w19 * v19;
+        wSum > 0
+          ? (w24 * v24 + (skip23 ? 0 : w23 * v23) + (skip19 ? 0 : w19 * v19)) / wSum
+          : v24;
 
       if (val > 0) {
         combined[pid] = val;

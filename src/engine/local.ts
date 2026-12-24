@@ -461,7 +461,6 @@ export function computeLocalProjection(input: LocalEngineInput): ComputedLocalPr
           parties.map((p) => p.id)
         );
         effShares = adjusted.shares;
-        turnout = adjusted.turnout;
       }
       for (const p of parties) {
         partyVotes[p.id] = Math.round(validVotes * ((effShares[p.id] ?? 0) / 100));

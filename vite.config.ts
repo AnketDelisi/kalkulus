@@ -2,14 +2,19 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     {
       name: 'kktc-trailing-slash',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
-          if (req.url === '/kktc' || req.url === '/kalkulus/kktc') {
+          if (
+            req.url === '/kktc' ||
+            req.url === '/kalkulus/kktc' ||
+            req.url === '/anket' ||
+            req.url === '/kalkulus/anket'
+          ) {
             res.statusCode = 302;
             res.setHeader('Location', `${req.url}/`);
             res.end();
@@ -28,6 +33,9 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         kktc: resolve(__dirname, 'kktc/index.html'),
+        ...(command === 'serve' || process.env.BUILD_ANKET === '1'
+          ? { anket: resolve(__dirname, 'anket/index.html') }
+          : {}),
       },
       output: {
         manualChunks(id) {
@@ -59,4 +67,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

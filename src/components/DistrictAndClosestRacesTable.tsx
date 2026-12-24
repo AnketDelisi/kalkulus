@@ -188,7 +188,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
       {effectiveTab === 'districts' && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
-            <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
+            <thead className="sticky top-0 bg-[#090A0F] text-white studio-dark-surface z-10 text-micro font-medium">
               <tr>
                 <th className="py-2.5 px-3 text-left">{lang === 'tr' ? 'Seçim çevresi' : 'District'}</th>
                 <th className="py-2.5 px-3 text-right">MV</th>
@@ -307,7 +307,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
       {effectiveTab === 'closest' && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
-            <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
+            <thead className="sticky top-0 bg-[#090A0F] text-white studio-dark-surface z-10 text-micro font-medium">
               <tr>
                 <th className="py-2.5 px-3 text-left">{lang === 'tr' ? 'Sıra' : 'Rank'}</th>
                 <th className="py-2.5 px-3 text-left">{lang === 'tr' ? 'Seçim çevresi' : 'District'}</th>
@@ -387,7 +387,7 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
       {effectiveTab === 'ilceler' && ilceDrilldownEnabled && (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-body border-collapse">
-            <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
+            <thead className="sticky top-0 bg-[#090A0F] text-white studio-dark-surface z-10 text-micro font-medium">
               <tr>
                 <th className="py-2.5 px-3 text-left">{lang === 'tr' ? 'İlçe ve il' : 'District & province'}</th>
                 <th className="py-2.5 px-3 text-left">{lang === 'tr' ? 'Bölge' : 'Region'}</th>

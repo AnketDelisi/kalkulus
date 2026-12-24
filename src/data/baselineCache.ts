@@ -42,12 +42,20 @@ const ALL_RAW_KEYS: RawBaselineKey[] = [
 ];
 type ParlKey = Exclude<BaselineId, 'custom'>;
 
+export interface PresidentialEmpiricalData {
+  r1SharesByIlce: Record<string, Record<string, number>>;
+  r1AbroadShares: Record<string, number>;
+  r2TurnoutDeltaByIlce: Record<string, number>;
+}
+
 const rawPromiseCache: Partial<Record<RawBaselineKey, Promise<BaselineDataset>>> = {};
 const rawValueCache: Partial<Record<RawBaselineKey, BaselineDataset>> = {};
 const parlValueCache: Partial<Record<ParlKey, BaselineDataset>> = {};
 const localValueCache: Partial<Record<LocalBaselineId, BaselineDataset>> = {};
 
 let coreInitPromise: Promise<void> | null = null;
+let presEmpiricalPromise: Promise<PresidentialEmpiricalData | null> | null = null;
+let presEmpiricalCache: PresidentialEmpiricalData | null = null;
 
 /**
  * Dynamically imports and caches a raw election baseline JSON chunk on demand.
@@ -154,6 +162,47 @@ export function getCachedRawBaseline(key: RawBaselineKey): BaselineDataset | und
   return rawValueCache[key];
 }
 
+export function getCachedPresidentialEmpiricalData(): PresidentialEmpiricalData | null {
+  return presEmpiricalCache;
+}
+
+export function ensurePresidentialEmpiricalData(): Promise<PresidentialEmpiricalData | null> {
+  if (presEmpiricalCache) return Promise.resolve(presEmpiricalCache);
+  if (presEmpiricalPromise) return presEmpiricalPromise;
+
+  presEmpiricalPromise = Promise.all([
+    loadRawBaseline('2023_pres_r1'),
+    loadRawBaseline('2023_pres_r2'),
+  ])
+    .then(([r1, r2]) => {
+      const r1SharesByIlce: Record<string, Record<string, number>> = {};
+      const r1TurnoutByIlce: Record<string, number> = {};
+      for (const ilce of r1.ilceler) {
+        r1SharesByIlce[ilce.id] = ilce.partyShares;
+        r1TurnoutByIlce[ilce.id] = ilce.turnout;
+      }
+      const r2TurnoutDeltaByIlce: Record<string, number> = {};
+      for (const ilce of r2.ilceler) {
+        const r1T = r1TurnoutByIlce[ilce.id];
+        if (r1T !== undefined) {
+          const delta = ilce.turnout - r1T;
+          r2TurnoutDeltaByIlce[ilce.id] = Math.max(-12, Math.min(4, delta));
+        }
+      }
+      presEmpiricalCache = {
+        r1SharesByIlce,
+        r1AbroadShares: { ...r1.abroad.partyShares },
+        r2TurnoutDeltaByIlce,
+      };
+      return presEmpiricalCache;
+    })
+    .catch(() => {
+      presEmpiricalPromise = null;
+      return null;
+    });
+  return presEmpiricalPromise;
+}
+
 /**
  * Purges memory caches for testing or dynamic cache reload workflows.
  */
@@ -168,6 +217,8 @@ export function clearBaselineCache(): void {
   delete localValueCache['local_50_50'];
   delete localValueCache['local_50_30_20'];
   coreInitPromise = null;
+  presEmpiricalPromise = null;
+  presEmpiricalCache = null;
 }
 
 export async function loadParliamentaryBaseline(id: ParlKey): Promise<BaselineDataset> {

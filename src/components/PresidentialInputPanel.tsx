@@ -689,7 +689,7 @@ export const PresidentialInputPanel: React.FC = () => {
                     disabled={scopeInfo.type === 'abroad'}
                     value={Number(val.toFixed(2))}
                     onChange={(e) => handleShareChange(cand.id, parseFloat(e.target.value) || 0)}
-                    className="w-full pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed"
+                    className="w-full pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-micro font-mono text-slate-400">
                     %

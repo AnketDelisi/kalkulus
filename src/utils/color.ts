@@ -98,12 +98,12 @@ export interface PartyBoxTheme {
 
 /**
  * Dynamic infographic box styling:
- * - YENİ: white background with red logo & text
- * - İYİ: party color background with yellow logo & text
- * - Others: party color background with WCAG-contrast white/dark ink
+ * - Saturated party colors (luminance <= 0.55): crisp white logo & badge ink
+ * - Very pale/yellow backgrounds (luminance > 0.55): dark #090A0F ink
  */
 export function getDynamicPartyBoxTheme(_partyId: string, partyColor: string): PartyBoxTheme {
-  return { bg: partyColor, fg: getContrastTextColor(partyColor), border: partyColor };
+  const fg = getRelativeLuminance(partyColor) > 0.55 ? '#090A0F' : '#FFFFFF';
+  return { bg: partyColor, fg, border: partyColor };
 }
 
 /**

@@ -44,26 +44,36 @@ describe('Color utilities & map scales', () => {
     expect(getContrastTextColor('#FDE047')).toBe('#090A0F');
   });
 
-  it('builds party box themes with party color bg and WCAG-contrast ink', () => {
+  it('builds party box themes with crisp white ink on saturated colors and dark ink on pale colors', () => {
     expect(getDynamicPartyBoxTheme('YENI', '#ED1C24')).toEqual({
       bg: '#ED1C24',
-      fg: '#090A0F',
+      fg: '#FFFFFF',
       border: '#ED1C24',
     });
     expect(getDynamicPartyBoxTheme('IYI', '#0EA5E9')).toEqual({
       bg: '#0EA5E9',
-      fg: '#090A0F',
+      fg: '#FFFFFF',
       border: '#0EA5E9',
     });
     expect(getDynamicPartyBoxTheme('AKP', '#F59300')).toEqual({
       bg: '#F59300',
-      fg: '#090A0F',
+      fg: '#FFFFFF',
       border: '#F59300',
     });
     expect(getDynamicPartyBoxTheme('DARK', '#090A0F')).toEqual({
       bg: '#090A0F',
       fg: '#FFFFFF',
       border: '#090A0F',
+    });
+    expect(getDynamicPartyBoxTheme('YELLOW', '#FDE047')).toEqual({
+      bg: '#FDE047',
+      fg: '#090A0F',
+      border: '#FDE047',
+    });
+    expect(getDynamicPartyBoxTheme('WHITE', '#FFFFFF')).toEqual({
+      bg: '#FFFFFF',
+      fg: '#090A0F',
+      border: '#FFFFFF',
     });
   });
 

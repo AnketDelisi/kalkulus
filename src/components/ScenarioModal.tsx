@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { BookmarkPlus, Check, Copy, Download, FileUp, FolderOpen, Trash2, Upload, X } from 'lucide-react';
+import { BookmarkPlus, Check, Copy, Download, FileUp, FolderOpen, Share2, Trash2, Upload, X } from 'lucide-react';
 import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { hasCustomSelection } from '../utils/customSelection';
@@ -76,6 +76,11 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
   const [statusIsError, setStatusIsError] = useState(false);
   const [autoSaveEnabled, setAutoSaveEnabled] = useState<boolean>(() => loadAutoSaveEnabled());
   const [hasDraft, setHasDraft] = useState<boolean>(() => Boolean(loadAutoSaveDraft()));
+  const [shareTitle, setShareTitle] = useState('');
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+  const [shareError, setShareError] = useState<string | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -149,6 +154,117 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
         ? 'Otomatik kayıt taslağı temizlendi.'
         : 'Auto-save draft cleared.'
     );
+  };
+
+  const handleCreateShareLink = async () => {
+    setIsSharing(true);
+    setShareError(null);
+    setShareUrl(null);
+    try {
+      const scenario = JSON.parse(exportScenarioJson());
+      let items: Array<{ name: string; color: string; share: number; seats?: number }> = [];
+      if (electionMode === 'presidential') {
+        const res =
+          presRoundView === 'round2'
+            ? presidentialProjection.round2
+            : presidentialProjection.round1;
+        const summaryMap = new Map(res.candidateSummaries.map((s) => [s.candidateId, s.share]));
+        items = presCandidates
+          .map((c) => ({
+            name: c.shortName,
+            color: c.color,
+            share: Number((summaryMap.get(c.id) ?? 0).toFixed(2)),
+          }))
+          .sort((a, b) => b.share - a.share)
+          .slice(0, 5);
+      } else if (electionMode === 'local') {
+        items = parties
+          .filter((p) => !p.isHidden)
+          .map((p) => ({
+            name: p.shortName,
+            color: p.color,
+            share: Number((localProjection.nationalPartyShares[p.id] ?? 0).toFixed(2)),
+            seats: localProjection.partySummaries[p.id]?.totalProvinceWins ?? 0,
+          }))
+          .sort((a, b) => b.share - a.share)
+          .slice(0, 5);
+      } else {
+        items = parties
+          .filter((p) => !p.isHidden)
+          .map((p) => ({
+            name: p.shortName,
+            color: p.color,
+            share: Number((projection.nationalPartyShares[p.id] ?? 0).toFixed(2)),
+            seats: projection.partyTotalSeats[p.id] ?? 0,
+          }))
+          .sort((a, b) => (b.seats ?? 0) - (a.seats ?? 0) || b.share - a.share)
+          .slice(0, 5);
+      }
+
+      const defaultTitle =
+        electionMode === 'presidential'
+          ? lang === 'tr'
+            ? 'Cumhurbaşkanlığı Projeksiyonu'
+            : 'Presidential Projection'
+          : electionMode === 'local'
+          ? lang === 'tr'
+            ? 'Yerel Seçim Projeksiyonu'
+            : 'Local Election Projection'
+          : lang === 'tr'
+          ? 'Genel Seçim Projeksiyonu'
+          : 'General Election Projection';
+
+      const res = await fetch('/api/share', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: shareTitle.trim() || defaultTitle,
+          summary: { mode: electionMode, items },
+          scenario,
+        }),
+      });
+
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.url) {
+        if (res.status === 503 && data?.error === 'KV_NOT_CONFIGURED') {
+          setShareError(
+            lang === 'tr'
+              ? 'Paylaşım depolaması (Cloudflare KV "SCENARIOS") henüz bağlanmadı.'
+              : 'Share storage (Cloudflare KV binding "SCENARIOS") is not configured yet.'
+          );
+        } else if (res.status === 404) {
+          setShareError(
+            lang === 'tr'
+              ? 'Kısa link servisi yalnızca canlı ortamda (kalkulus.org) aktiftir.'
+              : 'Short link API is available on live deployment (kalkulus.org).'
+          );
+        } else {
+          setShareError(
+            lang === 'tr'
+              ? 'Link oluşturulamadı. Lütfen JSON dışa aktarmayı deneyin.'
+              : 'Could not create share link. Try JSON export instead.'
+          );
+        }
+        return;
+      }
+
+      setShareUrl(String(data.url));
+    } catch {
+      setShareError(
+        lang === 'tr'
+          ? 'Paylaşım servisine ulaşılamadı.'
+          : 'Failed to reach share service.'
+      );
+    } finally {
+      setIsSharing(false);
+    }
+  };
+
+  const handleCopyShareUrl = () => {
+    if (!shareUrl) return;
+    navigator.clipboard?.writeText(shareUrl);
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 2000);
   };
 
   const handleCopyScenario = () => {
@@ -288,6 +404,75 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
         </div>
 
         <div className="p-5 space-y-4 text-body bg-white overflow-y-auto">
+          {/* Short Link Sharing (Cloudflare Workers + KV) */}
+          <div className="border-[1.5px] border-[#090A0F] bg-white p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="eyebrow inline-flex items-center gap-1.5">
+                <Share2 className="w-3.5 h-3.5" />
+                <span>
+                  {lang === 'tr'
+                    ? 'Kısa Link ile Paylaş (kalkulus.org/s/...)'
+                    : 'Share Short Link (kalkulus.org/s/...)'}
+                </span>
+              </span>
+            </div>
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <input
+                type="text"
+                value={shareTitle}
+                onChange={(e) => setShareTitle(e.target.value)}
+                maxLength={80}
+                placeholder={
+                  lang === 'tr'
+                    ? 'Senaryo başlığı (ör. Aralık 2026 Projeksiyonu)'
+                    : 'Scenario title (e.g. Dec 2026 Projection)'
+                }
+                className="flex-1 min-w-[180px] studio-input px-2.5 py-1.5 text-micro"
+              />
+              <button
+                type="button"
+                onClick={() => void handleCreateShareLink()}
+                disabled={isSharing}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-micro font-bold bg-[#090A0F] text-white hover:bg-[#090A0F]/85 disabled:opacity-50 shrink-0"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>
+                  {isSharing
+                    ? lang === 'tr'
+                      ? 'Oluşturuluyor...'
+                      : 'Creating...'
+                    : lang === 'tr'
+                    ? 'Link Oluştur'
+                    : 'Create Link'}
+                </span>
+              </button>
+            </div>
+            {shareUrl && (
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(e) => e.currentTarget.select()}
+                  className="flex-1 min-w-0 px-2.5 py-1.5 text-micro font-mono font-bold bg-[#F4F5F7] border border-[#090A0F]/40 text-[#090A0F]"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyShareUrl}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-micro font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors shrink-0"
+                >
+                  {shareCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{shareCopied ? (lang === 'tr' ? 'Kopyalandı' : 'Copied') : lang === 'tr' ? 'Kopyala' : 'Copy'}</span>
+                </button>
+              </div>
+            )}
+            {shareError && (
+              <div className="text-[11px] font-medium px-2.5 py-1.5 bg-amber-50 border border-amber-400 text-amber-900">
+                {shareError}
+              </div>
+            )}
+          </div>
+
           {/* Named Saved Scenario Slots */}
           <div className="bg-[#F4F5F7] border-[1.5px] border-[#090A0F] p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">

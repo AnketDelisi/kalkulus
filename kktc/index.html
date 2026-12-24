@@ -12,29 +12,33 @@
       name="keywords"
       content="kktc seçim simülatörü, kuzey kıbrıs seçim hesaplama, cumhuriyet meclisi 50 milletvekili, kktc d'hondt, lefkosa gazimagusa girne iskele guzelyurt lefke, kalkülüs kktc"
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="KALKÜLÜS" />
     <meta name="theme-color" content="#090A0F" />
     <meta name="kalkulus-root" content="../" />
 
     <link rel="canonical" href="https://kalkulus.org/kktc/" />
+    <link rel="alternate" hreflang="tr" href="https://kalkulus.org/kktc/" />
+    <link rel="alternate" hreflang="x-default" href="https://kalkulus.org/kktc/" />
     <link rel="icon" type="image/png" href="../favicon.png?v=2" />
     <link rel="apple-touch-icon" href="../favicon.png?v=2" />
     <link rel="manifest" href="../site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="KALKÜLÜS KKTC" />
-    <meta
-      property="og:title"
-      content="KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü"
-    />
+    <meta property="og:title" content="KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü" />
     <meta
       property="og:description"
       content="6 seçim bölgesinde 50 milletvekili için etkileşimli KKTC seçim simülatörü, Kıbrıs haritası ve infografik stüdyosu."
     />
     <meta property="og:url" content="https://kalkulus.org/kktc/" />
-    <meta property="og:image" content="https://kalkulus.org/kalkulus-logo.png" />
+    <meta property="og:image" content="https://kalkulus.org/og-image.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="KALKÜLÜS KKTC — Seçim Simülatörü" />
@@ -42,7 +46,8 @@
       name="twitter:description"
       content="KKTC Cumhuriyet Meclisi 50 milletvekili dağılımı, ittifaklar ve 6 ilçe projeksiyonu."
     />
-    <meta name="twitter:image" content="https://kalkulus.org/kalkulus-logo.png" />
+    <meta name="twitter:image" content="https://kalkulus.org/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü" />
 
     <script type="application/ld+json">
       {
@@ -50,10 +55,16 @@
         "@type": "WebApplication",
         "name": "KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü",
         "url": "https://kalkulus.org/kktc/",
+        "image": "https://kalkulus.org/og-image.png?v=2",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "inLanguage": ["tr", "en"],
         "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
         "description": "KKTC 6 ilçede 50 milletvekili için etkileşimli D'Hondt ve nispi temsil simülatörü."
       }
     </script>
@@ -67,6 +78,17 @@
   </head>
   <body class="bg-[#F2F3F6] text-[#090A0F] antialiased selection:bg-[#090A0F] selection:text-white">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:960px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;background:#fff;border:1px solid #090A0F">
+        <h1>KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü</h1>
+        <p>
+          Lefkoşa, Gazimağusa, Girne, İskele, Güzelyurt ve Lefke'den oluşan 6 seçim bölgesinde
+          50 milletvekili dağılımını D'Hondt, Sainte-Laguë, ittifak ve ortak liste senaryolarıyla
+          simüle edin.
+        </p>
+        <p>Bu uygulamayı kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/kktc/main.tsx"></script>
   </body>
 </html>

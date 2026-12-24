@@ -6,11 +6,11 @@
     <title>KALKÜLÜS - Türkiye Seçim Projeksiyonu</title>
     <meta
       name="description"
-      content="Türkiye için interaktif seçim simülatörü: 81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı oylarıyla D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur ve yerel seçim projeksiyonu."
+      content="Türkiye için interaktif seçim simülatörü: 81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı oylarıyla D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur, yerel seçim projeksiyonu ve 1961–2024 seçim arşivi."
     />
     <meta
       name="keywords"
-      content="seçim simülatörü, türkiye seçim simülatörü, milletvekili hesaplama, d'hondt hesaplama, genel seçim projeksiyonu, cumhurbaşkanlığı seçim simülatörü, yerel seçim simülatörü, anket projeksiyonu, 81 il seçim haritası, kalkülüs"
+      content="seçim simülatörü, türkiye seçim simülatörü, milletvekili hesaplama, d'hondt hesaplama, genel seçim projeksiyonu, cumhurbaşkanlığı seçim simülatörü, yerel seçim simülatörü, anket projeksiyonu, 81 il seçim haritası, 1961 2024 seçim arşivi, kalkülüs"
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="KALKÜLÜS" />
@@ -30,29 +30,27 @@
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="KALKÜLÜS" />
-    <meta
-      property="og:title"
-      content="KALKÜLÜS - Türkiye Seçim Projeksiyonu"
-    />
+    <meta property="og:title" content="KALKÜLÜS - Türkiye Seçim Projeksiyonu" />
     <meta
       property="og:description"
       content="81 il, 87 seçim çevresi, 973 ilçe ve 73 yurt dışı temsilciliğiyle Türkiye genel, cumhurbaşkanlığı ve yerel seçim simülasyonları oluşturun."
     />
     <meta property="og:url" content="https://kalkulus.org/" />
-    <meta property="og:image" content="https://kalkulus.org/kalkulus-logo.png" />
+    <meta property="og:image" content="https://kalkulus.org/og-image.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="KALKÜLÜS - Türkiye Seçim Projeksiyonu" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="KALKÜLÜS - Türkiye Seçim Projeksiyonu"
-    />
+    <meta name="twitter:title" content="KALKÜLÜS - Türkiye Seçim Projeksiyonu" />
     <meta
       name="twitter:description"
-      content="81 il, 87 seçim çevresi ve 973 ilçede D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur ve yerel seçim simülasyonu."
+      content="81 il, 87 seçim çevresi ve 973 ilçede D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur, yerel seçim simülasyonu ve 1961–2024 arşivi."
     />
-    <meta name="twitter:image" content="https://kalkulus.org/kalkulus-logo.png" />
+    <meta name="twitter:image" content="https://kalkulus.org/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="KALKÜLÜS - Türkiye Seçim Projeksiyonu" />
 
     <!-- Structured Data (Schema.org) -->
     <script type="application/ld+json">
@@ -60,23 +58,45 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "name": "KALKÜLÜS",
+            "url": "https://kalkulus.org/",
+            "logo": "https://kalkulus.org/favicon.png?v=2"
+          },
+          {
+            "@type": "WebSite",
+            "name": "KALKÜLÜS",
+            "alternateName": ["Kalkülüs", "KALKÜLÜS - Türkiye Seçim Projeksiyonu"],
+            "url": "https://kalkulus.org/",
+            "inLanguage": ["tr", "en"]
+          },
+          {
             "@type": "WebApplication",
             "name": "KALKÜLÜS - Türkiye Seçim Projeksiyonu",
             "alternateName": ["Kalkülüs", "Kalkulus Election Simulator"],
             "url": "https://kalkulus.org/",
+            "image": "https://kalkulus.org/og-image.png?v=2",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Web",
             "inLanguage": ["tr", "en"],
             "isAccessibleForFree": true,
-            "description": "81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı sandıklarıyla D'Hondt TBMM milletvekili dağılımı, Cumhurbaşkanlığı 1. ve 2. tur projeksiyonu ve yerel seçim simülatörü.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TRY"
+            },
+            "description": "81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı sandıklarıyla Hybrid Koridor / Log-Odds / IPF tabanlı D'Hondt TBMM milletvekili dağılımı, Cumhurbaşkanlığı 1. ve 2. tur projeksiyonu, yerel seçim simülatörü ve 1961–2024 seçim arşivi.",
             "featureList": [
               "87 seçim çevresinde D'Hondt milletvekili hesaplama",
+              "Hybrid Koridor Akışı, Log-Odds ve IPF dengeleme modelleri",
               "973 ilçe ve 73 yurt dışı ülkesi bazlı oy salınımı",
+              "Oran çarpanı (×) tabanlı 7 bölge yerel güç / buff sistemi ve sıfır toplamlı IPF",
               "Cumhurbaşkanlığı 1. tur ve 2. tur oy geçiş matrisi",
               "Yerel seçim büyükşehir ve ilçe belediye projeksiyonu",
-              "İl/ilçe bazlı yerel aday ve lider gücü buff sistemi",
-              "TBMM koalisyon ve 301/360/400 çoğunluk hesaplayıcı",
-              "Yüksek çözünürlüklü PNG infografik stüdyosu"
+              "1961–2024 interaktif geçmiş seçimler arşivi",
+              "81+ / 100 İl birleştirme-bölme ve dar bölge (FPTP) harita editörü",
+              "Dinamik bölge başlıklı yüksek çözünürlüklü PNG/SVG infografik stüdyosu",
+              "Kısa linkle senaryo paylaşımı (kalkulus.org/s/...)"
             ]
           },
           {
@@ -87,7 +107,7 @@
                 "name": "Kalkülüs Seçim Simülatörü nasıl çalışır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Kalkülüs, 2023 Genel Seçimleri ve 2024 Yerel Seçimleri resmi YSK verilerini temel alarak ulusal anket oranlarını orantılı (PS) veya uniform (UNS) salınım modelleriyle 973 ilçeye ve 73 yurt dışı ülkesine dağıtır."
+                  "text": "Kalkülüs, resmi YSK seçim verilerini temel alarak ulusal anket oranlarını Hybrid Koridor Akışı, Log-Odds, orantılı (PS) veya uniform (UNS) salınım modelleri ve IPF dengelemesiyle 973 ilçeye ve 73 yurt dışı ülkesine dağıtır."
                 }
               },
               {
@@ -95,7 +115,7 @@
                 "name": "Milletvekili dağılımı hangi sistemle hesaplanır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "TBMM 600 milletvekili dağılımı, 87 seçim çevresinde seçilen seçim barajı (%7 veya özel baraj) ve 2022/2018 ittifak-D'Hondt kurallarına göre hesaplanır."
+                  "text": "TBMM 600 milletvekili dağılımı, 87 seçim çevresinde (veya özel 81+/100 İl/dar bölge haritasında) seçilen seçim barajı ve 2022/2018 ittifak-D'Hondt kurallarına göre hesaplanır."
                 }
               },
               {
@@ -111,7 +131,7 @@
                 "name": "İl ve ilçe bazlı yerel aday etkisi eklenebilir mi?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Evet. Yerel Güç / Buff özelliği ile il, seçim çevresi veya ilçe düzeyinde parti ve adaylara ±puan (pp) eklenebilir; kilitli olmayan alt birimlere otomatik aktarılır."
+                  "text": "Evet. Yerel Güç / Buff özelliği ile 7 bölge, il, seçim çevresi veya ilçe düzeyinde oran çarpanı (×) veya ±puan uygulanabilir; sıfır toplamlı IPF modu ulusal oy oranlarını sabit tutarak bölgesel farkları korur."
                 }
               }
             ]
@@ -134,14 +154,14 @@
         <h1>KALKÜLÜS - Türkiye Seçim Projeksiyonu</h1>
         <p>
           81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı sandıkları için etkileşimli Genel Seçim
-          (D'Hondt 600 milletvekili), Cumhurbaşkanlığı (1. ve 2. tur) ve Yerel Seçim projeksiyon
-          simülatörü.
+          (D'Hondt 600 milletvekili), Cumhurbaşkanlığı (1. ve 2. tur), Yerel Seçim projeksiyon
+          simülatörü ve 1961–2024 seçim arşivi.
         </p>
         <ul>
-          <li><strong>Genel Seçim Projeksiyonu:</strong> D'Hondt dağılımı, ittifak ve ortak liste kuralları, TBMM 301/360/400 koalisyon hesaplayıcı.</li>
-          <li><strong>Cumhurbaşkanlığı Projeksiyonu:</strong> 1. tur aday dağılımı ve özelleştirilebilir 2. tur oy geçiş matrisi.</li>
-          <li><strong>Yerel Seçim Projeksiyonu:</strong> 81 il ve 973 ilçede belediye başkanlığı ve meclis projeksiyonu.</li>
-          <li><strong>Yurt Dışı &amp; İnfografik:</strong> 73 ülke + gümrük haritası ve yüksek çözünürlüklü PNG infografik dışa aktarımı.</li>
+          <li><strong>Genel Seçim Projeksiyonu:</strong> Hybrid Koridor Akışı, Log-Odds ve IPF dengelemesi, D'Hondt dağılımı, ittifak/ortak liste kuralları, TBMM 301/360/400 koalisyon hesaplayıcı.</li>
+          <li><strong>Cumhurbaşkanlığı &amp; Yerel Seçim:</strong> 1. ve 2. tur oy geçiş matrisi, 81 il ve 973 ilçede belediye başkanlığı projeksiyonu.</li>
+          <li><strong>1961–2024 Arşiv &amp; Özel Harita Editörü:</strong> Geçmiş seçimlerin ilçe düzeyinde analizi, 100 İl / 7 Bölge / dar bölge (FPTP) harita düzenleme.</li>
+          <li><strong>Yerel Güç (Buff), İnfografik &amp; Paylaşım:</strong> 7 bölge oran çarpanı (×), dinamik bölge başlıklı PNG/SVG infografikler ve kısa linkle paylaşım.</li>
         </ul>
         <p>Bu uygulamayı kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
       </main>

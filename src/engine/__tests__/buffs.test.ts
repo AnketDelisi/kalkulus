@@ -573,4 +573,29 @@ describe('Local Buff System (Yerel Güç / Buff)', () => {
     expect(proj.districtResults['06-1'].partyShares.TIP).toBeGreaterThan(1.5);
     expect(proj.provinceResults['74'].partyShares.IYI).toBeGreaterThan(1.5);
   });
+
+  it('toggles all rules for a target party on/off in one undoable step via setLocalBuffsEnabledForTarget', () => {
+    const store = useElectionStore.getState();
+    store.resetAllToBaseline();
+
+    const yrpRulesBefore = useElectionStore
+      .getState()
+      .localBuffs.filter((b) => b.mode === 'parliamentary' && b.targetId === 'YRP');
+    expect(yrpRulesBefore.length).toBeGreaterThan(0);
+    expect(yrpRulesBefore.every((b) => b.enabled)).toBe(true);
+
+    // Disable all YRP rules in one step
+    useElectionStore.getState().setLocalBuffsEnabledForTarget('parliamentary', 'YRP', false);
+    const yrpRulesOff = useElectionStore
+      .getState()
+      .localBuffs.filter((b) => b.mode === 'parliamentary' && b.targetId === 'YRP');
+    expect(yrpRulesOff.every((b) => !b.enabled)).toBe(true);
+
+    // Single undo restores all of them
+    useElectionStore.getState().undo();
+    const yrpRulesRestored = useElectionStore
+      .getState()
+      .localBuffs.filter((b) => b.mode === 'parliamentary' && b.targetId === 'YRP');
+    expect(yrpRulesRestored.every((b) => b.enabled)).toBe(true);
+  });
 });

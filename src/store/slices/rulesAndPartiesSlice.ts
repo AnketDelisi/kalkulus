@@ -120,6 +120,7 @@ type RulesAndPartiesKeys =
   | 'removeLocalBuff'
   | 'toggleLocalBuff'
   | 'clearLocalBuffsForUnit'
+  | 'setLocalBuffsEnabledForTarget'
   | 'setBuffPreserveNational'
   | 'resetLocalBuffsToDefault'
   | 'addCustomProvince'
@@ -468,6 +469,21 @@ export function createRulesAndPartiesSlice({ commit }: StoreSliceContext): Pick<
     commit((state) => {
       const localBuffs = state.localBuffs.filter(
         (b) => !(b.mode === mode && b.unitType === unitType && b.unitId === unitId)
+      );
+      const next = { ...state, localBuffs };
+      if (mode === 'presidential') {
+        return { localBuffs, presidentialProjection: recomputePresidential(next) };
+      }
+      if (mode === 'local') {
+        return { localBuffs, localProjection: recomputeLocal(next) };
+      }
+      return { localBuffs, projection: recompute(next) };
+    }),
+
+  setLocalBuffsEnabledForTarget: (mode, targetId, enabled) =>
+    commit((state) => {
+      const localBuffs = state.localBuffs.map((b) =>
+        b.mode === mode && b.targetId === targetId ? { ...b, enabled } : b
       );
       const next = { ...state, localBuffs };
       if (mode === 'presidential') {

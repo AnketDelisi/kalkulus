@@ -88,18 +88,51 @@ export const App: React.FC = () => {
   const [mobileStudioView, setMobileStudioView] = useState<'map' | 'inputs' | 'summary'>('map');
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
+  const [sharedBanner, setSharedBanner] = useState<{ title: string; error?: boolean } | null>(null);
 
   // Sync Studio Dark Mode class on <html>
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
-  // Restore last auto-saved draft once baselines finish loading, then auto-save changes (debounced)
+  // Restore shared scenario (/s/:id) or last auto-saved draft once baselines finish loading
   useEffect(() => {
     if (!baselinesReady) return;
     if (!restoredDraftRef.current) {
       restoredDraftRef.current = true;
-      if (loadAutoSaveEnabled()) {
+      const shareMatch =
+        typeof window !== 'undefined'
+          ? window.location.pathname.match(/^\/s\/([a-zA-Z0-9_-]{4,24})\/?$/)
+          : null;
+      if (shareMatch) {
+        const shareId = shareMatch[1];
+        void fetch(`/api/share/${shareId}`)
+          .then(async (res) => {
+            if (!res.ok) throw new Error('NOT_FOUND');
+            const data = await res.json();
+            if (data?.scenario) {
+              const ok = useElectionStore
+                .getState()
+                .importScenarioJson(JSON.stringify(data.scenario));
+              if (ok) {
+                setSharedBanner({
+                  title: String(data.title || shareId),
+                });
+                return;
+              }
+            }
+            throw new Error('INVALID');
+          })
+          .catch(() => {
+            setSharedBanner({
+              title:
+                useElectionStore.getState().lang === 'tr'
+                  ? 'Paylaşılan senaryo bulunamadı veya yüklenemedi.'
+                  : 'Shared scenario not found or could not be loaded.',
+              error: true,
+            });
+          });
+      } else if (loadAutoSaveEnabled()) {
         const draft = loadAutoSaveDraft();
         if (draft) {
           try {
@@ -278,6 +311,30 @@ export const App: React.FC = () => {
           ) : (
             <>
               <ArchiveBanner />
+              {sharedBanner && (
+                <div
+                  className={`mb-3 px-3.5 py-2 border-[1.5px] flex items-center justify-between gap-3 text-micro font-bold ${
+                    sharedBanner.error
+                      ? 'bg-rose-50 border-rose-700 text-rose-900'
+                      : 'bg-[#090A0F] border-[#090A0F] text-white'
+                  }`}
+                >
+                  <span className="truncate">
+                    {sharedBanner.error
+                      ? sharedBanner.title
+                      : lang === 'tr'
+                      ? `Paylaşılan senaryo yüklendi: ${sharedBanner.title}`
+                      : `Loaded shared scenario: ${sharedBanner.title}`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSharedBanner(null)}
+                    className="px-2 py-0.5 border border-current text-[10px] uppercase tracking-wider shrink-0 hover:opacity-75"
+                  >
+                    {lang === 'tr' ? 'Kapat' : 'Dismiss'}
+                  </button>
+                </div>
+              )}
               {activeTab === 'studio' && (
                 <>
                   {/* Mobile (< lg) Above-the-Fold Quick Switcher: Map first! */}

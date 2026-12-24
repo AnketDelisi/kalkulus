@@ -452,8 +452,8 @@ describe('Milestone 1 Remediation & Quality Suite', () => {
       store.setBaselineId('blended_90_10');
       const stateBlended = useElectionStore.getState();
       expect(stateBlended.baselineId).toBe('blended_90_10');
-      // In blended 90/10, baseline projection seats reflect blended baseline (270 seats)
-      expect(stateBlended.baselineProjection.partyTotalSeats['AKP']).toBe(274);
+      // In blended 90/10, baseline projection seats reflect blended baseline (276 seats)
+      expect(stateBlended.baselineProjection.partyTotalSeats['AKP']).toBe(276);
     });
   });
 

@@ -1,9 +1,12 @@
+import type { ArchiveElectionId } from '../../types/election';
+
 export type InfographicTemplate =
   | 'wiki_sheet'
   | 'social_card'
   | 'province_spotlight'
   | 'top_cards'
-  | 'dual_summary';
+  | 'dual_summary'
+  | 'comparison';
 export type InfographicTheme =
   | 'wiki_light'
   | 'kalkulus_dark'
@@ -33,6 +36,7 @@ export interface InfographicConfig {
   mapLayer: InfographicMapLayer;
   mapColorMode: InfographicMapColor;
   spotlightProvinceId: string;
+  comparisonArchiveId?: ArchiveElectionId;
   selectionScope?: 'all' | 'custom';
   selectionMapFraming?: 'crop' | 'highlight';
   minVoteCutoffPct: number;
@@ -115,6 +119,55 @@ export interface InfographicPresSummary {
   deltaRefLabel?: string;
 }
 
+export interface InfographicComparisonRow {
+  id: string;
+  shortName: string;
+  color: string;
+  logoUrl?: string;
+  logoPreserveColors?: boolean;
+  leftShare: number;
+  rightShare: number;
+  deltaShare: number;
+  leftPrimary?: number;
+  rightPrimary?: number;
+  deltaPrimary?: number;
+}
+
+export interface InfographicComparisonSideRow {
+  id: string;
+  shortName: string;
+  color: string;
+  logoUrl?: string;
+  logoPreserveColors?: boolean;
+  share: number;
+  primaryStat?: number;
+  deltaShare?: number;
+  deltaPrimary?: number;
+  isWinner?: boolean;
+}
+
+export interface InfographicComparisonModel {
+  archiveId: ArchiveElectionId;
+  leftLabel: string;
+  rightLabel: string;
+  leftTurnoutPct: number;
+  hasPrimaryStat: boolean;
+  primaryUnitLabel: string;
+  leftProvinceFillById: Record<string, string>;
+  leftDistrictFillById: Record<string, string>;
+  leftIlceFillById: Record<string, string>;
+  leftPartyColorMap: Record<string, string>;
+  leftProvinceSeatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }>;
+  leftDistrictSeatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }>;
+  leftHasSeatCircles: boolean;
+  flippedCount: number;
+  totalUnits: number;
+  flipUnitLabel: string;
+  rows: InfographicComparisonRow[];
+  leftRows: InfographicComparisonSideRow[];
+  rightRows: InfographicComparisonSideRow[];
+}
+
 export interface InfographicDataModel {
   mode: 'parliamentary' | 'presidential' | 'local';
   modeBadge: string;
@@ -148,4 +201,5 @@ export interface InfographicDataModel {
   isCustomSelection?: boolean;
   customSelectionLabel?: string;
   customSelectionHasExactSeats?: boolean;
+  comparison?: InfographicComparisonModel;
 }

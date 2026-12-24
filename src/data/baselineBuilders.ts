@@ -234,7 +234,11 @@ export function summarizeNationalFromIlceler(
 }
 
 const DESPIKE_MINOR_PARTIES = new Set(['SAADET', 'DEVA', 'DP']);
+const DESPIKE_MAJOR_PARTIES = new Set(['IYI', 'YRP', 'ZP', 'AKP', 'CHP']);
+const DESPIKE_24_PARTIES = new Set([...DESPIKE_MINOR_PARTIES, ...DESPIKE_MAJOR_PARTIES]);
 const EASTERN_BLACK_SEA_IDS = new Set(['53', '28', '29', '69', '08', '52']);
+// Default YENİ / CHP split ratio aligned with Kalkülüs default scenario (32.61 vs 2.96)
+const YENI_TO_CHP_LOCAL_RATIO = 32.61 / (32.61 + 2.96);
 
 function computeMedian(values: number[]): number {
   if (values.length === 0) return 0;
@@ -261,12 +265,18 @@ export function buildBlendedBaseline(
     }
   }
 
+  const isDefaultParlBlend = weight23 >= 0.8;
+  const shouldSeedYeni =
+    isDefaultParlBlend &&
+    (base23.nationalBaseShares.YENI ?? 0) <= 0.01 &&
+    (base24.nationalBaseShares.YENI ?? 0) <= 0.01;
+
   // Precompute province medians & national means in 2024 for logarithmic de-spiking
   // (HUDAPAR intentionally stays raw so genuine multi-ilçe strongholds remain intact)
   const provBuckets24: Record<string, Record<string, number[]>> = {};
   for (const i24 of base24.ilceler) {
     if (!provBuckets24[i24.ilId]) provBuckets24[i24.ilId] = {};
-    for (const pid of DESPIKE_MINOR_PARTIES) {
+    for (const pid of DESPIKE_24_PARTIES) {
       if (!provBuckets24[i24.ilId][pid]) provBuckets24[i24.ilId][pid] = [];
       provBuckets24[i24.ilId][pid].push(i24.partyShares[pid] ?? 0);
     }
@@ -283,7 +293,9 @@ export function buildBlendedBaseline(
     const provMed = provMedian24[ilId]?.[pid] ?? 0;
     const natMean = Math.max(0.05, base24.nationalBaseShares[pid] ?? 0);
     const localRef = Math.max(provMed, natMean);
-    const ceiling = Math.max(localRef * 2.5, natMean * 3.0);
+    const ceiling = DESPIKE_MINOR_PARTIES.has(pid)
+      ? Math.max(localRef * 2.5, natMean * 3.0)
+      : Math.max(localRef * 1.9, natMean * 2.4);
     return raw > ceiling ? ceiling + Math.log1p(raw - ceiling) * 0.6 : raw;
   };
 
@@ -318,6 +330,26 @@ export function buildBlendedBaseline(
   const rawAScores = new Map<string, number>();
   let sumAWeighted = 0;
 
+  // Voter-weighted sums for upgraded existing-party electorate mixes (default parl blend only)
+  let sumChp23 = 0;
+  let sumChp24Raw = 0;
+  let sumChpExpand24 = 0;
+  let sumLostIyiAll = 0;
+  let sumIyi23All = 0;
+  let sumIyi24Raw = 0;
+  let sumIyi24Despiked = 0;
+  let sumYrp23 = 0;
+  let sumYrp24Raw = 0;
+  let sumYrp24Despiked = 0;
+  let sumLostAkpCons = 0;
+  let sumZp23 = 0;
+  let sumZp24Raw = 0;
+  let sumZp24Despiked = 0;
+  let sumZpYouth = 0;
+  let sumAkp23 = 0;
+  let sumAkp24Raw = 0;
+  let sumAkp24Despiked = 0;
+
   for (const i23 of base23.ilceler) {
     const i24 = ilce24Map.get(i23.id);
     const baseShares23 = dealias2023IlceShares(i23, i24);
@@ -339,6 +371,57 @@ export function buildBlendedBaseline(
       0.3 * (baseShares23.AKP ?? 0) +
       0.15 * (baseShares23.CHP ?? 0);
     sumDpProxy += dpProxy * voters;
+
+    if (isDefaultParlBlend) {
+      const nonDem = 1 - Math.min(0.8, (baseShares23.DEM ?? 0) / 65);
+      const chp23 = baseShares23.CHP ?? 0;
+      const chp24Raw = i24?.partyShares.CHP ?? 0;
+      const chp24Despiked = despike24(i23.ilId, 'CHP', chp24Raw);
+      const chpGain24 = Math.max(0, chp24Despiked - chp23);
+      const chpExpand24 = 0.5 * chp24Despiked + 0.5 * chpGain24;
+
+      const iyi23 = baseShares23.IYI ?? 0;
+      const iyi24Raw = i24?.partyShares.IYI ?? 0;
+      const iyi24Despiked = despike24(i23.ilId, 'IYI', iyi24Raw);
+      const lostIyi = Math.max(0, iyi23 - iyi24Raw);
+
+      const mhp23 = baseShares23.MHP ?? 0;
+      const mhp24Raw = i24?.partyShares.MHP ?? 0;
+      const lostMhp = Math.max(0, mhp23 - mhp24Raw);
+
+      const akp23 = baseShares23.AKP ?? 0;
+      const akp24Raw = i24?.partyShares.AKP ?? 0;
+      const akp24Despiked = despike24(i23.ilId, 'AKP', akp24Raw);
+      const lostAkpCons = Math.min(25, Math.max(0, akp23 - akp24Raw)) * nonDem;
+
+      const yrp23 = baseShares23.YRP ?? 0;
+      const yrp24Raw = i24?.partyShares.YRP ?? 0;
+      const yrp24Despiked = despike24(i23.ilId, 'YRP', yrp24Raw);
+
+      const zp23 = baseShares23.ZP ?? 0;
+      const zp24Raw = i24?.partyShares.ZP ?? 0;
+      const zp24Despiked = despike24(i23.ilId, 'ZP', zp24Raw);
+      const zpYouth = (lostIyi + 0.5 * lostMhp) * (0.72 + 0.28 * urbanNorm);
+
+      sumChp23 += chp23 * voters;
+      sumChp24Raw += chp24Raw * voters;
+      sumChpExpand24 += chpExpand24 * voters;
+      sumLostIyiAll += lostIyi * voters;
+      sumIyi23All += iyi23 * voters;
+      sumIyi24Raw += iyi24Raw * voters;
+      sumIyi24Despiked += iyi24Despiked * voters;
+      sumYrp23 += yrp23 * voters;
+      sumYrp24Raw += yrp24Raw * voters;
+      sumYrp24Despiked += yrp24Despiked * voters;
+      sumLostAkpCons += lostAkpCons * voters;
+      sumZp23 += zp23 * voters;
+      sumZp24Raw += zp24Raw * voters;
+      sumZp24Despiked += zp24Despiked * voters;
+      sumZpYouth += zpYouth * voters;
+      sumAkp23 += akp23 * voters;
+      sumAkp24Raw += akp24Raw * voters;
+      sumAkp24Despiked += akp24Despiked * voters;
+    }
 
     if (shouldSeedA) {
       const nonDem = 1 - Math.min(0.8, (baseShares23.DEM ?? 0) / 65);
@@ -403,6 +486,32 @@ export function buildBlendedBaseline(
   const avgDpProxy = totalVoters24 > 0 ? Math.max(0.01, sumDpProxy / totalVoters24) : 1;
   const aScale = sumAWeighted > 0 ? (1.0 * totalVoters24) / sumAWeighted : 0;
 
+  const avgOf = (s: number) => (totalVoters24 > 0 ? Math.max(0.01, s / totalVoters24) : 0.01);
+  const avgChp23 = avgOf(sumChp23);
+  const avgChp24Raw = avgOf(sumChp24Raw);
+  const avgChpExpand24 = avgOf(sumChpExpand24);
+  const avgLostIyiAll = avgOf(sumLostIyiAll);
+  const avgIyi23All = avgOf(sumIyi23All);
+  const avgIyi24Raw = avgOf(sumIyi24Raw);
+  const avgIyi24Despiked = avgOf(sumIyi24Despiked);
+  const avgYrp23 = avgOf(sumYrp23);
+  const avgYrp24Raw = avgOf(sumYrp24Raw);
+  const avgYrp24Despiked = avgOf(sumYrp24Despiked);
+  const avgLostAkpCons = avgOf(sumLostAkpCons);
+  const avgZp23 = avgOf(sumZp23);
+  const avgZp24Raw = avgOf(sumZp24Raw);
+  const avgZp24Despiked = avgOf(sumZp24Despiked);
+  const avgZpYouth = avgOf(sumZpYouth);
+  const avgAkp23 = avgOf(sumAkp23);
+  const avgAkp24Raw = avgOf(sumAkp24Raw);
+  const avgAkp24Despiked = avgOf(sumAkp24Despiked);
+
+  const targetChpHeritage = weight23 * avgChp23 + weight24 * avgChp24Raw;
+  const targetIyi = weight23 * avgIyi23All + weight24 * avgIyi24Raw;
+  const targetYrp = weight23 * avgYrp23 + weight24 * avgYrp24Raw;
+  const targetZp = weight23 * avgZp23 + weight24 * avgZp24Raw;
+  const targetAkp = weight23 * avgAkp23 + weight24 * avgAkp24Raw;
+
   const blendedIlceler: IlceData[] = base23.ilceler.map((i23) => {
     const i24 = ilce24Map.get(i23.id);
     const baseShares23 = dealias2023IlceShares(i23, i24);
@@ -422,9 +531,21 @@ export function buildBlendedBaseline(
       ...Object.keys(i24.partyShares),
     ]);
 
+    const nonDem = 1 - Math.min(0.8, (baseShares23.DEM ?? 0) / 65);
+    const chp23 = baseShares23.CHP ?? 0;
+    const chp24Despiked = despike24(i24.ilId, 'CHP', i24.partyShares.CHP ?? 0);
+    const chpExpand24 = 0.5 * chp24Despiked + 0.5 * Math.max(0, chp24Despiked - chp23);
+    const iyi23 = baseShares23.IYI ?? 0;
+    const iyi24Despiked = despike24(i24.ilId, 'IYI', i24.partyShares.IYI ?? 0);
+    const lostIyi = Math.max(0, iyi23 - (i24.partyShares.IYI ?? 0));
+    const lostMhp = Math.max(0, (baseShares23.MHP ?? 0) - (i24.partyShares.MHP ?? 0));
+    const lostAkpCons = Math.min(25, Math.max(0, (baseShares23.AKP ?? 0) - (i24.partyShares.AKP ?? 0))) * nonDem;
+    const zpYouth = (lostIyi + 0.5 * lostMhp) * (0.72 + 0.28 * urbanNorm);
+
     const rawShares: Record<string, number> = {};
     let sum = 0;
     for (const pid of allPartyIds) {
+      if (shouldSeedYeni && pid === 'CHP') continue;
       const s23 = baseShares23[pid] ?? 0;
       const s24 = i24.partyShares[pid] ?? 0;
       let blended: number;
@@ -450,6 +571,29 @@ export function buildBlendedBaseline(
         blended = 0.7 * d24 + 0.3 * (dpProxy * (nat24Dp / avgDpProxy));
       } else if (absentIn23.has(pid)) {
         blended = s24;
+      } else if (isDefaultParlBlend && pid === 'IYI') {
+        const iyiScore =
+          0.6 * (iyi23 / avgIyi23All) + 0.4 * (iyi24Despiked / avgIyi24Despiked);
+        blended = iyiScore * targetIyi;
+      } else if (isDefaultParlBlend && pid === 'YRP') {
+        const yrp24Despiked = despike24(i24.ilId, 'YRP', s24);
+        const yrpScore =
+          0.45 * (s23 / avgYrp23) +
+          0.4 * (yrp24Despiked / avgYrp24Despiked) +
+          0.15 * (lostAkpCons / avgLostAkpCons);
+        blended = yrpScore * targetYrp;
+      } else if (isDefaultParlBlend && pid === 'ZP') {
+        const zp24Despiked = despike24(i24.ilId, 'ZP', s24);
+        const zpScore =
+          0.7 * (s23 / avgZp23) +
+          0.2 * (zp24Despiked / avgZp24Despiked) +
+          0.1 * (zpYouth / avgZpYouth);
+        blended = zpScore * targetZp;
+      } else if (isDefaultParlBlend && pid === 'AKP') {
+        const akp24Despiked = despike24(i24.ilId, 'AKP', s24);
+        const akpScore =
+          0.82 * (s23 / avgAkp23) + 0.18 * (akp24Despiked / avgAkp24Despiked);
+        blended = akpScore * targetAkp;
       } else {
         blended = weight23 * s23 + weight24 * s24;
       }
@@ -457,6 +601,25 @@ export function buildBlendedBaseline(
       if (blended > 0) {
         rawShares[pid] = blended;
         sum += blended;
+      }
+    }
+
+    if (shouldSeedYeni) {
+      const yeniRatio = YENI_TO_CHP_LOCAL_RATIO;
+      const chpRatio = 1 - yeniRatio;
+      const yeniScore =
+        0.72 * (chp23 / avgChp23) +
+        0.2 * (chpExpand24 / avgChpExpand24) +
+        0.08 * (lostIyi / avgLostIyiAll);
+      const yeniVal = yeniScore * (targetChpHeritage * yeniRatio);
+      const chpVal = (chp23 / avgChp23) * (targetChpHeritage * chpRatio);
+      if (yeniVal > 0) {
+        rawShares.YENI = yeniVal;
+        sum += yeniVal;
+      }
+      if (chpVal > 0) {
+        rawShares.CHP = chpVal;
+        sum += chpVal;
       }
     }
 
@@ -486,22 +649,24 @@ export function buildBlendedBaseline(
     };
   });
 
+  const blendedAbroad: AbroadVoteConfig = shouldSeedYeni
+    ? { ...base23.abroad, partyShares: splitChpIntoYeniAndChp(base23.abroad.partyShares) }
+    : base23.abroad;
+
   const { nationalBaseShares, nationalBaseTurnout } = summarizeNationalFromIlceler(
     blendedIlceler,
-    base23.abroad
+    blendedAbroad
   );
 
   return {
     ...base23,
     id: 'blended_90_10',
+    abroad: blendedAbroad,
     nationalBaseTurnout,
     nationalBaseShares,
     ilceler: blendedIlceler,
   };
 }
-
-// Default YENİ / CHP split ratio aligned with Kalkülüs default scenario (32.61 vs 2.96)
-const YENI_TO_CHP_LOCAL_RATIO = 32.61 / (32.61 + 2.96);
 
 function splitChpIntoYeniAndChp(shares: Record<string, number>): Record<string, number> {
   const chpVal = shares.CHP ?? 0;

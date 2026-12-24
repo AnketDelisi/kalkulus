@@ -32,6 +32,15 @@ import {
 import { preloadAllPartyLogos } from '../../data/partyLogoCache';
 import { resolveCandidateLogo } from '../../data/presidentialDefaults';
 import { useElectionStore } from '../../store/useElectionStore';
+import { computeOfficialArchiveProjection } from '../../store/storeHelpers';
+import type { ArchiveElectionId } from '../../types/election';
+import {
+  COMPARISON_ARCHIVE_OPTIONS,
+  ResolvedComparisonArchive,
+  buildComparisonInfographicModel,
+  getComparisonOptionLabel,
+  getDefaultComparisonArchiveId,
+} from './comparisonInfographicData';
 import { buildDynamicArchiveGeo } from '../../utils/geoDissolve';
 import { getCachedBaseline } from '../../data/baselineCache';
 import {
@@ -367,6 +376,38 @@ export const InfographicStudio: React.FC = () => {
   const [logoError, setLogoError] = useState<string | null>(null);
   const logoInputRef = useRef<HTMLInputElement | null>(null);
   const prevMassDistrictRef = useRef(false);
+  const comparisonCacheRef = useRef<Map<ArchiveElectionId, ResolvedComparisonArchive>>(new Map());
+  const [comparisonArchiveData, setComparisonArchiveData] =
+    useState<ResolvedComparisonArchive | null>(null);
+  const [comparisonLoading, setComparisonLoading] = useState(false);
+
+  const effectiveComparisonId: ArchiveElectionId =
+    config.comparisonArchiveId ?? getDefaultComparisonArchiveId(electionMode, activeArchiveId);
+
+  useEffect(() => {
+    if (config.template !== 'comparison') return;
+    const cached = comparisonCacheRef.current.get(effectiveComparisonId);
+    if (cached) {
+      setComparisonArchiveData(cached);
+      return;
+    }
+    let cancelled = false;
+    setComparisonLoading(true);
+    void computeOfficialArchiveProjection(effectiveComparisonId)
+      .then((res) => {
+        comparisonCacheRef.current.set(effectiveComparisonId, res);
+        if (!cancelled) setComparisonArchiveData(res);
+      })
+      .catch(() => {
+        if (!cancelled) setComparisonArchiveData(null);
+      })
+      .finally(() => {
+        if (!cancelled) setComparisonLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [config.template, effectiveComparisonId]);
 
   useEffect(() => {
     const isMassSplit = distCount > 120;
@@ -375,6 +416,19 @@ export const InfographicStudio: React.FC = () => {
       setConfig((prev) => ({ ...prev, showSeatCircles: !isMassSplit }));
     }
   }, [distCount]);
+
+  useEffect(() => {
+    if (!comparisonArchiveData) return;
+    const { parties: cmpParties, presCandidates: cmpCands } = comparisonArchiveData.cfg;
+    const pById = Object.fromEntries(cmpParties.map((p) => [p.id, p]));
+    void preloadAllPartyLogos([
+      ...cmpParties,
+      ...(cmpCands ?? []),
+      ...(cmpCands ?? []).map((c) => resolveCandidateLogo(c, pById)),
+    ]).then(() => {
+      setLogosLoadedTick((t) => t + 1);
+    });
+  }, [comparisonArchiveData]);
 
   // Preload SVG party & candidate logos into base64 cache so Canvas PNG & SVG export stay crisp
   useEffect(() => {
@@ -515,10 +569,22 @@ export const InfographicStudio: React.FC = () => {
         .then(setDistricts87Geo)
         .catch(() => {});
     }
+    const comparisonArchiveCfg =
+      config.template === 'comparison' ? ARCHIVE_ELECTIONS[effectiveComparisonId] : undefined;
+    const comparisonNeedsIlceGeo = Boolean(
+      comparisonArchiveCfg &&
+        (comparisonArchiveCfg.ilceMergeMap ||
+          comparisonArchiveCfg.provinceMergeMap ||
+          comparisonArchiveCfg.ilceProvinceOverrides ||
+          comparisonArchiveCfg.districtOverrides ||
+          comparisonArchiveCfg.districtMergeMap ||
+          comparisonArchiveCfg.customDistricts?.length)
+    );
     if (
       (config.mapLayer === '973_ilce' ||
         config.mapLayer === 'dual_il_ilce' ||
         config.template === 'province_spotlight' ||
+        comparisonNeedsIlceGeo ||
         hasCustomMap ||
         (config.selectionScope === 'custom' &&
           (customSelection.ilceIds.length > 0 || (customSelection.districtIds?.length ?? 0) > 0)) ||
@@ -542,6 +608,7 @@ export const InfographicStudio: React.FC = () => {
     }
   }, [
     activeArchiveId,
+    effectiveComparisonId,
     electionMode,
     config.mapLayer,
     config.template,
@@ -591,6 +658,19 @@ export const InfographicStudio: React.FC = () => {
       ilcelerGeo,
     ]
   );
+
+  const comparisonGeo = useMemo(() => {
+    if (config.template !== 'comparison') return null;
+    return buildDynamicArchiveGeo({
+      archiveId: effectiveComparisonId,
+      customProvinces: [],
+      resolvedCustomBaseline: null,
+      customMapCacheKey: '',
+      provincesGeo,
+      districts87Geo,
+      ilcelerGeo,
+    });
+  }, [config.template, effectiveComparisonId, provincesGeo, districts87Geo, ilcelerGeo]);
 
   const activeBaselineProjection = activeArchiveId ? baselineProjection : official2023Projection;
 
@@ -655,6 +735,44 @@ export const InfographicStudio: React.FC = () => {
     ]
   );
 
+  const finalDataModel = useMemo(() => {
+    if (
+      config.template !== 'comparison' ||
+      !comparisonArchiveData ||
+      comparisonArchiveData.cfg.id !== effectiveComparisonId
+    ) {
+      return dataModel;
+    }
+    return {
+      ...dataModel,
+      comparison: buildComparisonInfographicModel({
+        archiveId: effectiveComparisonId,
+        pastResult: comparisonArchiveData,
+        currentModel: dataModel,
+        config,
+        customSelection,
+        electionMode,
+        lang,
+        currentProjection: projection,
+        currentLocalProjection: localProjection,
+        currentPresidentialProjection: presidentialProjection,
+        presRoundView,
+      }),
+    };
+  }, [
+    dataModel,
+    config,
+    comparisonArchiveData,
+    effectiveComparisonId,
+    customSelection,
+    electionMode,
+    lang,
+    projection,
+    localProjection,
+    presidentialProjection,
+    presRoundView,
+  ]);
+
   const provinceList = useMemo(
     () =>
       Object.values(activeProvinceResults)
@@ -667,6 +785,14 @@ export const InfographicStudio: React.FC = () => {
     setConfig((prev) => ({
       ...prev,
       template,
+      ...(template === 'comparison'
+        ? {
+            comparisonArchiveId:
+              prev.comparisonArchiveId ??
+              getDefaultComparisonArchiveId(electionMode, activeArchiveId),
+            mapLayer: prev.mapLayer === 'dual_il_ilce' || prev.mapLayer === 'abroad_world' ? '81_il' : prev.mapLayer,
+          }
+        : {}),
     }));
   };
 
@@ -838,6 +964,7 @@ export const InfographicStudio: React.FC = () => {
                     ['top_cards', lang === 'tr' ? 'Üst Kartlar' : 'Top Cards'],
                     ['dual_summary', lang === 'tr' ? 'İkili Özet' : 'Dual Summary'],
                     ['province_spotlight', lang === 'tr' ? 'İl Sonucu' : 'Province'],
+                    ['comparison', lang === 'tr' ? 'Karşılaştırma (Geçmiş Seçim)' : 'Comparison (Past Election)'],
                   ] as [InfographicTemplate, string][]
                 ).map(([tId, label], idx) => (
                   <button
@@ -845,8 +972,10 @@ export const InfographicStudio: React.FC = () => {
                     type="button"
                     onClick={() => handleSelectTemplate(tId)}
                     className={`py-2 px-1.5 text-center transition-colors ${
-                      idx % 2 === 1 ? 'border-l border-[#090A0F]' : ''
-                    } ${idx >= 2 ? 'border-t border-[#090A0F]' : ''} ${
+                      idx === 4 ? 'col-span-2 border-t border-[#090A0F]' : ''
+                    } ${idx < 4 && idx % 2 === 1 ? 'border-l border-[#090A0F]' : ''} ${
+                      idx >= 2 && idx < 4 ? 'border-t border-[#090A0F]' : ''
+                    } ${
                       config.template === tId
                         ? 'bg-[#090A0F] text-white'
                         : 'bg-white text-[#090A0F] hover:bg-slate-100'
@@ -857,6 +986,36 @@ export const InfographicStudio: React.FC = () => {
                 ))}
               </div>
             </div>
+
+            {/* Past Election Picker for Comparison Template */}
+            {config.template === 'comparison' && (
+              <div className="border-[1.5px] border-[#090A0F] bg-slate-50/70 p-2.5 space-y-1.5">
+                <label className="block text-micro font-bold uppercase tracking-wider text-slate-700">
+                  {lang === 'tr' ? 'Karşılaştırılacak Geçmiş Seçim' : 'Compare With Past Election'}
+                </label>
+                <select
+                  value={effectiveComparisonId}
+                  onChange={(e) =>
+                    setConfig((p) => ({
+                      ...p,
+                      comparisonArchiveId: e.target.value as ArchiveElectionId,
+                    }))
+                  }
+                  className="w-full studio-input border-[#090A0F] px-2.5 py-1.5 text-body font-medium bg-white"
+                >
+                  {COMPARISON_ARCHIVE_OPTIONS.map((id) => (
+                    <option key={id} value={id}>
+                      {getComparisonOptionLabel(id, lang)}
+                    </option>
+                  ))}
+                </select>
+                {comparisonLoading && (
+                  <p className="text-[11px] font-mono text-slate-500">
+                    {lang === 'tr' ? 'Seçim arşivi yükleniyor...' : 'Loading election archive...'}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Presidential Round Switcher */}
             {electionMode === 'presidential' && !isPresReferendum && (
@@ -951,7 +1110,8 @@ export const InfographicStudio: React.FC = () => {
 
                 {config.template !== 'province_spotlight' &&
                   config.template !== 'top_cards' &&
-                  config.template !== 'dual_summary' && (
+                  config.template !== 'dual_summary' &&
+                  config.template !== 'comparison' && (
                   <div>
                     <label className="block text-micro font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                       {lang === 'tr' ? 'Meclis Görünümü' : 'Parliament Style'}
@@ -1865,11 +2025,14 @@ export const InfographicStudio: React.FC = () => {
             <InfographicSvgCanvas
               svgRef={svgRef}
               config={config}
-              data={dataModel}
+              data={finalDataModel}
               lang={lang}
               provincesGeo={activeProvincesGeo}
               districts87Geo={activeDistricts87Geo}
               ilcelerGeo={activeIlcelerGeo}
+              comparisonProvincesGeo={comparisonGeo?.provincesGeo ?? null}
+              comparisonDistricts87Geo={comparisonGeo?.districts87Geo ?? null}
+              comparisonIlcelerGeo={comparisonGeo?.ilcelerGeo ?? null}
               worldGeo={worldGeo}
               logosLoadedTick={logosLoadedTick}
               customSelection={customSelection}

@@ -11,11 +11,13 @@ import type {
 } from '../../types/election';
 import { interpolateHex } from '../../utils/color';
 import type {
+  ElectionNightAgency,
   ElectionNightClockInfo,
   ElectionNightIlceLeader,
   ElectionNightProvinceLeader,
   ElectionNightSnapshot,
   RaceCallStatus,
+  ReportingOrderProfile,
 } from '../../utils/electionNightEngine';
 import { formatPct } from '../../utils/format';
 import { computeMapSeatLayouts, type SeatLayoutUnitInput } from '../../utils/seatCirclesGeometry';
@@ -40,9 +42,16 @@ interface NightMapPanelProps {
   onSelectPinnedIl: (ilId: string | null, ilceId?: string | null) => void;
   provNameById: Record<string, string>;
   districtNameById: Record<string, string>;
+  agency?: ElectionNightAgency;
+  orderProfile?: ReportingOrderProfile;
+  provinceSwingById?: Record<
+    string,
+    { deltaPp: number; gainerColor: string; gainerShort: string; direction: 'left' | 'right' }
+  >;
 }
 
 type NightLayerMode = Exclude<MapLayerMode, 'abroad_world'>;
+type NightOverlayMode = 'winner' | 'votes_left' | 'swing';
 
 function getCallLabel(status: RaceCallStatus, lang: Language): string {
   if (status === 'called') return lang === 'tr' ? 'Kesinleşti' : 'Called';
@@ -64,9 +73,13 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
   onSelectPinnedIl,
   provNameById,
   districtNameById,
+  agency = 'aa',
+  orderProfile = 'rural_first',
+  provinceSwingById,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [layer, setLayer] = useState<NightLayerMode>('81_il');
+  const [overlayMode, setOverlayMode] = useState<NightOverlayMode>('winner');
   const [showSeatCircles, setShowSeatCircles] = useState<boolean>(true);
   const [zoomedProvinceId, setZoomedProvinceId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -209,17 +222,42 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
       const id = feat.properties.id;
       const propIlId = (feat.properties as { ilId?: string }).ilId;
       const ilId = propIlId || (id.includes('-') ? id.split('-')[0] : id);
+      const centroid = pathGenerator.centroid(feat as never);
       return {
         id,
         ilId,
         feat,
         d: pathGenerator(feat as never) || '',
+        cx: Number.isFinite(centroid[0]) ? centroid[0] : 0,
+        cy: Number.isFinite(centroid[1]) ? centroid[1] : 0,
       };
     });
   }, [activeGeo, pathGenerator]);
 
+  const maxRemainingVotes = useMemo(() => {
+    let maxV = 1;
+    const map =
+      effectiveLayer === '87_district' ? snapshot.districtLeaders : snapshot.provinceLeaders;
+    for (const info of Object.values(map)) {
+      if (info.remainingVotes > maxV) maxV = info.remainingVotes;
+    }
+    return maxV;
+  }, [effectiveLayer, snapshot.districtLeaders, snapshot.provinceLeaders]);
+
+  const topRemainingProvinces = useMemo(() => {
+    return Object.entries(snapshot.provinceLeaders)
+      .filter(([, info]) => info.remainingVotes > 0)
+      .sort((a, b) => b[1].remainingVotes - a[1].remainingVotes)
+      .slice(0, 3)
+      .map(([id]) => provNameById[id] || id);
+  }, [snapshot.provinceLeaders, provNameById]);
+
   const showMpsOverlay =
-    electionMode === 'parliamentary' && !isIlceView && showSeatCircles && !isBanActive;
+    electionMode === 'parliamentary' &&
+    !isIlceView &&
+    showSeatCircles &&
+    !isBanActive &&
+    overlayMode === 'winner';
 
   // Compact signature so Polylabel + AABB repulsion only re-runs when a seat actually changes
   const seatSignature = useMemo(() => {
@@ -476,6 +514,47 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
             </button>
           )}
 
+          {/* Overlay Toggle: Kazanan | Kalan Oy | 2023 Kayma */}
+          {!isIlceView && (
+            <div className="inline-flex border-[1.5px] border-[#090A0F] bg-white text-micro font-mono font-bold">
+              <button
+                type="button"
+                onClick={() => setOverlayMode('winner')}
+                className={`px-2 py-1 transition-colors ${
+                  overlayMode === 'winner'
+                    ? 'bg-[#090A0F] text-white'
+                    : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+              >
+                {lang === 'tr' ? 'Kazanan' : 'Winner'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOverlayMode('votes_left')}
+                className={`px-2 py-1 border-l border-[#090A0F] transition-colors ${
+                  overlayMode === 'votes_left'
+                    ? 'bg-[#090A0F] text-white'
+                    : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+              >
+                {lang === 'tr' ? 'Kalan Oy' : 'Votes Left'}
+              </button>
+              {provinceSwingById && (
+                <button
+                  type="button"
+                  onClick={() => setOverlayMode('swing')}
+                  className={`px-2 py-1 border-l border-[#090A0F] transition-colors ${
+                    overlayMode === 'swing'
+                      ? 'bg-[#090A0F] text-white'
+                      : 'text-[#090A0F] hover:bg-slate-100'
+                  }`}
+                >
+                  {lang === 'tr' ? '2023 Kayma' : 'Swing'}
+                </button>
+              )}
+            </div>
+          )}
+
           {/* 3-Way Layer Toggle: İl | Bölge | İlçe */}
           <div className="inline-flex border-[1.5px] border-[#090A0F] bg-white text-micro font-mono font-bold">
             <button
@@ -565,13 +644,27 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
 
                 let fill = '#E2E8F0';
                 if (!isBanActive && info && info.openedPct >= 2) {
-                  const marginIntensity = Math.min(
-                    0.96,
-                    Math.max(0.46, 0.46 + info.marginPct / 38)
-                  );
-                  const openFactor = 0.52 + (info.openedPct / 100) * 0.48;
-                  const tint = marginIntensity * openFactor * (showMpsOverlay ? 0.85 : 1);
-                  fill = interpolateHex('#F1F5F9', info.color, tint);
+                  if (overlayMode === 'votes_left' && !isIlceView) {
+                    fill = interpolateHex('#F1F5F9', info.color, 0.24);
+                  } else if (overlayMode === 'swing' && !isIlceView) {
+                    fill = '#ECEFF3';
+                  } else if (!isIlceView && areaInfo) {
+                    // Distinct Called (solid saturated) vs Leading/Too Close (lighter tinted)
+                    const isCalled = areaInfo.callStatus === 'called';
+                    const marginBoost = Math.min(0.14, areaInfo.marginPct / 160);
+                    const tint = isCalled
+                      ? Math.min(0.96, 0.84 + marginBoost)
+                      : Math.min(0.56, 0.36 + (areaInfo.openedPct / 100) * 0.14 + marginBoost * 0.4);
+                    fill = interpolateHex('#F1F5F9', info.color, tint * (showMpsOverlay ? 0.9 : 1));
+                  } else {
+                    const marginIntensity = Math.min(
+                      0.96,
+                      Math.max(0.46, 0.46 + info.marginPct / 38)
+                    );
+                    const openFactor = 0.52 + (info.openedPct / 100) * 0.48;
+                    const tint = marginIntensity * openFactor;
+                    fill = interpolateHex('#F1F5F9', info.color, tint);
+                  }
                 }
 
                 const baseStroke = isIlceView
@@ -624,6 +717,79 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
                   />
                 );
               })}
+
+              {/* Proportional Votes Left Bubbles (Kalan Oy) */}
+              {overlayMode === 'votes_left' && !isBanActive && !isIlceView && (
+                <g className="pointer-events-none">
+                  {renderedFeatures.map(({ id, ilId, cx, cy }) => {
+                    if (cx === 0 && cy === 0) return null;
+                    const areaInfo =
+                      effectiveLayer === '87_district'
+                        ? snapshot.districtLeaders[id] || snapshot.provinceLeaders[ilId]
+                        : snapshot.provinceLeaders[ilId];
+                    if (!areaInfo || areaInfo.remainingVotes <= 0) return null;
+                    const ratio = Math.sqrt(areaInfo.remainingVotes / maxRemainingVotes);
+                    const r = Math.max(3.5, Math.min(28, 3.5 + ratio * 24.5));
+                    return (
+                      <circle
+                        key={`rem-${id}`}
+                        cx={cx}
+                        cy={cy}
+                        r={r}
+                        fill={areaInfo.openedPct >= 2 ? areaInfo.color : '#64748B'}
+                        fillOpacity={0.55}
+                        stroke="#090A0F"
+                        strokeWidth={1.1 * invZoomStroke}
+                      />
+                    );
+                  })}
+                </g>
+              )}
+
+              {/* NYT-style Diagonal Swing Arrows (2023 Kayma) */}
+              {overlayMode === 'swing' &&
+                !isBanActive &&
+                !isIlceView &&
+                provinceSwingById && (
+                  <g className="pointer-events-none">
+                    {renderedFeatures.map(({ id, ilId, cx, cy }) => {
+                      if (cx === 0 && cy === 0) return null;
+                      const areaInfo = snapshot.provinceLeaders[ilId];
+                      const sw = provinceSwingById[ilId];
+                      if (!areaInfo || areaInfo.openedPct < 25 || !sw || Math.abs(sw.deltaPp) < 1.0) {
+                        return null;
+                      }
+                      const len = Math.min(26, 6 + Math.abs(sw.deltaPp) * 1.4);
+                      const angleRad = sw.direction === 'left' ? (-135 * Math.PI) / 180 : (-45 * Math.PI) / 180;
+                      const x2 = cx + Math.cos(angleRad) * len;
+                      const y2 = cy + Math.sin(angleRad) * len;
+                      const headLen = 5.5;
+                      const p1x = x2 - headLen * Math.cos(angleRad - 0.55);
+                      const p1y = y2 - headLen * Math.sin(angleRad - 0.55);
+                      const p2x = x2 - headLen * Math.cos(angleRad + 0.55);
+                      const p2y = y2 - headLen * Math.sin(angleRad + 0.55);
+                      return (
+                        <g key={`sw-${id}`}>
+                          <line
+                            x1={cx}
+                            y1={cy}
+                            x2={x2}
+                            y2={y2}
+                            stroke={sw.gainerColor}
+                            strokeWidth={2.2 * invZoomStroke}
+                            strokeLinecap="round"
+                          />
+                          <polygon
+                            points={`${x2},${y2} ${p1x},${p1y} ${p2x},${p2y}`}
+                            fill={sw.gainerColor}
+                            stroke="#090A0F"
+                            strokeWidth={0.4 * invZoomStroke}
+                          />
+                        </g>
+                      );
+                    })}
+                  </g>
+                )}
 
               {/* Live Parliamentary MP Seat Circles */}
               {seatLayout && (
@@ -907,6 +1073,53 @@ export const NightMapPanel: React.FC<NightMapPanelProps> = ({
           </div>
         )}
       </div>
+
+      {/* Auto-Generated Live Broadcast Summary Sentence */}
+      {!isBanActive && snapshot.rows.length >= 2 && (
+        <div className="px-4 py-2 bg-slate-50 border-t border-[#090A0F]/15 flex flex-wrap items-center justify-between gap-2 text-micro text-slate-700">
+          <span>
+            <strong className="text-[#090A0F]">{snapshot.rows[0].shortName}</strong>{' '}
+            {formatPct(snapshot.rows[0].share, lang, 1)} –{' '}
+            <strong className="text-[#090A0F]">{snapshot.rows[1].shortName}</strong>{' '}
+            {formatPct(snapshot.rows[1].share, lang, 1)}{' '}
+            {lang === 'tr' ? 'önde' : 'leads'} (
+            {formatPct(snapshot.openedBoxesPct, lang, 1)}{' '}
+            {lang === 'tr' ? 'sandık açıldı' : 'counted'})
+            {topRemainingProvinces.length > 0 && (
+              <>
+                {' · '}
+                {lang === 'tr' ? 'En çok kalan oy: ' : 'Most votes left: '}
+                <strong className="text-[#090A0F]">{topRemainingProvinces.join(', ')}</strong>
+              </>
+            )}
+          </span>
+          <span className="font-mono text-[11px] text-slate-500">
+            {agency === 'aa'
+              ? lang === 'tr'
+                ? 'AA: kırsal sandıklar erken girer'
+                : 'AA: rural boxes report early'
+              : agency === 'anka'
+              ? lang === 'tr'
+                ? 'ANKA: büyükşehir sandıkları erken yansır'
+                : 'ANKA: metro boxes report early'
+              : agency === 'ysk'
+              ? orderProfile === 'urban_first'
+                ? lang === 'tr'
+                  ? 'YSK: önce büyükşehir sırası'
+                  : 'YSK: urban-first order'
+                : orderProfile === 'balanced'
+                ? lang === 'tr'
+                  ? 'YSK: dengeli açılış sırası'
+                  : 'YSK: balanced order'
+                : lang === 'tr'
+                ? 'YSK: önce Anadolu sırası'
+                : 'YSK: rural-first order'
+              : lang === 'tr'
+              ? 'AA ve ANKA açılış farkı karşılaştırması'
+              : 'AA vs ANKA reporting spread'}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

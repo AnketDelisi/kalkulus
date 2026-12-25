@@ -5,6 +5,7 @@ import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { hasCustomSelection } from '../utils/customSelection';
 import { renderShareOgPngBase64 } from '../utils/ogCardRenderer';
+import { StudioModal } from './StudioModal';
 import {
   SavedScenarioSlot,
   buildCustomSelectionCsv,
@@ -409,9 +410,14 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
-      <div className="studio-panel w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={t.exportImportBtn}
+      maxWidthClass="max-w-2xl"
+      maxHeightClass="max-h-[92vh]"
+    >
+      <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
           <h2 className="text-title font-bold">{t.exportImportBtn}</h2>
           <button
             onClick={onClose}
@@ -710,7 +716,6 @@ export const ScenarioModal: React.FC<ScenarioModalProps> = ({ isOpen, onClose })
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

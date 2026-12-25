@@ -155,6 +155,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               {modeOptions.map((opt, idx) => (
                 <button
                   key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={electionMode === opt.id}
                   onClick={() => setElectionMode(opt.id)}
                   className={`px-2 py-1 whitespace-nowrap transition-colors min-h-[30px] sm:min-h-0 ${
                     idx < modeOptions.length - 1 ? 'border-r border-[#090A0F]' : ''

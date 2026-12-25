@@ -73,12 +73,16 @@ export function getBattlegroundMarginColor(marginPct: number): string {
 /**
  * Diverging swing scale centered at 0pp (#F1F5F9): negative -> crimson, positive -> emerald.
  */
+/**
+ * Colorblind-safe (CVD) diverging swing color scale centered on neutral #F1F5F9:
+ * Negative swing -> Vermilion (#FFEDD5 -> #D9480F), Positive swing -> Blue (#E0F2FE -> #0284C7).
+ */
 export function getDivergingSwingColor(deltaPp: number, maxAbs = 10): string {
   if (Math.abs(deltaPp) < 0.15) return '#F1F5F9';
   const t = Math.min(1, Math.abs(deltaPp) / Math.max(1, maxAbs));
   return deltaPp > 0
-    ? interpolateHex('#DCFCE7', '#059669', t)
-    : interpolateHex('#FEE2E2', '#DC2626', t);
+    ? interpolateHex('#E0F2FE', '#0284C7', t)
+    : interpolateHex('#FFEDD5', '#D9480F', t);
 }
 
 /**

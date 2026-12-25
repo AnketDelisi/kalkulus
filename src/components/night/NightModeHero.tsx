@@ -112,6 +112,28 @@ export const NightModeHero: React.FC<NightModeHeroProps> = ({
     return { bb: sortList(bb), il: sortList(il) };
   }, [electionMode, isBanActive, snapshot.provinceLeaders, snapshot.rows]);
 
+  const calledSeatsByParty = useMemo(() => {
+    const out: Record<string, number> = {};
+    let total = 0;
+    if (electionMode === 'parliamentary' && !isBanActive) {
+      for (const dist of Object.values(snapshot.districtLeaders)) {
+        if (dist.callStatus !== 'called' || !dist.partySeats) continue;
+        for (const [pid, s] of Object.entries(dist.partySeats)) {
+          if (s > 0) {
+            out[pid] = (out[pid] || 0) + s;
+            total += s;
+          }
+        }
+      }
+    }
+    return { byParty: out, total };
+  }, [electionMode, isBanActive, snapshot.districtLeaders]);
+
+  const calledProvsCount = useMemo(() => {
+    if (isBanActive) return 0;
+    return Object.values(snapshot.provinceLeaders).filter((p) => p.callStatus === 'called').length;
+  }, [isBanActive, snapshot.provinceLeaders]);
+
   const leader = snapshot.rows[0];
   const leaderShare = isBanActive ? 0 : leader?.share || 0;
   const above50 = leaderShare > 50;
@@ -163,23 +185,46 @@ export const NightModeHero: React.FC<NightModeHeroProps> = ({
 
           {!isBanActive && leader && (
             <div className="space-y-1">
-              <div className="relative h-2 bg-slate-100 border border-[#090A0F]/30 overflow-hidden">
-                {snapshot.rows
-                  .filter((r) => (r.seats || 0) > 0)
-                  .map((r, i, arr) => {
-                    const prev = arr.slice(0, i).reduce((acc, p) => acc + (p.seats || 0), 0);
-                    return (
-                      <div
-                        key={r.id}
-                        className="absolute top-0 bottom-0 transition-all duration-200"
-                        style={{
-                          left: `${(prev / totalSeats) * 100}%`,
-                          width: `${((r.seats || 0) / totalSeats) * 100}%`,
-                          backgroundColor: r.color,
-                        }}
-                      />
-                    );
-                  })}
+              <div className="relative h-2.5 bg-slate-100 border border-[#090A0F]/30 overflow-hidden">
+                {(() => {
+                  let offset = 0;
+                  return snapshot.rows
+                    .filter((r) => (r.seats || 0) > 0)
+                    .map((r) => {
+                      const totalS = r.seats || 0;
+                      const calledS = Math.min(totalS, calledSeatsByParty.byParty[r.id] || 0);
+                      const leadingS = Math.max(0, totalS - calledS);
+                      const startOffset = offset;
+                      offset += totalS;
+                      return (
+                        <React.Fragment key={r.id}>
+                          {calledS > 0 && (
+                            <div
+                              className="absolute top-0 bottom-0 transition-all duration-200"
+                              style={{
+                                left: `${(startOffset / totalSeats) * 100}%`,
+                                width: `${(calledS / totalSeats) * 100}%`,
+                                backgroundColor: r.color,
+                              }}
+                              title={`${r.shortName}: ${calledS} ${lang === 'tr' ? 'kesinleşen' : 'called'}`}
+                            />
+                          )}
+                          {leadingS > 0 && (
+                            <div
+                              className="absolute top-0 bottom-0 transition-all duration-200"
+                              style={{
+                                left: `${((startOffset + calledS) / totalSeats) * 100}%`,
+                                width: `${(leadingS / totalSeats) * 100}%`,
+                                backgroundColor: r.color,
+                                opacity: 0.42,
+                              }}
+                              title={`${r.shortName}: ${leadingS} ${lang === 'tr' ? 'önde' : 'leading'}`}
+                            />
+                          )}
+                        </React.Fragment>
+                      );
+                    });
+                })()}
                 {[301, 360, 400].map((mark) =>
                   mark < totalSeats ? (
                     <div
@@ -196,6 +241,20 @@ export const NightModeHero: React.FC<NightModeHeroProps> = ({
                 <span>360</span>
                 <span>400</span>
                 <span>{totalSeats}</span>
+              </div>
+              <div className="flex items-center justify-between text-[10px] font-mono text-slate-600 pt-0.5">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2 bg-[#090A0F] inline-block" />
+                  {lang === 'tr'
+                    ? `Kesinleşen: ${calledSeatsByParty.total} / ${totalSeats} MV`
+                    : `Called: ${calledSeatsByParty.total} / ${totalSeats} MPs`}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2 bg-[#090A0F]/40 inline-block" />
+                  {lang === 'tr'
+                    ? `Önde: ${Math.max(0, totalSeats - calledSeatsByParty.total)} MV`
+                    : `Leading: ${Math.max(0, totalSeats - calledSeatsByParty.total)} MPs`}
+                </span>
               </div>
             </div>
           )}
@@ -281,6 +340,13 @@ export const NightModeHero: React.FC<NightModeHeroProps> = ({
                 />
               ))}
             </div>
+            {!isBanActive && (
+              <div className="text-[10px] font-mono text-slate-600 pt-1">
+                {lang === 'tr'
+                  ? `Kesinleşen: ${calledProvsCount} / ${provCount} İl`
+                  : `Called: ${calledProvsCount} / ${provCount} Prov.`}
+              </div>
+            )}
           </div>
         </div>
       )}

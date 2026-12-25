@@ -20,6 +20,7 @@ import { ElectoralSystemTab } from './rules/ElectoralSystemTab';
 import { JointListsTab } from './rules/JointListsTab';
 import { PartiesTab } from './rules/PartiesTab';
 import { RulesAdapter } from './rules/types';
+import { StudioModal } from './StudioModal';
 
 interface AllianceAndRulesModalProps {
   isOpen: boolean;
@@ -233,8 +234,13 @@ export const AllianceAndRulesModal: React.FC<AllianceAndRulesModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-3 sm:p-4">
-      <div className="studio-panel w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={t.rulesAndAlliancesBtn}
+      maxWidthClass="max-w-5xl"
+      maxHeightClass="max-h-[90vh]"
+    >
         {/* Modal Header */}
         <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
           <div className="flex items-center gap-2.5">
@@ -313,7 +319,6 @@ export const AllianceAndRulesModal: React.FC<AllianceAndRulesModalProps> = ({
 
           {activeTab === 'buffs' && <BuffManagerTab />}
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

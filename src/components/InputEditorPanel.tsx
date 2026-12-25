@@ -77,16 +77,12 @@ export const InputEditorPanel: React.FC = () => {
     localAllianceRules,
     localProjection,
     localBuffs,
-    thresholdPct,
-    dhondtMode,
     partyTurnoutMultipliers,
     provinceTurnoutMultipliers,
     localPartyTurnoutMultipliers,
     localProvinceTurnoutMultipliers,
     setBaselineId,
     setSwingMode,
-    setThresholdPct,
-    setDHondtMode,
     setAllLocalBuffsEnabled,
     setActiveScope,
     setMapLayer,
@@ -172,16 +168,12 @@ export const InputEditorPanel: React.FC = () => {
     localAllianceRules: s.localAllianceRules,
     localProjection: s.localProjection,
     localBuffs: s.localBuffs,
-    thresholdPct: s.thresholdPct,
-    dhondtMode: s.dhondtMode,
     partyTurnoutMultipliers: s.partyTurnoutMultipliers,
     provinceTurnoutMultipliers: s.provinceTurnoutMultipliers,
     localPartyTurnoutMultipliers: s.localPartyTurnoutMultipliers,
     localProvinceTurnoutMultipliers: s.localProvinceTurnoutMultipliers,
     setBaselineId: s.setBaselineId,
     setSwingMode: s.setSwingMode,
-    setThresholdPct: s.setThresholdPct,
-    setDHondtMode: s.setDHondtMode,
     setAllLocalBuffsEnabled: s.setAllLocalBuffsEnabled,
     setActiveScope: s.setActiveScope,
     setMapLayer: s.setMapLayer,
@@ -679,107 +671,35 @@ export const InputEditorPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* Active Local Buff Chip & Quick 2026-2027 Presets (Live Mode) */}
+      {/* Active Local Buff Toggle Checkbox (Live Mode) */}
       {!activeArchiveId && (() => {
         const modeBuffs = localBuffs.filter((b) => b.mode === electionMode);
+        if (modeBuffs.length === 0) return null;
         const activeCount = modeBuffs.filter((b) => b.enabled).length;
         const hasActiveBuffs = activeCount > 0;
-        const isPure = !hasActiveBuffs;
         return (
-          <div className="space-y-2">
-            {modeBuffs.length > 0 && (
-              <div className="flex items-center justify-between gap-2 border border-[#090A0F]/25 bg-slate-50 px-2.5 py-1.5 text-micro">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#090A0F]">
-                  <Zap
-                    className={`w-3 h-3 ${
-                      hasActiveBuffs ? 'text-amber-500' : 'text-slate-400'
-                    }`}
-                  />
-                  {hasActiveBuffs
-                    ? lang === 'tr'
-                      ? `${activeCount} yerel güç aktif`
-                      : `${activeCount} local buffs active`
-                    : lang === 'tr'
-                    ? "Saf salınım (Buff'sız)"
-                    : 'Pure swing (no buffs)'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setAllLocalBuffsEnabled(electionMode, !hasActiveBuffs)}
-                  className="px-2 py-0.5 font-bold border border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white transition-colors whitespace-nowrap"
-                >
-                  {hasActiveBuffs
-                    ? lang === 'tr'
-                      ? "Buff'ları Kapat"
-                      : 'Disable Buffs'
-                    : lang === 'tr'
-                    ? "Buff'ları Aç"
-                    : 'Enable Buffs'}
-                </button>
-              </div>
-            )}
-
-            {!isLocal && (
-              <div className="flex flex-wrap items-center gap-1.5 text-micro">
-                <span className="font-mono font-bold uppercase text-slate-500 mr-0.5">
-                  {lang === 'tr' ? 'Hazır:' : 'Presets:'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setThresholdPct(7);
-                    setDHondtMode('2022_separate');
-                  }}
-                  className={`px-2 py-0.5 border font-bold transition-colors ${
-                    thresholdPct === 7 && dhondtMode === '2022_separate'
-                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
-                  }`}
-                >
-                  {lang === 'tr' ? '%7 Standart' : '7% Standard'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setThresholdPct(5);
-                    setDHondtMode('2022_separate');
-                  }}
-                  className={`px-2 py-0.5 border font-bold transition-colors ${
-                    thresholdPct === 5 && dhondtMode === '2022_separate'
-                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
-                  }`}
-                >
-                  {lang === 'tr' ? '%5 Baraj' : '5% Threshold'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDHondtMode('2018_alliance');
-                    setThresholdPct(7);
-                  }}
-                  className={`px-2 py-0.5 border font-bold transition-colors ${
-                    dhondtMode === '2018_alliance' && thresholdPct === 7
-                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
-                  }`}
-                >
-                  {lang === 'tr' ? '2018 İttifak' : '2018 Alliance'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAllLocalBuffsEnabled('parliamentary', false)}
-                  className={`px-2 py-0.5 border font-bold transition-colors ${
-                    isPure
-                      ? 'bg-[#090A0F] text-white border-[#090A0F]'
-                      : 'bg-white text-[#090A0F] border-[#090A0F]/40 hover:border-[#090A0F]'
-                  }`}
-                >
-                  {lang === 'tr' ? 'Saf Salınım' : 'Pure Swing'}
-                </button>
-              </div>
-            )}
-          </div>
+          <label className="flex items-center justify-between gap-2 border border-[#090A0F]/25 bg-slate-50 px-2.5 py-1.5 text-micro cursor-pointer select-none hover:border-[#090A0F]/50 transition-colors">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#090A0F]">
+              <Zap
+                className={`w-3 h-3 ${
+                  hasActiveBuffs ? 'text-amber-500' : 'text-slate-400'
+                }`}
+              />
+              {hasActiveBuffs
+                ? lang === 'tr'
+                  ? `Yerel güç (${activeCount} aktif)`
+                  : `Local buffs (${activeCount} active)`
+                : lang === 'tr'
+                ? 'Yerel güç (Kapalı · Saf salınım)'
+                : 'Local buffs (Off · Pure swing)'}
+            </span>
+            <input
+              type="checkbox"
+              checked={hasActiveBuffs}
+              onChange={(e) => setAllLocalBuffsEnabled(electionMode, e.target.checked)}
+              className="w-3.5 h-3.5 accent-[#090A0F] cursor-pointer"
+            />
+          </label>
         );
       })()}
 

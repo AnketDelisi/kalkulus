@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { Check, Copy, Download, Upload, X } from 'lucide-react';
+import { StudioModal } from '../components/StudioModal';
 import { useKktcStore } from './useKktcStore';
 
 interface KktcScenarioModalProps {
@@ -100,9 +101,14 @@ export const KktcScenarioModal: React.FC<KktcScenarioModalProps> = ({ isOpen, on
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
-      <div className="studio-panel w-full max-w-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={lang === 'tr' ? 'KKTC Senaryosu Dışa / İçe Aktar' : 'Export / Import TRNC Scenario'}
+      maxWidthClass="max-w-2xl"
+      maxHeightClass="max-h-[92vh]"
+    >
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
           <h2 className="text-title font-bold">
             {lang === 'tr'
               ? 'KKTC Senaryosu Dışa / İçe Aktar'
@@ -176,7 +182,6 @@ export const KktcScenarioModal: React.FC<KktcScenarioModalProps> = ({ isOpen, on
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

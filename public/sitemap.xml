@@ -2,14 +2,59 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kalkulus.org/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kalkulus.org/kktc/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://kalkulus.org/genel</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kalkulus.org/cumhurbaskanligi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kalkulus.org/yerel</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url><loc>https://kalkulus.org/arsiv/2024-yerel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2023-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2023-cb-1</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2023-cb-2</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2019-yerel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2018-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2018-cb</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2017-referandum</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2015-kasim</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2015-haziran</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2014-cb</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2014-yerel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2011-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2010-referandum</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2009-yerel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2007-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/2002-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.70</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1999-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1995-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1991-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1987-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1983-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1977-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1973-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1969-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1965-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://kalkulus.org/arsiv/1961-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
 </urlset>

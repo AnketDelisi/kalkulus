@@ -27,10 +27,15 @@ const PanelFallback: React.FC = () => (
 
 export const KktcApp: React.FC = () => {
   const lang = useKktcStore((s) => s.lang);
+  const theme = useKktcStore((s) => s.theme);
   const [activeTab, setActiveTab] = useState<KktcWorkspaceTab>('studio');
   const [mobileStudioView, setMobileStudioView] = useState<'map' | 'inputs' | 'summary'>('map');
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

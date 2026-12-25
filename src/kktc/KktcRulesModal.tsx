@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+import { StudioModal } from '../components/StudioModal';
 import {
   GitMerge,
   Landmark,
@@ -264,9 +265,18 @@ export const KktcRulesModal: React.FC<KktcRulesModalProps> = ({ isOpen, onClose 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-3 sm:p-4">
-      <div className="studio-panel w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={
+        lang === 'tr'
+          ? 'KKTC Seçim Sistemi, İttifaklar & Kurallar'
+          : 'TRNC Electoral System, Alliances & Rules'
+      }
+      maxWidthClass="max-w-5xl"
+      maxHeightClass="max-h-[90vh]"
+    >
+        <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white shrink-0">
           <div className="flex items-center gap-2.5">
             <Shield className="w-4 h-4 text-white" />
             <h2 className="text-title font-bold">
@@ -478,7 +488,6 @@ export const KktcRulesModal: React.FC<KktcRulesModalProps> = ({ isOpen, onClose 
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

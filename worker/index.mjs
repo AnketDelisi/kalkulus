@@ -379,6 +379,132 @@ function replaceMetaTag(html, attrName, attrValue, content) {
   return html.replace('</head>', `  ${tag}\n</head>`);
 }
 
+const SEO_LANDING_ROUTES = {
+  '/genel': {
+    title: 'Genel Seçim Simülatörü (TBMM 600 MV) — KALKÜLÜS',
+    description:
+      "81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı sandıklarıyla D'Hondt milletvekili dağılımı, ittifak, baraj ve Hybrid Koridor Akışı simülatörü.",
+  },
+  '/cumhurbaskanligi': {
+    title: 'Cumhurbaşkanlığı Seçim Simülatörü (1. ve 2. Tur) — KALKÜLÜS',
+    description:
+      'Aday bazlı hibrit coğrafya, 1. turda %50+1 hesabı ve 2. tur oy geçiş matrisi ile Türkiye Cumhurbaşkanlığı seçim simülasyonu.',
+  },
+  '/yerel': {
+    title: 'Yerel Seçim Simülatörü (81 İl & 973 İlçe) — KALKÜLÜS',
+    description:
+      '30 büyükşehir, 51 il ve 973 ilçe belediyesi için yerel ittifak, başkan devamlılığı ve oy kayma simülasyonu.',
+  },
+  '/arsiv/2024-yerel': {
+    title: '2024 Yerel Seçim Sonuçları & İnteraktif Harita — KALKÜLÜS',
+    description: '2024 Mahalli İdareler Seçimi il ve 973 ilçe sonuçları, harita katmanları ve ne-olurdu simülasyonu.',
+  },
+  '/arsiv/2023-genel': {
+    title: '2023 Genel Seçim Sonuçları (600 MV) & Harita — KALKÜLÜS',
+    description: '14 Mayıs 2023 Milletvekili Genel Seçimi 87 seçim çevresi, 973 ilçe ve yurt dışı sonuçları.',
+  },
+  '/arsiv/2023-cb-1': {
+    title: '2023 Cumhurbaşkanlığı 1. Tur Sonuçları & Harita — KALKÜLÜS',
+    description: '14 Mayıs 2023 Cumhurbaşkanlığı Seçimi 1. tur il, ilçe ve yurt dışı sonuçları.',
+  },
+  '/arsiv/2023-cb-2': {
+    title: '2023 Cumhurbaşkanlığı 2. Tur Sonuçları & Harita — KALKÜLÜS',
+    description: '28 Mayıs 2023 Cumhurbaşkanlığı Seçimi 2. tur Erdoğan–Kılıçdaroğlu sonuçları ve karşılaştırma haritası.',
+  },
+  '/arsiv/2019-yerel': {
+    title: '2019 Yerel Seçim Sonuçları & İnteraktif Harita — KALKÜLÜS',
+    description: '2019 Yerel Seçimleri (23 Haziran İstanbul dahil) il ve ilçe sonuçları ile interaktif harita.',
+  },
+  '/arsiv/2018-genel': {
+    title: '2018 Genel Seçim Sonuçları (600 MV) & Harita — KALKÜLÜS',
+    description: '24 Haziran 2018 Milletvekili Genel Seçimi ittifak ve D\'Hondt sonuçları.',
+  },
+  '/arsiv/2018-cb': {
+    title: '2018 Cumhurbaşkanlığı Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '24 Haziran 2018 Cumhurbaşkanlığı Seçimi 81 il ve ilçe bazlı sonuçları.',
+  },
+  '/arsiv/2017-referandum': {
+    title: '2017 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '16 Nisan 2017 halkoylaması Evet/Hayır il, ilçe ve yurt dışı haritası.',
+  },
+  '/arsiv/2015-kasim': {
+    title: 'Kasım 2015 Genel Seçim Sonuçları (550 MV) — KALKÜLÜS',
+    description: '1 Kasım 2015 Milletvekili Genel Seçimi 85 seçim çevresi ve 550 milletvekili dağılımı.',
+  },
+  '/arsiv/2015-haziran': {
+    title: 'Haziran 2015 Genel Seçim Sonuçları (550 MV) — KALKÜLÜS',
+    description: '7 Haziran 2015 Milletvekili Genel Seçimi 85 seçim çevresi ve ilçe sonuçları.',
+  },
+  '/arsiv/2014-cb': {
+    title: '2014 Cumhurbaşkanlığı Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '10 Ağustos 2014 Cumhurbaşkanlığı Seçimi il ve ilçe bazlı sonuçları.',
+  },
+  '/arsiv/2014-yerel': {
+    title: '2014 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '30 Mart 2014 Mahalli İdareler Seçimi il ve ilçe sonuçları.',
+  },
+  '/arsiv/2011-genel': {
+    title: '2011 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
+    description: '12 Haziran 2011 Milletvekili Genel Seçimi 85 seçim çevresi sonuçları.',
+  },
+  '/arsiv/2010-referandum': {
+    title: '2010 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '12 Eylül 2010 halkoylaması Evet/Hayır il ve ilçe sonuçları.',
+  },
+  '/arsiv/2009-yerel': {
+    title: '2009 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '29 Mart 2009 Mahalli İdareler Seçimi il ve ilçe sonuçları.',
+  },
+  '/arsiv/2007-genel': {
+    title: '2007 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
+    description: '22 Temmuz 2007 Milletvekili Genel Seçimi il ve ilçe sonuçları.',
+  },
+  '/arsiv/2002-genel': {
+    title: '2002 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
+    description: '3 Kasım 2002 Milletvekili Genel Seçimi %10 barajlı 550 sandalye dağılımı.',
+  },
+  '/arsiv/1999-genel': {
+    title: '1999 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
+    description: '18 Nisan 1999 Milletvekili Genel Seçimi il ve ilçe sonuçları.',
+  },
+  '/arsiv/1995-genel': {
+    title: '1995 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
+    description: '24 Aralık 1995 Milletvekili Genel Seçimi il ve ilçe sonuçları.',
+  },
+  '/arsiv/1991-genel': {
+    title: '1991 Genel Seçim Sonuçları (450 MV, 107 Çevre) — KALKÜLÜS',
+    description: '20 Ekim 1991 Milletvekili Genel Seçimi 74 il ve 107 seçim çevresi sonuçları.',
+  },
+  '/arsiv/1987-genel': {
+    title: '1987 Genel Seçim Sonuçları (450 MV, 104 Çevre) — KALKÜLÜS',
+    description: '29 Kasım 1987 Milletvekili Genel Seçimi 67 il, 104 seçim çevresi ve kontenjan sonuçları.',
+  },
+  '/arsiv/1983-genel': {
+    title: '1983 Genel Seçim Sonuçları (399 MV) & Harita — KALKÜLÜS',
+    description: '6 Kasım 1983 Milletvekili Genel Seçimi 67 il ve 83 seçim çevresi sonuçları.',
+  },
+  '/arsiv/1977-genel': {
+    title: '1977 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
+    description: '5 Haziran 1977 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1973-genel': {
+    title: '1973 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
+    description: '14 Ekim 1973 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1969-genel': {
+    title: '1969 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
+    description: '12 Ekim 1969 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1965-genel': {
+    title: '1965 Genel Seçim Sonuçları (Milli Bakiye, 450 MV) — KALKÜLÜS',
+    description: '10 Ekim 1965 Milletvekili Genel Seçimi 533 sayılı kanun Milli Bakiye sonuçları.',
+  },
+  '/arsiv/1961-genel': {
+    title: '1961 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
+    description: '15 Ekim 1961 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -715,6 +841,43 @@ export default {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-cache',
           'X-Robots-Tag': 'noindex, follow',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    // GET/HEAD programmatic SEO landing routes (/genel, /cumhurbaskanligi, /yerel, /arsiv/:slug)
+    const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    const seoMeta = SEO_LANDING_ROUTES[normalizedPath];
+    if (seoMeta && isRead) {
+      const assetRes = await env.ASSETS.fetch(
+        new Request(new URL('/', request.url), { method: 'GET' })
+      );
+      let html = await assetRes.text();
+      if (!/<base\s/i.test(html)) {
+        html = html.replace(/<head([^>]*)>/i, '<head$1>\n    <base href="/" />');
+      }
+      html = html.replace(
+        /<meta[^>]*name=["']kalkulus-root["'][^>]*>/i,
+        '<meta name="kalkulus-root" content="/" />'
+      );
+      const canonicalUrl = `https://kalkulus.org${normalizedPath}`;
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttr(seoMeta.title)}</title>`);
+      html = html.replace(
+        /<link[^>]*rel=["']canonical["'][^>]*>/i,
+        `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`
+      );
+      html = replaceMetaTag(html, 'name', 'description', seoMeta.description);
+      html = replaceMetaTag(html, 'property', 'og:title', seoMeta.title);
+      html = replaceMetaTag(html, 'property', 'og:description', seoMeta.description);
+      html = replaceMetaTag(html, 'property', 'og:url', canonicalUrl);
+      html = replaceMetaTag(html, 'name', 'twitter:title', seoMeta.title);
+      html = replaceMetaTag(html, 'name', 'twitter:description', seoMeta.description);
+      return new Response(isHead ? null : html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache, must-revalidate',
           ...SECURITY_HEADERS,
         },
       });

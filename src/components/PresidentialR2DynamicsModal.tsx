@@ -2,6 +2,7 @@ import React from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { Globe, RotateCcw, SlidersHorizontal, TrendingUp, Users, X } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
+import { StudioModal } from './StudioModal';
 
 interface PresidentialR2DynamicsModalProps {
   isOpen: boolean;
@@ -42,8 +43,13 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
   const finalists = [candById[firstId], candById[secondId]].filter(Boolean);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-4">
-      <div className="studio-panel w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={lang === 'tr' ? '2. Tur Dinamikleri ve Mobilizasyon' : 'Round 2 Dynamics & Mobilization'}
+      maxWidthClass="max-w-2xl"
+      maxHeightClass="max-h-[88vh]"
+    >
         {/* Top bar */}
         <div className="studio-dark-surface flex items-center justify-between px-5 py-3.5 bg-[#090A0F] text-white">
           <div className="flex items-center gap-2.5">
@@ -284,7 +290,6 @@ export const PresidentialR2DynamicsModal: React.FC<PresidentialR2DynamicsModalPr
             {lang === 'tr' ? 'Uygula ve Kapat' : 'Apply & Close'}
           </button>
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

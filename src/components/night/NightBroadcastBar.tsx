@@ -1,5 +1,5 @@
 import React from 'react';
-import { FastForward, Pause, Play, RotateCcw } from 'lucide-react';
+import { Camera, FastForward, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react';
 import type { Language } from '../../types/election';
 import type {
   ElectionNightAgency,
@@ -28,6 +28,11 @@ interface NightBroadcastBarProps {
   onChangeOrderProfile: (op: ReportingOrderProfile) => void;
   snapshot: ElectionNightSnapshot;
   latestEvent: ElectionNightEvent | null;
+  dropMode?: 'stream' | 'batch';
+  onChangeDropMode?: (m: 'stream' | 'batch') => void;
+  isObsFullscreen?: boolean;
+  onToggleObsFullscreen?: () => void;
+  onDownloadSnapshotPng?: () => void;
 }
 
 const AGENCY_OPTIONS: { id: ElectionNightAgency; label: string }[] = [
@@ -63,6 +68,11 @@ export const NightBroadcastBar: React.FC<NightBroadcastBarProps> = ({
   onChangeOrderProfile,
   snapshot,
   latestEvent,
+  dropMode = 'stream',
+  onChangeDropMode,
+  isObsFullscreen = false,
+  onToggleObsFullscreen,
+  onDownloadSnapshotPng,
 }) => {
   const isBan = clockInfo.isBanActive;
 
@@ -169,6 +179,35 @@ export const NightBroadcastBar: React.FC<NightBroadcastBarProps> = ({
             ))}
           </div>
 
+          {onChangeDropMode && (
+            <div className="inline-flex border-[1.5px] border-[#090A0F] bg-white text-micro font-mono font-bold">
+              <button
+                type="button"
+                onClick={() => onChangeDropMode('stream')}
+                className={`px-2 py-1.5 transition-colors ${
+                  dropMode === 'stream'
+                    ? 'bg-[#090A0F] text-white'
+                    : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+                title={lang === 'tr' ? 'Kesintisiz canlı akış' : 'Continuous live stream'}
+              >
+                {lang === 'tr' ? 'Akış' : 'Stream'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeDropMode('batch')}
+                className={`px-2 py-1.5 border-l border-[#090A0F] transition-colors ${
+                  dropMode === 'batch'
+                    ? 'bg-[#090A0F] text-white'
+                    : 'text-[#090A0F] hover:bg-slate-100'
+                }`}
+                title={lang === 'tr' ? 'Ajans paketleri halinde düşüş' : 'Batch agency drops'}
+              >
+                {lang === 'tr' ? 'Paket' : 'Batch'}
+              </button>
+            </div>
+          )}
+
           {isBan ? (
             <button
               type="button"
@@ -222,6 +261,52 @@ export const NightBroadcastBar: React.FC<NightBroadcastBarProps> = ({
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
+
+          {onDownloadSnapshotPng && (
+            <button
+              type="button"
+              onClick={onDownloadSnapshotPng}
+              className="studio-btn p-1.5"
+              title={lang === 'tr' ? 'Yayın kartı PNG indir' : 'Download broadcast PNG card'}
+              aria-label={lang === 'tr' ? 'Yayın kartı PNG indir' : 'Download broadcast PNG card'}
+            >
+              <Camera className="w-3.5 h-3.5" />
+            </button>
+          )}
+
+          {onToggleObsFullscreen && (
+            <button
+              type="button"
+              onClick={onToggleObsFullscreen}
+              className={`studio-btn p-1.5 ${
+                isObsFullscreen ? 'bg-[#090A0F] text-white border-[#090A0F]' : ''
+              }`}
+              title={
+                isObsFullscreen
+                  ? lang === 'tr'
+                    ? 'Tam ekrandan çık (Esc)'
+                    : 'Exit fullscreen (Esc)'
+                  : lang === 'tr'
+                  ? 'OBS / Tam ekran yayın modu'
+                  : 'OBS / Fullscreen broadcast mode'
+              }
+              aria-label={
+                isObsFullscreen
+                  ? lang === 'tr'
+                    ? 'Tam ekrandan çık'
+                    : 'Exit fullscreen'
+                  : lang === 'tr'
+                  ? 'OBS / Tam ekran yayın modu'
+                  : 'OBS / Fullscreen broadcast mode'
+              }
+            >
+              {isObsFullscreen ? (
+                <Minimize2 className="w-3.5 h-3.5" />
+              ) : (
+                <Maximize2 className="w-3.5 h-3.5" />
+              )}
+            </button>
+          )}
         </div>
       </div>
 

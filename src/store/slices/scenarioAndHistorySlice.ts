@@ -13,6 +13,7 @@ import {
   loadRawBaseline,
 } from '../../data/baselineCache';
 import { loadDistricts87Geo, loadProvincesGeo } from '../../data/geoCache';
+import { matchSeoRoute } from '../../utils/seoRoutes';
 import {
   ARCHIVE_ELECTIONS,
   ARCHIVE_ELECTION_LIST,
@@ -209,6 +210,15 @@ export function createScenarioAndHistorySlice({
         }));
       })
       .catch(() => {});
+    // Hydrate programmatic SEO landing routes (/genel, /cumhurbaskanligi, /yerel, /arsiv/:slug)
+    if (typeof window !== 'undefined') {
+      const seoMatch = matchSeoRoute(window.location.pathname);
+      if (seoMatch?.kind === 'mode') {
+        get().setElectionMode(seoMatch.mode);
+      } else if (seoMatch?.kind === 'archive') {
+        void get().enterArchiveElection(seoMatch.archiveId);
+      }
+    }
   },
 
   loadCustomBaseline: (dataset) =>

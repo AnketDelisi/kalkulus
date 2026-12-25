@@ -2061,7 +2061,20 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                         stroke={isMultiSelected || isSelected ? '#090a0f' : view.isLocked ? '#f59e0b' : '#090a0f'}
                         strokeWidth={isMultiSelected || isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
                         strokeLinejoin="round"
-                        className="cursor-pointer transition-opacity hover:opacity-85"
+                        tabIndex={0}
+                        role="button"
+                        aria-label={view.telemetry.title}
+                        className="cursor-pointer transition-opacity hover:opacity-85 focus:outline-none focus-visible:opacity-85"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectMapEntity(
+                              { type: 'district', districtId: dId },
+                              view.telemetry,
+                              distIlId
+                            );
+                          }
+                        }}
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isDragging) return;
@@ -2145,7 +2158,16 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                         strokeDasharray={isPartialMultiSelected ? '4 2' : undefined}
                         strokeWidth={isMultiSelected || isPartialMultiSelected || isSelected ? 2.2 : view.isLocked ? 1.8 : 0.65}
                         strokeLinejoin="round"
-                        className="cursor-pointer transition-opacity hover:opacity-85"
+                        tabIndex={0}
+                        role="button"
+                        aria-label={view.telemetry.title}
+                        className="cursor-pointer transition-opacity hover:opacity-85 focus:outline-none focus-visible:opacity-85"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectMapEntity({ type: 'province', ilId }, view.telemetry, ilId);
+                          }
+                        }}
                         onClick={(e) => {
                           e.stopPropagation();
                           if (isDragging) return;

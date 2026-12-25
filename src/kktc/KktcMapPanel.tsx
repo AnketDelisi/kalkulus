@@ -566,7 +566,18 @@ export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) 
                     stroke={selected ? '#090a0f' : isLocked ? '#f59e0b' : '#090a0f'}
                     strokeWidth={(selected ? 2.2 : isLocked ? 1.8 : 0.65) / zoom}
                     strokeLinejoin="round"
-                    className="transition-colors duration-150 hover:opacity-90"
+                    tabIndex={0}
+                    role="button"
+                    aria-label={buildHoverData(id)?.title || id}
+                    className="transition-colors duration-150 hover:opacity-90 focus:outline-none focus-visible:opacity-85 cursor-pointer"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveScope(
+                          selected ? { type: 'national' } : { type: 'district', districtId: id }
+                        );
+                      }
+                    }}
                     onMouseEnter={(e) => {
                       updatePointerPos(e.clientX, e.clientY);
                       setHovered(buildHoverData(id));
@@ -711,14 +722,14 @@ export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) 
             <span className="font-bold text-[#090A0F]">
               {focusEntityList.find((e) => e.id === mapFocusPartyId)?.shortName || mapFocusPartyId}:
             </span>
-            <span className="text-rose-700 font-bold">-10pp</span>
+            <span className="text-orange-700 font-bold">-10pp</span>
             <div
               className="w-36 h-3 border border-[#090A0F]"
               style={{
-                background: 'linear-gradient(90deg, #DC2626 0%, #F1F5F9 50%, #059669 100%)',
+                background: 'linear-gradient(90deg, #D9480F 0%, #F1F5F9 50%, #0284C7 100%)',
               }}
             />
-            <span className="text-emerald-700 font-bold">+10pp</span>
+            <span className="text-sky-700 font-bold">+10pp</span>
           </div>
         ) : mapColorMode === 'turnout' ? (
           <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">

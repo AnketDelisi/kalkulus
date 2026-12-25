@@ -171,6 +171,7 @@ function captureSnapshot(s: KktcStoreState): KktcHistorySnapshot {
 
 export interface KktcStoreState {
   lang: Language;
+  theme: 'light' | 'dark';
   baselineId: KktcBaselineId;
   parties: PartyConfig[];
   alliances: AllianceConfig[];
@@ -199,6 +200,7 @@ export interface KktcStoreState {
   canRedo: boolean;
 
   setLanguage: (lang: Language) => void;
+  toggleTheme: () => void;
   setBaselineId: (id: KktcBaselineId) => void;
   setSwingMode: (mode: SwingMode) => void;
   setDHondtMode: (mode: DHondtMode) => void;
@@ -361,8 +363,31 @@ export const useKktcStore = create<KktcStoreState>((set, get) => {
     lastCoalesceKey: null,
     canUndo: false,
     canRedo: false,
+    theme:
+      typeof window !== 'undefined' &&
+      (() => {
+        try {
+          return window.localStorage.getItem('kalkulus_theme') === 'dark';
+        } catch {
+          return false;
+        }
+      })()
+        ? 'dark'
+        : 'light',
 
     setLanguage: (lang) => set({ lang }),
+    toggleTheme: () =>
+      set((state) => {
+        const next: 'light' | 'dark' = state.theme === 'dark' ? 'light' : 'dark';
+        try {
+          if (typeof window !== 'undefined') {
+            window.localStorage.setItem('kalkulus_theme', next);
+          }
+        } catch {
+          // ignore storage quota / privacy mode errors
+        }
+        return { theme: next };
+      }),
 
     setBaselineId: (baselineId) =>
       commit((state) => {

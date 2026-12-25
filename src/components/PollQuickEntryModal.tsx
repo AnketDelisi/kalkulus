@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, ClipboardPaste, Scale, Sparkles, X } from 'lucide-react';
 import { Language } from '../types/election';
 import { normalizeTr } from './LocationSearchCombobox';
+import { StudioModal } from './StudioModal';
 
 export interface PollEntryItem {
   id: string;
@@ -95,13 +96,18 @@ export const PollQuickEntryModal: React.FC<PollQuickEntryModalProps> = ({
   const [pasteRaw, setPasteRaw] = useState('');
   const [parsedCount, setParsedCount] = useState<number | null>(null);
 
+  const wasOpenRef = useRef(false);
+
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !wasOpenRef.current) {
       const init: Record<string, number> = {};
       for (const it of items) init[it.id] = Number(it.currentValue.toFixed(2));
       setDraft(init);
       setPasteRaw('');
       setParsedCount(null);
+      wasOpenRef.current = true;
+    } else if (!isOpen) {
+      wasOpenRef.current = false;
     }
   }, [isOpen, items]);
 
@@ -143,8 +149,14 @@ export const PollQuickEntryModal: React.FC<PollQuickEntryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#090A0F]/70 flex items-center justify-center p-2 sm:p-4">
-      <div className="studio-panel w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden bg-white">
+    <StudioModal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={lang === 'tr' ? 'Hızlı Anket Girişi' : 'Quick Poll Entry'}
+      maxWidthClass="max-w-xl"
+      maxHeightClass="max-h-[92vh]"
+      panelClassName="bg-white"
+    >
         <div className="studio-dark-surface flex items-center justify-between px-4 py-3 bg-[#090A0F] text-white shrink-0">
           <div className="min-w-0">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
@@ -286,7 +298,6 @@ export const PollQuickEntryModal: React.FC<PollQuickEntryModalProps> = ({
             <span>{lang === 'tr' ? 'Uygula' : 'Apply'}</span>
           </button>
         </div>
-      </div>
-    </div>
+    </StudioModal>
   );
 };

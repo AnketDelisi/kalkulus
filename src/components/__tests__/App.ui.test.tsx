@@ -50,17 +50,17 @@ describe('Kalkülüs UI Integration & Batched Slider Suite', () => {
     await screen.findByText(/TBMM 600 milletvekili dağılımı/i);
 
     const modeTabs = within(screen.getByRole('tablist', { name: /Seçim türü/i }));
-    fireEvent.click(modeTabs.getByRole('button', { name: /Cumhurbaşkanı/i }));
+    fireEvent.click(modeTabs.getByRole('tab', { name: /Cumhurbaşkanı/i }));
     await waitFor(() => {
       expect(useElectionStore.getState().electionMode).toBe('presidential');
     });
 
-    fireEvent.click(modeTabs.getByRole('button', { name: /Yerel/i }));
+    fireEvent.click(modeTabs.getByRole('tab', { name: /Yerel/i }));
     await waitFor(() => {
       expect(useElectionStore.getState().electionMode).toBe('local');
     });
 
-    fireEvent.click(modeTabs.getByRole('button', { name: /Genel/i }));
+    fireEvent.click(modeTabs.getByRole('tab', { name: /Genel/i }));
     await waitFor(() => {
       expect(useElectionStore.getState().electionMode).toBe('parliamentary');
     });

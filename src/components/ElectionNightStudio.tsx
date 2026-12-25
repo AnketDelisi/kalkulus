@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useElectionStore } from '../store/useElectionStore';
+import { renderShareOgPngBase64 } from '../utils/ogCardRenderer';
 import {
   type ElectionNightActiveAgency,
   type ElectionNightAgency,
@@ -18,12 +19,14 @@ import { NightMapPanel } from './night/NightMapPanel';
 import { NightModeHero } from './night/NightModeHero';
 import { NightShareChart } from './night/NightShareChart';
 import {
+  type NightBiggestSwingRow,
+  NightBiggestSwingsTable,
   NightNewsFeed,
   NightPinnedProvinceCard,
   NightWatchlistGrid,
 } from './night/NightWatchlistAndFeed';
 
-type LeftDeckTab = 'chart' | 'watchlist';
+type LeftDeckTab = 'chart' | 'watchlist' | 'swings';
 type RightRailTab = 'feed' | 'province';
 
 export const ElectionNightStudio: React.FC = () => {
@@ -39,6 +42,7 @@ export const ElectionNightStudio: React.FC = () => {
     majorityBonus,
     jointListRules,
     projection,
+    official2023Projection,
     presidentialProjection,
     localProjection,
   } = useElectionStore(
@@ -54,6 +58,7 @@ export const ElectionNightStudio: React.FC = () => {
       majorityBonus: s.majorityBonus,
       jointListRules: s.jointListRules,
       projection: s.projection,
+      official2023Projection: s.official2023Projection,
       presidentialProjection: s.presidentialProjection,
       localProjection: s.localProjection,
     }))
@@ -70,6 +75,55 @@ export const ElectionNightStudio: React.FC = () => {
   const [chartScopeMode, setChartScopeMode] = useState<'auto' | 'national'>('auto');
   const [leftTab, setLeftTab] = useState<LeftDeckTab>('chart');
   const [rightTab, setRightTab] = useState<RightRailTab>('feed');
+  const [dropMode, setDropMode] = useState<'stream' | 'batch'>('stream');
+  const [obsFullscreen, setObsFullscreen] = useState<boolean>(false);
+  const [hideChromeInObs, setHideChromeInObs] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!obsFullscreen) {
+      setHideChromeInObs(false);
+      return;
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setObsFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [obsFullscreen]);
+
+  // Director keyboard shortcuts (Space play/pause, arrows ±5%, F fullscreen, H hide chrome in OBS)
+  useEffect(() => {
+    const onDirectorKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || target?.isContentEditable) {
+        return;
+      }
+      if (e.key === ' ') {
+        e.preventDefault();
+        setTimelinePct((prev) => (prev >= 100 ? 0 : prev));
+        setIsPlaying((p) => !p);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setIsPlaying(false);
+        setTimelinePct((prev) => Math.max(-15, prev - 5));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setIsPlaying(false);
+        setTimelinePct((prev) => Math.min(100, prev + 5));
+      } else if (e.key === 'f' || e.key === 'F') {
+        setObsFullscreen((v) => !v);
+      } else if ((e.key === 'h' || e.key === 'H') && obsFullscreen) {
+        setHideChromeInObs((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onDirectorKey);
+    return () => window.removeEventListener('keydown', onDirectorKey);
+  }, [obsFullscreen]);
 
   // Clear pinned province/ilçe when switching historical archives so stale IDs never linger
   useEffect(() => {
@@ -81,17 +135,19 @@ export const ElectionNightStudio: React.FC = () => {
 
   useEffect(() => {
     if (!isPlaying) return;
+    const intervalMs = dropMode === 'batch' ? 900 : 100;
+    const step = dropMode === 'batch' ? speed * 2.2 : speed * 0.45;
     const timer = window.setInterval(() => {
       setTimelinePct((prev) => {
         if (prev >= 100) {
           setIsPlaying(false);
           return 100;
         }
-        return Math.min(100, Number((prev + speed * 0.45).toFixed(1)));
+        return Math.min(100, Number((prev + step).toFixed(1)));
       });
-    }, 100);
+    }, intervalMs);
     return () => window.clearInterval(timer);
-  }, [isPlaying, speed]);
+  }, [isPlaying, speed, dropMode]);
 
   const handleSelectPinnedIl = (ilId: string | null, ilceId?: string | null) => {
     setPinnedIlId(ilId);
@@ -340,40 +396,166 @@ export const ElectionNightStudio: React.FC = () => {
     return crumbs;
   }, [pinnedIlId, pinnedIlceId, pinnedIlceInfo, chartScope.type, lang, provNameById]);
 
+  const provinceSwingData = useMemo(() => {
+    const isLiveParl = !activeArchiveId && electionMode === 'parliamentary';
+    if (!isLiveParl) return { byId: undefined, rows: [] as NightBiggestSwingRow[] };
+    const partyById = Object.fromEntries(parties.map((p) => [p.id, p]));
+    const cumhurIds = new Set(['AKP', 'MHP', 'BBP', 'HUDAPAR', 'YRP']);
+    const byId: Record<
+      string,
+      { deltaPp: number; gainerColor: string; gainerShort: string; direction: 'left' | 'right' }
+    > = {};
+    const rows: NightBiggestSwingRow[] = [];
+
+    for (const [ilId, info] of Object.entries(snapshot.provinceLeaders)) {
+      const baseProv = official2023Projection.provinceResults[ilId];
+      const top = info.topEntries[0];
+      if (!baseProv || !top) continue;
+      // Treat YENI as CHP continuity in live mode
+      const baseLeaderId = baseProv.leadingPartyId;
+      const effectiveBaseLeader =
+        baseLeaderId === 'CHP' && top.id === 'YENI' ? 'YENI' : baseLeaderId;
+      const baseParty = partyById[effectiveBaseLeader] || partyById[baseLeaderId];
+      const baseShare =
+        top.id === 'YENI'
+          ? (baseProv.partyShares.YENI ?? 0) + (baseProv.partyShares.CHP ?? 0)
+          : baseProv.partyShares[top.id] ?? 0;
+      const deltaPp = Number((top.share - baseShare).toFixed(1));
+      const direction: 'left' | 'right' = cumhurIds.has(top.id) ? 'right' : 'left';
+      byId[ilId] = {
+        deltaPp,
+        gainerColor: top.color,
+        gainerShort: top.shortName,
+        direction,
+      };
+      if (info.openedPct >= 25) {
+        rows.push({
+          id: ilId,
+          name: provNameById[ilId] || ilId,
+          openedPct: info.openedPct,
+          baseLeaderShort: baseParty?.shortName || baseLeaderId,
+          baseLeaderColor: baseParty?.color || '#64748B',
+          liveLeaderShort: top.shortName,
+          liveLeaderColor: top.color,
+          liveShare: top.share,
+          deltaPp,
+          flipped: Boolean(effectiveBaseLeader && effectiveBaseLeader !== top.id),
+        });
+      }
+    }
+
+    rows.sort((a, b) => Math.abs(b.deltaPp) - Math.abs(a.deltaPp));
+    return { byId, rows: rows.slice(0, 8) };
+  }, [activeArchiveId, electionMode, parties, snapshot.provinceLeaders, official2023Projection, provNameById]);
+
+  const handleDownloadSnapshotPng = () => {
+    const title = `Seçim Gecesi · ${clockInfo.clock} · Açılan %${snapshot.openedBoxesPct.toFixed(1)}`;
+    const items = snapshot.rows.slice(0, 5).map((r) => ({
+      name: r.shortName,
+      color: r.color,
+      share: Number(r.share.toFixed(2)),
+      seats:
+        electionMode === 'parliamentary'
+          ? r.seats
+          : electionMode === 'local'
+          ? r.provincesWon
+          : undefined,
+    }));
+    const b64 = renderShareOgPngBase64(title, { mode: electionMode, items });
+    if (!b64) return;
+    const link = document.createElement('a');
+    link.href = `data:image/png;base64,${b64}`;
+    link.download = `kalkulus-secim-gecesi-${clockInfo.clock.replace(':', '')}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
-    <div className="space-y-5">
+    <div
+      className={
+        obsFullscreen
+          ? 'fixed inset-0 z-40 bg-[#F4F5F7] dark:bg-[#0D1117] overflow-y-auto p-4 sm:p-6 space-y-5'
+          : 'space-y-5'
+      }
+    >
       {/* 1. Calm Editorial Control Bar */}
-      <NightBroadcastBar
-        lang={lang}
-        timelinePct={timelinePct}
-        onChangeTimelinePct={(val) => {
-          setIsPlaying(false);
-          setTimelinePct(val);
-        }}
-        clockInfo={clockInfo}
-        isPlaying={isPlaying}
-        onTogglePlay={() => {
-          if (timelinePct >= 100) setTimelinePct(0);
-          setIsPlaying((p) => !p);
-        }}
-        onReset={() => {
-          setIsPlaying(false);
-          setTimelinePct(0);
-        }}
-        onReplayFromBan={() => {
-          setTimelinePct(-15);
-          setIsPlaying(true);
-        }}
-        onSkipBan={() => setTimelinePct(5)}
-        speed={speed}
-        onChangeSpeed={setSpeed}
-        agency={agency}
-        onChangeAgency={setAgency}
-        orderProfile={orderProfile}
-        onChangeOrderProfile={setOrderProfile}
-        snapshot={snapshot}
-        latestEvent={latestEvent}
-      />
+      {!(obsFullscreen && hideChromeInObs) ? (
+        <NightBroadcastBar
+          lang={lang}
+          timelinePct={timelinePct}
+          onChangeTimelinePct={(val) => {
+            setIsPlaying(false);
+            setTimelinePct(val);
+          }}
+          clockInfo={clockInfo}
+          isPlaying={isPlaying}
+          dropMode={dropMode}
+          onChangeDropMode={setDropMode}
+          isObsFullscreen={obsFullscreen}
+          onToggleObsFullscreen={() => setObsFullscreen((v) => !v)}
+          onDownloadSnapshotPng={handleDownloadSnapshotPng}
+          onTogglePlay={() => {
+            if (timelinePct >= 100) setTimelinePct(0);
+            setIsPlaying((p) => !p);
+          }}
+          onReset={() => {
+            setIsPlaying(false);
+            setTimelinePct(0);
+          }}
+          onReplayFromBan={() => {
+            setTimelinePct(-15);
+            setIsPlaying(true);
+          }}
+          onSkipBan={() => setTimelinePct(5)}
+          speed={speed}
+          onChangeSpeed={setSpeed}
+          agency={agency}
+          onChangeAgency={setAgency}
+          orderProfile={orderProfile}
+          onChangeOrderProfile={setOrderProfile}
+          snapshot={snapshot}
+          latestEvent={latestEvent}
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setHideChromeInObs(false)}
+          className="fixed top-3 right-3 z-50 px-2.5 py-1 bg-[#090A0F]/80 text-white text-micro font-mono font-bold hover:bg-[#090A0F]"
+        >
+          {lang === 'tr' ? 'H: Kontrolleri Göster' : 'H: Show Controls'}
+        </button>
+      )}
+
+      {/* Lower-Third Breaking / Flip / Call Chyron */}
+      {!clockInfo.isBanActive &&
+        latestEvent &&
+        (latestEvent.severity === 'flip' ||
+          latestEvent.severity === 'call' ||
+          latestEvent.severity === 'breaking') && (
+          <div className="studio-dark-surface bg-[#090A0F] text-white border-[1.5px] border-[#090A0F] px-4 py-2 flex flex-wrap items-center gap-3 text-micro">
+            <span
+              className="px-2 py-0.5 font-mono font-bold text-[10px] uppercase text-white shrink-0"
+              style={{ backgroundColor: latestEvent.accentColor || '#DC2626' }}
+            >
+              {latestEvent.severity === 'flip'
+                ? lang === 'tr'
+                  ? 'EL DEĞİŞTİRDİ'
+                  : 'FLIP'
+                : latestEvent.severity === 'call'
+                ? lang === 'tr'
+                  ? 'KESİNLEŞTİ ✓'
+                  : 'CALLED ✓'
+                : lang === 'tr'
+                ? 'SON DAKİKA'
+                : 'BREAKING'}
+            </span>
+            <span className="font-mono text-slate-300 shrink-0">{latestEvent.clock}</span>
+            <span className="font-bold text-white truncate">
+              {lang === 'tr' ? latestEvent.titleTr : latestEvent.titleEn}
+            </span>
+          </div>
+        )}
 
       {/* 2. Spacious 2-Column Editorial Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -392,19 +574,31 @@ export const ElectionNightStudio: React.FC = () => {
             onSelectPinnedIl={handleSelectPinnedIl}
             provNameById={provNameById}
             districtNameById={districtNameById}
+            agency={agency}
+            orderProfile={orderProfile}
+            provinceSwingById={provinceSwingData.byId}
           />
 
           <div className="studio-panel p-5 space-y-4">
-            <div className="flex items-center gap-6 border-b-[1.5px] border-[#090A0F]">
+            <div className="flex flex-wrap items-center gap-6 border-b-[1.5px] border-[#090A0F]">
               {(
                 [
-                  { id: 'chart', labelTr: 'Oy Seyri', labelEn: 'Share Progression' },
+                  { id: 'chart' as const, labelTr: 'Oy Seyri', labelEn: 'Share Progression' },
                   {
-                    id: 'watchlist',
+                    id: 'watchlist' as const,
                     labelTr: 'Büyükşehirler & Kritik İller',
                     labelEn: 'Key Metros & Close Races',
                   },
-                ] as const
+                  ...(provinceSwingData.byId
+                    ? [
+                        {
+                          id: 'swings' as const,
+                          labelTr: "2023'ten Kaymalar",
+                          labelEn: 'Biggest Swings',
+                        },
+                      ]
+                    : []),
+                ]
               ).map((tab) => (
                 <button
                   key={tab.id}
@@ -434,6 +628,14 @@ export const ElectionNightStudio: React.FC = () => {
                 scopeType={chartScope.type}
                 scopeBreadcrumbs={scopeBreadcrumbs}
                 embedded
+              />
+            ) : leftTab === 'swings' && provinceSwingData.byId ? (
+              <NightBiggestSwingsTable
+                lang={lang}
+                isBanActive={clockInfo.isBanActive}
+                rows={provinceSwingData.rows}
+                pinnedIlId={pinnedIlId}
+                onSelectPinnedIl={(ilId) => handleSelectPinnedIl(ilId, null)}
               />
             ) : (
               <NightWatchlistGrid

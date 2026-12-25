@@ -80,14 +80,14 @@ export const MapLegend: React.FC<MapLegendProps> = ({
         <span className="font-bold text-[#090A0F]">
           {focusEntityList.find((e) => e.id === mapFocusEntityId)?.shortName || mapFocusEntityId}:
         </span>
-        <span className="text-rose-700 font-bold">-10pp</span>
+        <span className="text-orange-700 font-bold">-10pp</span>
         <div
           className="w-36 h-3 border border-[#090A0F]"
           style={{
-            background: 'linear-gradient(90deg, #DC2626 0%, #F1F5F9 50%, #059669 100%)',
+            background: 'linear-gradient(90deg, #D9480F 0%, #F1F5F9 50%, #0284C7 100%)',
           }}
         />
-        <span className="text-emerald-700 font-bold">+10pp</span>
+        <span className="text-sky-700 font-bold">+10pp</span>
       </div>
     ) : mapColorMode === 'turnout' ? (
       <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">

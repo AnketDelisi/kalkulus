@@ -492,3 +492,109 @@ export const NightPinnedProvinceCard: React.FC<NightPinnedProvinceCardProps> = (
     </div>
   );
 };
+
+export interface NightBiggestSwingRow {
+  id: string;
+  name: string;
+  openedPct: number;
+  baseLeaderShort: string;
+  baseLeaderColor: string;
+  liveLeaderShort: string;
+  liveLeaderColor: string;
+  liveShare: number;
+  deltaPp: number;
+  flipped: boolean;
+}
+
+interface NightBiggestSwingsTableProps {
+  lang: Language;
+  isBanActive: boolean;
+  rows: NightBiggestSwingRow[];
+  pinnedIlId: string | null;
+  onSelectPinnedIl: (ilId: string) => void;
+}
+
+export const NightBiggestSwingsTable: React.FC<NightBiggestSwingsTableProps> = ({
+  lang,
+  isBanActive,
+  rows,
+  pinnedIlId,
+  onSelectPinnedIl,
+}) => {
+  if (isBanActive) {
+    return (
+      <div className="py-8 text-center text-micro font-mono text-slate-400">
+        {lang === 'tr' ? 'Yayın yasağı kalktığında kaymalar hesaplanır.' : 'Swings appear after the ban lifts.'}
+      </div>
+    );
+  }
+  if (rows.length === 0) {
+    return (
+      <div className="py-8 text-center text-micro font-mono text-slate-400">
+        {lang === 'tr'
+          ? 'En az %25 sandık açılan iller burada sıralanır.'
+          : 'Provinces with ≥25% opened appear here.'}
+      </div>
+    );
+  }
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-micro border-collapse">
+        <thead>
+          <tr className="border-b-[1.5px] border-[#090A0F] font-mono text-[10px] uppercase text-slate-500">
+            <th className="py-2 pr-2">{lang === 'tr' ? 'İl' : 'Province'}</th>
+            <th className="py-2 px-2 text-right">{lang === 'tr' ? 'Açılan' : 'In'}</th>
+            <th className="py-2 px-2">2023</th>
+            <th className="py-2 px-2">{lang === 'tr' ? 'Bu Gece' : 'Tonight'}</th>
+            <th className="py-2 pl-2 text-right">{lang === 'tr' ? 'Kayma' : 'Swing'}</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-200">
+          {rows.map((row) => (
+            <tr
+              key={row.id}
+              onClick={() => onSelectPinnedIl(row.id)}
+              className={`cursor-pointer transition-colors hover:bg-slate-50 ${
+                pinnedIlId === row.id ? 'bg-slate-100' : ''
+              }`}
+            >
+              <td className="py-2 pr-2 font-bold text-[#090A0F] whitespace-nowrap">
+                {row.name}
+                {row.flipped && (
+                  <span className="ml-1.5 px-1 py-0.5 bg-[#090A0F] text-white text-[9px] font-mono uppercase">
+                    {lang === 'tr' ? 'DEĞİŞTİ' : 'FLIP'}
+                  </span>
+                )}
+              </td>
+              <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-500">
+                {formatPct(row.openedPct, lang, 0)}
+              </td>
+              <td className="py-2 px-2 whitespace-nowrap font-mono">
+                <span className="inline-flex items-center gap-1 text-slate-700">
+                  <span
+                    className="w-2 h-2 inline-block shrink-0"
+                    style={{ backgroundColor: row.baseLeaderColor }}
+                  />
+                  {row.baseLeaderShort}
+                </span>
+              </td>
+              <td className="py-2 px-2 whitespace-nowrap font-mono">
+                <span className="inline-flex items-center gap-1 font-bold text-[#090A0F]">
+                  <span
+                    className="w-2 h-2 inline-block shrink-0"
+                    style={{ backgroundColor: row.liveLeaderColor }}
+                  />
+                  {row.liveLeaderShort} {formatPct(row.liveShare, lang, 1)}
+                </span>
+              </td>
+              <td className="py-2 pl-2 text-right font-mono font-bold tabular-nums text-[#090A0F] whitespace-nowrap">
+                {row.deltaPp >= 0 ? '+' : ''}
+                {row.deltaPp.toFixed(1)} pp
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};

@@ -7,9 +7,11 @@ import {
   Image as ImageIcon,
   Lock,
   Map,
+  Moon,
   Redo2,
   RotateCcw,
   Settings2,
+  Sun,
   Undo2,
 } from 'lucide-react';
 import { getAppRootUrl, resolveAssetUrl } from '../utils/assetUrl';
@@ -33,23 +35,27 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
   const {
 
     lang,
+    theme,
     districtOverrides,
     canUndo,
     canRedo,
     undo,
     redo,
     setLanguage,
+    toggleTheme,
     resetAllLocks,
     resetToBaseline,
 } = useKktcStore(
   useShallow((s) => ({
     lang: s.lang,
+    theme: s.theme,
     districtOverrides: s.districtOverrides,
     canUndo: s.canUndo,
     canRedo: s.canRedo,
     undo: s.undo,
     redo: s.redo,
     setLanguage: s.setLanguage,
+    toggleTheme: s.toggleTheme,
     resetAllLocks: s.resetAllLocks,
     resetToBaseline: s.resetToBaseline,
   }))
@@ -87,7 +93,7 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
     <header className="bg-white border-b-[1.5px] border-[#090A0F] sticky top-0 z-30">
       <div className="max-w-[1720px] mx-auto px-2.5 sm:px-5 py-1.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2">
         {/* Top Row: Logo + Jurisdiction Switcher */}
-        <div className="flex items-center justify-between gap-2 w-full md:w-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2 w-full md:w-auto">
           <div className="flex items-center gap-2 shrink-0">
             <img
               src={resolveAssetUrl('kalkulus-logo.png')}
@@ -156,6 +162,14 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
               title={lang === 'tr' ? 'Varsayılana dön' : 'Reset to baseline'}
             >
               <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="studio-btn p-1.5"
+              title={theme === 'dark' ? (lang === 'tr' ? 'Açık tema' : 'Light mode') : (lang === 'tr' ? 'Koyu tema' : 'Dark mode')}
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
             <button
               onClick={() => setLanguage(lang === 'tr' ? 'en' : 'tr')}
@@ -266,6 +280,15 @@ export const KktcHeaderBar: React.FC<KktcHeaderBarProps> = ({
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden xl:inline">{lang === 'tr' ? 'Sıfırla' : 'Reset'}</span>
+          </button>
+
+          <button
+            onClick={toggleTheme}
+            className="studio-btn px-2 py-1 text-micro whitespace-nowrap"
+            title={theme === 'dark' ? (lang === 'tr' ? 'Açık tema' : 'Light mode') : (lang === 'tr' ? 'Koyu tema' : 'Dark mode')}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
 
           <button

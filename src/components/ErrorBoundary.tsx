@@ -1,4 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
+import { attemptChunkReload, isChunkLoadError } from '../utils/chunkRecovery';
 
 interface Props {
   children: ReactNode;
@@ -22,10 +23,17 @@ export class ErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('Uncaught error caught by ErrorBoundary:', error, errorInfo);
+    if (isChunkLoadError(error)) {
+      attemptChunkReload();
+    }
   }
 
   private handleReset = (): void => {
     this.setState({ hasError: false, error: null });
+  };
+
+  private handleReload = (): void => {
+    window.location.reload();
   };
 
   public render(): ReactNode {
@@ -33,6 +41,7 @@ export class ErrorBoundary extends Component<Props, State> {
       if (this.props.fallback) {
         return this.props.fallback;
       }
+      const isChunkError = isChunkLoadError(this.state.error);
       return (
         <div className="min-h-[240px] flex flex-col items-center justify-center p-8 bg-white border border-rose-300 rounded shadow-sm text-center">
           <div className="w-12 h-12 mb-3 text-rose-500 flex items-center justify-center rounded-full bg-rose-50">
@@ -52,16 +61,18 @@ export class ErrorBoundary extends Component<Props, State> {
             </svg>
           </div>
           <h2 className="text-sm font-bold text-slate-800 mb-1">
-            Bileşen yüklenirken bir sorun oluştu
+            {isChunkError
+              ? 'Yeni bir sürüm yayınlandığı için sayfanın yenilenmesi gerekiyor.'
+              : 'Bileşen yüklenirken bir sorun oluştu'}
           </h2>
           <p className="text-xs text-slate-500 max-w-md mb-4 font-mono">
             {this.state.error?.message || 'Beklenmedik bir hata meydana geldi.'}
           </p>
           <button
-            onClick={this.handleReset}
+            onClick={isChunkError ? this.handleReload : this.handleReset}
             className="px-4 py-1.5 bg-[#090A0F] hover:bg-slate-800 text-white text-xs font-semibold rounded transition-colors"
           >
-            Yeniden Dene
+            {isChunkError ? 'Sayfayı Yenile' : 'Yeniden Dene'}
           </button>
         </div>
       );

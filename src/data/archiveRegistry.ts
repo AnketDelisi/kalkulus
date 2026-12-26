@@ -1425,7 +1425,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
         MHP: { allianceId: null },
         DP: { shortName: 'DYP', fullName: 'Doğru Yol Partisi', logoUrl: 'logos/DYP.svg', allianceId: null },
         SAADET: { allianceId: null },
-        DEM: { shortName: 'SHP', fullName: 'SHP / DEHAP', logoUrl: 'logos/SHP.svg', allianceId: null },
+        DEM: { shortName: 'SHP', fullName: 'SHP / DEHAP', logoUrl: 'logos/SHP2004.svg', allianceId: null },
         BBP: { allianceId: null },
         VP: { shortName: 'İP', fullName: 'İşçi Partisi', allianceId: null },
       },

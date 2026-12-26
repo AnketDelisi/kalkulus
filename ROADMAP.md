@@ -1,6 +1,6 @@
 # Kalkülüs — Özellikler ve Yol Haritası
 
-**Kalkülüs** ([kalkulus.org](https://kalkulus.org)), Türkiye (TBMM, Cumhurbaşkanlığı, Yerel Seçimler ve 1961–2024 seçim arşivi) ile **KKTC** (Cumhuriyet Meclisi — 50 MV) için geliştirilen etkileşimli seçim simülasyonu, analiz ve infografik stüdyosudur.
+**Kalkülüs** ([kalkulus.org](https://kalkulus.org)), Türkiye (TBMM, Cumhurbaşkanlığı, Yerel Seçimler ve 1950–2024 seçim arşivi) ile **KKTC** (Cumhuriyet Meclisi — 50 MV) için geliştirilen etkileşimli seçim simülasyonu, analiz ve infografik stüdyosudur.
 
 ---
 
@@ -25,9 +25,10 @@
 - **Cumhurbaşkanlığı (1. ve 2. Tur)**: Aday/ittifak eşleştirme, 1. tur → 2. tur oy geçiş matrisi, finalist tutma/mobilizasyon/coğrafi eğilim dinamikleri ve ülke bazlı yurt dışı modellemesi.
 - **Yerel Seçimler (30 Büyükşehir · 51 İl · 973 İlçe)**: `merkez_ilce` ve `province_wide` sayım modları, görevdeki başkan avantajı (incumbency), parti değişimi / kayyım modellemesi (defections) ve yerel ittifak / çekilme kuralları.
 
-### 27 Tarihsel Seçim Arşivi (1961–2024)
-- 1961–2023 Genel Seçimleri, 2014–2023 Cumhurbaşkanlığı, 2009–2024 Yerel Seçimleri ve 2010/2017 Referandumları.
+### 48 Tarihsel Seçim Arşivi (1950–2024)
+- **20 Genel Seçim** (1950–2023), **8 Cumhuriyet Senatosu** (1961–1979), **4 Cumhurbaşkanlığı** (2014–2023), **7 Referandum** (1961–2017) ve **9 Yerel Seçim** (1984–2024, ilçe düzeyinde Belediye Başkanlığı verileriyle).
 - `polygon-clipping` tabanlı dinamik il, ilçe ve seçim çevresi sınır birleştirme ile dönemsel haritalar ve çapraz dönem karşılaştırması.
+- **75 Yıllık Zaman Tüneli (Time-Lapse Oynatıcı)**: Arşiv bandında `Oynat/Duraklat`, `1x/2x` hız ve yıl seçici şerit ile tüm seçim dönemlerini art arda tarama ve `/arsiv/...` doğrudan bağlantıları.
 
 ### Analiz, Harita & Düzenleme Araçları
 - **Tek Parti Haritası (Single-Party Heatmap)**: Seçili partinin il/ilçe bazlı güç yoğunluğu.
@@ -40,7 +41,8 @@
 
 ### İnfografik Stüdyosu
 - Şablonlar: **Wiki Sheet**, **Social Card**, **Province Spotlight**, **Top Cards**, **İkili Özet (`dual_summary`)** ve **Karşılaştırma (`comparison`)**.
-- **Karşılaştırma (`comparison`)** şablonu: İkili Özet düzeninde yan yana geçmiş seçim vs. güncel projeksiyon, dönemsel çözülmüş il/ilçe haritaları, beyaz ilçe / koyu il sınırları, parti gücü renklendirmesi, el değiştirme sayacı ve geçmiş parti/aday logoları.
+- **Karşılaştırma (`comparison`)** şablonu: İkili Özet düzeninde yan yana geçmiş seçim (48 arşivin tamamı) vs. güncel projeksiyon, dönemsel çözülmüş il/ilçe haritaları, beyaz ilçe / koyu il sınırları, parti gücü renklendirmesi, el değiştirme sayacı ve geçmiş parti/aday logoları.
+- **Büyük Harita MV Daireleri & Yakınlaştırılmış İstanbul Kutusu**: Üstten ağırlıklı ortalanmış sıkı MV daire blokları ve Karadeniz boşluğunda yakınlaştırılmış İstanbul seçim çevresi haritası (1–3 bölge için; 1987/1991'de 6–7 bölgeli panel).
 - Yüksek çözünürlüklü vektör **SVG** ve **PNG** dışa aktarma (`1x/2x/3x`).
 
 ### Altyapı & Paylaşım

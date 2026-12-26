@@ -1,4 +1,4 @@
-import { ARCHIVE_ELECTIONS, ArchiveElectionConfig } from '../../data/archiveRegistry';
+import { ARCHIVE_ELECTIONS, ARCHIVE_ELECTION_LIST, ArchiveElectionConfig } from '../../data/archiveRegistry';
 import { resolveCandidateLogo } from '../../data/presidentialDefaults';
 import type { CustomSelection } from '../../store/storeTypes';
 import { hasCustomSelection } from '../../utils/customSelection';
@@ -45,22 +45,9 @@ function resolvePastFill(
   return blendHex(resolvedHex, alpha);
 }
 
-export const COMPARISON_ARCHIVE_OPTIONS: ArchiveElectionId[] = [
-  '2023_general',
-  '2024_local',
-  '2018_general',
-  '2019_local',
-  '2023_pres_r1',
-  '2023_pres_r2',
-  '2018_pres',
-  '2015_nov',
-  '2015_june',
-  '2014_local',
-  '2011_general',
-  '2009_local',
-  '2007_general',
-  '2002_general',
-];
+export const COMPARISON_ARCHIVE_OPTIONS: ArchiveElectionId[] = ARCHIVE_ELECTION_LIST.map(
+  (e) => e.id
+);
 
 export type ResolvedComparisonArchive =
   | {

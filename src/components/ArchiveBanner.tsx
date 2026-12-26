@@ -8,6 +8,8 @@ import {
   GitCompareArrows,
   History,
   Landmark,
+  Pause,
+  Play,
   RotateCcw,
   X,
 } from 'lucide-react';
@@ -15,6 +17,7 @@ import {
   ARCHIVE_ELECTIONS,
   ARCHIVE_ELECTION_LIST,
 } from '../data/archiveRegistry';
+import { loadRawBaseline } from '../data/baselineCache';
 import { useElectionStore } from '../store/useElectionStore';
 import { ArchiveCategory, ArchiveComparisonRef, ArchiveElectionId } from '../types/election';
 import { archiveFamily } from '../utils/archiveCompare';
@@ -74,6 +77,9 @@ export const ArchiveBanner: React.FC = () => {
 
   const [categoryFilter, setCategoryFilter] = useState<ArchiveCategory | 'all'>('all');
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playSpeed, setPlaySpeed] = useState<1 | 2>(1);
+  const [showTimeline, setShowTimeline] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -113,6 +119,62 @@ export const ArchiveBanner: React.FC = () => {
         : ARCHIVE_ELECTION_LIST.filter((opt) => opt.category === categoryFilter),
     [categoryFilter]
   );
+
+  // Chronological oldest -> newest track for Time-Lapse playback & scrubber
+  const playTrack = useMemo(() => {
+    const targetCat =
+      categoryFilter === 'all' && activeArchiveId
+        ? ARCHIVE_ELECTIONS[activeArchiveId]?.category
+        : categoryFilter;
+    const list =
+      targetCat && targetCat !== 'all'
+        ? ARCHIVE_ELECTION_LIST.filter((opt) => opt.category === targetCat)
+        : ARCHIVE_ELECTION_LIST;
+    return [...list].reverse();
+  }, [categoryFilter, activeArchiveId]);
+
+  const playIdx = activeArchiveId
+    ? playTrack.findIndex((o) => o.id === activeArchiveId)
+    : -1;
+
+  // Stop playback when leaving archive mode
+  useEffect(() => {
+    if (!activeArchiveId && isPlaying) {
+      setIsPlaying(false);
+    }
+  }, [activeArchiveId, isPlaying]);
+
+  // Prefetch next baseline & advance timer during Time-Lapse playback
+  useEffect(() => {
+    if (!isPlaying || !activeArchiveId || archiveLoading || playTrack.length <= 1) return;
+    const nextIdx = playIdx >= 0 ? playIdx + 1 : 0;
+    if (nextIdx >= playTrack.length) {
+      setIsPlaying(false);
+      return;
+    }
+    const nextOpt = playTrack[nextIdx];
+    void loadRawBaseline(nextOpt.baselineKey);
+    const delayMs = playSpeed === 2 ? 750 : 1450;
+    const timer = window.setTimeout(() => {
+      void enterArchiveElection(nextOpt.id, nextOpt.supportsWhatIfParl ? archiveWhatIfParl : false);
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, activeArchiveId, archiveLoading, playTrack, playIdx, playSpeed, archiveWhatIfParl, enterArchiveElection]);
+
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+      return;
+    }
+    if (playTrack.length <= 1) return;
+    setPopoverOpen(false);
+    setShowTimeline(true);
+    if (playIdx === -1 || playIdx >= playTrack.length - 1) {
+      const first = playTrack[0];
+      void enterArchiveElection(first.id, first.supportsWhatIfParl ? archiveWhatIfParl : false);
+    }
+    setIsPlaying(true);
+  };
 
   if (!activeArchiveId) return null;
   const activeCfg = ARCHIVE_ELECTIONS[activeArchiveId];
@@ -216,7 +278,10 @@ export const ArchiveBanner: React.FC = () => {
           <button
             type="button"
             disabled={archiveLoading || !canStepNewer}
-            onClick={() => void stepArchiveElection(1, categoryFilter)}
+            onClick={() => {
+              setIsPlaying(false);
+              void stepArchiveElection(1, categoryFilter);
+            }}
             title={
               lang === 'tr'
                 ? 'Sonraki (daha yeni) seçime geç (Kısayol: ] )'
@@ -228,6 +293,43 @@ export const ArchiveBanner: React.FC = () => {
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
+
+        {/* 75-Year Time-Lapse Play / Pause + Speed */}
+        {playTrack.length > 1 && (
+          <div className="inline-flex items-center border-[1.5px] border-[#090A0F] bg-white">
+            <button
+              type="button"
+              onClick={handleTogglePlay}
+              className={`px-2 py-1 inline-flex items-center gap-1 text-micro font-bold transition-colors ${
+                isPlaying ? 'bg-[#090A0F] text-white' : 'text-[#090A0F] hover:bg-slate-100'
+              }`}
+              title={
+                lang === 'tr'
+                  ? 'Zaman Tüneli (seçimleri kronolojik oynat)'
+                  : 'Time-Lapse (play elections chronologically)'
+              }
+            >
+              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">
+                {isPlaying
+                  ? lang === 'tr'
+                    ? 'Duraklat'
+                    : 'Pause'
+                  : lang === 'tr'
+                  ? 'Oynat'
+                  : 'Play'}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPlaySpeed((s) => (s === 1 ? 2 : 1))}
+              className="px-1.5 py-1 border-l border-[#090A0F] text-[10px] font-mono font-bold text-[#090A0F] hover:bg-slate-100"
+              title={lang === 'tr' ? 'Oynatma hızı' : 'Playback speed'}
+            >
+              {playSpeed}x
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Right Cluster: Compare, Optional Local What-If Toggle, Reset & Exit */}
@@ -300,6 +402,53 @@ export const ArchiveBanner: React.FC = () => {
           <span>{lang === 'tr' ? 'Güncel Senaryo' : 'Exit Archive'}</span>
         </button>
       </div>
+
+      {/* Compact Time-Lapse Year Scrubber Strip */}
+      {(showTimeline || isPlaying) && playTrack.length > 1 && (
+        <div className="w-full pt-2 mt-0.5 border-t border-slate-200 flex items-center gap-1 overflow-x-auto pb-0.5">
+          {playTrack.map((opt) => {
+            const active = opt.id === activeArchiveId;
+            return (
+              <button
+                key={`tl-${opt.id}`}
+                type="button"
+                disabled={archiveLoading && !active}
+                onClick={() => {
+                  setIsPlaying(false);
+                  void enterArchiveElection(opt.id, opt.supportsWhatIfParl ? archiveWhatIfParl : false);
+                }}
+                className={`px-1.5 py-0.5 text-[10px] font-mono font-bold border whitespace-nowrap transition-colors shrink-0 ${
+                  active
+                    ? 'bg-[#090A0F] text-white border-[#090A0F]'
+                    : 'bg-white text-slate-600 border-slate-300 hover:border-[#090A0F] hover:text-[#090A0F]'
+                }`}
+                title={lang === 'tr' ? opt.dateLabelTr : opt.dateLabelEn}
+              >
+                {opt.deltaLabelTr === '2015 H'
+                  ? '15H'
+                  : opt.deltaLabelTr === '2015 K'
+                  ? '15K'
+                  : opt.deltaLabelTr === '2023 1.T'
+                  ? '23-1'
+                  : opt.deltaLabelTr === '2023 2.T'
+                  ? '23-2'
+                  : opt.year}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => {
+              setIsPlaying(false);
+              setShowTimeline(false);
+            }}
+            className="ml-auto px-1.5 py-0.5 text-[10px] text-slate-500 hover:text-[#090A0F] shrink-0"
+            aria-label={lang === 'tr' ? 'Zaman şeridini gizle' : 'Hide timeline'}
+          >
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
 
       {/* Categorized 4-Column Archive Election Grid Popover */}
       {popoverOpen && (

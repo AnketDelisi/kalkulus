@@ -751,14 +751,14 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
       id: '2023_pres_r2' | '2023_pres_r1' | '2018_pres' | '2014_pres' | '2017_ref' | '2010_ref';
       expectedRound: 1 | 2;
       expectedWinner: string;
-      expectedCompare: '2023_pres_r1' | '2018_pres' | '2014_pres' | '2010_ref' | 'self';
+      expectedCompare: '2023_pres_r1' | '2018_pres' | '2014_pres' | '2010_ref' | '2007_ref' | 'self';
     }> = [
       { id: '2023_pres_r2', expectedRound: 1, expectedWinner: 'erdogan', expectedCompare: '2023_pres_r1' },
       { id: '2023_pres_r1', expectedRound: 2, expectedWinner: 'erdogan', expectedCompare: '2018_pres' },
       { id: '2018_pres', expectedRound: 1, expectedWinner: 'erdogan', expectedCompare: '2014_pres' },
       { id: '2014_pres', expectedRound: 1, expectedWinner: 'erdogan', expectedCompare: 'self' },
       { id: '2017_ref', expectedRound: 1, expectedWinner: 'evet', expectedCompare: '2010_ref' },
-      { id: '2010_ref', expectedRound: 1, expectedWinner: 'evet', expectedCompare: 'self' },
+      { id: '2010_ref', expectedRound: 1, expectedWinner: 'evet', expectedCompare: '2007_ref' },
     ];
 
     for (const c of cases) {
@@ -871,7 +871,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     await useElectionStore.getState().enterArchiveElection('2009_local', false);
     const st09 = useElectionStore.getState();
     expect(st09.activeArchiveId).toBe('2009_local');
-    expect(st09.archiveComparisonId).toBe('self');
+    expect(st09.archiveComparisonId).toBe('2004_local');
     expect(st09.localProjection.referenceYear).toBe(2009);
     expect(Object.keys(st09.localProjection.provinceResults).length).toBe(81);
     expect(Object.keys(st09.localProjection.ilceResults).length).toBe(955);
@@ -1213,7 +1213,7 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
       },
       {
         id: '1961_general' as const,
-        compareId: undefined,
+        compareId: '1957_general' as const,
         fixture: 'official1961_prov.json',
         ilceCount: 635,
         dhondtMode: 'constituency_baraj',

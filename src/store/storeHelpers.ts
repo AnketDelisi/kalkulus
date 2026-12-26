@@ -8,7 +8,7 @@ import {
   loadRawBaseline,
 } from '../data/baselineCache';
 import { prepareArchiveRaw } from '../utils/archiveCompare';
-import { ARCHIVE_ELECTIONS, ArchiveElectionConfig, BUYUKSEHIR_2009_IDS } from '../data/archiveRegistry';
+import { ARCHIVE_ELECTIONS, ArchiveElectionConfig, getArchiveBuyuksehirIds } from '../data/archiveRegistry';
 import { DEFAULT_ALLIANCES, DEFAULT_PARTIES } from '../data/defaultParties';
 import {
   DEFAULT_LOCAL_ALLIANCE_RULES,
@@ -602,7 +602,9 @@ export function recomputeLocal(state: {
         ? state.archiveComparisonId
         : state.activeArchiveId
       : null;
-  const refWinners = compareLocalId ? getLocalWinnersForArchive(compareLocalId) : null;
+  const refWinners =
+    (compareLocalId ? getLocalWinnersForArchive(compareLocalId) : null) ??
+    (state.activeArchiveId && isArchiveLocal ? getLocalWinnersForArchive(state.activeArchiveId) : null);
   const rawBaseline =
     isArchiveLocal && state.customBaseline
       ? state.customBaseline
@@ -635,7 +637,7 @@ export function recomputeLocal(state: {
     buffPreserveNational: state.buffPreserveNational,
     partyTurnoutMultipliers: state.localPartyTurnoutMultipliers,
     provinceTurnoutMultipliers: state.localProvinceTurnoutMultipliers,
-    buyuksehirIds: state.activeArchiveId === '2009_local' ? BUYUKSEHIR_2009_IDS : undefined,
+    buyuksehirIds: getArchiveBuyuksehirIds(state.activeArchiveId),
     referenceYear: refWinners?.year ?? 2024,
     referenceProvinceWinners: refWinners?.provinces,
     referenceIlceWinners: refWinners?.ilceler,

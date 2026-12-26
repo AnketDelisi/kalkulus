@@ -1,0 +1,3552 @@
+{
+  "1961": {
+    "year": 1961,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 12747901,
+    "totalCastVotes": 10321111,
+    "totalValidVotes": 10282036,
+    "totalEvet": 6348092,
+    "totalHayir": 3933944,
+    "provinces": {
+      "10": {
+        "name": "Balıkesir",
+        "plate": "10",
+        "registeredVoters": 345132,
+        "castVotes": 294428,
+        "validVotes": 293051,
+        "invalidVotes": 1377,
+        "evet": 154507,
+        "hayir": 138544
+      },
+      "11": {
+        "name": "Bilecik",
+        "plate": "11",
+        "registeredVoters": 79055,
+        "castVotes": 68596,
+        "validVotes": 68168,
+        "invalidVotes": 428,
+        "evet": 40981,
+        "hayir": 27187
+      },
+      "12": {
+        "name": "Bingöl",
+        "plate": "12",
+        "registeredVoters": 51674,
+        "castVotes": 45639,
+        "validVotes": 45456,
+        "invalidVotes": 183,
+        "evet": 36204,
+        "hayir": 9252
+      },
+      "13": {
+        "name": "Bitlis",
+        "plate": "13",
+        "registeredVoters": 45343,
+        "castVotes": 39491,
+        "validVotes": 39348,
+        "invalidVotes": 143,
+        "evet": 26174,
+        "hayir": 13174
+      },
+      "14": {
+        "name": "Bolu",
+        "plate": "14",
+        "registeredVoters": 173712,
+        "castVotes": 143432,
+        "validVotes": 142970,
+        "invalidVotes": 462,
+        "evet": 64246,
+        "hayir": 78724
+      },
+      "15": {
+        "name": "Burdur",
+        "plate": "15",
+        "registeredVoters": 87370,
+        "castVotes": 68535,
+        "validVotes": 68297,
+        "invalidVotes": 238,
+        "evet": 48242,
+        "hayir": 20055
+      },
+      "16": {
+        "name": "Bursa",
+        "plate": "16",
+        "registeredVoters": 360035,
+        "castVotes": 306079,
+        "validVotes": 304584,
+        "invalidVotes": 1495,
+        "evet": 143433,
+        "hayir": 161151
+      },
+      "17": {
+        "name": "Çanakkale",
+        "plate": "17",
+        "registeredVoters": 171883,
+        "castVotes": 147506,
+        "validVotes": 146769,
+        "invalidVotes": 737,
+        "evet": 76580,
+        "hayir": 70189
+      },
+      "18": {
+        "name": "Çankırı",
+        "plate": "18",
+        "registeredVoters": 116694,
+        "castVotes": 98608,
+        "validVotes": 98182,
+        "invalidVotes": 426,
+        "evet": 54802,
+        "hayir": 43380
+      },
+      "19": {
+        "name": "Çorum",
+        "plate": "19",
+        "registeredVoters": 213812,
+        "castVotes": 186792,
+        "validVotes": 185904,
+        "invalidVotes": 888,
+        "evet": 88781,
+        "hayir": 97123
+      },
+      "20": {
+        "name": "Denizli",
+        "plate": "20",
+        "registeredVoters": 210934,
+        "castVotes": 160522,
+        "validVotes": 159911,
+        "invalidVotes": 611,
+        "evet": 78137,
+        "hayir": 81774
+      },
+      "21": {
+        "name": "Diyarbakır",
+        "plate": "21",
+        "registeredVoters": 166758,
+        "castVotes": 138187,
+        "validVotes": 137896,
+        "invalidVotes": 291,
+        "evet": 101757,
+        "hayir": 36139
+      },
+      "22": {
+        "name": "Edirne",
+        "plate": "22",
+        "registeredVoters": 133255,
+        "castVotes": 116180,
+        "validVotes": 115676,
+        "invalidVotes": 504,
+        "evet": 73013,
+        "hayir": 42663
+      },
+      "23": {
+        "name": "Elazığ",
+        "plate": "23",
+        "registeredVoters": 118946,
+        "castVotes": 90907,
+        "validVotes": 90619,
+        "invalidVotes": 288,
+        "evet": 57416,
+        "hayir": 33203
+      },
+      "24": {
+        "name": "Erzincan",
+        "plate": "24",
+        "registeredVoters": 100363,
+        "castVotes": 87490,
+        "validVotes": 87345,
+        "invalidVotes": 145,
+        "evet": 66723,
+        "hayir": 20622
+      },
+      "25": {
+        "name": "Erzurum",
+        "plate": "25",
+        "registeredVoters": 240753,
+        "castVotes": 206407,
+        "validVotes": 205856,
+        "invalidVotes": 551,
+        "evet": 121433,
+        "hayir": 84423
+      },
+      "26": {
+        "name": "Eskişehir",
+        "plate": "26",
+        "registeredVoters": 175240,
+        "castVotes": 151166,
+        "validVotes": 150698,
+        "invalidVotes": 468,
+        "evet": 98491,
+        "hayir": 52207
+      },
+      "27": {
+        "name": "Gaziantep",
+        "plate": "27",
+        "registeredVoters": 187589,
+        "castVotes": 162003,
+        "validVotes": 161263,
+        "invalidVotes": 740,
+        "evet": 91531,
+        "hayir": 69732
+      },
+      "28": {
+        "name": "Giresun",
+        "plate": "28",
+        "registeredVoters": 185179,
+        "castVotes": 121064,
+        "validVotes": 120407,
+        "invalidVotes": 657,
+        "evet": 74547,
+        "hayir": 45860
+      },
+      "29": {
+        "name": "Gümüşhane",
+        "plate": "29",
+        "registeredVoters": 115513,
+        "castVotes": 89139,
+        "validVotes": 88936,
+        "invalidVotes": 203,
+        "evet": 52102,
+        "hayir": 36834
+      },
+      "30": {
+        "name": "Hakkari",
+        "plate": "30",
+        "registeredVoters": 25574,
+        "castVotes": 21705,
+        "validVotes": 21630,
+        "invalidVotes": 75,
+        "evet": 20095,
+        "hayir": 1535
+      },
+      "31": {
+        "name": "Hatay",
+        "plate": "31",
+        "registeredVoters": 183369,
+        "castVotes": 144557,
+        "validVotes": 144334,
+        "invalidVotes": 223,
+        "evet": 86173,
+        "hayir": 58161
+      },
+      "32": {
+        "name": "Isparta",
+        "plate": "32",
+        "registeredVoters": 113559,
+        "castVotes": 90109,
+        "validVotes": 89645,
+        "invalidVotes": 464,
+        "evet": 58056,
+        "hayir": 31589
+      },
+      "33": {
+        "name": "Mersin",
+        "plate": "33",
+        "registeredVoters": 193928,
+        "castVotes": 135945,
+        "validVotes": 135500,
+        "invalidVotes": 445,
+        "evet": 72963,
+        "hayir": 62537
+      },
+      "34": {
+        "name": "İstanbul",
+        "plate": "34",
+        "registeredVoters": 936915,
+        "castVotes": 706709,
+        "validVotes": 704752,
+        "invalidVotes": 1957,
+        "evet": 545526,
+        "hayir": 159226
+      },
+      "35": {
+        "name": "İzmir",
+        "plate": "35",
+        "registeredVoters": 535614,
+        "castVotes": 436582,
+        "validVotes": 435030,
+        "invalidVotes": 1552,
+        "evet": 216558,
+        "hayir": 218472
+      },
+      "36": {
+        "name": "Kars",
+        "plate": "36",
+        "registeredVoters": 220769,
+        "castVotes": 189249,
+        "validVotes": 189082,
+        "invalidVotes": 167,
+        "evet": 175394,
+        "hayir": 13688
+      },
+      "37": {
+        "name": "Kastamonu",
+        "plate": "37",
+        "registeredVoters": 219279,
+        "castVotes": 187757,
+        "validVotes": 187169,
+        "invalidVotes": 588,
+        "evet": 114778,
+        "hayir": 72391
+      },
+      "38": {
+        "name": "Kayseri",
+        "plate": "38",
+        "registeredVoters": 218613,
+        "castVotes": 175634,
+        "validVotes": 174884,
+        "invalidVotes": 750,
+        "evet": 103076,
+        "hayir": 71808
+      },
+      "39": {
+        "name": "Kırklareli",
+        "plate": "39",
+        "registeredVoters": 115130,
+        "castVotes": 99166,
+        "validVotes": 98440,
+        "invalidVotes": 726,
+        "evet": 58837,
+        "hayir": 39603
+      },
+      "40": {
+        "name": "Kırşehir",
+        "plate": "40",
+        "registeredVoters": 78118,
+        "castVotes": 63950,
+        "validVotes": 63519,
+        "invalidVotes": 431,
+        "evet": 58956,
+        "hayir": 4563
+      },
+      "41": {
+        "name": "Kocaeli",
+        "plate": "41",
+        "registeredVoters": 137004,
+        "castVotes": 110103,
+        "validVotes": 109472,
+        "invalidVotes": 631,
+        "evet": 64247,
+        "hayir": 45225
+      },
+      "42": {
+        "name": "Konya",
+        "plate": "42",
+        "registeredVoters": 445074,
+        "castVotes": 352910,
+        "validVotes": 351739,
+        "invalidVotes": 1171,
+        "evet": 218807,
+        "hayir": 132932
+      },
+      "43": {
+        "name": "Kütahya",
+        "plate": "43",
+        "registeredVoters": 187251,
+        "castVotes": 156867,
+        "validVotes": 156068,
+        "invalidVotes": 799,
+        "evet": 65254,
+        "hayir": 90814
+      },
+      "44": {
+        "name": "Malatya",
+        "plate": "44",
+        "registeredVoters": 173039,
+        "castVotes": 141832,
+        "validVotes": 141686,
+        "invalidVotes": 146,
+        "evet": 125647,
+        "hayir": 16039
+      },
+      "45": {
+        "name": "Manisa",
+        "plate": "45",
+        "registeredVoters": 321399,
+        "castVotes": 270920,
+        "validVotes": 269994,
+        "invalidVotes": 926,
+        "evet": 118476,
+        "hayir": 151518
+      },
+      "46": {
+        "name": "Kahramanmaraş",
+        "plate": "46",
+        "registeredVoters": 167663,
+        "castVotes": 120911,
+        "validVotes": 120522,
+        "invalidVotes": 389,
+        "evet": 61697,
+        "hayir": 58825
+      },
+      "47": {
+        "name": "Mardin",
+        "plate": "47",
+        "registeredVoters": 148328,
+        "castVotes": 133502,
+        "validVotes": 133442,
+        "invalidVotes": 60,
+        "evet": 130364,
+        "hayir": 3078
+      },
+      "48": {
+        "name": "Muğla",
+        "plate": "48",
+        "registeredVoters": 151312,
+        "castVotes": 112510,
+        "validVotes": 111737,
+        "invalidVotes": 773,
+        "evet": 56744,
+        "hayir": 54993
+      },
+      "49": {
+        "name": "Muş",
+        "plate": "49",
+        "registeredVoters": 65558,
+        "castVotes": 57287,
+        "validVotes": 56765,
+        "invalidVotes": 522,
+        "evet": 44882,
+        "hayir": 11883
+      },
+      "50": {
+        "name": "Nevşehir",
+        "plate": "50",
+        "registeredVoters": 87870,
+        "castVotes": 70577,
+        "validVotes": 70369,
+        "invalidVotes": 208,
+        "evet": 48905,
+        "hayir": 21464
+      },
+      "51": {
+        "name": "Niğde",
+        "plate": "51",
+        "registeredVoters": 145859,
+        "castVotes": 116372,
+        "validVotes": 115957,
+        "invalidVotes": 415,
+        "evet": 68421,
+        "hayir": 47536
+      },
+      "52": {
+        "name": "Ordu",
+        "plate": "52",
+        "registeredVoters": 206145,
+        "castVotes": 162430,
+        "validVotes": 161984,
+        "invalidVotes": 446,
+        "evet": 97302,
+        "hayir": 64682
+      },
+      "53": {
+        "name": "Rize",
+        "plate": "53",
+        "registeredVoters": 112923,
+        "castVotes": 75586,
+        "validVotes": 75299,
+        "invalidVotes": 287,
+        "evet": 45920,
+        "hayir": 29379
+      },
+      "54": {
+        "name": "Sakarya",
+        "plate": "54",
+        "registeredVoters": 165376,
+        "castVotes": 142081,
+        "validVotes": 141425,
+        "invalidVotes": 656,
+        "evet": 66793,
+        "hayir": 74632
+      },
+      "55": {
+        "name": "Samsun",
+        "plate": "55",
+        "registeredVoters": 286962,
+        "castVotes": 249189,
+        "validVotes": 248193,
+        "invalidVotes": 996,
+        "evet": 106667,
+        "hayir": 141526
+      },
+      "56": {
+        "name": "Siirt",
+        "plate": "56",
+        "registeredVoters": 93509,
+        "castVotes": 80192,
+        "validVotes": 80104,
+        "invalidVotes": 88,
+        "evet": 73474,
+        "hayir": 6630
+      },
+      "57": {
+        "name": "Sinop",
+        "plate": "57",
+        "registeredVoters": 120560,
+        "castVotes": 100904,
+        "validVotes": 100597,
+        "invalidVotes": 307,
+        "evet": 70804,
+        "hayir": 29793
+      },
+      "58": {
+        "name": "Sivas",
+        "plate": "58",
+        "registeredVoters": 289754,
+        "castVotes": 248700,
+        "validVotes": 247864,
+        "invalidVotes": 836,
+        "evet": 185356,
+        "hayir": 62508
+      },
+      "59": {
+        "name": "Tekirdağ",
+        "plate": "59",
+        "registeredVoters": 131475,
+        "castVotes": 110839,
+        "validVotes": 110152,
+        "invalidVotes": 687,
+        "evet": 67435,
+        "hayir": 42717
+      },
+      "60": {
+        "name": "Tokat",
+        "plate": "60",
+        "registeredVoters": 198545,
+        "castVotes": 177321,
+        "validVotes": 176550,
+        "invalidVotes": 771,
+        "evet": 100712,
+        "hayir": 75838
+      },
+      "61": {
+        "name": "Trabzon",
+        "plate": "61",
+        "registeredVoters": 243804,
+        "castVotes": 134829,
+        "validVotes": 134448,
+        "invalidVotes": 381,
+        "evet": 80155,
+        "hayir": 54293
+      },
+      "62": {
+        "name": "Tunceli",
+        "plate": "62",
+        "registeredVoters": 59634,
+        "castVotes": 45651,
+        "validVotes": 45615,
+        "invalidVotes": 36,
+        "evet": 43367,
+        "hayir": 2248
+      },
+      "63": {
+        "name": "Şanlıurfa",
+        "plate": "63",
+        "registeredVoters": 163354,
+        "castVotes": 132488,
+        "validVotes": 132254,
+        "invalidVotes": 234,
+        "evet": 106106,
+        "hayir": 26148
+      },
+      "64": {
+        "name": "Uşak",
+        "plate": "64",
+        "registeredVoters": 90732,
+        "castVotes": 65282,
+        "validVotes": 65155,
+        "invalidVotes": 127,
+        "evet": 49206,
+        "hayir": 15949
+      },
+      "65": {
+        "name": "Van",
+        "plate": "65",
+        "registeredVoters": 80327,
+        "castVotes": 70846,
+        "validVotes": 70487,
+        "invalidVotes": 359,
+        "evet": 56936,
+        "hayir": 13551
+      },
+      "66": {
+        "name": "Yozgat",
+        "plate": "66",
+        "registeredVoters": 177598,
+        "castVotes": 153608,
+        "validVotes": 152913,
+        "invalidVotes": 695,
+        "evet": 103454,
+        "hayir": 49459
+      },
+      "67": {
+        "name": "Zonguldak",
+        "plate": "67",
+        "registeredVoters": 270246,
+        "castVotes": 234861,
+        "validVotes": 232014,
+        "invalidVotes": 2847,
+        "evet": 108797,
+        "hayir": 123217
+      },
+      "01": {
+        "name": "Adana",
+        "plate": "01",
+        "registeredVoters": 291372,
+        "castVotes": 220550,
+        "validVotes": 219958,
+        "invalidVotes": 592,
+        "evet": 121451,
+        "hayir": 98507
+      },
+      "02": {
+        "name": "Adıyaman",
+        "plate": "02",
+        "registeredVoters": 102408,
+        "castVotes": 86452,
+        "validVotes": 86321,
+        "invalidVotes": 131,
+        "evet": 57512,
+        "hayir": 28809
+      },
+      "03": {
+        "name": "Afyonkarahisar",
+        "plate": "03",
+        "registeredVoters": 217347,
+        "castVotes": 180011,
+        "validVotes": 179492,
+        "invalidVotes": 519,
+        "evet": 107039,
+        "hayir": 72453
+      },
+      "04": {
+        "name": "Ağrı",
+        "plate": "04",
+        "registeredVoters": 80728,
+        "castVotes": 71011,
+        "validVotes": 70642,
+        "invalidVotes": 369,
+        "evet": 58543,
+        "hayir": 12099
+      },
+      "05": {
+        "name": "Amasya",
+        "plate": "05",
+        "registeredVoters": 122780,
+        "castVotes": 108144,
+        "validVotes": 107564,
+        "invalidVotes": 580,
+        "evet": 60806,
+        "hayir": 46758
+      },
+      "06": {
+        "name": "Ankara",
+        "plate": "06",
+        "registeredVoters": 577573,
+        "castVotes": 469314,
+        "validVotes": 468127,
+        "invalidVotes": 1187,
+        "evet": 320199,
+        "hayir": 147928
+      },
+      "07": {
+        "name": "Antalya",
+        "plate": "07",
+        "registeredVoters": 191012,
+        "castVotes": 134013,
+        "validVotes": 133349,
+        "invalidVotes": 664,
+        "evet": 68369,
+        "hayir": 64980
+      },
+      "08": {
+        "name": "Artvin",
+        "plate": "08",
+        "registeredVoters": 91409,
+        "castVotes": 57727,
+        "validVotes": 57612,
+        "invalidVotes": 115,
+        "evet": 44809,
+        "hayir": 12803
+      },
+      "09": {
+        "name": "Aydın",
+        "plate": "09",
+        "registeredVoters": 231863,
+        "castVotes": 191757,
+        "validVotes": 190845,
+        "invalidVotes": 912,
+        "evet": 83924,
+        "hayir": 106921
+      }
+    }
+  },
+  "1982": {
+    "year": 1982,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 20690914,
+    "totalCastVotes": 18885488,
+    "totalValidVotes": 18841990,
+    "totalEvet": 17215559,
+    "totalHayir": 1626431,
+    "provinces": {
+      "10": {
+        "name": "Balıkesir",
+        "plate": "10",
+        "registeredVoters": 484804,
+        "castVotes": 451459,
+        "validVotes": 450288,
+        "invalidVotes": 1171,
+        "evet": 414771,
+        "hayir": 35517
+      },
+      "11": {
+        "name": "Bilecik",
+        "plate": "11",
+        "registeredVoters": 81979,
+        "castVotes": 78087,
+        "validVotes": 77907,
+        "invalidVotes": 180,
+        "evet": 74678,
+        "hayir": 3229
+      },
+      "12": {
+        "name": "Bingöl",
+        "plate": "12",
+        "registeredVoters": 66293,
+        "castVotes": 59245,
+        "validVotes": 58973,
+        "invalidVotes": 272,
+        "evet": 45115,
+        "hayir": 13858
+      },
+      "13": {
+        "name": "Bitlis",
+        "plate": "13",
+        "registeredVoters": 72675,
+        "castVotes": 65925,
+        "validVotes": 65769,
+        "invalidVotes": 156,
+        "evet": 57448,
+        "hayir": 8321
+      },
+      "14": {
+        "name": "Bolu",
+        "plate": "14",
+        "registeredVoters": 241268,
+        "castVotes": 225884,
+        "validVotes": 225341,
+        "invalidVotes": 543,
+        "evet": 210617,
+        "hayir": 14724
+      },
+      "15": {
+        "name": "Burdur",
+        "plate": "15",
+        "registeredVoters": 121334,
+        "castVotes": 113501,
+        "validVotes": 113190,
+        "invalidVotes": 311,
+        "evet": 105097,
+        "hayir": 8093
+      },
+      "16": {
+        "name": "Bursa",
+        "plate": "16",
+        "registeredVoters": 645128,
+        "castVotes": 606473,
+        "validVotes": 604999,
+        "invalidVotes": 1474,
+        "evet": 562010,
+        "hayir": 42989
+      },
+      "17": {
+        "name": "Çanakkale",
+        "plate": "17",
+        "registeredVoters": 226392,
+        "castVotes": 212085,
+        "validVotes": 211570,
+        "invalidVotes": 515,
+        "evet": 198894,
+        "hayir": 12676
+      },
+      "18": {
+        "name": "Çankırı",
+        "plate": "18",
+        "registeredVoters": 112508,
+        "castVotes": 102702,
+        "validVotes": 102493,
+        "invalidVotes": 209,
+        "evet": 96328,
+        "hayir": 6165
+      },
+      "19": {
+        "name": "Çorum",
+        "plate": "19",
+        "registeredVoters": 257410,
+        "castVotes": 237949,
+        "validVotes": 237356,
+        "invalidVotes": 593,
+        "evet": 216290,
+        "hayir": 21066
+      },
+      "20": {
+        "name": "Denizli",
+        "plate": "20",
+        "registeredVoters": 302579,
+        "castVotes": 278006,
+        "validVotes": 277235,
+        "invalidVotes": 771,
+        "evet": 255799,
+        "hayir": 21436
+      },
+      "21": {
+        "name": "Diyarbakır",
+        "plate": "21",
+        "registeredVoters": 247473,
+        "castVotes": 214486,
+        "validVotes": 213693,
+        "invalidVotes": 793,
+        "evet": 171598,
+        "hayir": 42095
+      },
+      "22": {
+        "name": "Edirne",
+        "plate": "22",
+        "registeredVoters": 192907,
+        "castVotes": 181325,
+        "validVotes": 180887,
+        "invalidVotes": 438,
+        "evet": 167723,
+        "hayir": 13164
+      },
+      "23": {
+        "name": "Elazığ",
+        "plate": "23",
+        "registeredVoters": 174358,
+        "castVotes": 153299,
+        "validVotes": 153020,
+        "invalidVotes": 279,
+        "evet": 130548,
+        "hayir": 22472
+      },
+      "24": {
+        "name": "Erzincan",
+        "plate": "24",
+        "registeredVoters": 111614,
+        "castVotes": 100824,
+        "validVotes": 100648,
+        "invalidVotes": 176,
+        "evet": 91323,
+        "hayir": 9325
+      },
+      "25": {
+        "name": "Erzurum",
+        "plate": "25",
+        "registeredVoters": 297424,
+        "castVotes": 265807,
+        "validVotes": 265462,
+        "invalidVotes": 345,
+        "evet": 250281,
+        "hayir": 15181
+      },
+      "26": {
+        "name": "Eskişehir",
+        "plate": "26",
+        "registeredVoters": 292641,
+        "castVotes": 274696,
+        "validVotes": 274169,
+        "invalidVotes": 527,
+        "evet": 254435,
+        "hayir": 19734
+      },
+      "27": {
+        "name": "Gaziantep",
+        "plate": "27",
+        "registeredVoters": 335518,
+        "castVotes": 309058,
+        "validVotes": 308564,
+        "invalidVotes": 494,
+        "evet": 291573,
+        "hayir": 16991
+      },
+      "28": {
+        "name": "Giresun",
+        "plate": "28",
+        "registeredVoters": 208518,
+        "castVotes": 186967,
+        "validVotes": 186487,
+        "invalidVotes": 480,
+        "evet": 176457,
+        "hayir": 10030
+      },
+      "29": {
+        "name": "Gümüşhane",
+        "plate": "29",
+        "registeredVoters": 104816,
+        "castVotes": 88919,
+        "validVotes": 88719,
+        "invalidVotes": 200,
+        "evet": 81117,
+        "hayir": 7602
+      },
+      "30": {
+        "name": "Hakkari",
+        "plate": "30",
+        "registeredVoters": 44223,
+        "castVotes": 40078,
+        "validVotes": 39964,
+        "invalidVotes": 114,
+        "evet": 33083,
+        "hayir": 6881
+      },
+      "31": {
+        "name": "Hatay",
+        "plate": "31",
+        "registeredVoters": 346113,
+        "castVotes": 323910,
+        "validVotes": 323426,
+        "invalidVotes": 484,
+        "evet": 305317,
+        "hayir": 18109
+      },
+      "32": {
+        "name": "Isparta",
+        "plate": "32",
+        "registeredVoters": 161956,
+        "castVotes": 151964,
+        "validVotes": 151493,
+        "invalidVotes": 471,
+        "evet": 139077,
+        "hayir": 12416
+      },
+      "33": {
+        "name": "Mersin",
+        "plate": "33",
+        "registeredVoters": 395640,
+        "castVotes": 368096,
+        "validVotes": 367217,
+        "invalidVotes": 879,
+        "evet": 333737,
+        "hayir": 33480
+      },
+      "34": {
+        "name": "İstanbul",
+        "plate": "34",
+        "registeredVoters": 2777249,
+        "castVotes": 2417815,
+        "validVotes": 2412555,
+        "invalidVotes": 5260,
+        "evet": 2146443,
+        "hayir": 266112
+      },
+      "35": {
+        "name": "İzmir",
+        "plate": "35",
+        "registeredVoters": 1062776,
+        "castVotes": 1036974,
+        "validVotes": 1034746,
+        "invalidVotes": 2228,
+        "evet": 936708,
+        "hayir": 98038
+      },
+      "36": {
+        "name": "Kars",
+        "plate": "36",
+        "registeredVoters": 251194,
+        "castVotes": 226032,
+        "validVotes": 225818,
+        "invalidVotes": 214,
+        "evet": 219164,
+        "hayir": 6654
+      },
+      "37": {
+        "name": "Kastamonu",
+        "plate": "37",
+        "registeredVoters": 234083,
+        "castVotes": 211940,
+        "validVotes": 211496,
+        "invalidVotes": 444,
+        "evet": 198569,
+        "hayir": 12927
+      },
+      "38": {
+        "name": "Kayseri",
+        "plate": "38",
+        "registeredVoters": 336448,
+        "castVotes": 303732,
+        "validVotes": 303227,
+        "invalidVotes": 505,
+        "evet": 279952,
+        "hayir": 23275
+      },
+      "39": {
+        "name": "Kırklareli",
+        "plate": "39",
+        "registeredVoters": 149009,
+        "castVotes": 140806,
+        "validVotes": 140487,
+        "invalidVotes": 319,
+        "evet": 131168,
+        "hayir": 9319
+      },
+      "40": {
+        "name": "Kırşehir",
+        "plate": "40",
+        "registeredVoters": 95301,
+        "castVotes": 84729,
+        "validVotes": 84568,
+        "invalidVotes": 161,
+        "evet": 79460,
+        "hayir": 5108
+      },
+      "41": {
+        "name": "Kocaeli",
+        "plate": "41",
+        "registeredVoters": 315008,
+        "castVotes": 287764,
+        "validVotes": 286992,
+        "invalidVotes": 772,
+        "evet": 253955,
+        "hayir": 33037
+      },
+      "42": {
+        "name": "Konya",
+        "plate": "42",
+        "registeredVoters": 681316,
+        "castVotes": 622250,
+        "validVotes": 620569,
+        "invalidVotes": 1681,
+        "evet": 551642,
+        "hayir": 68927
+      },
+      "43": {
+        "name": "Kütahya",
+        "plate": "43",
+        "registeredVoters": 255221,
+        "castVotes": 240263,
+        "validVotes": 239728,
+        "invalidVotes": 535,
+        "evet": 222898,
+        "hayir": 16830
+      },
+      "44": {
+        "name": "Malatya",
+        "plate": "44",
+        "registeredVoters": 235491,
+        "castVotes": 208263,
+        "validVotes": 207870,
+        "invalidVotes": 393,
+        "evet": 189234,
+        "hayir": 18636
+      },
+      "45": {
+        "name": "Manisa",
+        "plate": "45",
+        "registeredVoters": 494417,
+        "castVotes": 472466,
+        "validVotes": 471169,
+        "invalidVotes": 1297,
+        "evet": 440100,
+        "hayir": 31069
+      },
+      "46": {
+        "name": "Kahramanmaraş",
+        "plate": "46",
+        "registeredVoters": 250078,
+        "castVotes": 228785,
+        "validVotes": 228265,
+        "invalidVotes": 520,
+        "evet": 212783,
+        "hayir": 15482
+      },
+      "47": {
+        "name": "Mardin",
+        "plate": "47",
+        "registeredVoters": 164011,
+        "castVotes": 143510,
+        "validVotes": 143062,
+        "invalidVotes": 448,
+        "evet": 124280,
+        "hayir": 18782
+      },
+      "48": {
+        "name": "Muğla",
+        "plate": "48",
+        "registeredVoters": 233134,
+        "castVotes": 221620,
+        "validVotes": 220968,
+        "invalidVotes": 652,
+        "evet": 204757,
+        "hayir": 16211
+      },
+      "49": {
+        "name": "Muş",
+        "plate": "49",
+        "registeredVoters": 85637,
+        "castVotes": 75180,
+        "validVotes": 74959,
+        "invalidVotes": 221,
+        "evet": 63826,
+        "hayir": 11133
+      },
+      "50": {
+        "name": "Nevşehir",
+        "plate": "50",
+        "registeredVoters": 112529,
+        "castVotes": 101729,
+        "validVotes": 101438,
+        "invalidVotes": 291,
+        "evet": 91738,
+        "hayir": 9700
+      },
+      "51": {
+        "name": "Niğde",
+        "plate": "51",
+        "registeredVoters": 204388,
+        "castVotes": 184219,
+        "validVotes": 183801,
+        "invalidVotes": 418,
+        "evet": 167599,
+        "hayir": 16202
+      },
+      "52": {
+        "name": "Ordu",
+        "plate": "52",
+        "registeredVoters": 300212,
+        "castVotes": 271120,
+        "validVotes": 270482,
+        "invalidVotes": 638,
+        "evet": 255236,
+        "hayir": 15246
+      },
+      "53": {
+        "name": "Rize",
+        "plate": "53",
+        "registeredVoters": 157240,
+        "castVotes": 132940,
+        "validVotes": 132550,
+        "invalidVotes": 390,
+        "evet": 121212,
+        "hayir": 11338
+      },
+      "54": {
+        "name": "Sakarya",
+        "plate": "54",
+        "registeredVoters": 274465,
+        "castVotes": 254159,
+        "validVotes": 253536,
+        "invalidVotes": 623,
+        "evet": 231744,
+        "hayir": 21792
+      },
+      "55": {
+        "name": "Samsun",
+        "plate": "55",
+        "registeredVoters": 452943,
+        "castVotes": 415379,
+        "validVotes": 414517,
+        "invalidVotes": 862,
+        "evet": 392271,
+        "hayir": 22246
+      },
+      "56": {
+        "name": "Siirt",
+        "plate": "56",
+        "registeredVoters": 135498,
+        "castVotes": 121062,
+        "validVotes": 120659,
+        "invalidVotes": 403,
+        "evet": 106238,
+        "hayir": 14421
+      },
+      "57": {
+        "name": "Sinop",
+        "plate": "57",
+        "registeredVoters": 127918,
+        "castVotes": 113763,
+        "validVotes": 113418,
+        "invalidVotes": 345,
+        "evet": 103555,
+        "hayir": 9863
+      },
+      "58": {
+        "name": "Sivas",
+        "plate": "58",
+        "registeredVoters": 300604,
+        "castVotes": 271546,
+        "validVotes": 271033,
+        "invalidVotes": 513,
+        "evet": 248802,
+        "hayir": 22231
+      },
+      "59": {
+        "name": "Tekirdağ",
+        "plate": "59",
+        "registeredVoters": 190932,
+        "castVotes": 179881,
+        "validVotes": 179497,
+        "invalidVotes": 384,
+        "evet": 168970,
+        "hayir": 10527
+      },
+      "60": {
+        "name": "Tokat",
+        "plate": "60",
+        "registeredVoters": 275469,
+        "castVotes": 255594,
+        "validVotes": 255045,
+        "invalidVotes": 549,
+        "evet": 242149,
+        "hayir": 12896
+      },
+      "61": {
+        "name": "Trabzon",
+        "plate": "61",
+        "registeredVoters": 301932,
+        "castVotes": 265386,
+        "validVotes": 264776,
+        "invalidVotes": 610,
+        "evet": 248021,
+        "hayir": 16755
+      },
+      "62": {
+        "name": "Tunceli",
+        "plate": "62",
+        "registeredVoters": 56855,
+        "castVotes": 51153,
+        "validVotes": 51046,
+        "invalidVotes": 107,
+        "evet": 42182,
+        "hayir": 8864
+      },
+      "63": {
+        "name": "Şanlıurfa",
+        "plate": "63",
+        "registeredVoters": 217656,
+        "castVotes": 188344,
+        "validVotes": 188039,
+        "invalidVotes": 305,
+        "evet": 178198,
+        "hayir": 9841
+      },
+      "64": {
+        "name": "Uşak",
+        "plate": "64",
+        "registeredVoters": 126564,
+        "castVotes": 117792,
+        "validVotes": 117499,
+        "invalidVotes": 293,
+        "evet": 109171,
+        "hayir": 8328
+      },
+      "65": {
+        "name": "Van",
+        "plate": "65",
+        "registeredVoters": 132130,
+        "castVotes": 120259,
+        "validVotes": 120053,
+        "invalidVotes": 206,
+        "evet": 109326,
+        "hayir": 10727
+      },
+      "66": {
+        "name": "Yozgat",
+        "plate": "66",
+        "registeredVoters": 195985,
+        "castVotes": 178905,
+        "validVotes": 178625,
+        "invalidVotes": 280,
+        "evet": 167856,
+        "hayir": 10769
+      },
+      "67": {
+        "name": "Zonguldak",
+        "plate": "67",
+        "registeredVoters": 456865,
+        "castVotes": 426899,
+        "validVotes": 425453,
+        "invalidVotes": 1446,
+        "evet": 390816,
+        "hayir": 34637
+      },
+      "01": {
+        "name": "Adana",
+        "plate": "01",
+        "registeredVoters": 642708,
+        "castVotes": 587722,
+        "validVotes": 586415,
+        "invalidVotes": 1307,
+        "evet": 531016,
+        "hayir": 55399
+      },
+      "02": {
+        "name": "Adıyaman",
+        "plate": "02",
+        "registeredVoters": 131789,
+        "castVotes": 116311,
+        "validVotes": 116109,
+        "invalidVotes": 202,
+        "evet": 110834,
+        "hayir": 5275
+      },
+      "03": {
+        "name": "Afyonkarahisar",
+        "plate": "03",
+        "registeredVoters": 273770,
+        "castVotes": 256500,
+        "validVotes": 255844,
+        "invalidVotes": 656,
+        "evet": 238709,
+        "hayir": 17135
+      },
+      "04": {
+        "name": "Ağrı",
+        "plate": "04",
+        "registeredVoters": 115532,
+        "castVotes": 102779,
+        "validVotes": 102654,
+        "invalidVotes": 125,
+        "evet": 98955,
+        "hayir": 3699
+      },
+      "05": {
+        "name": "Amasya",
+        "plate": "05",
+        "registeredVoters": 159261,
+        "castVotes": 149413,
+        "validVotes": 149121,
+        "invalidVotes": 292,
+        "evet": 139364,
+        "hayir": 9757
+      },
+      "06": {
+        "name": "Ankara",
+        "plate": "06",
+        "registeredVoters": 1375024,
+        "castVotes": 1235885,
+        "validVotes": 1233395,
+        "invalidVotes": 2490,
+        "evet": 1086945,
+        "hayir": 146450
+      },
+      "07": {
+        "name": "Antalya",
+        "plate": "07",
+        "registeredVoters": 365427,
+        "castVotes": 342437,
+        "validVotes": 341477,
+        "invalidVotes": 960,
+        "evet": 315606,
+        "hayir": 25871
+      },
+      "08": {
+        "name": "Artvin",
+        "plate": "08",
+        "registeredVoters": 108737,
+        "castVotes": 98957,
+        "validVotes": 98727,
+        "invalidVotes": 230,
+        "evet": 93450,
+        "hayir": 5277
+      },
+      "09": {
+        "name": "Aydın",
+        "plate": "09",
+        "registeredVoters": 352537,
+        "castVotes": 332480,
+        "validVotes": 331432,
+        "invalidVotes": 1048,
+        "evet": 307341,
+        "hayir": 24091
+      }
+    }
+  },
+  "1987": {
+    "year": 1987,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 25841905,
+    "totalCastVotes": 24183096,
+    "totalValidVotes": 23102948,
+    "totalEvet": 11605417,
+    "totalHayir": 11497531,
+    "provinces": {
+      "10": {
+        "name": "Balıkesir",
+        "plate": "10",
+        "registeredVoters": 579393,
+        "castVotes": 559685,
+        "validVotes": 537372,
+        "invalidVotes": 22313,
+        "evet": 261980,
+        "hayir": 275392
+      },
+      "11": {
+        "name": "Bilecik",
+        "plate": "11",
+        "registeredVoters": 95800,
+        "castVotes": 93006,
+        "validVotes": 88750,
+        "invalidVotes": 4256,
+        "evet": 41945,
+        "hayir": 46805
+      },
+      "12": {
+        "name": "Bingöl",
+        "plate": "12",
+        "registeredVoters": 82819,
+        "castVotes": 78913,
+        "validVotes": 74379,
+        "invalidVotes": 4534,
+        "evet": 35805,
+        "hayir": 38574
+      },
+      "13": {
+        "name": "Bitlis",
+        "plate": "13",
+        "registeredVoters": 88847,
+        "castVotes": 84662,
+        "validVotes": 81018,
+        "invalidVotes": 3644,
+        "evet": 30294,
+        "hayir": 50724
+      },
+      "14": {
+        "name": "Bolu",
+        "plate": "14",
+        "registeredVoters": 284766,
+        "castVotes": 274182,
+        "validVotes": 263245,
+        "invalidVotes": 10937,
+        "evet": 106834,
+        "hayir": 156411
+      },
+      "15": {
+        "name": "Burdur",
+        "plate": "15",
+        "registeredVoters": 142773,
+        "castVotes": 138695,
+        "validVotes": 132875,
+        "invalidVotes": 5820,
+        "evet": 59186,
+        "hayir": 73689
+      },
+      "16": {
+        "name": "Bursa",
+        "plate": "16",
+        "registeredVoters": 819828,
+        "castVotes": 784919,
+        "validVotes": 753349,
+        "invalidVotes": 31570,
+        "evet": 367631,
+        "hayir": 385718
+      },
+      "17": {
+        "name": "Çanakkale",
+        "plate": "17",
+        "registeredVoters": 262097,
+        "castVotes": 253462,
+        "validVotes": 244593,
+        "invalidVotes": 8869,
+        "evet": 115780,
+        "hayir": 128813
+      },
+      "18": {
+        "name": "Çankırı",
+        "plate": "18",
+        "registeredVoters": 125654,
+        "castVotes": 121201,
+        "validVotes": 115221,
+        "invalidVotes": 5980,
+        "evet": 44947,
+        "hayir": 70274
+      },
+      "19": {
+        "name": "Çorum",
+        "plate": "19",
+        "registeredVoters": 302067,
+        "castVotes": 290845,
+        "validVotes": 279519,
+        "invalidVotes": 11326,
+        "evet": 121225,
+        "hayir": 158294
+      },
+      "20": {
+        "name": "Denizli",
+        "plate": "20",
+        "registeredVoters": 377256,
+        "castVotes": 364747,
+        "validVotes": 347988,
+        "invalidVotes": 16759,
+        "evet": 177861,
+        "hayir": 170127
+      },
+      "21": {
+        "name": "Diyarbakır",
+        "plate": "21",
+        "registeredVoters": 330519,
+        "castVotes": 300345,
+        "validVotes": 283976,
+        "invalidVotes": 16369,
+        "evet": 170160,
+        "hayir": 113816
+      },
+      "22": {
+        "name": "Edirne",
+        "plate": "22",
+        "registeredVoters": 228564,
+        "castVotes": 220971,
+        "validVotes": 212077,
+        "invalidVotes": 8894,
+        "evet": 132879,
+        "hayir": 79198
+      },
+      "23": {
+        "name": "Elazığ",
+        "plate": "23",
+        "registeredVoters": 216995,
+        "castVotes": 204856,
+        "validVotes": 194541,
+        "invalidVotes": 10315,
+        "evet": 108912,
+        "hayir": 85629
+      },
+      "24": {
+        "name": "Erzincan",
+        "plate": "24",
+        "registeredVoters": 130288,
+        "castVotes": 121441,
+        "validVotes": 117375,
+        "invalidVotes": 4066,
+        "evet": 47886,
+        "hayir": 69489
+      },
+      "25": {
+        "name": "Erzurum",
+        "plate": "25",
+        "registeredVoters": 359989,
+        "castVotes": 336946,
+        "validVotes": 323361,
+        "invalidVotes": 13585,
+        "evet": 121340,
+        "hayir": 202021
+      },
+      "26": {
+        "name": "Eskişehir",
+        "plate": "26",
+        "registeredVoters": 358532,
+        "castVotes": 342286,
+        "validVotes": 325804,
+        "invalidVotes": 16482,
+        "evet": 157057,
+        "hayir": 168747
+      },
+      "27": {
+        "name": "Gaziantep",
+        "plate": "27",
+        "registeredVoters": 430250,
+        "castVotes": 401120,
+        "validVotes": 383228,
+        "invalidVotes": 17892,
+        "evet": 223239,
+        "hayir": 159989
+      },
+      "28": {
+        "name": "Giresun",
+        "plate": "28",
+        "registeredVoters": 236340,
+        "castVotes": 223810,
+        "validVotes": 215425,
+        "invalidVotes": 8385,
+        "evet": 90960,
+        "hayir": 124465
+      },
+      "29": {
+        "name": "Gümüşhane",
+        "plate": "29",
+        "registeredVoters": 119974,
+        "castVotes": 110791,
+        "validVotes": 106504,
+        "invalidVotes": 4287,
+        "evet": 35145,
+        "hayir": 71359
+      },
+      "30": {
+        "name": "Hakkari",
+        "plate": "30",
+        "registeredVoters": 60584,
+        "castVotes": 57563,
+        "validVotes": 55486,
+        "invalidVotes": 2077,
+        "evet": 35152,
+        "hayir": 20334
+      },
+      "31": {
+        "name": "Hatay",
+        "plate": "31",
+        "registeredVoters": 456720,
+        "castVotes": 432591,
+        "validVotes": 414354,
+        "invalidVotes": 18237,
+        "evet": 235680,
+        "hayir": 178674
+      },
+      "32": {
+        "name": "Isparta",
+        "plate": "32",
+        "registeredVoters": 194347,
+        "castVotes": 188777,
+        "validVotes": 180078,
+        "invalidVotes": 8699,
+        "evet": 128188,
+        "hayir": 51890
+      },
+      "33": {
+        "name": "Mersin",
+        "plate": "33",
+        "registeredVoters": 529511,
+        "castVotes": 497744,
+        "validVotes": 472525,
+        "invalidVotes": 25219,
+        "evet": 254219,
+        "hayir": 218306
+      },
+      "34": {
+        "name": "İstanbul",
+        "plate": "34",
+        "registeredVoters": 3486194,
+        "castVotes": 3070158,
+        "validVotes": 2919399,
+        "invalidVotes": 150759,
+        "evet": 1458789,
+        "hayir": 1460610
+      },
+      "35": {
+        "name": "İzmir",
+        "plate": "35",
+        "registeredVoters": 1402841,
+        "castVotes": 1309352,
+        "validVotes": 1252693,
+        "invalidVotes": 56659,
+        "evet": 729255,
+        "hayir": 523438
+      },
+      "36": {
+        "name": "Kars",
+        "plate": "36",
+        "registeredVoters": 283720,
+        "castVotes": 264740,
+        "validVotes": 254334,
+        "invalidVotes": 10406,
+        "evet": 130254,
+        "hayir": 124080
+      },
+      "37": {
+        "name": "Kastamonu",
+        "plate": "37",
+        "registeredVoters": 250168,
+        "castVotes": 239692,
+        "validVotes": 229148,
+        "invalidVotes": 10544,
+        "evet": 108040,
+        "hayir": 121108
+      },
+      "38": {
+        "name": "Kayseri",
+        "plate": "38",
+        "registeredVoters": 424614,
+        "castVotes": 402627,
+        "validVotes": 385408,
+        "invalidVotes": 17219,
+        "evet": 139986,
+        "hayir": 245422
+      },
+      "39": {
+        "name": "Kırklareli",
+        "plate": "39",
+        "registeredVoters": 175056,
+        "castVotes": 168890,
+        "validVotes": 162511,
+        "invalidVotes": 6379,
+        "evet": 95889,
+        "hayir": 66622
+      },
+      "40": {
+        "name": "Kırşehir",
+        "plate": "40",
+        "registeredVoters": 113329,
+        "castVotes": 106108,
+        "validVotes": 101132,
+        "invalidVotes": 4976,
+        "evet": 42840,
+        "hayir": 58292
+      },
+      "41": {
+        "name": "Kocaeli",
+        "plate": "41",
+        "registeredVoters": 428571,
+        "castVotes": 397938,
+        "validVotes": 380819,
+        "invalidVotes": 17119,
+        "evet": 229164,
+        "hayir": 151655
+      },
+      "42": {
+        "name": "Konya",
+        "plate": "42",
+        "registeredVoters": 850493,
+        "castVotes": 816194,
+        "validVotes": 773880,
+        "invalidVotes": 42314,
+        "evet": 313557,
+        "hayir": 460323
+      },
+      "43": {
+        "name": "Kütahya",
+        "plate": "43",
+        "registeredVoters": 303705,
+        "castVotes": 295127,
+        "validVotes": 281006,
+        "invalidVotes": 14121,
+        "evet": 131271,
+        "hayir": 149735
+      },
+      "44": {
+        "name": "Malatya",
+        "plate": "44",
+        "registeredVoters": 298094,
+        "castVotes": 275323,
+        "validVotes": 265867,
+        "invalidVotes": 9456,
+        "evet": 76229,
+        "hayir": 189638
+      },
+      "45": {
+        "name": "Manisa",
+        "plate": "45",
+        "registeredVoters": 601818,
+        "castVotes": 586128,
+        "validVotes": 562689,
+        "invalidVotes": 23439,
+        "evet": 307705,
+        "hayir": 254984
+      },
+      "46": {
+        "name": "Kahramanmaraş",
+        "plate": "46",
+        "registeredVoters": 329828,
+        "castVotes": 310374,
+        "validVotes": 297419,
+        "invalidVotes": 12955,
+        "evet": 151254,
+        "hayir": 146165
+      },
+      "47": {
+        "name": "Mardin",
+        "plate": "47",
+        "registeredVoters": 230390,
+        "castVotes": 213362,
+        "validVotes": 204069,
+        "invalidVotes": 9293,
+        "evet": 136886,
+        "hayir": 67183
+      },
+      "48": {
+        "name": "Muğla",
+        "plate": "48",
+        "registeredVoters": 299245,
+        "castVotes": 287268,
+        "validVotes": 274323,
+        "invalidVotes": 12945,
+        "evet": 151229,
+        "hayir": 123094
+      },
+      "49": {
+        "name": "Muş",
+        "plate": "49",
+        "registeredVoters": 113093,
+        "castVotes": 105465,
+        "validVotes": 100120,
+        "invalidVotes": 5345,
+        "evet": 38144,
+        "hayir": 61976
+      },
+      "50": {
+        "name": "Nevşehir",
+        "plate": "50",
+        "registeredVoters": 141402,
+        "castVotes": 134258,
+        "validVotes": 127663,
+        "invalidVotes": 6595,
+        "evet": 59868,
+        "hayir": 67795
+      },
+      "51": {
+        "name": "Niğde",
+        "plate": "51",
+        "registeredVoters": 250378,
+        "castVotes": 238646,
+        "validVotes": 227618,
+        "invalidVotes": 11028,
+        "evet": 110294,
+        "hayir": 117324
+      },
+      "52": {
+        "name": "Ordu",
+        "plate": "52",
+        "registeredVoters": 352845,
+        "castVotes": 328725,
+        "validVotes": 314878,
+        "invalidVotes": 13847,
+        "evet": 136261,
+        "hayir": 178617
+      },
+      "53": {
+        "name": "Rize",
+        "plate": "53",
+        "registeredVoters": 191029,
+        "castVotes": 178082,
+        "validVotes": 171890,
+        "invalidVotes": 6192,
+        "evet": 102505,
+        "hayir": 69385
+      },
+      "54": {
+        "name": "Sakarya",
+        "plate": "54",
+        "registeredVoters": 338621,
+        "castVotes": 323721,
+        "validVotes": 309061,
+        "invalidVotes": 14660,
+        "evet": 148856,
+        "hayir": 160205
+      },
+      "55": {
+        "name": "Samsun",
+        "plate": "55",
+        "registeredVoters": 571219,
+        "castVotes": 538377,
+        "validVotes": 517057,
+        "invalidVotes": 21320,
+        "evet": 271040,
+        "hayir": 246017
+      },
+      "56": {
+        "name": "Siirt",
+        "plate": "56",
+        "registeredVoters": 174748,
+        "castVotes": 163007,
+        "validVotes": 155520,
+        "invalidVotes": 7487,
+        "evet": 93842,
+        "hayir": 61678
+      },
+      "57": {
+        "name": "Sinop",
+        "plate": "57",
+        "registeredVoters": 142034,
+        "castVotes": 135629,
+        "validVotes": 129734,
+        "invalidVotes": 5895,
+        "evet": 70318,
+        "hayir": 59416
+      },
+      "58": {
+        "name": "Sivas",
+        "plate": "58",
+        "registeredVoters": 346219,
+        "castVotes": 327950,
+        "validVotes": 313896,
+        "invalidVotes": 14054,
+        "evet": 122045,
+        "hayir": 191851
+      },
+      "59": {
+        "name": "Tekirdağ",
+        "plate": "59",
+        "registeredVoters": 239963,
+        "castVotes": 229941,
+        "validVotes": 220076,
+        "invalidVotes": 9865,
+        "evet": 128471,
+        "hayir": 91605
+      },
+      "60": {
+        "name": "Tokat",
+        "plate": "60",
+        "registeredVoters": 329180,
+        "castVotes": 313811,
+        "validVotes": 301002,
+        "invalidVotes": 12809,
+        "evet": 133660,
+        "hayir": 167342
+      },
+      "61": {
+        "name": "Trabzon",
+        "plate": "61",
+        "registeredVoters": 372522,
+        "castVotes": 345314,
+        "validVotes": 332273,
+        "invalidVotes": 13041,
+        "evet": 159642,
+        "hayir": 172631
+      },
+      "62": {
+        "name": "Tunceli",
+        "plate": "62",
+        "registeredVoters": 63374,
+        "castVotes": 58946,
+        "validVotes": 57327,
+        "invalidVotes": 1619,
+        "evet": 45130,
+        "hayir": 12197
+      },
+      "63": {
+        "name": "Şanlıurfa",
+        "plate": "63",
+        "registeredVoters": 296554,
+        "castVotes": 275441,
+        "validVotes": 263547,
+        "invalidVotes": 11894,
+        "evet": 130125,
+        "hayir": 133422
+      },
+      "64": {
+        "name": "Uşak",
+        "plate": "64",
+        "registeredVoters": 152932,
+        "castVotes": 146547,
+        "validVotes": 140378,
+        "invalidVotes": 6169,
+        "evet": 63772,
+        "hayir": 76606
+      },
+      "65": {
+        "name": "Van",
+        "plate": "65",
+        "registeredVoters": 192618,
+        "castVotes": 181320,
+        "validVotes": 172637,
+        "invalidVotes": 8683,
+        "evet": 78407,
+        "hayir": 94230
+      },
+      "66": {
+        "name": "Yozgat",
+        "plate": "66",
+        "registeredVoters": 241388,
+        "castVotes": 231441,
+        "validVotes": 223127,
+        "invalidVotes": 8314,
+        "evet": 74238,
+        "hayir": 148889
+      },
+      "67": {
+        "name": "Zonguldak",
+        "plate": "67",
+        "registeredVoters": 554660,
+        "castVotes": 531687,
+        "validVotes": 504826,
+        "invalidVotes": 26861,
+        "evet": 312625,
+        "hayir": 192201
+      },
+      "01": {
+        "name": "Adana",
+        "plate": "01",
+        "registeredVoters": 837827,
+        "castVotes": 775512,
+        "validVotes": 739702,
+        "invalidVotes": 35810,
+        "evet": 408229,
+        "hayir": 331473
+      },
+      "02": {
+        "name": "Adıyaman",
+        "plate": "02",
+        "registeredVoters": 166889,
+        "castVotes": 156721,
+        "validVotes": 150697,
+        "invalidVotes": 6024,
+        "evet": 71350,
+        "hayir": 79347
+      },
+      "03": {
+        "name": "Afyonkarahisar",
+        "plate": "03",
+        "registeredVoters": 328881,
+        "castVotes": 314318,
+        "validVotes": 298205,
+        "invalidVotes": 16113,
+        "evet": 141337,
+        "hayir": 156868
+      },
+      "04": {
+        "name": "Ağrı",
+        "plate": "04",
+        "registeredVoters": 142673,
+        "castVotes": 131835,
+        "validVotes": 126666,
+        "invalidVotes": 5169,
+        "evet": 59912,
+        "hayir": 66754
+      },
+      "05": {
+        "name": "Amasya",
+        "plate": "05",
+        "registeredVoters": 186845,
+        "castVotes": 179582,
+        "validVotes": 170847,
+        "invalidVotes": 8735,
+        "evet": 80156,
+        "hayir": 90691
+      },
+      "06": {
+        "name": "Ankara",
+        "plate": "06",
+        "registeredVoters": 1769180,
+        "castVotes": 1607914,
+        "validVotes": 1530432,
+        "invalidVotes": 77482,
+        "evet": 752674,
+        "hayir": 777758
+      },
+      "07": {
+        "name": "Antalya",
+        "plate": "07",
+        "registeredVoters": 498131,
+        "castVotes": 469838,
+        "validVotes": 447012,
+        "invalidVotes": 22826,
+        "evet": 242971,
+        "hayir": 204041
+      },
+      "08": {
+        "name": "Artvin",
+        "plate": "08",
+        "registeredVoters": 122351,
+        "castVotes": 115426,
+        "validVotes": 110878,
+        "invalidVotes": 4548,
+        "evet": 65751,
+        "hayir": 45127
+      },
+      "09": {
+        "name": "Aydın",
+        "plate": "09",
+        "registeredVoters": 432370,
+        "castVotes": 416803,
+        "validVotes": 398139,
+        "invalidVotes": 18664,
+        "evet": 197141,
+        "hayir": 200998
+      }
+    }
+  },
+  "1988": {
+    "year": 1988,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 26718518,
+    "totalCastVotes": 23730164,
+    "totalValidVotes": 22936762,
+    "totalEvet": 8025131,
+    "totalHayir": 14911631,
+    "provinces": {
+      "10": {
+        "name": "Balıkesir",
+        "plate": "10",
+        "registeredVoters": 589677,
+        "castVotes": 546726,
+        "validVotes": 530711,
+        "invalidVotes": 16015,
+        "evet": 191304,
+        "hayir": 339407
+      },
+      "11": {
+        "name": "Bilecik",
+        "plate": "11",
+        "registeredVoters": 97372,
+        "castVotes": 92051,
+        "validVotes": 89110,
+        "invalidVotes": 2941,
+        "evet": 34675,
+        "hayir": 54435
+      },
+      "12": {
+        "name": "Bingöl",
+        "plate": "12",
+        "registeredVoters": 86651,
+        "castVotes": 78680,
+        "validVotes": 73829,
+        "invalidVotes": 4851,
+        "evet": 26493,
+        "hayir": 47336
+      },
+      "13": {
+        "name": "Bitlis",
+        "plate": "13",
+        "registeredVoters": 90634,
+        "castVotes": 82261,
+        "validVotes": 78874,
+        "invalidVotes": 3387,
+        "evet": 28867,
+        "hayir": 50007
+      },
+      "14": {
+        "name": "Bolu",
+        "plate": "14",
+        "registeredVoters": 289549,
+        "castVotes": 267141,
+        "validVotes": 258514,
+        "invalidVotes": 8627,
+        "evet": 106921,
+        "hayir": 151593
+      },
+      "15": {
+        "name": "Burdur",
+        "plate": "15",
+        "registeredVoters": 144423,
+        "castVotes": 134308,
+        "validVotes": 129425,
+        "invalidVotes": 4883,
+        "evet": 46324,
+        "hayir": 83101
+      },
+      "16": {
+        "name": "Bursa",
+        "plate": "16",
+        "registeredVoters": 837673,
+        "castVotes": 776157,
+        "validVotes": 750959,
+        "invalidVotes": 25198,
+        "evet": 278587,
+        "hayir": 472372
+      },
+      "17": {
+        "name": "Çanakkale",
+        "plate": "17",
+        "registeredVoters": 265623,
+        "castVotes": 247221,
+        "validVotes": 240967,
+        "invalidVotes": 6254,
+        "evet": 85173,
+        "hayir": 155794
+      },
+      "18": {
+        "name": "Çankırı",
+        "plate": "18",
+        "registeredVoters": 128620,
+        "castVotes": 117740,
+        "validVotes": 112613,
+        "invalidVotes": 5127,
+        "evet": 45842,
+        "hayir": 66771
+      },
+      "19": {
+        "name": "Çorum",
+        "plate": "19",
+        "registeredVoters": 308604,
+        "castVotes": 281426,
+        "validVotes": 273036,
+        "invalidVotes": 8390,
+        "evet": 97290,
+        "hayir": 175746
+      },
+      "20": {
+        "name": "Denizli",
+        "plate": "20",
+        "registeredVoters": 385284,
+        "castVotes": 355327,
+        "validVotes": 343154,
+        "invalidVotes": 12173,
+        "evet": 119216,
+        "hayir": 223938
+      },
+      "21": {
+        "name": "Diyarbakır",
+        "plate": "21",
+        "registeredVoters": 349177,
+        "castVotes": 295547,
+        "validVotes": 282755,
+        "invalidVotes": 12792,
+        "evet": 76885,
+        "hayir": 205870
+      },
+      "22": {
+        "name": "Edirne",
+        "plate": "22",
+        "registeredVoters": 233210,
+        "castVotes": 216837,
+        "validVotes": 211896,
+        "invalidVotes": 4941,
+        "evet": 56475,
+        "hayir": 155421
+      },
+      "23": {
+        "name": "Elazığ",
+        "plate": "23",
+        "registeredVoters": 226529,
+        "castVotes": 202267,
+        "validVotes": 192858,
+        "invalidVotes": 9409,
+        "evet": 55330,
+        "hayir": 137528
+      },
+      "24": {
+        "name": "Erzincan",
+        "plate": "24",
+        "registeredVoters": 134492,
+        "castVotes": 113141,
+        "validVotes": 109810,
+        "invalidVotes": 3331,
+        "evet": 44850,
+        "hayir": 64960
+      },
+      "25": {
+        "name": "Erzurum",
+        "plate": "25",
+        "registeredVoters": 371478,
+        "castVotes": 327056,
+        "validVotes": 314867,
+        "invalidVotes": 12189,
+        "evet": 126653,
+        "hayir": 188214
+      },
+      "26": {
+        "name": "Eskişehir",
+        "plate": "26",
+        "registeredVoters": 380888,
+        "castVotes": 352634,
+        "validVotes": 341781,
+        "invalidVotes": 10853,
+        "evet": 114025,
+        "hayir": 227756
+      },
+      "27": {
+        "name": "Gaziantep",
+        "plate": "27",
+        "registeredVoters": 445833,
+        "castVotes": 391994,
+        "validVotes": 378058,
+        "invalidVotes": 13936,
+        "evet": 103469,
+        "hayir": 274589
+      },
+      "28": {
+        "name": "Giresun",
+        "plate": "28",
+        "registeredVoters": 243804,
+        "castVotes": 214237,
+        "validVotes": 207210,
+        "invalidVotes": 7027,
+        "evet": 80704,
+        "hayir": 126506
+      },
+      "29": {
+        "name": "Gümüşhane",
+        "plate": "29",
+        "registeredVoters": 124511,
+        "castVotes": 102502,
+        "validVotes": 98350,
+        "invalidVotes": 4152,
+        "evet": 48081,
+        "hayir": 50269
+      },
+      "30": {
+        "name": "Hakkari",
+        "plate": "30",
+        "registeredVoters": 63794,
+        "castVotes": 59063,
+        "validVotes": 57699,
+        "invalidVotes": 1364,
+        "evet": 11495,
+        "hayir": 46204
+      },
+      "31": {
+        "name": "Hatay",
+        "plate": "31",
+        "registeredVoters": 474999,
+        "castVotes": 424203,
+        "validVotes": 410639,
+        "invalidVotes": 13564,
+        "evet": 126101,
+        "hayir": 284538
+      },
+      "32": {
+        "name": "Isparta",
+        "plate": "32",
+        "registeredVoters": 197313,
+        "castVotes": 184465,
+        "validVotes": 177967,
+        "invalidVotes": 6498,
+        "evet": 38134,
+        "hayir": 139833
+      },
+      "33": {
+        "name": "Mersin",
+        "plate": "33",
+        "registeredVoters": 551484,
+        "castVotes": 491783,
+        "validVotes": 475359,
+        "invalidVotes": 16424,
+        "evet": 154281,
+        "hayir": 321078
+      },
+      "34": {
+        "name": "İstanbul",
+        "plate": "34",
+        "registeredVoters": 3661364,
+        "castVotes": 3030195,
+        "validVotes": 2938709,
+        "invalidVotes": 91486,
+        "evet": 1192319,
+        "hayir": 1746390
+      },
+      "35": {
+        "name": "İzmir",
+        "plate": "35",
+        "registeredVoters": 1451086,
+        "castVotes": 1298829,
+        "validVotes": 1260944,
+        "invalidVotes": 37885,
+        "evet": 411917,
+        "hayir": 849027
+      },
+      "36": {
+        "name": "Kars",
+        "plate": "36",
+        "registeredVoters": 297812,
+        "castVotes": 253546,
+        "validVotes": 246066,
+        "invalidVotes": 7480,
+        "evet": 67093,
+        "hayir": 178973
+      },
+      "37": {
+        "name": "Kastamonu",
+        "plate": "37",
+        "registeredVoters": 254371,
+        "castVotes": 230443,
+        "validVotes": 221707,
+        "invalidVotes": 8736,
+        "evet": 81010,
+        "hayir": 140697
+      },
+      "38": {
+        "name": "Kayseri",
+        "plate": "38",
+        "registeredVoters": 434945,
+        "castVotes": 387918,
+        "validVotes": 374904,
+        "invalidVotes": 13014,
+        "evet": 159847,
+        "hayir": 215057
+      },
+      "39": {
+        "name": "Kırklareli",
+        "plate": "39",
+        "registeredVoters": 178693,
+        "castVotes": 165538,
+        "validVotes": 161320,
+        "invalidVotes": 4218,
+        "evet": 53802,
+        "hayir": 107518
+      },
+      "40": {
+        "name": "Kırşehir",
+        "plate": "40",
+        "registeredVoters": 125746,
+        "castVotes": 110730,
+        "validVotes": 106861,
+        "invalidVotes": 3869,
+        "evet": 38160,
+        "hayir": 68701
+      },
+      "41": {
+        "name": "Kocaeli",
+        "plate": "41",
+        "registeredVoters": 448251,
+        "castVotes": 395311,
+        "validVotes": 382824,
+        "invalidVotes": 12487,
+        "evet": 112946,
+        "hayir": 269878
+      },
+      "42": {
+        "name": "Konya",
+        "plate": "42",
+        "registeredVoters": 870497,
+        "castVotes": 790884,
+        "validVotes": 760584,
+        "invalidVotes": 30300,
+        "evet": 270879,
+        "hayir": 489705
+      },
+      "43": {
+        "name": "Kütahya",
+        "plate": "43",
+        "registeredVoters": 309382,
+        "castVotes": 289908,
+        "validVotes": 278574,
+        "invalidVotes": 11334,
+        "evet": 102756,
+        "hayir": 175818
+      },
+      "44": {
+        "name": "Malatya",
+        "plate": "44",
+        "registeredVoters": 309832,
+        "castVotes": 269707,
+        "validVotes": 260236,
+        "invalidVotes": 9471,
+        "evet": 151557,
+        "hayir": 108679
+      },
+      "45": {
+        "name": "Manisa",
+        "plate": "45",
+        "registeredVoters": 611141,
+        "castVotes": 579064,
+        "validVotes": 561352,
+        "invalidVotes": 17712,
+        "evet": 187921,
+        "hayir": 373431
+      },
+      "46": {
+        "name": "Kahramanmaraş",
+        "plate": "46",
+        "registeredVoters": 346555,
+        "castVotes": 305508,
+        "validVotes": 295746,
+        "invalidVotes": 9762,
+        "evet": 93527,
+        "hayir": 202219
+      },
+      "47": {
+        "name": "Mardin",
+        "plate": "47",
+        "registeredVoters": 242336,
+        "castVotes": 209870,
+        "validVotes": 200377,
+        "invalidVotes": 9493,
+        "evet": 63044,
+        "hayir": 137333
+      },
+      "48": {
+        "name": "Muğla",
+        "plate": "48",
+        "registeredVoters": 305311,
+        "castVotes": 281900,
+        "validVotes": 273524,
+        "invalidVotes": 8376,
+        "evet": 88957,
+        "hayir": 184567
+      },
+      "49": {
+        "name": "Muş",
+        "plate": "49",
+        "registeredVoters": 123078,
+        "castVotes": 109321,
+        "validVotes": 105345,
+        "invalidVotes": 3976,
+        "evet": 32046,
+        "hayir": 73299
+      },
+      "50": {
+        "name": "Nevşehir",
+        "plate": "50",
+        "registeredVoters": 144692,
+        "castVotes": 129299,
+        "validVotes": 124520,
+        "invalidVotes": 4779,
+        "evet": 42066,
+        "hayir": 82454
+      },
+      "51": {
+        "name": "Niğde",
+        "plate": "51",
+        "registeredVoters": 261074,
+        "castVotes": 232762,
+        "validVotes": 224293,
+        "invalidVotes": 8469,
+        "evet": 74413,
+        "hayir": 149880
+      },
+      "52": {
+        "name": "Ordu",
+        "plate": "52",
+        "registeredVoters": 362267,
+        "castVotes": 319649,
+        "validVotes": 306508,
+        "invalidVotes": 13141,
+        "evet": 117550,
+        "hayir": 188958
+      },
+      "53": {
+        "name": "Rize",
+        "plate": "53",
+        "registeredVoters": 198925,
+        "castVotes": 169812,
+        "validVotes": 162907,
+        "invalidVotes": 6905,
+        "evet": 50728,
+        "hayir": 112179
+      },
+      "54": {
+        "name": "Sakarya",
+        "plate": "54",
+        "registeredVoters": 355649,
+        "castVotes": 322090,
+        "validVotes": 310739,
+        "invalidVotes": 11351,
+        "evet": 116034,
+        "hayir": 194705
+      },
+      "55": {
+        "name": "Samsun",
+        "plate": "55",
+        "registeredVoters": 587624,
+        "castVotes": 525304,
+        "validVotes": 508994,
+        "invalidVotes": 16310,
+        "evet": 154666,
+        "hayir": 354328
+      },
+      "56": {
+        "name": "Siirt",
+        "plate": "56",
+        "registeredVoters": 185648,
+        "castVotes": 165330,
+        "validVotes": 157536,
+        "invalidVotes": 7794,
+        "evet": 49612,
+        "hayir": 107924
+      },
+      "57": {
+        "name": "Sinop",
+        "plate": "57",
+        "registeredVoters": 144853,
+        "castVotes": 128897,
+        "validVotes": 123983,
+        "invalidVotes": 4914,
+        "evet": 42609,
+        "hayir": 81374
+      },
+      "58": {
+        "name": "Sivas",
+        "plate": "58",
+        "registeredVoters": 351847,
+        "castVotes": 311437,
+        "validVotes": 300982,
+        "invalidVotes": 10455,
+        "evet": 112351,
+        "hayir": 188631
+      },
+      "59": {
+        "name": "Tekirdağ",
+        "plate": "59",
+        "registeredVoters": 244167,
+        "castVotes": 225117,
+        "validVotes": 218849,
+        "invalidVotes": 6268,
+        "evet": 68844,
+        "hayir": 150005
+      },
+      "60": {
+        "name": "Tokat",
+        "plate": "60",
+        "registeredVoters": 335644,
+        "castVotes": 304280,
+        "validVotes": 295339,
+        "invalidVotes": 8941,
+        "evet": 108879,
+        "hayir": 186460
+      },
+      "61": {
+        "name": "Trabzon",
+        "plate": "61",
+        "registeredVoters": 380560,
+        "castVotes": 336593,
+        "validVotes": 322769,
+        "invalidVotes": 13824,
+        "evet": 118885,
+        "hayir": 203884
+      },
+      "62": {
+        "name": "Tunceli",
+        "plate": "62",
+        "registeredVoters": 65680,
+        "castVotes": 56307,
+        "validVotes": 54984,
+        "invalidVotes": 1323,
+        "evet": 9925,
+        "hayir": 45059
+      },
+      "63": {
+        "name": "Şanlıurfa",
+        "plate": "63",
+        "registeredVoters": 314711,
+        "castVotes": 265616,
+        "validVotes": 256526,
+        "invalidVotes": 9090,
+        "evet": 82081,
+        "hayir": 174445
+      },
+      "64": {
+        "name": "Uşak",
+        "plate": "64",
+        "registeredVoters": 156158,
+        "castVotes": 145772,
+        "validVotes": 140566,
+        "invalidVotes": 5206,
+        "evet": 53270,
+        "hayir": 87296
+      },
+      "65": {
+        "name": "Van",
+        "plate": "65",
+        "registeredVoters": 201478,
+        "castVotes": 182476,
+        "validVotes": 175686,
+        "invalidVotes": 6790,
+        "evet": 48547,
+        "hayir": 127139
+      },
+      "66": {
+        "name": "Yozgat",
+        "plate": "66",
+        "registeredVoters": 250322,
+        "castVotes": 224664,
+        "validVotes": 217428,
+        "invalidVotes": 7236,
+        "evet": 95941,
+        "hayir": 121487
+      },
+      "67": {
+        "name": "Zonguldak",
+        "plate": "67",
+        "registeredVoters": 571939,
+        "castVotes": 523665,
+        "validVotes": 501860,
+        "invalidVotes": 21805,
+        "evet": 129885,
+        "hayir": 371975
+      },
+      "01": {
+        "name": "Adana",
+        "plate": "01",
+        "registeredVoters": 875608,
+        "castVotes": 766762,
+        "validVotes": 742154,
+        "invalidVotes": 24608,
+        "evet": 224142,
+        "hayir": 518012
+      },
+      "02": {
+        "name": "Adıyaman",
+        "plate": "02",
+        "registeredVoters": 178361,
+        "castVotes": 152090,
+        "validVotes": 146782,
+        "invalidVotes": 5308,
+        "evet": 51150,
+        "hayir": 95632
+      },
+      "03": {
+        "name": "Afyonkarahisar",
+        "plate": "03",
+        "registeredVoters": 327352,
+        "castVotes": 305342,
+        "validVotes": 293934,
+        "invalidVotes": 11408,
+        "evet": 98408,
+        "hayir": 195526
+      },
+      "04": {
+        "name": "Ağrı",
+        "plate": "04",
+        "registeredVoters": 149388,
+        "castVotes": 129451,
+        "validVotes": 125226,
+        "invalidVotes": 4225,
+        "evet": 38704,
+        "hayir": 86522
+      },
+      "05": {
+        "name": "Amasya",
+        "plate": "05",
+        "registeredVoters": 191071,
+        "castVotes": 175304,
+        "validVotes": 169483,
+        "invalidVotes": 5821,
+        "evet": 56864,
+        "hayir": 112619
+      },
+      "06": {
+        "name": "Ankara",
+        "plate": "06",
+        "registeredVoters": 1814765,
+        "castVotes": 1586315,
+        "validVotes": 1535833,
+        "invalidVotes": 50482,
+        "evet": 560236,
+        "hayir": 975597
+      },
+      "07": {
+        "name": "Antalya",
+        "plate": "07",
+        "registeredVoters": 512258,
+        "castVotes": 464471,
+        "validVotes": 449374,
+        "invalidVotes": 15097,
+        "evet": 131860,
+        "hayir": 317514
+      },
+      "08": {
+        "name": "Artvin",
+        "plate": "08",
+        "registeredVoters": 125877,
+        "castVotes": 109617,
+        "validVotes": 106189,
+        "invalidVotes": 3428,
+        "evet": 33156,
+        "hayir": 73033
+      },
+      "09": {
+        "name": "Aydın",
+        "plate": "09",
+        "registeredVoters": 438578,
+        "castVotes": 408303,
+        "validVotes": 393804,
+        "invalidVotes": 14499,
+        "evet": 149369,
+        "hayir": 244435
+      }
+    }
+  },
+  "2007": {
+    "year": 2007,
+    "expectedProvinceCount": 81,
+    "provinceCount": 81,
+    "totalRegisteredVoters": 42665149,
+    "totalCastVotes": 28794216,
+    "totalValidVotes": 28142781,
+    "totalEvet": 19403987,
+    "totalHayir": 8738794,
+    "provinces": {
+      "10": {
+        "name": "Balıkesir",
+        "plate": "10",
+        "registeredVoters": 798405,
+        "castVotes": 602859,
+        "validVotes": 587712,
+        "invalidVotes": 15147,
+        "evet": 352614,
+        "hayir": 235098
+      },
+      "11": {
+        "name": "Bilecik",
+        "plate": "11",
+        "registeredVoters": 128029,
+        "castVotes": 106641,
+        "validVotes": 103770,
+        "invalidVotes": 2871,
+        "evet": 62219,
+        "hayir": 41551
+      },
+      "12": {
+        "name": "Bingöl",
+        "plate": "12",
+        "registeredVoters": 134321,
+        "castVotes": 107289,
+        "validVotes": 105872,
+        "invalidVotes": 1417,
+        "evet": 101439,
+        "hayir": 4433
+      },
+      "13": {
+        "name": "Bitlis",
+        "plate": "13",
+        "registeredVoters": 139263,
+        "castVotes": 111065,
+        "validVotes": 109549,
+        "invalidVotes": 1516,
+        "evet": 102826,
+        "hayir": 6723
+      },
+      "14": {
+        "name": "Bolu",
+        "plate": "14",
+        "registeredVoters": 185649,
+        "castVotes": 145014,
+        "validVotes": 141406,
+        "invalidVotes": 3608,
+        "evet": 105582,
+        "hayir": 35824
+      },
+      "15": {
+        "name": "Burdur",
+        "plate": "15",
+        "registeredVoters": 174313,
+        "castVotes": 142520,
+        "validVotes": 137471,
+        "invalidVotes": 5049,
+        "evet": 85907,
+        "hayir": 51564
+      },
+      "16": {
+        "name": "Bursa",
+        "plate": "16",
+        "registeredVoters": 1520561,
+        "castVotes": 1117664,
+        "validVotes": 1093964,
+        "invalidVotes": 23700,
+        "evet": 735287,
+        "hayir": 358677
+      },
+      "17": {
+        "name": "Çanakkale",
+        "plate": "17",
+        "registeredVoters": 334467,
+        "castVotes": 261637,
+        "validVotes": 254872,
+        "invalidVotes": 6765,
+        "evet": 133279,
+        "hayir": 121593
+      },
+      "18": {
+        "name": "Çankırı",
+        "plate": "18",
+        "registeredVoters": 132959,
+        "castVotes": 92804,
+        "validVotes": 91008,
+        "invalidVotes": 1796,
+        "evet": 74197,
+        "hayir": 16811
+      },
+      "19": {
+        "name": "Çorum",
+        "plate": "19",
+        "registeredVoters": 383091,
+        "castVotes": 282826,
+        "validVotes": 277676,
+        "invalidVotes": 5150,
+        "evet": 206853,
+        "hayir": 70823
+      },
+      "20": {
+        "name": "Denizli",
+        "plate": "20",
+        "registeredVoters": 577310,
+        "castVotes": 449148,
+        "validVotes": 432650,
+        "invalidVotes": 16498,
+        "evet": 254886,
+        "hayir": 177764
+      },
+      "21": {
+        "name": "Diyarbakır",
+        "plate": "21",
+        "registeredVoters": 677863,
+        "castVotes": 359017,
+        "validVotes": 348880,
+        "invalidVotes": 10137,
+        "evet": 328846,
+        "hayir": 20034
+      },
+      "22": {
+        "name": "Edirne",
+        "plate": "22",
+        "registeredVoters": 278187,
+        "castVotes": 208911,
+        "validVotes": 203332,
+        "invalidVotes": 5579,
+        "evet": 76026,
+        "hayir": 127306
+      },
+      "23": {
+        "name": "Elazığ",
+        "plate": "23",
+        "registeredVoters": 357055,
+        "castVotes": 241184,
+        "validVotes": 237411,
+        "invalidVotes": 3773,
+        "evet": 205669,
+        "hayir": 31742
+      },
+      "24": {
+        "name": "Erzincan",
+        "plate": "24",
+        "registeredVoters": 143701,
+        "castVotes": 102692,
+        "validVotes": 101152,
+        "invalidVotes": 1540,
+        "evet": 71783,
+        "hayir": 29369
+      },
+      "25": {
+        "name": "Erzurum",
+        "plate": "25",
+        "registeredVoters": 451784,
+        "castVotes": 321044,
+        "validVotes": 317179,
+        "invalidVotes": 3865,
+        "evet": 285850,
+        "hayir": 31329
+      },
+      "26": {
+        "name": "Eskişehir",
+        "plate": "26",
+        "registeredVoters": 505301,
+        "castVotes": 379885,
+        "validVotes": 370380,
+        "invalidVotes": 9505,
+        "evet": 210904,
+        "hayir": 159476
+      },
+      "27": {
+        "name": "Gaziantep",
+        "plate": "27",
+        "registeredVoters": 700488,
+        "castVotes": 440571,
+        "validVotes": 432557,
+        "invalidVotes": 8014,
+        "evet": 344761,
+        "hayir": 87796
+      },
+      "28": {
+        "name": "Giresun",
+        "plate": "28",
+        "registeredVoters": 292926,
+        "castVotes": 192634,
+        "validVotes": 188887,
+        "invalidVotes": 3747,
+        "evet": 139812,
+        "hayir": 49075
+      },
+      "29": {
+        "name": "Gümüşhane",
+        "plate": "29",
+        "registeredVoters": 84823,
+        "castVotes": 55954,
+        "validVotes": 55020,
+        "invalidVotes": 934,
+        "evet": 46323,
+        "hayir": 8697
+      },
+      "30": {
+        "name": "Hakkari",
+        "plate": "30",
+        "registeredVoters": 102699,
+        "castVotes": 76591,
+        "validVotes": 73732,
+        "invalidVotes": 2859,
+        "evet": 70322,
+        "hayir": 3410
+      },
+      "31": {
+        "name": "Hatay",
+        "plate": "31",
+        "registeredVoters": 791281,
+        "castVotes": 553720,
+        "validVotes": 542585,
+        "invalidVotes": 11135,
+        "evet": 324721,
+        "hayir": 217864
+      },
+      "32": {
+        "name": "Isparta",
+        "plate": "32",
+        "registeredVoters": 272318,
+        "castVotes": 210818,
+        "validVotes": 203873,
+        "invalidVotes": 6945,
+        "evet": 138316,
+        "hayir": 65557
+      },
+      "33": {
+        "name": "Mersin",
+        "plate": "33",
+        "registeredVoters": 1012023,
+        "castVotes": 615079,
+        "validVotes": 596773,
+        "invalidVotes": 18306,
+        "evet": 309829,
+        "hayir": 286944
+      },
+      "34": {
+        "name": "İstanbul",
+        "plate": "34",
+        "registeredVoters": 7428443,
+        "castVotes": 4357365,
+        "validVotes": 4271670,
+        "invalidVotes": 85695,
+        "evet": 2849487,
+        "hayir": 1422183
+      },
+      "35": {
+        "name": "İzmir",
+        "plate": "35",
+        "registeredVoters": 2536459,
+        "castVotes": 1626049,
+        "validVotes": 1583387,
+        "invalidVotes": 42662,
+        "evet": 772848,
+        "hayir": 810539
+      },
+      "36": {
+        "name": "Kars",
+        "plate": "36",
+        "registeredVoters": 170557,
+        "castVotes": 104692,
+        "validVotes": 102993,
+        "invalidVotes": 1699,
+        "evet": 75381,
+        "hayir": 27612
+      },
+      "37": {
+        "name": "Kastamonu",
+        "plate": "37",
+        "registeredVoters": 261208,
+        "castVotes": 199106,
+        "validVotes": 193608,
+        "invalidVotes": 5498,
+        "evet": 137879,
+        "hayir": 55729
+      },
+      "38": {
+        "name": "Kayseri",
+        "plate": "38",
+        "registeredVoters": 690307,
+        "castVotes": 523722,
+        "validVotes": 515980,
+        "invalidVotes": 7742,
+        "evet": 423738,
+        "hayir": 92242
+      },
+      "39": {
+        "name": "Kırklareli",
+        "plate": "39",
+        "registeredVoters": 231937,
+        "castVotes": 179326,
+        "validVotes": 175166,
+        "invalidVotes": 4160,
+        "evet": 62779,
+        "hayir": 112387
+      },
+      "40": {
+        "name": "Kırşehir",
+        "plate": "40",
+        "registeredVoters": 149931,
+        "castVotes": 96401,
+        "validVotes": 94385,
+        "invalidVotes": 2016,
+        "evet": 66844,
+        "hayir": 27541
+      },
+      "41": {
+        "name": "Kocaeli",
+        "plate": "41",
+        "registeredVoters": 887095,
+        "castVotes": 624102,
+        "validVotes": 610651,
+        "invalidVotes": 13451,
+        "evet": 436718,
+        "hayir": 173933
+      },
+      "42": {
+        "name": "Konya",
+        "plate": "42",
+        "registeredVoters": 1185677,
+        "castVotes": 874240,
+        "validVotes": 855678,
+        "invalidVotes": 18562,
+        "evet": 721104,
+        "hayir": 134574
+      },
+      "43": {
+        "name": "Kütahya",
+        "plate": "43",
+        "registeredVoters": 399322,
+        "castVotes": 330699,
+        "validVotes": 321771,
+        "invalidVotes": 8928,
+        "evet": 262032,
+        "hayir": 59739
+      },
+      "44": {
+        "name": "Malatya",
+        "plate": "44",
+        "registeredVoters": 468970,
+        "castVotes": 312123,
+        "validVotes": 308511,
+        "invalidVotes": 3612,
+        "evet": 253471,
+        "hayir": 55040
+      },
+      "45": {
+        "name": "Manisa",
+        "plate": "45",
+        "registeredVoters": 858773,
+        "castVotes": 687805,
+        "validVotes": 666402,
+        "invalidVotes": 21403,
+        "evet": 399508,
+        "hayir": 266894
+      },
+      "46": {
+        "name": "Kahramanmaraş",
+        "plate": "46",
+        "registeredVoters": 576729,
+        "castVotes": 398541,
+        "validVotes": 393785,
+        "invalidVotes": 4756,
+        "evet": 338739,
+        "hayir": 55046
+      },
+      "47": {
+        "name": "Mardin",
+        "plate": "47",
+        "registeredVoters": 292768,
+        "castVotes": 219874,
+        "validVotes": 215176,
+        "invalidVotes": 4698,
+        "evet": 204000,
+        "hayir": 11176
+      },
+      "48": {
+        "name": "Muğla",
+        "plate": "48",
+        "registeredVoters": 522755,
+        "castVotes": 361678,
+        "validVotes": 350555,
+        "invalidVotes": 11123,
+        "evet": 151721,
+        "hayir": 198834
+      },
+      "49": {
+        "name": "Muş",
+        "plate": "49",
+        "registeredVoters": 181428,
+        "castVotes": 132033,
+        "validVotes": 129635,
+        "invalidVotes": 2398,
+        "evet": 120785,
+        "hayir": 8850
+      },
+      "50": {
+        "name": "Nevşehir",
+        "plate": "50",
+        "registeredVoters": 187160,
+        "castVotes": 136271,
+        "validVotes": 133289,
+        "invalidVotes": 2982,
+        "evet": 102527,
+        "hayir": 30762
+      },
+      "51": {
+        "name": "Niğde",
+        "plate": "51",
+        "registeredVoters": 210190,
+        "castVotes": 126949,
+        "validVotes": 123844,
+        "invalidVotes": 3105,
+        "evet": 90006,
+        "hayir": 33838
+      },
+      "52": {
+        "name": "Ordu",
+        "plate": "52",
+        "registeredVoters": 460338,
+        "castVotes": 300121,
+        "validVotes": 293708,
+        "invalidVotes": 6413,
+        "evet": 222559,
+        "hayir": 71149
+      },
+      "53": {
+        "name": "Rize",
+        "plate": "53",
+        "registeredVoters": 226536,
+        "castVotes": 138219,
+        "validVotes": 135574,
+        "invalidVotes": 2645,
+        "evet": 112636,
+        "hayir": 22938
+      },
+      "54": {
+        "name": "Sakarya",
+        "plate": "54",
+        "registeredVoters": 564790,
+        "castVotes": 401605,
+        "validVotes": 393106,
+        "invalidVotes": 8499,
+        "evet": 304189,
+        "hayir": 88917
+      },
+      "55": {
+        "name": "Samsun",
+        "plate": "55",
+        "registeredVoters": 779816,
+        "castVotes": 535388,
+        "validVotes": 524667,
+        "invalidVotes": 10721,
+        "evet": 404905,
+        "hayir": 119762
+      },
+      "56": {
+        "name": "Siirt",
+        "plate": "56",
+        "registeredVoters": 117575,
+        "castVotes": 83678,
+        "validVotes": 81098,
+        "invalidVotes": 2580,
+        "evet": 76484,
+        "hayir": 4614
+      },
+      "57": {
+        "name": "Sinop",
+        "plate": "57",
+        "registeredVoters": 141974,
+        "castVotes": 100973,
+        "validVotes": 98086,
+        "invalidVotes": 2887,
+        "evet": 67526,
+        "hayir": 30560
+      },
+      "58": {
+        "name": "Sivas",
+        "plate": "58",
+        "registeredVoters": 392397,
+        "castVotes": 285211,
+        "validVotes": 281017,
+        "invalidVotes": 4194,
+        "evet": 226113,
+        "hayir": 54904
+      },
+      "59": {
+        "name": "Tekirdağ",
+        "plate": "59",
+        "registeredVoters": 457268,
+        "castVotes": 328857,
+        "validVotes": 320981,
+        "invalidVotes": 7876,
+        "evet": 143459,
+        "hayir": 177522
+      },
+      "60": {
+        "name": "Tokat",
+        "plate": "60",
+        "registeredVoters": 392263,
+        "castVotes": 287597,
+        "validVotes": 282517,
+        "invalidVotes": 5080,
+        "evet": 208216,
+        "hayir": 74301
+      },
+      "61": {
+        "name": "Trabzon",
+        "plate": "61",
+        "registeredVoters": 494688,
+        "castVotes": 327076,
+        "validVotes": 320066,
+        "invalidVotes": 7010,
+        "evet": 249173,
+        "hayir": 70893
+      },
+      "62": {
+        "name": "Tunceli",
+        "plate": "62",
+        "registeredVoters": 55094,
+        "castVotes": 34200,
+        "validVotes": 33237,
+        "invalidVotes": 963,
+        "evet": 11639,
+        "hayir": 21598
+      },
+      "63": {
+        "name": "Şanlıurfa",
+        "plate": "63",
+        "registeredVoters": 558402,
+        "castVotes": 406061,
+        "validVotes": 402291,
+        "invalidVotes": 3770,
+        "evet": 384831,
+        "hayir": 17460
+      },
+      "64": {
+        "name": "Uşak",
+        "plate": "64",
+        "registeredVoters": 222956,
+        "castVotes": 180532,
+        "validVotes": 174944,
+        "invalidVotes": 5588,
+        "evet": 104764,
+        "hayir": 70180
+      },
+      "65": {
+        "name": "Van",
+        "plate": "65",
+        "registeredVoters": 416640,
+        "castVotes": 272263,
+        "validVotes": 266673,
+        "invalidVotes": 5590,
+        "evet": 253591,
+        "hayir": 13082
+      },
+      "66": {
+        "name": "Yozgat",
+        "plate": "66",
+        "registeredVoters": 296148,
+        "castVotes": 215356,
+        "validVotes": 212169,
+        "invalidVotes": 3187,
+        "evet": 178397,
+        "hayir": 33772
+      },
+      "67": {
+        "name": "Zonguldak",
+        "plate": "67",
+        "registeredVoters": 428802,
+        "castVotes": 300276,
+        "validVotes": 289637,
+        "invalidVotes": 10639,
+        "evet": 177849,
+        "hayir": 111788
+      },
+      "68": {
+        "name": "Aksaray",
+        "plate": "68",
+        "registeredVoters": 221110,
+        "castVotes": 149167,
+        "validVotes": 146127,
+        "invalidVotes": 3040,
+        "evet": 125085,
+        "hayir": 21042
+      },
+      "69": {
+        "name": "Bayburt",
+        "plate": "69",
+        "registeredVoters": 53035,
+        "castVotes": 35018,
+        "validVotes": 34465,
+        "invalidVotes": 553,
+        "evet": 30760,
+        "hayir": 3705
+      },
+      "70": {
+        "name": "Karaman",
+        "plate": "70",
+        "registeredVoters": 142443,
+        "castVotes": 111106,
+        "validVotes": 107316,
+        "invalidVotes": 3790,
+        "evet": 78801,
+        "hayir": 28515
+      },
+      "71": {
+        "name": "Kırıkkale",
+        "plate": "71",
+        "registeredVoters": 192328,
+        "castVotes": 122617,
+        "validVotes": 120500,
+        "invalidVotes": 2117,
+        "evet": 96785,
+        "hayir": 23715
+      },
+      "72": {
+        "name": "Batman",
+        "plate": "72",
+        "registeredVoters": 213891,
+        "castVotes": 141996,
+        "validVotes": 137925,
+        "invalidVotes": 4071,
+        "evet": 131970,
+        "hayir": 5955
+      },
+      "73": {
+        "name": "Şırnak",
+        "plate": "73",
+        "registeredVoters": 152313,
+        "castVotes": 110009,
+        "validVotes": 104776,
+        "invalidVotes": 5233,
+        "evet": 95666,
+        "hayir": 9110
+      },
+      "74": {
+        "name": "Bartın",
+        "plate": "74",
+        "registeredVoters": 132428,
+        "castVotes": 98586,
+        "validVotes": 94778,
+        "invalidVotes": 3808,
+        "evet": 61691,
+        "hayir": 33087
+      },
+      "75": {
+        "name": "Ardahan",
+        "plate": "75",
+        "registeredVoters": 68591,
+        "castVotes": 49349,
+        "validVotes": 48294,
+        "invalidVotes": 1055,
+        "evet": 31897,
+        "hayir": 16397
+      },
+      "76": {
+        "name": "Iğdır",
+        "plate": "76",
+        "registeredVoters": 89761,
+        "castVotes": 51843,
+        "validVotes": 50995,
+        "invalidVotes": 848,
+        "evet": 34755,
+        "hayir": 16240
+      },
+      "77": {
+        "name": "Yalova",
+        "plate": "77",
+        "registeredVoters": 126460,
+        "castVotes": 77605,
+        "validVotes": 75846,
+        "invalidVotes": 1759,
+        "evet": 48001,
+        "hayir": 27845
+      },
+      "78": {
+        "name": "Karabük",
+        "plate": "78",
+        "registeredVoters": 151645,
+        "castVotes": 112814,
+        "validVotes": 109089,
+        "invalidVotes": 3725,
+        "evet": 82200,
+        "hayir": 26889
+      },
+      "79": {
+        "name": "Kilis",
+        "plate": "79",
+        "registeredVoters": 63399,
+        "castVotes": 49437,
+        "validVotes": 48585,
+        "invalidVotes": 852,
+        "evet": 38537,
+        "hayir": 10048
+      },
+      "80": {
+        "name": "Osmaniye",
+        "plate": "80",
+        "registeredVoters": 262476,
+        "castVotes": 180038,
+        "validVotes": 176368,
+        "invalidVotes": 3670,
+        "evet": 111526,
+        "hayir": 64842
+      },
+      "81": {
+        "name": "Düzce",
+        "plate": "81",
+        "registeredVoters": 206292,
+        "castVotes": 156950,
+        "validVotes": 153811,
+        "invalidVotes": 3139,
+        "evet": 124826,
+        "hayir": 28985
+      },
+      "01": {
+        "name": "Adana",
+        "plate": "01",
+        "registeredVoters": 1192579,
+        "castVotes": 693332,
+        "validVotes": 675758,
+        "invalidVotes": 17574,
+        "evet": 411458,
+        "hayir": 264300
+      },
+      "02": {
+        "name": "Adıyaman",
+        "plate": "02",
+        "registeredVoters": 299822,
+        "castVotes": 217933,
+        "validVotes": 214763,
+        "invalidVotes": 3170,
+        "evet": 182881,
+        "hayir": 31882
+      },
+      "03": {
+        "name": "Afyonkarahisar",
+        "plate": "03",
+        "registeredVoters": 436336,
+        "castVotes": 349986,
+        "validVotes": 339017,
+        "invalidVotes": 10969,
+        "evet": 249105,
+        "hayir": 89912
+      },
+      "04": {
+        "name": "Ağrı",
+        "plate": "04",
+        "registeredVoters": 219449,
+        "castVotes": 154555,
+        "validVotes": 152829,
+        "invalidVotes": 1726,
+        "evet": 145211,
+        "hayir": 7618
+      },
+      "05": {
+        "name": "Amasya",
+        "plate": "05",
+        "registeredVoters": 232689,
+        "castVotes": 172330,
+        "validVotes": 168560,
+        "invalidVotes": 3770,
+        "evet": 115257,
+        "hayir": 53303
+      },
+      "06": {
+        "name": "Ankara",
+        "plate": "06",
+        "registeredVoters": 2928823,
+        "castVotes": 1867604,
+        "validVotes": 1830994,
+        "invalidVotes": 36610,
+        "evet": 1200895,
+        "hayir": 630099
+      },
+      "07": {
+        "name": "Antalya",
+        "plate": "07",
+        "registeredVoters": 1095067,
+        "castVotes": 673994,
+        "validVotes": 653094,
+        "invalidVotes": 20900,
+        "evet": 376399,
+        "hayir": 276695
+      },
+      "08": {
+        "name": "Artvin",
+        "plate": "08",
+        "registeredVoters": 119196,
+        "castVotes": 74734,
+        "validVotes": 72659,
+        "invalidVotes": 2075,
+        "evet": 47604,
+        "hayir": 25055
+      },
+      "09": {
+        "name": "Aydın",
+        "plate": "09",
+        "registeredVoters": 640803,
+        "castVotes": 477257,
+        "validVotes": 462264,
+        "invalidVotes": 14993,
+        "evet": 218528,
+        "hayir": 243736
+      }
+    }
+  }
+}

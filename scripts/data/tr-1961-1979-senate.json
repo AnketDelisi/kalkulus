@@ -1,0 +1,4659 @@
+{
+  "1961": {
+    "year": 1961,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalSeats": 150,
+    "totalRegisteredVoters": 12923627,
+    "totalValidVotes": 10064209,
+    "totalInvalidVotes": 460037,
+    "natVotes": {
+      "DP": 3554723,
+      "CHP": 3699222,
+      "MHP": 1350892,
+      "YTP": 1403241,
+      "IND": 39558
+    },
+    "natSeats": {
+      "DP": 70,
+      "YTP": 28,
+      "CHP": 36,
+      "MHP": 16
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1961 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 347876,
+        "validVotes": 285004,
+        "invalidVotes": 10248,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 169175,
+          "CHP": 101842,
+          "MHP": 10095,
+          "YTP": 3892
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1961 Türkiye senato seçimleri",
+        "plate": "11",
+        "registeredVoters": 79753,
+        "validVotes": 66997,
+        "invalidVotes": 3065,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 34649,
+          "CHP": 27494,
+          "MHP": 4854
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1961 Türkiye senato seçimleri",
+        "plate": "12",
+        "registeredVoters": 52042,
+        "validVotes": 40652,
+        "invalidVotes": 1496,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 21666,
+          "CHP": 15776,
+          "MHP": 3210
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1961 Türkiye senato seçimleri",
+        "plate": "13",
+        "registeredVoters": 45840,
+        "validVotes": 36144,
+        "invalidVotes": 1814,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 22397,
+          "CHP": 13747
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1961 Türkiye senato seçimleri",
+        "plate": "14",
+        "registeredVoters": 174741,
+        "validVotes": 136372,
+        "invalidVotes": 8507,
+        "seatCount": 2,
+        "partyVotes": {
+          "YTP": 40115,
+          "CHP": 39232,
+          "DP": 32085,
+          "MHP": 24940
+        },
+        "partySeats": {
+          "YTP": 2
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1961 Türkiye senato seçimleri",
+        "plate": "15",
+        "registeredVoters": 88217,
+        "validVotes": 66434,
+        "invalidVotes": 4819,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 28937,
+          "DP": 23027,
+          "YTP": 14470
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1961 Türkiye senato seçimleri",
+        "plate": "16",
+        "registeredVoters": 365573,
+        "validVotes": 296840,
+        "invalidVotes": 14156,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 187613,
+          "CHP": 87215,
+          "MHP": 15238,
+          "YTP": 5148,
+          "IND": 1626
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1961 Türkiye senato seçimleri",
+        "plate": "17",
+        "registeredVoters": 174089,
+        "validVotes": 141306,
+        "invalidVotes": 4395,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 48545,
+          "DP": 44451,
+          "YTP": 34555,
+          "MHP": 13755
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1961 Türkiye senato seçimleri",
+        "plate": "18",
+        "registeredVoters": 117552,
+        "validVotes": 88221,
+        "invalidVotes": 6639,
+        "seatCount": 1,
+        "partyVotes": {
+          "MHP": 55671,
+          "CHP": 20512,
+          "DP": 12038
+        },
+        "partySeats": {
+          "MHP": 1
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1961 Türkiye senato seçimleri",
+        "plate": "19",
+        "registeredVoters": 214038,
+        "validVotes": 171483,
+        "invalidVotes": 9308,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 89042,
+          "CHP": 51590,
+          "MHP": 30851
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1961 Türkiye senato seçimleri",
+        "plate": "20",
+        "registeredVoters": 213119,
+        "validVotes": 162902,
+        "invalidVotes": 7761,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 95471,
+          "CHP": 67431
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1961 Türkiye senato seçimleri",
+        "plate": "21",
+        "registeredVoters": 166637,
+        "validVotes": 121806,
+        "invalidVotes": 5150,
+        "seatCount": 2,
+        "partyVotes": {
+          "YTP": 51086,
+          "CHP": 42452,
+          "DP": 24085,
+          "MHP": 4183
+        },
+        "partySeats": {
+          "YTP": 2
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1961 Türkiye senato seçimleri",
+        "plate": "22",
+        "registeredVoters": 134103,
+        "validVotes": 110004,
+        "invalidVotes": 4997,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 43537,
+          "DP": 29438,
+          "YTP": 26229,
+          "MHP": 9802,
+          "IND": 998
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1961 Türkiye senato seçimleri",
+        "plate": "23",
+        "registeredVoters": 121303,
+        "validVotes": 86554,
+        "invalidVotes": 2978,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 35295,
+          "CHP": 29036,
+          "MHP": 21600,
+          "YTP": 623
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1961 Türkiye senato seçimleri",
+        "plate": "24",
+        "registeredVoters": 101733,
+        "validVotes": 79861,
+        "invalidVotes": 3658,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 41793,
+          "CHP": 35456,
+          "DP": 2612
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1961 Türkiye senato seçimleri",
+        "plate": "25",
+        "registeredVoters": 242181,
+        "validVotes": 186337,
+        "invalidVotes": 7436,
+        "seatCount": 3,
+        "partyVotes": {
+          "YTP": 82287,
+          "CHP": 57025,
+          "MHP": 33417,
+          "DP": 13608
+        },
+        "partySeats": {
+          "YTP": 3
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1961 Türkiye senato seçimleri",
+        "plate": "26",
+        "registeredVoters": 177649,
+        "validVotes": 144946,
+        "invalidVotes": 7338,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 55690,
+          "CHP": 51270,
+          "MHP": 35192,
+          "YTP": 2794
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1961 Türkiye senato seçimleri",
+        "plate": "27",
+        "registeredVoters": 191785,
+        "validVotes": 161818,
+        "invalidVotes": 2140,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 73344,
+          "DP": 48082,
+          "YTP": 37550,
+          "MHP": 2842
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1961 Türkiye senato seçimleri",
+        "plate": "28",
+        "registeredVoters": 185354,
+        "validVotes": 144576,
+        "invalidVotes": 7814,
+        "seatCount": 2,
+        "partyVotes": {
+          "YTP": 51530,
+          "CHP": 47958,
+          "MHP": 33657,
+          "IND": 7197,
+          "DP": 4234
+        },
+        "partySeats": {
+          "YTP": 2
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1961 Türkiye senato seçimleri",
+        "plate": "29",
+        "registeredVoters": 116432,
+        "validVotes": 86033,
+        "invalidVotes": 3593,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 32945,
+          "CHP": 32465,
+          "DP": 20623
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1961 Türkiye senato seçimleri",
+        "plate": "30",
+        "registeredVoters": 26376,
+        "validVotes": 21299,
+        "invalidVotes": 310,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 7977,
+          "YTP": 7684,
+          "IND": 4896,
+          "DP": 742
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1961 Türkiye senato seçimleri",
+        "plate": "31",
+        "registeredVoters": 186986,
+        "validVotes": 145995,
+        "invalidVotes": 5497,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 53318,
+          "YTP": 51677,
+          "DP": 35531,
+          "MHP": 5469
+        },
+        "partySeats": {
+          "CHP": 1,
+          "YTP": 1
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1961 Türkiye senato seçimleri",
+        "plate": "32",
+        "registeredVoters": 113842,
+        "validVotes": 89033,
+        "invalidVotes": 5217,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 47081,
+          "CHP": 30156,
+          "YTP": 11279,
+          "IND": 517
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "33": {
+        "title": "İçel'de 1961 Türkiye senato seçimleri",
+        "plate": "33",
+        "registeredVoters": 199824,
+        "validVotes": 162586,
+        "invalidVotes": 6693,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 90542,
+          "CHP": 67486,
+          "MHP": 4558
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1961 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 975422,
+        "validVotes": 706388,
+        "invalidVotes": 19151,
+        "seatCount": 10,
+        "partyVotes": {
+          "DP": 309744,
+          "CHP": 277753,
+          "MHP": 89094,
+          "YTP": 25601,
+          "IND": 4196
+        },
+        "partySeats": {
+          "DP": 8,
+          "CHP": 2
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1961 Türkiye senato seçimleri",
+        "plate": "35",
+        "registeredVoters": 547336,
+        "validVotes": 437262,
+        "invalidVotes": 13629,
+        "seatCount": 6,
+        "partyVotes": {
+          "DP": 243297,
+          "CHP": 175508,
+          "MHP": 12829,
+          "YTP": 5628
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1961 Türkiye senato seçimleri",
+        "plate": "36",
+        "registeredVoters": 222559,
+        "validVotes": 171921,
+        "invalidVotes": 612,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 53318,
+          "YTP": 51677,
+          "DP": 35531
+        },
+        "partySeats": {
+          "CHP": 3
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1961 Türkiye senato seçimleri",
+        "plate": "37",
+        "registeredVoters": 220208,
+        "validVotes": 171179,
+        "invalidVotes": 7472,
+        "seatCount": 2,
+        "partyVotes": {
+          "YTP": 62664,
+          "CHP": 51783,
+          "MHP": 41591,
+          "DP": 15541
+        },
+        "partySeats": {
+          "YTP": 2
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1961 Türkiye senato seçimleri",
+        "plate": "38",
+        "registeredVoters": 221514,
+        "validVotes": 171821,
+        "invalidVotes": 10731,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 80797,
+          "CHP": 71881,
+          "MHP": 15431,
+          "YTP": 8159
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1961 Türkiye senato seçimleri",
+        "plate": "39",
+        "registeredVoters": 116290,
+        "validVotes": 95192,
+        "invalidVotes": 4447,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 39088,
+          "YTP": 33742,
+          "DP": 14337,
+          "MHP": 7975
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1961 Türkiye senato seçimleri",
+        "plate": "40",
+        "registeredVoters": 78598,
+        "validVotes": 60918,
+        "invalidVotes": 4090,
+        "seatCount": 1,
+        "partyVotes": {
+          "MHP": 39382,
+          "CHP": 12997,
+          "DP": 8539
+        },
+        "partySeats": {
+          "MHP": 1
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1961 Türkiye senato seçimleri",
+        "plate": "41",
+        "registeredVoters": 140326,
+        "validVotes": 109661,
+        "invalidVotes": 4968,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 50113,
+          "CHP": 42625,
+          "MHP": 14895,
+          "YTP": 2198
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "42": {
+        "title": "Konya'da 1961 Türkiye senato seçimleri",
+        "plate": "42",
+        "registeredVoters": 448299,
+        "validVotes": 345465,
+        "invalidVotes": 18021,
+        "seatCount": 5,
+        "partyVotes": {
+          "CHP": 121297,
+          "MHP": 87783,
+          "DP": 84664,
+          "YTP": 52626
+        },
+        "partySeats": {
+          "CHP": 5
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1961 Türkiye senato seçimleri",
+        "plate": "43",
+        "registeredVoters": 188747,
+        "validVotes": 146407,
+        "invalidVotes": 7983,
+        "seatCount": 2,
+        "partyVotes": {
+          "MHP": 51748,
+          "DP": 49675,
+          "CHP": 39555,
+          "IND": 4314
+        },
+        "partySeats": {
+          "MHP": 2
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1961 Türkiye senato seçimleri",
+        "plate": "44",
+        "registeredVoters": 174623,
+        "validVotes": 131043,
+        "invalidVotes": 5053,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 89647,
+          "YTP": 30403,
+          "MHP": 6119,
+          "DP": 5230,
+          "IND": 7
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1961 Türkiye senato seçimleri",
+        "plate": "45",
+        "registeredVoters": 325073,
+        "validVotes": 259591,
+        "invalidVotes": 9332,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 156330,
+          "CHP": 84992,
+          "MHP": 18269
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1961 Türkiye senato seçimleri",
+        "plate": "46",
+        "registeredVoters": 169620,
+        "validVotes": 123451,
+        "invalidVotes": 7379,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 68431,
+          "CHP": 44210,
+          "MHP": 7213,
+          "YTP": 4294,
+          "IND": 18
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1961 Türkiye senato seçimleri",
+        "plate": "47",
+        "registeredVoters": 150006,
+        "validVotes": 117358,
+        "invalidVotes": 2038,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 51821,
+          "YTP": 39323,
+          "MHP": 26214
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1961 Türkiye senato seçimleri",
+        "plate": "48",
+        "registeredVoters": 153088,
+        "validVotes": 123276,
+        "invalidVotes": 2397,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 72732,
+          "CHP": 50544
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1961 Türkiye senato seçimleri",
+        "plate": "49",
+        "registeredVoters": 66061,
+        "validVotes": 51351,
+        "invalidVotes": 3422,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 23071,
+          "CHP": 14376,
+          "DP": 13904
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1961 Türkiye senato seçimleri",
+        "plate": "50",
+        "registeredVoters": 88653,
+        "validVotes": 71679,
+        "invalidVotes": 7983,
+        "seatCount": 1,
+        "partyVotes": {
+          "MHP": 24759,
+          "DP": 23432,
+          "CHP": 22607,
+          "IND": 881
+        },
+        "partySeats": {
+          "MHP": 1
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1961 Türkiye senato seçimleri",
+        "plate": "51",
+        "registeredVoters": 146781,
+        "validVotes": 108597,
+        "invalidVotes": 10756,
+        "seatCount": 2,
+        "partyVotes": {
+          "MHP": 38030,
+          "CHP": 32939,
+          "DP": 28868,
+          "YTP": 10156,
+          "IND": 1729
+        },
+        "partySeats": {
+          "MHP": 2
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1961 Türkiye senato seçimleri",
+        "plate": "52",
+        "registeredVoters": 207331,
+        "validVotes": 152511,
+        "invalidVotes": 10486,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 63271,
+          "YTP": 44938,
+          "DP": 36503,
+          "MHP": 10929
+        },
+        "partySeats": {
+          "CHP": 3
+        }
+      },
+      "53": {
+        "title": "Rize'de 1961 Türkiye senato seçimleri",
+        "plate": "53",
+        "registeredVoters": 114354,
+        "validVotes": 88775,
+        "invalidVotes": 2680,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 47110,
+          "CHP": 28548,
+          "MHP": 12353,
+          "YTP": 1179
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1961 Türkiye senato seçimleri",
+        "plate": "54",
+        "registeredVoters": 166675,
+        "validVotes": 132175,
+        "invalidVotes": 7353,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 49979,
+          "CHP": 37238,
+          "YTP": 30114,
+          "MHP": 15842
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1961 Türkiye senato seçimleri",
+        "plate": "55",
+        "registeredVoters": 290569,
+        "validVotes": 240796,
+        "invalidVotes": 11789,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 143254,
+          "CHP": 85778,
+          "MHP": 10919
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1961 Türkiye senato seçimleri",
+        "plate": "56",
+        "registeredVoters": 94389,
+        "validVotes": 69781,
+        "invalidVotes": 1829,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 36772,
+          "CHP": 33009
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1961 Türkiye senato seçimleri",
+        "plate": "57",
+        "registeredVoters": 120468,
+        "validVotes": 91778,
+        "invalidVotes": 7056,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 36668,
+          "MHP": 33482,
+          "DP": 21628
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1961 Türkiye senato seçimleri",
+        "plate": "58",
+        "registeredVoters": 290345,
+        "validVotes": 226340,
+        "invalidVotes": 12409,
+        "seatCount": 4,
+        "partyVotes": {
+          "YTP": 99740,
+          "CHP": 95467,
+          "MHP": 20767,
+          "DP": 11831
+        },
+        "partySeats": {
+          "YTP": 4
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1961 Türkiye senato seçimleri",
+        "plate": "59",
+        "registeredVoters": 133093,
+        "validVotes": 107723,
+        "invalidVotes": 4354,
+        "seatCount": 2,
+        "partyVotes": {
+          "YTP": 53155,
+          "CHP": 40352,
+          "MHP": 7564,
+          "DP": 7122,
+          "IND": 213
+        },
+        "partySeats": {
+          "YTP": 2
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1961 Türkiye senato seçimleri",
+        "plate": "60",
+        "registeredVoters": 199946,
+        "validVotes": 163894,
+        "invalidVotes": 9482,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 66132,
+          "YTP": 64899,
+          "DP": 26808,
+          "MHP": 7249
+        },
+        "partySeats": {
+          "CHP": 1,
+          "YTP": 1
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1961 Türkiye senato seçimleri",
+        "plate": "61",
+        "registeredVoters": 246601,
+        "validVotes": 172337,
+        "invalidVotes": 6646,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 90502,
+          "CHP": 69281,
+          "MHP": 11076,
+          "YTP": 2015
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1961 Türkiye senato seçimleri",
+        "plate": "62",
+        "registeredVoters": 60256,
+        "validVotes": 43877,
+        "invalidVotes": 2161,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 20909,
+          "CHP": 13822,
+          "IND": 8518,
+          "MHP": 628
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1961 Türkiye senato seçimleri",
+        "plate": "63",
+        "registeredVoters": 166814,
+        "validVotes": 118166,
+        "invalidVotes": 5947,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 53201,
+          "YTP": 40915,
+          "DP": 21840,
+          "MHP": 38
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1961 Türkiye senato seçimleri",
+        "plate": "64",
+        "registeredVoters": 91036,
+        "validVotes": 69947,
+        "invalidVotes": 3552,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 28799,
+          "MHP": 25042,
+          "DP": 13816,
+          "IND": 2290
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "65": {
+        "title": "Van'da 1961 Türkiye senato seçimleri",
+        "plate": "65",
+        "registeredVoters": 80998,
+        "validVotes": 63305,
+        "invalidVotes": 3279,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 25082,
+          "CHP": 18556,
+          "MHP": 14066,
+          "DP": 5652
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1961 Türkiye senato seçimleri",
+        "plate": "66",
+        "registeredVoters": 178245,
+        "validVotes": 141834,
+        "invalidVotes": 9691,
+        "seatCount": 2,
+        "partyVotes": {
+          "MHP": 61763,
+          "CHP": 45108,
+          "DP": 17437,
+          "YTP": 17206
+        },
+        "partySeats": {
+          "MHP": 2
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1961 Türkiye senato seçimleri",
+        "plate": "67",
+        "registeredVoters": 274589,
+        "validVotes": 216109,
+        "invalidVotes": 16755,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 122202,
+          "CHP": 68126,
+          "MHP": 26507
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "01": {
+        "title": "Adana'da 1961 Türkiye senato seçimleri",
+        "plate": "01",
+        "registeredVoters": 298069,
+        "validVotes": 245317,
+        "invalidVotes": 7645,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 128684,
+          "CHP": 107131,
+          "MHP": 9373,
+          "IND": 129
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1961 Türkiye senato seçimleri",
+        "plate": "02",
+        "registeredVoters": 103610,
+        "validVotes": 81918,
+        "invalidVotes": 3265,
+        "seatCount": 1,
+        "partyVotes": {
+          "YTP": 38775,
+          "CHP": 29806,
+          "MHP": 11082,
+          "DP": 2255
+        },
+        "partySeats": {
+          "YTP": 1
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1961 Türkiye senato seçimleri",
+        "plate": "04",
+        "registeredVoters": 81844,
+        "validVotes": 66467,
+        "invalidVotes": 3302,
+        "seatCount": 1,
+        "partyVotes": {
+          "MHP": 27143,
+          "CHP": 22747,
+          "YTP": 11392,
+          "DP": 5185
+        },
+        "partySeats": {
+          "MHP": 1
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1961 Türkiye senato seçimleri",
+        "plate": "03",
+        "registeredVoters": 218628,
+        "validVotes": 166613,
+        "invalidVotes": 11742,
+        "seatCount": 3,
+        "partyVotes": {
+          "MHP": 75978,
+          "DP": 47459,
+          "CHP": 43176
+        },
+        "partySeats": {
+          "MHP": 3
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1961 Türkiye senato seçimleri",
+        "plate": "05",
+        "registeredVoters": 124211,
+        "validVotes": 101344,
+        "invalidVotes": 7633,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 56632,
+          "CHP": 37264,
+          "MHP": 6542,
+          "IND": 906
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1961 Türkiye senato seçimleri",
+        "plate": "06",
+        "registeredVoters": 591937,
+        "validVotes": 465668,
+        "invalidVotes": 14377,
+        "seatCount": 7,
+        "partyVotes": {
+          "CHP": 181155,
+          "MHP": 162312,
+          "DP": 95313,
+          "YTP": 26888
+        },
+        "partySeats": {
+          "CHP": 4,
+          "MHP": 3
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1961 Türkiye senato seçimleri",
+        "plate": "07",
+        "registeredVoters": 193416,
+        "validVotes": 146717,
+        "invalidVotes": 8199,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 89908,
+          "CHP": 51408,
+          "MHP": 4278,
+          "IND": 1123
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1961 Türkiye senato seçimleri",
+        "plate": "08",
+        "registeredVoters": 91935,
+        "validVotes": 65416,
+        "invalidVotes": 4141,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 30991,
+          "DP": 29132,
+          "MHP": 5293
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1961 Türkiye senato seçimleri",
+        "plate": "09",
+        "registeredVoters": 234019,
+        "validVotes": 189638,
+        "invalidVotes": 9771,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 128192,
+          "CHP": 61446
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      }
+    }
+  },
+  "1964": {
+    "year": 1964,
+    "expectedProvinceCount": 25,
+    "provinceCount": 26,
+    "totalSeats": 51,
+    "totalRegisteredVoters": 4710077,
+    "totalValidVotes": 2756128,
+    "totalInvalidVotes": 52203,
+    "natVotes": {
+      "DP": 1385655,
+      "CHP": 1125783,
+      "IND": 64498,
+      "YTP": 96427,
+      "MHP": 83400
+    },
+    "natSeats": {
+      "DP": 30,
+      "CHP": 20,
+      "IND": 1
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1964 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 352230,
+        "validVotes": 182613,
+        "invalidVotes": 1008,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 114990,
+          "CHP": 67623
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1964 Türkiye senato seçimleri",
+        "plate": "13",
+        "registeredVoters": 90843,
+        "validVotes": 37961,
+        "invalidVotes": 253,
+        "seatCount": 1,
+        "partyVotes": {
+          "IND": 28096,
+          "DP": 9865
+        },
+        "partySeats": {
+          "IND": 1
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1964 Türkiye senato seçimleri",
+        "plate": "15",
+        "registeredVoters": 90409,
+        "validVotes": 52765,
+        "invalidVotes": 302,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 27863,
+          "CHP": 24246,
+          "YTP": 656
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1964 Türkiye senato seçimleri",
+        "plate": "17",
+        "registeredVoters": 173942,
+        "validVotes": 105890,
+        "invalidVotes": 575,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 68664,
+          "CHP": 33357,
+          "MHP": 3869
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1964 Türkiye senato seçimleri",
+        "plate": "19",
+        "registeredVoters": 217989,
+        "validVotes": 142699,
+        "invalidVotes": 884,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 74924,
+          "CHP": 58766,
+          "MHP": 9009
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1964 Türkiye senato seçimleri",
+        "plate": "24",
+        "registeredVoters": 97651,
+        "validVotes": 73082,
+        "invalidVotes": 290,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 37678,
+          "DP": 33523,
+          "YTP": 1881
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1964 Türkiye senato seçimleri",
+        "plate": "25",
+        "registeredVoters": 244372,
+        "validVotes": 167201,
+        "invalidVotes": 765,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 83692,
+          "CHP": 68075,
+          "MHP": 11480,
+          "YTP": 3954
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1964 Türkiye senato seçimleri",
+        "plate": "26",
+        "registeredVoters": 225009,
+        "validVotes": 110740,
+        "invalidVotes": 35145,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 68605,
+          "CHP": 36361,
+          "MHP": 4531,
+          "YTP": 1504
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1964 Türkiye senato seçimleri",
+        "plate": "30",
+        "registeredVoters": 29084,
+        "validVotes": 21692,
+        "invalidVotes": 76,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 9724,
+          "YTP": 6974,
+          "DP": 4994
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1964 Türkiye senato seçimleri",
+        "plate": "31",
+        "registeredVoters": 188725,
+        "validVotes": 100904,
+        "invalidVotes": 728,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 39945,
+          "CHP": 35039,
+          "IND": 25380
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1964 Türkiye senato seçimleri",
+        "plate": "32",
+        "registeredVoters": 114830,
+        "validVotes": 62811,
+        "invalidVotes": 406,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 38783,
+          "CHP": 24046
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1964 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 890118,
+        "validVotes": 357943,
+        "invalidVotes": 4274,
+        "seatCount": 10,
+        "partyVotes": {
+          "DP": 194659,
+          "CHP": 144137,
+          "MHP": 18030,
+          "IND": 1117
+        },
+        "partySeats": {
+          "DP": 6,
+          "CHP": 4
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1964 Türkiye senato seçimleri",
+        "plate": "36",
+        "registeredVoters": 94934,
+        "validVotes": 69258,
+        "invalidVotes": 376,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 36921,
+          "DP": 21031,
+          "YTP": 11306
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1964 Türkiye senato seçimleri",
+        "plate": "43",
+        "registeredVoters": 191913,
+        "validVotes": 117415,
+        "invalidVotes": 780,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 73952,
+          "CHP": 34155,
+          "MHP": 9308
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1964 Türkiye senato seçimleri",
+        "plate": "47",
+        "registeredVoters": 153896,
+        "validVotes": 106212,
+        "invalidVotes": 272,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 47661,
+          "DP": 31313,
+          "YTP": 24896,
+          "MHP": 2342
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1964 Türkiye senato seçimleri",
+        "plate": "49",
+        "registeredVoters": 69811,
+        "validVotes": 53005,
+        "invalidVotes": 407,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 27542,
+          "CHP": 20596,
+          "IND": 3480,
+          "MHP": 1387
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "53": {
+        "title": "Rize'de 1964 Türkiye senato seçimleri",
+        "plate": "53",
+        "registeredVoters": 115550,
+        "validVotes": 69802,
+        "invalidVotes": 372,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 37622,
+          "CHP": 30554,
+          "MHP": 1626
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1964 Türkiye senato seçimleri",
+        "plate": "55",
+        "registeredVoters": 297729,
+        "validVotes": 192457,
+        "invalidVotes": 996,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 122910,
+          "CHP": 69557
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1964 Türkiye senato seçimleri",
+        "plate": "56",
+        "registeredVoters": 98266,
+        "validVotes": 61604,
+        "invalidVotes": 229,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 28607,
+          "DP": 20660,
+          "YTP": 12337
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1964 Türkiye senato seçimleri",
+        "plate": "60",
+        "registeredVoters": 198573,
+        "validVotes": 139077,
+        "invalidVotes": 871,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 59269,
+          "CHP": 56266,
+          "YTP": 23442
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "65": {
+        "title": "Van'da 1964 Türkiye senato seçimleri",
+        "plate": "65",
+        "registeredVoters": 86947,
+        "validVotes": 73751,
+        "invalidVotes": 193,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 61411,
+          "YTP": 8554,
+          "DP": 3496,
+          "MHP": 277
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1964 Türkiye senato seçimleri",
+        "plate": "66",
+        "registeredVoters": 179726,
+        "validVotes": 127197,
+        "invalidVotes": 900,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 61238,
+          "CHP": 54433,
+          "MHP": 11024,
+          "YTP": 501
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1964 Türkiye senato seçimleri",
+        "plate": "04",
+        "registeredVoters": 86470,
+        "validVotes": 74538,
+        "invalidVotes": 370,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 38901,
+          "DP": 25350,
+          "IND": 6425,
+          "MHP": 3862
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1964 Türkiye senato seçimleri",
+        "plate": "05",
+        "registeredVoters": 125262,
+        "validVotes": 81746,
+        "invalidVotes": 477,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 41783,
+          "CHP": 35027,
+          "MHP": 4514,
+          "YTP": 422
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1964 Türkiye senato seçimleri",
+        "plate": "08",
+        "registeredVoters": 92254,
+        "validVotes": 67391,
+        "invalidVotes": 393,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 36326,
+          "DP": 31065
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1964 Türkiye senato seçimleri",
+        "plate": "07",
+        "registeredVoters": 203544,
+        "validVotes": 106374,
+        "invalidVotes": 861,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 67917,
+          "CHP": 36316,
+          "MHP": 2141
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      }
+    }
+  },
+  "1966": {
+    "year": 1966,
+    "expectedProvinceCount": 23,
+    "provinceCount": 23,
+    "totalSeats": 52,
+    "totalRegisteredVoters": 5474907,
+    "totalValidVotes": 2967335,
+    "totalInvalidVotes": 105068,
+    "natVotes": {
+      "DP": 1688416,
+      "YTP": 71503,
+      "CHP": 877073,
+      "TIP": 116358,
+      "MP": 155648,
+      "MHP": 57321,
+      "IND": 978
+    },
+    "natSeats": {
+      "DP": 35,
+      "CHP": 13,
+      "YTP": 1,
+      "TIP": 1,
+      "MHP": 1,
+      "MP": 1
+    },
+    "provinces": {
+      "12": {
+        "title": "Bingöl'de 1966 Türkiye senato seçimleri",
+        "plate": "12",
+        "registeredVoters": 57440,
+        "validVotes": 42485,
+        "invalidVotes": 1097,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 17436,
+          "YTP": 12211,
+          "CHP": 9992,
+          "TIP": 2182,
+          "MP": 668
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1966 Türkiye senato seçimleri",
+        "plate": "16",
+        "registeredVoters": 383275,
+        "validVotes": 214155,
+        "invalidVotes": 7230,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 152612,
+          "CHP": 45168,
+          "MP": 6809,
+          "TIP": 5803,
+          "MHP": 3765
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1966 Türkiye senato seçimleri",
+        "plate": "20",
+        "registeredVoters": 220849,
+        "validVotes": 122372,
+        "invalidVotes": 4983,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 77103,
+          "CHP": 37439,
+          "MP": 3885,
+          "TIP": 2039,
+          "YTP": 1906
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1966 Türkiye senato seçimleri",
+        "plate": "21",
+        "registeredVoters": 181945,
+        "validVotes": 96454,
+        "invalidVotes": 2628,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 43432,
+          "CHP": 19369,
+          "YTP": 19055,
+          "TIP": 11549,
+          "MP": 1578,
+          "MHP": 1471
+        },
+        "partySeats": {
+          "DP": 1,
+          "YTP": 1
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1966 Türkiye senato seçimleri",
+        "plate": "23",
+        "registeredVoters": 128600,
+        "validVotes": 65479,
+        "invalidVotes": 1893,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 36860,
+          "CHP": 20971,
+          "TIP": 3271,
+          "MP": 1702,
+          "YTP": 1504,
+          "MHP": 1174
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1966 Türkiye senato seçimleri",
+        "plate": "26",
+        "registeredVoters": 190829,
+        "validVotes": 118446,
+        "invalidVotes": 4520,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 73648,
+          "CHP": 32633,
+          "MP": 5415,
+          "TIP": 2777,
+          "MHP": 2513,
+          "YTP": 1452,
+          "IND": 7
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1966 Türkiye senato seçimleri",
+        "plate": "28",
+        "registeredVoters": 190829,
+        "validVotes": 102916,
+        "invalidVotes": 2872,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 59471,
+          "CHP": 28410,
+          "MP": 9511,
+          "MHP": 2096,
+          "TIP": 1872,
+          "YTP": 1556
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1966 Türkiye senato seçimleri",
+        "plate": "29",
+        "registeredVoters": 118408,
+        "validVotes": 73443,
+        "invalidVotes": 2596,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 38479,
+          "CHP": 28897,
+          "YTP": 3487,
+          "MP": 2580
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1966 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 980081,
+        "validVotes": 412932,
+        "invalidVotes": 12578,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 229276,
+          "CHP": 120344,
+          "TIP": 32155,
+          "MP": 16853,
+          "MHP": 8664,
+          "YTP": 5640
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1966 Türkiye senato seçimleri",
+        "plate": "38",
+        "registeredVoters": 235991,
+        "validVotes": 145487,
+        "invalidVotes": 5966,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 82512,
+          "CHP": 47409,
+          "MP": 7099,
+          "MHP": 4306,
+          "TIP": 4161
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1966 Türkiye senato seçimleri",
+        "plate": "41",
+        "registeredVoters": 141123,
+        "validVotes": 77921,
+        "invalidVotes": 3242,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 44281,
+          "CHP": 20087,
+          "MP": 9112,
+          "TIP": 2195,
+          "MHP": 1263,
+          "YTP": 696,
+          "IND": 287
+        },
+        "partySeats": {
+          "DP": 1,
+          "TIP": 1
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1966 Türkiye senato seçimleri",
+        "plate": "46",
+        "registeredVoters": 178676,
+        "validVotes": 82290,
+        "invalidVotes": 2428,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 41426,
+          "CHP": 29200,
+          "TIP": 5206,
+          "MP": 4894,
+          "YTP": 1564
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1966 Türkiye senato seçimleri",
+        "plate": "48",
+        "registeredVoters": 162747,
+        "validVotes": 97949,
+        "invalidVotes": 3493,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 62366,
+          "CHP": 29640,
+          "MP": 2096,
+          "TIP": 2058,
+          "MHP": 1789
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1966 Türkiye senato seçimleri",
+        "plate": "51",
+        "registeredVoters": 154682,
+        "validVotes": 87943,
+        "invalidVotes": 4806,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 49700,
+          "CHP": 25015,
+          "MP": 5663,
+          "MHP": 3238,
+          "TIP": 2263,
+          "YTP": 2064
+        },
+        "partySeats": {
+          "DP": 1,
+          "MHP": 1
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1966 Türkiye senato seçimleri",
+        "plate": "54",
+        "registeredVoters": 186771,
+        "validVotes": 104995,
+        "invalidVotes": 3780,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 65510,
+          "CHP": 23109,
+          "MP": 5841,
+          "YTP": 4733,
+          "MHP": 3796,
+          "TIP": 2006
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1966 Türkiye senato seçimleri",
+        "plate": "59",
+        "registeredVoters": 131658,
+        "validVotes": 79572,
+        "invalidVotes": 3726,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 49183,
+          "CHP": 24499,
+          "TIP": 2857,
+          "MP": 2022,
+          "MHP": 974,
+          "IND": 37
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1966 Türkiye senato seçimleri",
+        "plate": "61",
+        "registeredVoters": 263183,
+        "validVotes": 127885,
+        "invalidVotes": 3435,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 67836,
+          "CHP": 45597,
+          "MP": 10667,
+          "MHP": 1993,
+          "TIP": 1792
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1966 Türkiye senato seçimleri",
+        "plate": "62",
+        "registeredVoters": 60095,
+        "validVotes": 40262,
+        "invalidVotes": 827,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 20668,
+          "DP": 16141,
+          "TIP": 1394,
+          "YTP": 1200,
+          "MP": 859
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1966 Türkiye senato seçimleri",
+        "plate": "63",
+        "registeredVoters": 179892,
+        "validVotes": 95719,
+        "invalidVotes": 2519,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 53475,
+          "CHP": 32514,
+          "TIP": 4178,
+          "MP": 3299,
+          "YTP": 2258
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1966 Türkiye senato seçimleri",
+        "plate": "64",
+        "registeredVoters": 94701,
+        "validVotes": 54021,
+        "invalidVotes": 2456,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 29275,
+          "CHP": 20806,
+          "MP": 1672,
+          "MHP": 1392,
+          "TIP": 856,
+          "IND": 20
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "01": {
+        "title": "Adana'da 1966 Türkiye senato seçimleri",
+        "plate": "01",
+        "registeredVoters": 341622,
+        "validVotes": 205214,
+        "invalidVotes": 6124,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 108171,
+          "CHP": 77347,
+          "TIP": 6433,
+          "MP": 5699,
+          "MHP": 5048,
+          "YTP": 2516
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 2
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1966 Türkiye senato seçimleri",
+        "plate": "03",
+        "registeredVoters": 226505,
+        "validVotes": 120932,
+        "invalidVotes": 4540,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 86517,
+          "CHP": 21234,
+          "MP": 6398,
+          "MHP": 2664,
+          "TIP": 2216,
+          "YTP": 1903
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1966 Türkiye senato seçimleri",
+        "plate": "06",
+        "registeredVoters": 665005,
+        "validVotes": 398463,
+        "invalidVotes": 17329,
+        "seatCount": 7,
+        "partyVotes": {
+          "DP": 203706,
+          "CHP": 116725,
+          "MP": 41326,
+          "TIP": 17095,
+          "MHP": 11175,
+          "YTP": 7758,
+          "IND": 627
+        },
+        "partySeats": {
+          "DP": 4,
+          "CHP": 2,
+          "MP": 1
+        }
+      }
+    }
+  },
+  "1968": {
+    "year": 1968,
+    "expectedProvinceCount": 24,
+    "provinceCount": 24,
+    "totalSeats": 53,
+    "totalRegisteredVoters": 5405022,
+    "totalValidVotes": 3322717,
+    "totalInvalidVotes": 273259,
+    "natVotes": {
+      "DP": 1656802,
+      "CHP": 899444,
+      "TIP": 157062,
+      "MP": 200737,
+      "MHP": 66232,
+      "CGP": 284234,
+      "IND": 58317
+    },
+    "natSeats": {
+      "DP": 38,
+      "CHP": 13,
+      "MP": 1,
+      "CGP": 1
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1968 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 372286,
+        "validVotes": 214781,
+        "invalidVotes": 16796,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 129054,
+          "CHP": 61198,
+          "TIP": 10883,
+          "MP": 8345,
+          "MHP": 5248
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1968 Türkiye senato seçimleri",
+        "plate": "11",
+        "registeredVoters": 74973,
+        "validVotes": 49457,
+        "invalidVotes": 3444,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 25360,
+          "CHP": 16552,
+          "CGP": 3916,
+          "MHP": 1511,
+          "MP": 1088,
+          "TIP": 1030
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1968 Türkiye senato seçimleri",
+        "plate": "13",
+        "registeredVoters": 57236,
+        "validVotes": 40872,
+        "invalidVotes": 2646,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 21813,
+          "CHP": 16558,
+          "TIP": 2448,
+          "IND": 53
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1968 Türkiye senato seçimleri",
+        "plate": "14",
+        "registeredVoters": 189755,
+        "validVotes": 125946,
+        "invalidVotes": 11720,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 83587,
+          "CHP": 26522,
+          "MP": 7178,
+          "TIP": 4217,
+          "MHP": 3027,
+          "IND": 1415
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1968 Türkiye senato seçimleri",
+        "plate": "18",
+        "registeredVoters": 118530,
+        "validVotes": 77284,
+        "invalidVotes": 7515,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 38081,
+          "CHP": 12590,
+          "CGP": 8800,
+          "MP": 7949,
+          "MHP": 6074,
+          "TIP": 3790
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1968 Türkiye senato seçimleri",
+        "plate": "19",
+        "registeredVoters": 232640,
+        "validVotes": 128423,
+        "invalidVotes": 14792,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 54394,
+          "CHP": 26458,
+          "IND": 18561,
+          "CGP": 11974,
+          "MP": 9085,
+          "TIP": 4532,
+          "MHP": 3419
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1968 Türkiye senato seçimleri",
+        "plate": "22",
+        "registeredVoters": 140828,
+        "validVotes": 95366,
+        "invalidVotes": 8520,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 49118,
+          "CHP": 29510,
+          "CGP": 8544,
+          "TIP": 4337,
+          "MP": 3857
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1968 Türkiye senato seçimleri",
+        "plate": "27",
+        "registeredVoters": 232149,
+        "validVotes": 143300,
+        "invalidVotes": 10302,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 62064,
+          "CHP": 40248,
+          "CGP": 30721,
+          "TIP": 6096,
+          "MP": 2672,
+          "MHP": 1499
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "33": {
+        "title": "İçel'de 1968 Türkiye senato seçimleri",
+        "plate": "33",
+        "registeredVoters": 231426,
+        "validVotes": 141164,
+        "invalidVotes": 10717,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 71889,
+          "CHP": 41903,
+          "CGP": 13403,
+          "TIP": 5692,
+          "MP": 5232,
+          "MHP": 3114
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1968 Türkiye senato seçimleri",
+        "plate": "35",
+        "registeredVoters": 613957,
+        "validVotes": 339295,
+        "invalidVotes": 23118,
+        "seatCount": 6,
+        "partyVotes": {
+          "DP": 185547,
+          "CHP": 101104,
+          "CGP": 23201,
+          "TIP": 17757,
+          "MP": 6998,
+          "MHP": 4688
+        },
+        "partySeats": {
+          "DP": 4,
+          "CHP": 2
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1968 Türkiye senato seçimleri",
+        "plate": "37",
+        "registeredVoters": 226176,
+        "validVotes": 138784,
+        "invalidVotes": 10967,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 66726,
+          "CHP": 29206,
+          "CGP": 17380,
+          "MP": 13918,
+          "TIP": 6117,
+          "MHP": 5437
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1968 Türkiye senato seçimleri",
+        "plate": "39",
+        "registeredVoters": 118401,
+        "validVotes": 83186,
+        "invalidVotes": 7226,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 44306,
+          "CHP": 26694,
+          "CGP": 6018,
+          "TIP": 3664,
+          "MP": 2504
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1968 Türkiye senato seçimleri",
+        "plate": "40",
+        "registeredVoters": 85765,
+        "validVotes": 57493,
+        "invalidVotes": 4314,
+        "seatCount": 1,
+        "partyVotes": {
+          "MP": 23934,
+          "DP": 19664,
+          "CHP": 7942,
+          "CGP": 3837,
+          "TIP": 2116
+        },
+        "partySeats": {
+          "MP": 1
+        }
+      },
+      "42": {
+        "title": "Konya'da 1968 Türkiye senato seçimleri",
+        "plate": "42",
+        "registeredVoters": 505219,
+        "validVotes": 292284,
+        "invalidVotes": 25459,
+        "seatCount": 5,
+        "partyVotes": {
+          "DP": 145015,
+          "CHP": 51276,
+          "CGP": 50606,
+          "MP": 29207,
+          "TIP": 8894,
+          "MHP": 7286
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1,
+          "CGP": 1
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1968 Türkiye senato seçimleri",
+        "plate": "44",
+        "registeredVoters": 181945,
+        "validVotes": 119995,
+        "invalidVotes": 6839,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 55896,
+          "DP": 31132,
+          "TIP": 21118,
+          "CGP": 8539,
+          "MP": 3310
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1968 Türkiye senato seçimleri",
+        "plate": "45",
+        "registeredVoters": 356075,
+        "validVotes": 202513,
+        "invalidVotes": 15544,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 121953,
+          "CHP": 49729,
+          "CGP": 13531,
+          "TIP": 7559,
+          "MP": 6314,
+          "MHP": 3427
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1968 Türkiye senato seçimleri",
+        "plate": "46",
+        "registeredVoters": 202549,
+        "validVotes": 128560,
+        "invalidVotes": 9773,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 59048,
+          "CHP": 32015,
+          "IND": 21291,
+          "MP": 10260,
+          "TIP": 6041
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1968 Türkiye senato seçimleri",
+        "plate": "50",
+        "registeredVoters": 95839,
+        "validVotes": 52653,
+        "invalidVotes": 4620,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 22792,
+          "MP": 15007,
+          "CHP": 9834,
+          "CGP": 3596,
+          "TIP": 1424
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1968 Türkiye senato seçimleri",
+        "plate": "52",
+        "registeredVoters": 243918,
+        "validVotes": 166610,
+        "invalidVotes": 15559,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 69061,
+          "CHP": 57294,
+          "CGP": 19893,
+          "TIP": 10170,
+          "MP": 6479,
+          "MHP": 3713
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1968 Türkiye senato seçimleri",
+        "plate": "57",
+        "registeredVoters": 127814,
+        "validVotes": 82806,
+        "invalidVotes": 8077,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 31007,
+          "CHP": 25411,
+          "CGP": 9747,
+          "MP": 9380,
+          "MHP": 4109,
+          "TIP": 3152
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1968 Türkiye senato seçimleri",
+        "plate": "58",
+        "registeredVoters": 303524,
+        "validVotes": 195424,
+        "invalidVotes": 17370,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 73144,
+          "CHP": 64516,
+          "IND": 16997,
+          "MP": 13620,
+          "CGP": 12839,
+          "TIP": 9182,
+          "MHP": 5126
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 2
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1968 Türkiye senato seçimleri",
+        "plate": "67",
+        "registeredVoters": 317383,
+        "validVotes": 213980,
+        "invalidVotes": 23332,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 112423,
+          "CHP": 50565,
+          "CGP": 28646,
+          "MP": 9736,
+          "TIP": 7683,
+          "MHP": 4927
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1968 Türkiye senato seçimleri",
+        "plate": "02",
+        "registeredVoters": 119323,
+        "validVotes": 81986,
+        "invalidVotes": 3260,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 45425,
+          "CHP": 32074,
+          "TIP": 2032,
+          "MP": 1392,
+          "MHP": 1063
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1968 Türkiye senato seçimleri",
+        "plate": "09",
+        "registeredVoters": 257311,
+        "validVotes": 150555,
+        "invalidVotes": 11349,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 94199,
+          "CHP": 34349,
+          "CGP": 9043,
+          "TIP": 7128,
+          "MP": 3272,
+          "MHP": 2564
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      }
+    }
+  },
+  "1973": {
+    "year": 1973,
+    "expectedProvinceCount": 27,
+    "provinceCount": 27,
+    "totalSeats": 52,
+    "totalRegisteredVoters": 6759657,
+    "totalValidVotes": 4226040,
+    "totalInvalidVotes": 240260,
+    "natVotes": {
+      "DP": 1300780,
+      "CHP": 1412051,
+      "SAADET": 516822,
+      "DEMP": 438285,
+      "CGP": 246888,
+      "MHP": 114662,
+      "IND": 82259,
+      "TBP": 89824
+    },
+    "natSeats": {
+      "DP": 22,
+      "CHP": 25,
+      "SAADET": 3,
+      "IND": 1,
+      "CGP": 1
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1973 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 408274,
+        "validVotes": 240322,
+        "invalidVotes": 11261,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 115012,
+          "CHP": 77564,
+          "SAADET": 20682,
+          "DEMP": 14585,
+          "CGP": 7765,
+          "MHP": 4714
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1973 Türkiye senato seçimleri",
+        "plate": "13",
+        "registeredVoters": 67602,
+        "validVotes": 51597,
+        "invalidVotes": 2857,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 29784,
+          "IND": 18308,
+          "SAADET": 1930,
+          "CGP": 907,
+          "DEMP": 667
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1973 Türkiye senato seçimleri",
+        "plate": "15",
+        "registeredVoters": 104885,
+        "validVotes": 58217,
+        "invalidVotes": 3448,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 18093,
+          "DP": 14589,
+          "DEMP": 8754,
+          "CGP": 7063,
+          "SAADET": 5337,
+          "MHP": 4390
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1973 Türkiye senato seçimleri",
+        "plate": "17",
+        "registeredVoters": 195402,
+        "validVotes": 123630,
+        "invalidVotes": 5122,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 55534,
+          "CHP": 44066,
+          "DEMP": 12127,
+          "SAADET": 6934,
+          "CGP": 2179,
+          "MHP": 1703,
+          "TBP": 1067
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1973 Türkiye senato seçimleri",
+        "plate": "24",
+        "registeredVoters": 109499,
+        "validVotes": 75325,
+        "invalidVotes": 2727,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 35548,
+          "DP": 18385,
+          "SAADET": 12388,
+          "MHP": 2921,
+          "TBP": 2375,
+          "CGP": 1959,
+          "DEMP": 1749,
+          "IND": 31
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1973 Türkiye senato seçimleri",
+        "plate": "25",
+        "registeredVoters": 296190,
+        "validVotes": 189608,
+        "invalidVotes": 10472,
+        "seatCount": 3,
+        "partyVotes": {
+          "SAADET": 59475,
+          "DP": 42234,
+          "CHP": 37384,
+          "DEMP": 34717,
+          "CGP": 6593,
+          "MHP": 6374,
+          "TBP": 2831
+        },
+        "partySeats": {
+          "SAADET": 1,
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1973 Türkiye senato seçimleri",
+        "plate": "26",
+        "registeredVoters": 232246,
+        "validVotes": 148677,
+        "invalidVotes": 6393,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 61125,
+          "CHP": 47328,
+          "SAADET": 13650,
+          "DEMP": 12396,
+          "CGP": 6132,
+          "MHP": 5784,
+          "TBP": 2262
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1973 Türkiye senato seçimleri",
+        "plate": "30",
+        "registeredVoters": 41533,
+        "validVotes": 32062,
+        "invalidVotes": 177,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 11823,
+          "DP": 10742,
+          "DEMP": 7988,
+          "CGP": 934,
+          "SAADET": 575
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1973 Türkiye senato seçimleri",
+        "plate": "31",
+        "registeredVoters": 251556,
+        "validVotes": 148032,
+        "invalidVotes": 8414,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 56304,
+          "DP": 38780,
+          "DEMP": 23672,
+          "SAADET": 9656,
+          "CGP": 9528,
+          "MHP": 7522,
+          "TBP": 2570
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1973 Türkiye senato seçimleri",
+        "plate": "32",
+        "registeredVoters": 138450,
+        "validVotes": 82039,
+        "invalidVotes": 4109,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 50636,
+          "CHP": 10097,
+          "IND": 7589,
+          "SAADET": 5344,
+          "DEMP": 5090,
+          "CGP": 1621,
+          "MHP": 1177,
+          "TBP": 485
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1973 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 1749970,
+        "validVotes": 1027597,
+        "invalidVotes": 38785,
+        "seatCount": 10,
+        "partyVotes": {
+          "CHP": 507334,
+          "DP": 297139,
+          "SAADET": 86850,
+          "DEMP": 73175,
+          "CGP": 29587,
+          "MHP": 18838,
+          "TBP": 14658,
+          "IND": 16
+        },
+        "partySeats": {
+          "CHP": 6,
+          "DP": 3,
+          "SAADET": 1
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1973 Türkiye senato seçimleri",
+        "plate": "36",
+        "registeredVoters": 266926,
+        "validVotes": 173061,
+        "invalidVotes": 9766,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 82148,
+          "DP": 32392,
+          "DEMP": 27804,
+          "SAADET": 14657,
+          "CGP": 10038,
+          "MHP": 3860,
+          "TBP": 2162
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1973 Türkiye senato seçimleri",
+        "plate": "43",
+        "registeredVoters": 225170,
+        "validVotes": 148677,
+        "invalidVotes": 37943,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 54000,
+          "CHP": 21067,
+          "SAADET": 18818,
+          "DEMP": 17780,
+          "CGP": 6226,
+          "MHP": 4245,
+          "TBP": 2058
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1973 Türkiye senato seçimleri",
+        "plate": "47",
+        "registeredVoters": 191625,
+        "validVotes": 133931,
+        "invalidVotes": 4149,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 33870,
+          "CHP": 26965,
+          "DEMP": 24687,
+          "IND": 23659,
+          "SAADET": 15066,
+          "CGP": 9007,
+          "MHP": 673
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1973 Türkiye senato seçimleri",
+        "plate": "49",
+        "registeredVoters": 90843,
+        "validVotes": 68647,
+        "invalidVotes": 3735,
+        "seatCount": 1,
+        "partyVotes": {
+          "IND": 31651,
+          "CHP": 11490,
+          "DP": 10056,
+          "SAADET": 8836,
+          "DEMP": 4822,
+          "CGP": 1312,
+          "MHP": 314,
+          "TBP": 166
+        },
+        "partySeats": {
+          "IND": 1
+        }
+      },
+      "53": {
+        "title": "Rize'de 1973 Türkiye senato seçimleri",
+        "plate": "53",
+        "registeredVoters": 146530,
+        "validVotes": 93082,
+        "invalidVotes": 3771,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 32901,
+          "DP": 24108,
+          "SAADET": 20805,
+          "DEMP": 11431,
+          "MHP": 1919,
+          "CGP": 1918
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1973 Türkiye senato seçimleri",
+        "plate": "55",
+        "registeredVoters": 378882,
+        "validVotes": 244287,
+        "invalidVotes": 15177,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 95155,
+          "CHP": 75865,
+          "SAADET": 33061,
+          "DEMP": 25490,
+          "CGP": 6593,
+          "MHP": 4703,
+          "TBP": 3420
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 2
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1973 Türkiye senato seçimleri",
+        "plate": "56",
+        "registeredVoters": 130141,
+        "validVotes": 84522,
+        "invalidVotes": 5490,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 21483,
+          "CGP": 18253,
+          "DP": 18000,
+          "DEMP": 14451,
+          "SAADET": 11464,
+          "MHP": 871
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1973 Türkiye senato seçimleri",
+        "plate": "58",
+        "registeredVoters": 307846,
+        "validVotes": 191891,
+        "invalidVotes": 9462,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 59617,
+          "SAADET": 49136,
+          "DP": 33394,
+          "TBP": 25293,
+          "DEMP": 12593,
+          "MHP": 8182,
+          "CGP": 3676
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1973 Türkiye senato seçimleri",
+        "plate": "60",
+        "registeredVoters": 246468,
+        "validVotes": 164371,
+        "invalidVotes": 12041,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 45647,
+          "DP": 35642,
+          "SAADET": 30172,
+          "DEMP": 22078,
+          "TBP": 17204,
+          "MHP": 8216,
+          "CGP": 5412
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1973 Türkiye senato seçimleri",
+        "plate": "63",
+        "registeredVoters": 217631,
+        "validVotes": 124727,
+        "invalidVotes": 4600,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 42307,
+          "CHP": 35349,
+          "DEMP": 22761,
+          "SAADET": 21365,
+          "CGP": 1768,
+          "MHP": 1177
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "65": {
+        "title": "Van'da 1973 Türkiye senato seçimleri",
+        "plate": "65",
+        "registeredVoters": 126766,
+        "validVotes": 96270,
+        "invalidVotes": 4844,
+        "seatCount": 1,
+        "partyVotes": {
+          "CGP": 63010,
+          "DP": 23726,
+          "CHP": 4716,
+          "SAADET": 3324,
+          "DEMP": 992,
+          "MHP": 502
+        },
+        "partySeats": {
+          "CGP": 1
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1973 Türkiye senato seçimleri",
+        "plate": "66",
+        "registeredVoters": 210888,
+        "validVotes": 128221,
+        "invalidVotes": 8015,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 35546,
+          "SAADET": 28516,
+          "DP": 24275,
+          "DEMP": 19816,
+          "MHP": 14167,
+          "CGP": 3979,
+          "TBP": 1921
+        },
+        "partySeats": {
+          "CHP": 1,
+          "SAADET": 1
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1973 Türkiye senato seçimleri",
+        "plate": "04",
+        "registeredVoters": 111444,
+        "validVotes": 80397,
+        "invalidVotes": 7269,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 28190,
+          "CGP": 21376,
+          "CHP": 15503,
+          "SAADET": 10131,
+          "DEMP": 2672,
+          "MHP": 2525
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1973 Türkiye senato seçimleri",
+        "plate": "05",
+        "registeredVoters": 142118,
+        "validVotes": 91360,
+        "invalidVotes": 7186,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 23753,
+          "CHP": 23131,
+          "SAADET": 14601,
+          "CGP": 10770,
+          "TBP": 9625,
+          "DEMP": 4800,
+          "MHP": 3675,
+          "IND": 1005
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1973 Türkiye senato seçimleri",
+        "plate": "07",
+        "registeredVoters": 268582,
+        "validVotes": 162707,
+        "invalidVotes": 9820,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 64369,
+          "CHP": 48282,
+          "DEMP": 27645,
+          "SAADET": 9019,
+          "MHP": 6210,
+          "CGP": 5461,
+          "TBP": 1721
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1973 Türkiye senato seçimleri",
+        "plate": "08",
+        "registeredVoters": 102190,
+        "validVotes": 62783,
+        "invalidVotes": 3227,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 26800,
+          "DP": 23583,
+          "SAADET": 5030,
+          "CGP": 3821,
+          "DEMP": 3543,
+          "TBP": 6
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      }
+    }
+  },
+  "1975": {
+    "year": 1975,
+    "expectedProvinceCount": 25,
+    "provinceCount": 25,
+    "totalSeats": 54,
+    "totalRegisteredVoters": 9249607,
+    "totalValidVotes": 5261515,
+    "totalInvalidVotes": 168669,
+    "natVotes": {
+      "DP": 2147026,
+      "CHP": 2281470,
+      "SAADET": 465731,
+      "DEMP": 165170,
+      "MHP": 170357,
+      "TBP": 28283,
+      "IND": 2851
+    },
+    "natSeats": {
+      "DP": 27,
+      "SAADET": 2,
+      "CHP": 25
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1975 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 429622,
+        "validVotes": 266965,
+        "invalidVotes": 8438,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 141160,
+          "CHP": 102963,
+          "SAADET": 12384,
+          "DEMP": 6051,
+          "MHP": 3322,
+          "TBP": 1085
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1975 Türkiye senato seçimleri",
+        "plate": "12",
+        "registeredVoters": 79603,
+        "validVotes": 56664,
+        "invalidVotes": 1620,
+        "seatCount": 1,
+        "partyVotes": {
+          "SAADET": 20467,
+          "DP": 19898,
+          "CHP": 15624,
+          "DEMP": 372,
+          "MHP": 171,
+          "TBP": 132
+        },
+        "partySeats": {
+          "SAADET": 1
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1975 Türkiye senato seçimleri",
+        "plate": "16",
+        "registeredVoters": 502658,
+        "validVotes": 319039,
+        "invalidVotes": 11327,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 181929,
+          "CHP": 109121,
+          "SAADET": 17702,
+          "DEMP": 7229,
+          "MHP": 3058
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1975 Türkiye senato seçimleri",
+        "plate": "20",
+        "registeredVoters": 276963,
+        "validVotes": 163444,
+        "invalidVotes": 6607,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 74314,
+          "CHP": 70669,
+          "DEMP": 9185,
+          "SAADET": 5789,
+          "MHP": 2747,
+          "TBP": 740
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1975 Türkiye senato seçimleri",
+        "plate": "21",
+        "registeredVoters": 234481,
+        "validVotes": 137722,
+        "invalidVotes": 3517,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 55146,
+          "SAADET": 40778,
+          "DP": 38783,
+          "DEMP": 2276,
+          "MHP": 739
+        },
+        "partySeats": {
+          "CHP": 1,
+          "SAADET": 1
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1975 Türkiye senato seçimleri",
+        "plate": "23",
+        "registeredVoters": 176181,
+        "validVotes": 108165,
+        "invalidVotes": 3084,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 40217,
+          "CHP": 32209,
+          "SAADET": 29605,
+          "MHP": 4120,
+          "DEMP": 1602,
+          "TBP": 412
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1975 Türkiye senato seçimleri",
+        "plate": "26",
+        "registeredVoters": 251250,
+        "validVotes": 146873,
+        "invalidVotes": 5377,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 72825,
+          "CHP": 60959,
+          "SAADET": 6377,
+          "DEMP": 3475,
+          "MHP": 2650,
+          "TBP": 587
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1975 Türkiye senato seçimleri",
+        "plate": "28",
+        "registeredVoters": 213539,
+        "validVotes": 126409,
+        "invalidVotes": 3354,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 64297,
+          "CHP": 43621,
+          "SAADET": 8986,
+          "MHP": 5902,
+          "DEMP": 3603
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1975 Türkiye senato seçimleri",
+        "plate": "29",
+        "registeredVoters": 133201,
+        "validVotes": 84294,
+        "invalidVotes": 3350,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 45081,
+          "CHP": 25554,
+          "SAADET": 10470,
+          "MHP": 1627,
+          "DEMP": 1562
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1975 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 1974487,
+        "validVotes": 963008,
+        "invalidVotes": 24276,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 560423,
+          "DP": 326331,
+          "SAADET": 42741,
+          "DEMP": 13752,
+          "MHP": 9962,
+          "TBP": 9394,
+          "IND": 428
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1975 Türkiye senato seçimleri",
+        "plate": "38",
+        "registeredVoters": 299475,
+        "validVotes": 171693,
+        "invalidVotes": 6753,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 72178,
+          "CHP": 57321,
+          "MHP": 21483,
+          "SAADET": 16154,
+          "DEMP": 3399,
+          "TBP": 1158
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1975 Türkiye senato seçimleri",
+        "plate": "41",
+        "registeredVoters": 218292,
+        "validVotes": 126439,
+        "invalidVotes": 3455,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 53859,
+          "CHP": 52155,
+          "SAADET": 14804,
+          "DEMP": 3869,
+          "MHP": 1435,
+          "TBP": 417
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "42": {
+        "title": "Konya'da 1975 Türkiye senato seçimleri",
+        "plate": "42",
+        "registeredVoters": 572080,
+        "validVotes": 321040,
+        "invalidVotes": 11636,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 109185,
+          "DP": 98094,
+          "SAADET": 62629,
+          "DEMP": 33127,
+          "MHP": 18005
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1975 Türkiye senato seçimleri",
+        "plate": "48",
+        "registeredVoters": 199818,
+        "validVotes": 139711,
+        "invalidVotes": 5308,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 71917,
+          "CHP": 59709,
+          "DEMP": 3300,
+          "SAADET": 3055,
+          "MHP": 1298,
+          "TBP": 432
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1975 Türkiye senato seçimleri",
+        "plate": "51",
+        "registeredVoters": 199685,
+        "validVotes": 108838,
+        "invalidVotes": 6824,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 44075,
+          "CHP": 40078,
+          "MHP": 10028,
+          "SAADET": 7528,
+          "DEMP": 6308,
+          "TBP": 817
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1975 Türkiye senato seçimleri",
+        "plate": "54",
+        "registeredVoters": 232589,
+        "validVotes": 136441,
+        "invalidVotes": 4316,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 61049,
+          "CHP": 47889,
+          "SAADET": 17058,
+          "DEMP": 7462,
+          "MHP": 2983
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1975 Türkiye senato seçimleri",
+        "plate": "55",
+        "registeredVoters": 406047,
+        "validVotes": 254834,
+        "invalidVotes": 10485,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 126400,
+          "CHP": 102745,
+          "SAADET": 13198,
+          "DEMP": 7389,
+          "MHP": 3837,
+          "TBP": 1265
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1975 Türkiye senato seçimleri",
+        "plate": "59",
+        "registeredVoters": 152216,
+        "validVotes": 100732,
+        "invalidVotes": 2844,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 49411,
+          "CHP": 45746,
+          "DEMP": 2308,
+          "SAADET": 2002,
+          "MHP": 889,
+          "TBP": 376
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1975 Türkiye senato seçimleri",
+        "plate": "61",
+        "registeredVoters": 325362,
+        "validVotes": 193635,
+        "invalidVotes": 4712,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 85389,
+          "CHP": 76778,
+          "SAADET": 19114,
+          "DEMP": 7736,
+          "MHP": 4708
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1975 Türkiye senato seçimleri",
+        "plate": "62",
+        "registeredVoters": 67951,
+        "validVotes": 45324,
+        "invalidVotes": 429,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 38220,
+          "DP": 5194,
+          "TBP": 1216,
+          "SAADET": 358,
+          "DEMP": 335,
+          "IND": 1
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1975 Türkiye senato seçimleri",
+        "plate": "63",
+        "registeredVoters": 236923,
+        "validVotes": 132639,
+        "invalidVotes": 3609,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 47834,
+          "DP": 40604,
+          "SAADET": 36483,
+          "DEMP": 6449,
+          "MHP": 1269
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1975 Türkiye senato seçimleri",
+        "plate": "64",
+        "registeredVoters": 118141,
+        "validVotes": 70597,
+        "invalidVotes": 2872,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 34272,
+          "DP": 28307,
+          "SAADET": 4192,
+          "DEMP": 2344,
+          "MHP": 1482
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1975 Türkiye senato seçimleri",
+        "plate": "03",
+        "registeredVoters": 258783,
+        "validVotes": 148213,
+        "invalidVotes": 5724,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 78842,
+          "CHP": 41809,
+          "SAADET": 14130,
+          "MHP": 7698,
+          "DEMP": 5734
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "01": {
+        "title": "Adana'da 1975 Türkiye senato seçimleri",
+        "plate": "01",
+        "registeredVoters": 572080,
+        "validVotes": 330613,
+        "invalidVotes": 8281,
+        "seatCount": 4,
+        "partyVotes": {
+          "CHP": 147881,
+          "DP": 117554,
+          "MHP": 29682,
+          "SAADET": 21389,
+          "DEMP": 12420,
+          "TBP": 1687
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 2
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1975 Türkiye senato seçimleri",
+        "plate": "06",
+        "registeredVoters": 1118180,
+        "validVotes": 608183,
+        "invalidVotes": 20471,
+        "seatCount": 7,
+        "partyVotes": {
+          "CHP": 303559,
+          "DP": 209318,
+          "SAADET": 38338,
+          "MHP": 31262,
+          "DEMP": 13883,
+          "TBP": 8565,
+          "IND": 2422
+        },
+        "partySeats": {
+          "CHP": 4,
+          "DP": 3
+        }
+      }
+    }
+  },
+  "1977": {
+    "year": 1977,
+    "expectedProvinceCount": 22,
+    "provinceCount": 22,
+    "totalSeats": 50,
+    "totalRegisteredVoters": 6956290,
+    "totalValidVotes": 4813353,
+    "totalInvalidVotes": 206321,
+    "natVotes": {
+      "DP": 1842396,
+      "CHP": 2037881,
+      "SAADET": 402702,
+      "MHP": 326967,
+      "CGP": 89484,
+      "DEMP": 107278,
+      "IND": 5612
+    },
+    "natSeats": {
+      "DP": 21,
+      "CHP": 28,
+      "SAADET": 1
+    },
+    "provinces": {
+      "11": {
+        "title": "Bilecik'te 1977 Türkiye senato seçimleri",
+        "plate": "11",
+        "registeredVoters": 74444,
+        "validVotes": 59659,
+        "invalidVotes": 2172,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 29583,
+          "CHP": 23457,
+          "SAADET": 3694,
+          "MHP": 1674,
+          "CGP": 1251
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1977 Türkiye senato seçimleri",
+        "plate": "14",
+        "registeredVoters": 234488,
+        "validVotes": 172166,
+        "invalidVotes": 7637,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 96309,
+          "CHP": 48218,
+          "SAADET": 16043,
+          "CGP": 6001,
+          "MHP": 5601
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1977 Türkiye senato seçimleri",
+        "plate": "18",
+        "registeredVoters": 122935,
+        "validVotes": 86313,
+        "invalidVotes": 5235,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 40543,
+          "CHP": 19797,
+          "MHP": 13281,
+          "SAADET": 9247,
+          "CGP": 2131,
+          "DEMP": 1314
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1977 Türkiye senato seçimleri",
+        "plate": "19",
+        "registeredVoters": 278754,
+        "validVotes": 205968,
+        "invalidVotes": 11431,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 76783,
+          "CHP": 76116,
+          "MHP": 26470,
+          "SAADET": 18235,
+          "DEMP": 4093,
+          "CGP": 3771
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1977 Türkiye senato seçimleri",
+        "plate": "22",
+        "registeredVoters": 186570,
+        "validVotes": 138898,
+        "invalidVotes": 4762,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 74869,
+          "DP": 54963,
+          "SAADET": 2852,
+          "DEMP": 2631,
+          "CGP": 1915,
+          "MHP": 1689
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1977 Türkiye senato seçimleri",
+        "plate": "27",
+        "registeredVoters": 367858,
+        "validVotes": 242912,
+        "invalidVotes": 10510,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 109437,
+          "DP": 83222,
+          "MHP": 23888,
+          "SAADET": 20022,
+          "CGP": 3358,
+          "DEMP": 2985
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "33": {
+        "title": "İçel'de 1977 Türkiye senato seçimleri",
+        "plate": "33",
+        "registeredVoters": 408732,
+        "validVotes": 259885,
+        "invalidVotes": 9237,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 118135,
+          "DP": 104050,
+          "MHP": 21901,
+          "SAADET": 6647,
+          "DEMP": 5988,
+          "CGP": 3155
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1977 Türkiye senato seçimleri",
+        "plate": "35",
+        "registeredVoters": 957630,
+        "validVotes": 729605,
+        "invalidVotes": 21785,
+        "seatCount": 6,
+        "partyVotes": {
+          "CHP": 386681,
+          "DP": 291697,
+          "MHP": 21076,
+          "SAADET": 11456,
+          "DEMP": 10212,
+          "CGP": 8483
+        },
+        "partySeats": {
+          "CHP": 3,
+          "DP": 3
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1977 Türkiye senato seçimleri",
+        "plate": "37",
+        "registeredVoters": 241385,
+        "validVotes": 168485,
+        "invalidVotes": 10257,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 84525,
+          "CHP": 53087,
+          "MHP": 11806,
+          "SAADET": 7493,
+          "CGP": 7760,
+          "DEMP": 3380
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1977 Türkiye senato seçimleri",
+        "plate": "39",
+        "registeredVoters": 300701,
+        "validVotes": 112422,
+        "invalidVotes": 4134,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 54590,
+          "DP": 52290,
+          "DEMP": 1672,
+          "SAADET": 1497,
+          "CGP": 1289,
+          "MHP": 989,
+          "IND": 95
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1977 Türkiye senato seçimleri",
+        "plate": "40",
+        "registeredVoters": 112796,
+        "validVotes": 70650,
+        "invalidVotes": 3710,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 32420,
+          "DP": 15561,
+          "MHP": 9479,
+          "SAADET": 7698,
+          "DEMP": 4372,
+          "CGP": 1018
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "42": {
+        "title": "Konya'da 1977 Türkiye senato seçimleri",
+        "plate": "42",
+        "registeredVoters": 706590,
+        "validVotes": 468176,
+        "invalidVotes": 20525,
+        "seatCount": 5,
+        "partyVotes": {
+          "CHP": 147880,
+          "DP": 132995,
+          "SAADET": 92570,
+          "MHP": 48725,
+          "DEMP": 26817,
+          "CGP": 19189
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 2,
+          "SAADET": 1
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1977 Türkiye senato seçimleri",
+        "plate": "44",
+        "registeredVoters": 286630,
+        "validVotes": 188440,
+        "invalidVotes": 6269,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 101501,
+          "SAADET": 39934,
+          "DP": 32249,
+          "MHP": 12904,
+          "DEMP": 1772
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1977 Türkiye senato seçimleri",
+        "plate": "45",
+        "registeredVoters": 465400,
+        "validVotes": 363732,
+        "invalidVotes": 14261,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 177347,
+          "CHP": 141521,
+          "SAADET": 18802,
+          "MHP": 13218,
+          "DEMP": 7908,
+          "CGP": 4936
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 2
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 1977 Türkiye senato seçimleri",
+        "plate": "46",
+        "registeredVoters": 300701,
+        "validVotes": 210409,
+        "invalidVotes": 8171,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 75115,
+          "DP": 63358,
+          "SAADET": 33526,
+          "MHP": 31648,
+          "DEMP": 4979,
+          "CGP": 1783
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1977 Türkiye senato seçimleri",
+        "plate": "50",
+        "registeredVoters": 124307,
+        "validVotes": 83658,
+        "invalidVotes": 4475,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 35283,
+          "CHP": 28986,
+          "MHP": 8786,
+          "SAADET": 7971,
+          "CGP": 1333,
+          "DEMP": 1299
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1977 Türkiye senato seçimleri",
+        "plate": "52",
+        "registeredVoters": 329292,
+        "validVotes": 216436,
+        "invalidVotes": 11578,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 103461,
+          "DP": 63153,
+          "MHP": 22719,
+          "SAADET": 16517,
+          "DEMP": 6569,
+          "CGP": 4017
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1977 Türkiye senato seçimleri",
+        "plate": "57",
+        "registeredVoters": 140470,
+        "validVotes": 94044,
+        "invalidVotes": 6527,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 41941,
+          "DP": 35603,
+          "SAADET": 7070,
+          "MHP": 3446,
+          "CGP": 3030,
+          "DEMP": 2954
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1977 Türkiye senato seçimleri",
+        "plate": "58",
+        "registeredVoters": 346706,
+        "validVotes": 244327,
+        "invalidVotes": 13185,
+        "seatCount": 4,
+        "partyVotes": {
+          "CHP": 106601,
+          "DP": 60053,
+          "SAADET": 34306,
+          "MHP": 30969,
+          "IND": 5211,
+          "CGP": 3641,
+          "DEMP": 3534
+        },
+        "partySeats": {
+          "CHP": 3,
+          "DP": 1
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1977 Türkiye senato seçimleri",
+        "plate": "67",
+        "registeredVoters": 472806,
+        "validVotes": 325786,
+        "invalidVotes": 14237,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 149401,
+          "DP": 139803,
+          "SAADET": 15753,
+          "CGP": 7462,
+          "MHP": 6923,
+          "DEMP": 6444
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1977 Türkiye senato seçimleri",
+        "plate": "02",
+        "registeredVoters": 160938,
+        "validVotes": 117222,
+        "invalidVotes": 3853,
+        "seatCount": 1,
+        "partyVotes": {
+          "CHP": 47028,
+          "DP": 39436,
+          "SAADET": 24534,
+          "MHP": 3197,
+          "DEMP": 2170,
+          "CGP": 857
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1977 Türkiye senato seçimleri",
+        "plate": "09",
+        "registeredVoters": 336157,
+        "validVotes": 254160,
+        "invalidVotes": 12370,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 133590,
+          "CHP": 97639,
+          "SAADET": 6835,
+          "MHP": 6578,
+          "DEMP": 6185,
+          "CGP": 3104,
+          "IND": 306
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      }
+    }
+  },
+  "1979": {
+    "year": 1979,
+    "expectedProvinceCount": 25,
+    "provinceCount": 25,
+    "totalSeats": 50,
+    "totalRegisteredVoters": 6868533,
+    "totalValidVotes": 4730571,
+    "totalInvalidVotes": 117775,
+    "natVotes": {
+      "DP": 2215053,
+      "CHP": 1378248,
+      "SAADET": 459040,
+      "MHP": 312241,
+      "CGP": 117749,
+      "OTHER": 113850,
+      "TBP": 55774,
+      "TIP": 35738,
+      "IND": 42878
+    },
+    "natSeats": {
+      "DP": 33,
+      "CHP": 12,
+      "SAADET": 4,
+      "MHP": 1
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1979 Türkiye senato seçimleri",
+        "plate": "10",
+        "registeredVoters": 430243,
+        "validVotes": 319212,
+        "invalidVotes": 7812,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 188080,
+          "CHP": 84912,
+          "SAADET": 18394,
+          "MHP": 13244,
+          "CGP": 6690,
+          "OTHER": 4372,
+          "TBP": 1577,
+          "TIP": 1943
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1979 Türkiye senato seçimleri",
+        "plate": "13",
+        "registeredVoters": 63730,
+        "validVotes": 47481,
+        "invalidVotes": 1337,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 17482,
+          "CGP": 11449,
+          "CHP": 8830,
+          "SAADET": 8287,
+          "MHP": 559,
+          "OTHER": 722,
+          "TIP": 152
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1979 Türkiye senato seçimleri",
+        "plate": "15",
+        "registeredVoters": 108653,
+        "validVotes": 78528,
+        "invalidVotes": 2725,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 40345,
+          "CHP": 22599,
+          "MHP": 8994,
+          "SAADET": 3234,
+          "CGP": 1395,
+          "OTHER": 1072,
+          "TBP": 497,
+          "TIP": 392
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1979 Türkiye senato seçimleri",
+        "plate": "17",
+        "registeredVoters": 205032,
+        "validVotes": 157030,
+        "invalidVotes": 2862,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 93187,
+          "CHP": 47119,
+          "SAADET": 6815,
+          "MHP": 3535,
+          "CGP": 2644,
+          "OTHER": 2149,
+          "TIP": 843,
+          "TBP": 738
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1979 Türkiye senato seçimleri",
+        "plate": "24",
+        "registeredVoters": 100995,
+        "validVotes": 82440,
+        "invalidVotes": 2862,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 34324,
+          "CHP": 28629,
+          "MHP": 13794,
+          "SAADET": 3069,
+          "CGP": 781,
+          "OTHER": 980,
+          "TBP": 464,
+          "TIP": 399
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1979 Türkiye senato seçimleri",
+        "plate": "25",
+        "registeredVoters": 277284,
+        "validVotes": 217922,
+        "invalidVotes": 5942,
+        "seatCount": 3,
+        "partyVotes": {
+          "DP": 109421,
+          "SAADET": 38175,
+          "MHP": 34499,
+          "CHP": 30116,
+          "CGP": 2857,
+          "OTHER": 1906,
+          "TIP": 948
+        },
+        "partySeats": {
+          "DP": 2,
+          "SAADET": 1
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1979 Türkiye senato seçimleri",
+        "plate": "30",
+        "registeredVoters": 41520,
+        "validVotes": 32276,
+        "invalidVotes": 925,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 13307,
+          "CHP": 10823,
+          "SAADET": 5784,
+          "OTHER": 1904,
+          "TIP": 236,
+          "CGP": 222
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1979 Türkiye senato seçimleri",
+        "plate": "31",
+        "registeredVoters": 299805,
+        "validVotes": 216648,
+        "invalidVotes": 4809,
+        "seatCount": 2,
+        "partyVotes": {
+          "CHP": 89914,
+          "DP": 83822,
+          "MHP": 22097,
+          "SAADET": 11638,
+          "OTHER": 4226,
+          "CGP": 1564,
+          "IND": 1392,
+          "TIP": 1194,
+          "TBP": 801
+        },
+        "partySeats": {
+          "CHP": 1,
+          "DP": 1
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1979 Türkiye senato seçimleri",
+        "plate": "32",
+        "registeredVoters": 142394,
+        "validVotes": 99222,
+        "invalidVotes": 2806,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 72085,
+          "CHP": 11963,
+          "MHP": 8147,
+          "SAADET": 3587,
+          "CGP": 1383,
+          "OTHER": 1188,
+          "TBP": 481,
+          "TIP": 388
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1979 Türkiye senato seçimleri",
+        "plate": "34",
+        "registeredVoters": 2173962,
+        "validVotes": 1274392,
+        "invalidVotes": 25817,
+        "seatCount": 10,
+        "partyVotes": {
+          "DP": 509463,
+          "CHP": 483365,
+          "SAADET": 110474,
+          "MHP": 46682,
+          "CGP": 39590,
+          "TBP": 25869,
+          "OTHER": 38839,
+          "TIP": 12616,
+          "IND": 7494
+        },
+        "partySeats": {
+          "DP": 5,
+          "CHP": 4,
+          "SAADET": 1
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1979 Türkiye senato seçimleri",
+        "plate": "36",
+        "registeredVoters": 227332,
+        "validVotes": 131660,
+        "invalidVotes": 4059,
+        "seatCount": 3,
+        "partyVotes": {
+          "CHP": 52721,
+          "DP": 45750,
+          "MHP": 15064,
+          "SAADET": 7383,
+          "OTHER": 5400,
+          "CGP": 2166,
+          "TIP": 1843,
+          "TBP": 1333
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1979 Türkiye senato seçimleri",
+        "plate": "43",
+        "registeredVoters": 220575,
+        "validVotes": 169223,
+        "invalidVotes": 5306,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 103589,
+          "CHP": 33098,
+          "SAADET": 14954,
+          "MHP": 10888,
+          "CGP": 3695,
+          "TBP": 1123,
+          "TIP": 1025,
+          "OTHER": 851
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1979 Türkiye senato seçimleri",
+        "plate": "45",
+        "registeredVoters": 435317,
+        "validVotes": 315028,
+        "invalidVotes": 10147,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 179099,
+          "CHP": 89666,
+          "SAADET": 17907,
+          "MHP": 14823,
+          "CGP": 5353,
+          "TIP": 2669,
+          "OTHER": 4038,
+          "TBP": 1473
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1979 Türkiye senato seçimleri",
+        "plate": "47",
+        "registeredVoters": 185255,
+        "validVotes": 122486,
+        "invalidVotes": 1506,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 33708,
+          "CHP": 25485,
+          "IND": 24428,
+          "SAADET": 21015,
+          "OTHER": 17008,
+          "TIP": 409,
+          "CGP": 301,
+          "MHP": 132
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1979 Türkiye senato seçimleri",
+        "plate": "49",
+        "registeredVoters": 75813,
+        "validVotes": 55677,
+        "invalidVotes": 1239,
+        "seatCount": 1,
+        "partyVotes": {
+          "SAADET": 19525,
+          "DP": 17858,
+          "CHP": 13522,
+          "IND": 1962,
+          "MHP": 1872,
+          "OTHER": 535,
+          "TBP": 247,
+          "TIP": 156
+        },
+        "partySeats": {
+          "SAADET": 1
+        }
+      },
+      "53": {
+        "title": "Rize'de 1979 Türkiye senato seçimleri",
+        "plate": "53",
+        "registeredVoters": 150941,
+        "validVotes": 104753,
+        "invalidVotes": 2385,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 55891,
+          "CHP": 27065,
+          "SAADET": 13058,
+          "MHP": 5291,
+          "CGP": 1561,
+          "TIP": 768,
+          "OTHER": 1119
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1979 Türkiye senato seçimleri",
+        "plate": "55",
+        "registeredVoters": 386287,
+        "validVotes": 288109,
+        "invalidVotes": 6363,
+        "seatCount": 4,
+        "partyVotes": {
+          "DP": 159422,
+          "CHP": 73523,
+          "SAADET": 25966,
+          "MHP": 15317,
+          "CGP": 5185,
+          "IND": 3410,
+          "OTHER": 3465,
+          "TIP": 1821
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1979 Türkiye senato seçimleri",
+        "plate": "56",
+        "registeredVoters": 124757,
+        "validVotes": 87462,
+        "invalidVotes": 2187,
+        "seatCount": 1,
+        "partyVotes": {
+          "SAADET": 36571,
+          "DP": 22821,
+          "CHP": 13198,
+          "OTHER": 12975,
+          "CGP": 603,
+          "MHP": 601,
+          "TIP": 459,
+          "TBP": 234
+        },
+        "partySeats": {
+          "SAADET": 1
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1979 Türkiye senato seçimleri",
+        "plate": "60",
+        "registeredVoters": 255196,
+        "validVotes": 202483,
+        "invalidVotes": 5035,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 80773,
+          "CHP": 43826,
+          "MHP": 33843,
+          "SAADET": 20586,
+          "TBP": 16415,
+          "CGP": 2432,
+          "OTHER": 2334,
+          "TIP": 1184,
+          "IND": 1090
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1
+        }
+      },
+      "65": {
+        "title": "Van'da 1979 Türkiye senato seçimleri",
+        "plate": "65",
+        "registeredVoters": 119165,
+        "validVotes": 90853,
+        "invalidVotes": 3347,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 26725,
+          "CGP": 20382,
+          "CHP": 19634,
+          "SAADET": 19530,
+          "TIP": 2508,
+          "MHP": 1193,
+          "OTHER": 881
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1979 Türkiye senato seçimleri",
+        "plate": "66",
+        "registeredVoters": 186996,
+        "validVotes": 148617,
+        "invalidVotes": 4406,
+        "seatCount": 2,
+        "partyVotes": {
+          "MHP": 46363,
+          "DP": 44741,
+          "CHP": 32675,
+          "SAADET": 19336,
+          "CGP": 1752,
+          "OTHER": 1946,
+          "TIP": 915,
+          "TBP": 889
+        },
+        "partySeats": {
+          "MHP": 1,
+          "DP": 1
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1979 Türkiye senato seçimleri",
+        "plate": "04",
+        "registeredVoters": 110829,
+        "validVotes": 81267,
+        "invalidVotes": 2527,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 39938,
+          "CHP": 19707,
+          "SAADET": 18901,
+          "CGP": 775,
+          "MHP": 657,
+          "TIP": 483,
+          "OTHER": 806
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1979 Türkiye senato seçimleri",
+        "plate": "05",
+        "registeredVoters": 142148,
+        "validVotes": 114166,
+        "invalidVotes": 3238,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 57467,
+          "CHP": 37839,
+          "SAADET": 6447,
+          "MHP": 6202,
+          "CGP": 1988,
+          "TBP": 1765,
+          "TIP": 883,
+          "OTHER": 1575
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1979 Türkiye senato seçimleri",
+        "plate": "07",
+        "registeredVoters": 308845,
+        "validVotes": 233407,
+        "invalidVotes": 6488,
+        "seatCount": 2,
+        "partyVotes": {
+          "DP": 154259,
+          "CHP": 53817,
+          "MHP": 7731,
+          "SAADET": 6136,
+          "IND": 3102,
+          "CGP": 2981,
+          "OTHER": 2758,
+          "TBP": 1433,
+          "TIP": 1190
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1979 Türkiye senato seçimleri",
+        "plate": "08",
+        "registeredVoters": 95459,
+        "validVotes": 60229,
+        "invalidVotes": 1645,
+        "seatCount": 1,
+        "partyVotes": {
+          "DP": 31496,
+          "CHP": 24202,
+          "SAADET": 2268,
+          "MHP": 713,
+          "OTHER": 801,
+          "TBP": 435,
+          "TIP": 314
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      }
+    }
+  }
+}

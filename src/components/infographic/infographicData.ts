@@ -1127,18 +1127,30 @@ function buildInfographicDataModelInner(input: BuildInfographicInput): Infograph
   };
 
   for (const d of Object.values(projection.districtResults)) {
-    districtFillById[d.id] = resolveParlFill(d.leadingPartyId, d.marginPct);
-    districtSeatMap[d.id] = { seats: d.partySeats, votes: d.totalPartyVotes };
+    if (d.totalValidVotes > 0) {
+      districtFillById[d.id] = resolveParlFill(d.leadingPartyId, d.marginPct);
+    }
+    if (d.mpCount > 0) {
+      districtSeatMap[d.id] = { seats: d.partySeats, votes: d.totalPartyVotes };
+    }
   }
   for (const i of Object.values(projection.ilceResults)) {
-    ilceFillById[i.id] = resolveParlFill(i.leadingPartyId, i.marginPct);
+    if (i.validVotes > 0) {
+      ilceFillById[i.id] = resolveParlFill(i.leadingPartyId, i.marginPct);
+    }
   }
   for (const p of Object.values(projection.provinceResults)) {
-    provinceFillById[p.id] = resolveParlFill(p.leadingPartyId, p.marginPct);
-    provinceSeatMap[p.id] = { seats: p.partySeats, votes: p.partyVotes };
+    if (p.totalValidVotes > 0) {
+      provinceFillById[p.id] = resolveParlFill(p.leadingPartyId, p.marginPct);
+    }
+    if (p.mpCount > 0) {
+      provinceSeatMap[p.id] = { seats: p.partySeats, votes: p.partyVotes };
+    }
   }
   for (const c of Object.values(projection.abroadCountryResults || {})) {
-    abroadCountryFillById[c.id] = resolveParlFill(c.leadingPartyId, c.marginPct);
+    if (c.validVotes > 0) {
+      abroadCountryFillById[c.id] = resolveParlFill(c.leadingPartyId, c.marginPct);
+    }
   }
 
   // Province Spotlight shows full selected İl party & MV seat results (using official 2023 YSK provincial seats for delta)
@@ -1199,7 +1211,7 @@ function buildInfographicDataModelInner(input: BuildInfographicInput): Infograph
     if (spotlightRows[0]) spotlightRows[0].isWinner = true;
   }
 
-  const spotLead = spotProv ? partyById[spotProv.leadingPartyId] : undefined;
+  const spotLead = spotProv && spotProv.totalValidVotes > 0 ? partyById[spotProv.leadingPartyId] : undefined;
 
   return {
     mode: 'parliamentary',

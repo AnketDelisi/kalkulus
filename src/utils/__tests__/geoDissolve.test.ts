@@ -118,24 +118,45 @@ const EXPECTED_COUNTS: Record<ArchiveElectionId, { provs: number; dists: number;
   '2011_general': { provs: 81, dists: 85, ilces: 955 },
   '2010_ref': { provs: 81, dists: 85, ilces: 955 },
   '2009_local': { provs: 81, dists: 85, ilces: 955 },
+  '2007_ref': { provs: 81, dists: 87, ilces: 919 },
   '2007_general': { provs: 81, dists: 85, ilces: 919 },
+  '2004_local': { provs: 81, dists: 87, ilces: 919 },
   '2002_general': { provs: 81, dists: 85, ilces: 919 },
+  '1999_local': { provs: 80, dists: 86, ilces: 917 },
   '1999_general': { provs: 80, dists: 84, ilces: 917 },
   '1995_general': { provs: 79, dists: 83, ilces: 914 },
+  '1994_local': { provs: 76, dists: 82, ilces: 906 },
   '1991_general': { provs: 74, dists: 107, ilces: 891 },
+  '1989_local': { provs: 67, dists: 67, ilces: 646 },
+  '1988_ref': { provs: 67, dists: 67, ilces: 646 },
+  '1987_ref': { provs: 67, dists: 67, ilces: 646 },
   '1987_general': { provs: 67, dists: 104, ilces: 646 },
+  '1984_local': { provs: 67, dists: 67, ilces: 639 },
   '1983_general': { provs: 67, dists: 83, ilces: 639 },
+  '1982_ref': { provs: 67, dists: 67, ilces: 639 },
+  '1979_senate': { provs: 67, dists: 67, ilces: 637 },
+  '1977_senate': { provs: 67, dists: 67, ilces: 637 },
   '1977_general': { provs: 67, dists: 67, ilces: 637 },
+  '1975_senate': { provs: 67, dists: 67, ilces: 637 },
+  '1973_senate': { provs: 67, dists: 67, ilces: 637 },
   '1973_general': { provs: 67, dists: 67, ilces: 637 },
   '1969_general': { provs: 67, dists: 67, ilces: 637 },
+  '1968_senate': { provs: 67, dists: 67, ilces: 636 },
+  '1966_senate': { provs: 67, dists: 67, ilces: 636 },
   '1965_general': { provs: 67, dists: 67, ilces: 636 },
+  '1964_senate': { provs: 67, dists: 67, ilces: 635 },
+  '1961_senate': { provs: 67, dists: 67, ilces: 635 },
+  '1961_ref': { provs: 67, dists: 67, ilces: 635 },
   '1961_general': { provs: 67, dists: 67, ilces: 635 },
+  '1957_general': { provs: 67, dists: 67, ilces: 635 },
+  '1954_general': { provs: 64, dists: 64, ilces: 635 },
+  '1950_general': { provs: 63, dists: 63, ilces: 635 },
 };
 
-describe('Zero-noise polygon-clipping geoDissolve across all 27 archives', () => {
-  it('validates counts, d3-geo winding, zero self-intersections, zero Merkez collisions, and clean holes on all 27 archives', () => {
+describe('Zero-noise polygon-clipping geoDissolve across all 48 archives', () => {
+  it('validates counts, d3-geo winding, zero self-intersections, zero Merkez collisions, and clean holes on all 48 archives', () => {
     const allIds = Object.keys(ARCHIVE_ELECTIONS) as ArchiveElectionId[];
-    expect(allIds.length).toBe(27);
+    expect(allIds.length).toBe(48);
 
     for (const id of allIds) {
       const dyn = buildDynamicArchiveGeo({

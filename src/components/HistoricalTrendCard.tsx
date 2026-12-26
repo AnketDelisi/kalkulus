@@ -15,6 +15,9 @@ import { getContrastTextColor } from '../utils/color';
 import { resolveIlceMergeTarget } from '../utils/geoDissolve';
 
 const GENERAL_TRACK_IDS: ArchiveElectionId[] = [
+  '1950_general',
+  '1954_general',
+  '1957_general',
   '1961_general',
   '1965_general',
   '1969_general',
@@ -34,6 +37,17 @@ const GENERAL_TRACK_IDS: ArchiveElectionId[] = [
   '2023_general',
 ];
 
+const SENATE_TRACK_IDS: ArchiveElectionId[] = [
+  '1961_senate',
+  '1964_senate',
+  '1966_senate',
+  '1968_senate',
+  '1973_senate',
+  '1975_senate',
+  '1977_senate',
+  '1979_senate',
+];
+
 const PRES_TRACK_IDS: ArchiveElectionId[] = [
   '2014_pres',
   '2018_pres',
@@ -41,8 +55,26 @@ const PRES_TRACK_IDS: ArchiveElectionId[] = [
   '2023_pres_r2',
 ];
 
-const REF_TRACK_IDS: ArchiveElectionId[] = ['2010_ref', '2017_ref'];
-const LOCAL_TRACK_IDS: ArchiveElectionId[] = ['2009_local', '2014_local', '2019_local', '2024_local'];
+const REF_TRACK_IDS: ArchiveElectionId[] = [
+  '1961_ref',
+  '1982_ref',
+  '1987_ref',
+  '1988_ref',
+  '2007_ref',
+  '2010_ref',
+  '2017_ref',
+];
+const LOCAL_TRACK_IDS: ArchiveElectionId[] = [
+  '1984_local',
+  '1989_local',
+  '1994_local',
+  '1999_local',
+  '2004_local',
+  '2009_local',
+  '2014_local',
+  '2019_local',
+  '2024_local',
+];
 
 const TRACK_META: Array<{
   cat: ArchiveCategory;
@@ -50,10 +82,11 @@ const TRACK_META: Array<{
   tr: string;
   en: string;
 }> = [
-  { cat: 'general', ids: GENERAL_TRACK_IDS, tr: 'Genel (1961–2023)', en: 'General (1961–2023)' },
+  { cat: 'general', ids: GENERAL_TRACK_IDS, tr: 'Genel (1950–2023)', en: 'General (1950–2023)' },
+  { cat: 'senate', ids: SENATE_TRACK_IDS, tr: 'Senato (1961–1979)', en: 'Senate (1961–1979)' },
   { cat: 'presidential', ids: PRES_TRACK_IDS, tr: 'CB (2014–2023)', en: 'Pres. (2014–2023)' },
-  { cat: 'referendum', ids: REF_TRACK_IDS, tr: 'Ref. (2010–2017)', en: 'Ref. (2010–2017)' },
-  { cat: 'local', ids: LOCAL_TRACK_IDS, tr: 'Yerel (2009–2024)', en: 'Local (2009–2024)' },
+  { cat: 'referendum', ids: REF_TRACK_IDS, tr: 'Ref. (1961–2017)', en: 'Ref. (1961–2017)' },
+  { cat: 'local', ids: LOCAL_TRACK_IDS, tr: 'Yerel (1984–2024)', en: 'Local (1984–2024)' },
 ];
 
 const SERIES_COLORS: Record<string, { labelTr: string; labelEn: string; color: string }> = {

@@ -227,6 +227,7 @@ export function buildComparisonInfographicModel(params: {
 
     const proj = pastResult.proj;
     for (const [ilId, prov] of Object.entries(proj.provinceResults)) {
+      if (prov.totalValidVotes <= 0) continue;
       const baseHex = entityMeta.get(prov.leadingPartyId)?.color ?? '#94A3B8';
       leftProvinceWinner[ilId] = prov.leadingPartyId;
       leftProvinceFillById[ilId] = resolvePastFill(
@@ -235,7 +236,7 @@ export function buildComparisonInfographicModel(params: {
         config.mapColorMode,
         getAllianceColor(prov.leadingPartyId)
       );
-      if (leftHasSeatCircles) {
+      if (leftHasSeatCircles && prov.mpCount > 0) {
         leftProvinceSeatMap[ilId] = {
           seats: prov.partySeats,
           votes: prov.partyVotes,
@@ -253,6 +254,7 @@ export function buildComparisonInfographicModel(params: {
     }
 
     for (const [distId, dist] of Object.entries(proj.districtResults)) {
+      if (dist.totalValidVotes <= 0) continue;
       const baseHex = entityMeta.get(dist.leadingPartyId)?.color ?? '#94A3B8';
       leftDistrictWinner[distId] = dist.leadingPartyId;
       leftDistrictFillById[distId] = resolvePastFill(
@@ -261,7 +263,7 @@ export function buildComparisonInfographicModel(params: {
         config.mapColorMode,
         getAllianceColor(dist.leadingPartyId)
       );
-      if (leftHasSeatCircles) {
+      if (leftHasSeatCircles && dist.mpCount > 0) {
         leftDistrictSeatMap[distId] = {
           seats: dist.partySeats,
           votes: dist.totalPartyVotes,
@@ -277,6 +279,7 @@ export function buildComparisonInfographicModel(params: {
     }
 
     for (const [ilceId, ilce] of Object.entries(proj.ilceResults)) {
+      if (ilce.validVotes <= 0) continue;
       const baseHex = entityMeta.get(ilce.leadingPartyId)?.color ?? '#94A3B8';
       leftIlceWinner[ilceId] = ilce.leadingPartyId;
       leftIlceFillById[ilceId] = resolvePastFill(
@@ -366,15 +369,15 @@ export function buildComparisonInfographicModel(params: {
     rightWinnerMap = {};
     if (layer === '973_ilce') {
       for (const [id, u] of Object.entries(currentProjection.ilceResults)) {
-        rightWinnerMap[id] = u.leadingPartyId;
+        if (u.validVotes > 0) rightWinnerMap[id] = u.leadingPartyId;
       }
     } else if (layer === '87_district') {
       for (const [id, u] of Object.entries(currentProjection.districtResults)) {
-        rightWinnerMap[id] = u.leadingPartyId;
+        if (u.totalValidVotes > 0) rightWinnerMap[id] = u.leadingPartyId;
       }
     } else {
       for (const [id, u] of Object.entries(currentProjection.provinceResults)) {
-        rightWinnerMap[id] = u.leadingPartyId;
+        if (u.totalValidVotes > 0) rightWinnerMap[id] = u.leadingPartyId;
       }
     }
   }

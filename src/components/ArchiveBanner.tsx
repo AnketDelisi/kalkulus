@@ -26,6 +26,7 @@ const CATEGORY_PILLS: Array<{
 }> = [
   { key: 'all', labelTr: 'Tümü', labelEn: 'All' },
   { key: 'general', labelTr: 'Genel', labelEn: 'General' },
+  { key: 'senate', labelTr: 'Senato', labelEn: 'Senate' },
   { key: 'presidential', labelTr: 'CB', labelEn: 'Pres.' },
   { key: 'local', labelTr: 'Yerel', labelEn: 'Local' },
   { key: 'referendum', labelTr: 'Ref.', labelEn: 'Ref.' },
@@ -37,6 +38,7 @@ const POPOVER_COLUMNS: Array<{
   titleEn: string;
 }> = [
   { cat: 'general', titleTr: 'Genel Seçimler', titleEn: 'General Elections' },
+  { cat: 'senate', titleTr: 'Cumhuriyet Senatosu', titleEn: 'Senate (1961–79)' },
   { cat: 'presidential', titleTr: 'Cumhurbaşkanlığı', titleEn: 'Presidential' },
   { cat: 'local', titleTr: 'Yerel Seçimler', titleEn: 'Local Elections' },
   { cat: 'referendum', titleTr: 'Referandumlar', titleEn: 'Referendums' },
@@ -309,8 +311,8 @@ export const ArchiveBanner: React.FC = () => {
           <div className="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-200">
             <div className="eyebrow">
               {lang === 'tr'
-                ? 'Seçim Arşivi (1961–2024)'
-                : 'Election Archive (1961–2024)'}
+                ? 'Seçim Arşivi (1950–2024)'
+                : 'Election Archive (1950–2024)'}
             </div>
             <button
               type="button"
@@ -323,7 +325,7 @@ export const ArchiveBanner: React.FC = () => {
           </div>
 
           {categoryFilter === 'all' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {POPOVER_COLUMNS.map((col) => {
                 const items = ARCHIVE_ELECTION_LIST.filter((opt) => opt.category === col.cat);
                 return (

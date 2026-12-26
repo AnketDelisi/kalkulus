@@ -891,52 +891,64 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     const isLocked = Boolean(ilceOverrides[ilceId]?.isLocked);
     const runner = sorted[1];
     const iFlipped = Boolean(baseIRes && baseIRes.leadingPartyId !== iRes.leadingPartyId);
+    const isSenateNoVote = iRes.validVotes === 0;
     return {
       name: iRes.name,
-      fill: getFillColor(
-        iRes.leadingPartyId,
-        iRes.partyShares,
-        baseIRes?.partyShares || {},
-        iRes.marginPct,
-        iRes.turnout,
-        baseIRes?.leadingPartyId
-      ),
+      fill: isSenateNoVote
+        ? '#E2E8F0'
+        : getFillColor(
+            iRes.leadingPartyId,
+            iRes.partyShares,
+            baseIRes?.partyShares || {},
+            iRes.marginPct,
+            iRes.turnout,
+            baseIRes?.leadingPartyId
+          ),
       isLocked,
       telemetry: {
         id: ilceId,
         mode: 'parliamentary',
         title: iRes.name,
-        subtitle: `${provName} · ${lang === 'tr' ? 'Bölge' : 'Dist'} ${iRes.districtId}`,
+        subtitle: isSenateNoVote
+          ? lang === 'tr'
+            ? 'Bu dönemde senato seçimi yapılmadı'
+            : 'No Senate election in this cycle'
+          : `${provName} · ${lang === 'tr' ? 'Bölge' : 'Dist'} ${iRes.districtId}`,
         unitBadge: lang === 'tr' ? 'İlçe' : 'Sub-district',
         registeredVoters: iRes.registeredVoters,
         turnout: iRes.turnout,
         validVotes: iRes.validVotes,
         isLocked,
-        leader: partyMap[iRes.leadingPartyId]
-          ? {
-              shortName: partyMap[iRes.leadingPartyId].shortName,
-              color: partyMap[iRes.leadingPartyId].color,
-              share: iRes.partyShares[iRes.leadingPartyId] || 0,
-            }
-          : undefined,
-        runnerUp: runner
-          ? {
-              shortName: runner.shortName,
-              color: runner.color,
-              share: iRes.partyShares[runner.id] || 0,
-            }
-          : undefined,
-        marginPct: iRes.marginPct,
-        marginVotes: Math.max(
-          0,
-          (iRes.partyVotes[iRes.leadingPartyId] || 0) - (runner ? iRes.partyVotes[runner.id] || 0 : 0)
-        ),
-        topEntries,
-        barEntries,
-        jointListBadges: toJointBadges(
-          projection.districtResults[iRes.districtId]?.activeJointListPairs
-        ),
-        ...(isCrossCompare && iFlipped && baseIRes
+        leader:
+          !isSenateNoVote && partyMap[iRes.leadingPartyId]
+            ? {
+                shortName: partyMap[iRes.leadingPartyId].shortName,
+                color: partyMap[iRes.leadingPartyId].color,
+                share: iRes.partyShares[iRes.leadingPartyId] || 0,
+              }
+            : undefined,
+        runnerUp:
+          !isSenateNoVote && runner
+            ? {
+                shortName: runner.shortName,
+                color: runner.color,
+                share: iRes.partyShares[runner.id] || 0,
+              }
+            : undefined,
+        marginPct: isSenateNoVote ? 0 : iRes.marginPct,
+        marginVotes: isSenateNoVote
+          ? 0
+          : Math.max(
+              0,
+              (iRes.partyVotes[iRes.leadingPartyId] || 0) -
+                (runner ? iRes.partyVotes[runner.id] || 0 : 0)
+            ),
+        topEntries: isSenateNoVote ? [] : topEntries,
+        barEntries: isSenateNoVote ? [] : barEntries,
+        jointListBadges: isSenateNoVote
+          ? []
+          : toJointBadges(projection.districtResults[iRes.districtId]?.activeJointListPairs),
+        ...(isCrossCompare && !isSenateNoVote && iFlipped && baseIRes
           ? {
               localFlipped: true,
               localRefLabel: compareLabel,
@@ -978,58 +990,72 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
       : undefined;
     const runner = sorted[1];
     const dFlipped = Boolean(baseDRes && baseDRes.leadingPartyId !== dRes.leadingPartyId);
+    const isSenateNoVote = dRes.totalValidVotes === 0;
+    const isSenateArchive = activeArchiveCfg?.category === 'senate';
+    const seatLabelTr = isSenateArchive ? 'senatör' : 'milletvekili';
+    const seatLabelEn = isSenateArchive ? 'senators' : 'MPs';
     return {
-      fill: getFillColor(
-        dRes.leadingPartyId,
-        dRes.partyShares,
-        baseDRes?.partyShares || {},
-        dRes.marginPct,
-        dRes.turnout,
-        baseDRes?.leadingPartyId
-      ),
+      fill: isSenateNoVote
+        ? '#E2E8F0'
+        : getFillColor(
+            dRes.leadingPartyId,
+            dRes.partyShares,
+            baseDRes?.partyShares || {},
+            dRes.marginPct,
+            dRes.turnout,
+            baseDRes?.leadingPartyId
+          ),
       isLocked,
       telemetry: {
         id: dId,
         mode: 'parliamentary',
         title: `${dId} · ${dRes.name}`,
-        subtitle: ilceDrilldownEnabled
+        subtitle: isSenateNoVote
           ? lang === 'tr'
-            ? `${dRes.mpCount} milletvekili · Çift tıkla: ilçeler`
-            : `${dRes.mpCount} MPs · Double-click: districts`
-          : `${dRes.mpCount} ${lang === 'tr' ? 'milletvekili' : 'MPs'}`,
+            ? 'Bu dönemde senato seçimi yapılmadı'
+            : 'No Senate election in this cycle'
+          : ilceDrilldownEnabled
+          ? lang === 'tr'
+            ? `${dRes.mpCount} ${seatLabelTr} · Çift tıkla: ilçeler`
+            : `${dRes.mpCount} ${seatLabelEn} · Double-click: districts`
+          : `${dRes.mpCount} ${lang === 'tr' ? seatLabelTr : seatLabelEn}`,
         unitBadge: lang === 'tr' ? 'Seçim Çevresi' : 'District',
         registeredVoters: dRes.registeredVoters,
         turnout: dRes.turnout,
         validVotes: dRes.totalValidVotes,
         isLocked,
-        leader: partyMap[dRes.leadingPartyId]
-          ? {
-              shortName: partyMap[dRes.leadingPartyId].shortName,
-              color: partyMap[dRes.leadingPartyId].color,
-              share: dRes.partyShares[dRes.leadingPartyId] || 0,
-            }
-          : undefined,
-        runnerUp: runner
-          ? {
-              shortName: runner.shortName,
-              color: runner.color,
-              share: dRes.partyShares[runner.id] || 0,
-            }
-          : undefined,
-        marginPct: dRes.marginPct,
-        marginVotes: Math.max(
-          0,
-          (dRes.totalPartyVotes[dRes.leadingPartyId] || 0) -
-            (runner ? dRes.totalPartyVotes[runner.id] || 0 : 0)
-        ),
-        topEntries,
-        barEntries,
+        leader:
+          !isSenateNoVote && partyMap[dRes.leadingPartyId]
+            ? {
+                shortName: partyMap[dRes.leadingPartyId].shortName,
+                color: partyMap[dRes.leadingPartyId].color,
+                share: dRes.partyShares[dRes.leadingPartyId] || 0,
+              }
+            : undefined,
+        runnerUp:
+          !isSenateNoVote && runner
+            ? {
+                shortName: runner.shortName,
+                color: runner.color,
+                share: dRes.partyShares[runner.id] || 0,
+              }
+            : undefined,
+        marginPct: isSenateNoVote ? 0 : dRes.marginPct,
+        marginVotes: isSenateNoVote
+          ? 0
+          : Math.max(
+              0,
+              (dRes.totalPartyVotes[dRes.leadingPartyId] || 0) -
+                (runner ? dRes.totalPartyVotes[runner.id] || 0 : 0)
+            ),
+        topEntries: isSenateNoVote ? [] : topEntries,
+        barEntries: isSenateNoVote ? [] : barEntries,
         mpCount: dRes.mpCount,
-        closestChallengerShort: challenger?.shortName,
-        closestChallengerColor: challenger?.color,
-        votesToFlipLastSeat: challenger ? dRes.votesToFlipLastSeat : undefined,
-        jointListBadges: toJointBadges(dRes.activeJointListPairs),
-        ...(isCrossCompare && dFlipped && baseDRes
+        closestChallengerShort: isSenateNoVote ? undefined : challenger?.shortName,
+        closestChallengerColor: isSenateNoVote ? undefined : challenger?.color,
+        votesToFlipLastSeat: !isSenateNoVote && challenger ? dRes.votesToFlipLastSeat : undefined,
+        jointListBadges: isSenateNoVote ? [] : toJointBadges(dRes.activeJointListPairs),
+        ...(isCrossCompare && !isSenateNoVote && dFlipped && baseDRes
           ? {
               localFlipped: true,
               localRefLabel: compareLabel,
@@ -1250,49 +1276,65 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
       ? partyMap[singleDistrict.closestChallengerPartyId]
       : undefined;
     const pFlipped = Boolean(basePRes && basePRes.leadingPartyId !== pRes.leadingPartyId);
+    const isSenateNoVote = pRes.totalValidVotes === 0;
+    const isSenateArchive = activeArchiveCfg?.category === 'senate';
+    const seatLabelTr = isSenateArchive ? 'senatör' : 'milletvekili';
+    const seatLabelEn = isSenateArchive ? 'senators' : 'MPs';
     return {
-      fill: getFillColor(
-        pRes.leadingPartyId,
-        pRes.partyShares,
-        basePRes?.partyShares || {},
-        pRes.marginPct,
-        pRes.turnout,
-        basePRes?.leadingPartyId
-      ),
+      fill: isSenateNoVote
+        ? '#E2E8F0'
+        : getFillColor(
+            pRes.leadingPartyId,
+            pRes.partyShares,
+            basePRes?.partyShares || {},
+            pRes.marginPct,
+            pRes.turnout,
+            basePRes?.leadingPartyId
+          ),
       isLocked,
       telemetry: {
         id: ilId,
         mode: 'parliamentary',
         title: `${pRes.id} · ${pRes.name}`,
-        subtitle:
-          lang === 'tr'
-            ? `${pRes.mpCount} milletvekili · Çift tıkla: ilçeler`
-            : `${pRes.mpCount} MPs · Double-click: districts`,
+        subtitle: isSenateNoVote
+          ? lang === 'tr'
+            ? 'Bu dönemde senato seçimi yapılmadı'
+            : 'No Senate election in this cycle'
+          : ilceDrilldownEnabled
+          ? lang === 'tr'
+            ? `${pRes.mpCount} ${seatLabelTr} · Çift tıkla: ilçeler`
+            : `${pRes.mpCount} ${seatLabelEn} · Double-click: districts`
+          : `${pRes.mpCount} ${lang === 'tr' ? seatLabelTr : seatLabelEn}`,
         unitBadge: lang === 'tr' ? 'İl' : 'Province',
         registeredVoters: pRes.registeredVoters,
         turnout: pRes.turnout,
         validVotes: pRes.totalValidVotes,
         isLocked,
-        leader: partyMap[pRes.leadingPartyId]
-          ? {
-              shortName: partyMap[pRes.leadingPartyId].shortName,
-              color: partyMap[pRes.leadingPartyId].color,
-              share: pRes.partyShares[pRes.leadingPartyId] || 0,
-            }
-          : undefined,
-        runnerUp: runner
-          ? {
-              shortName: runner.shortName,
-              color: runner.color,
-              share: pRes.partyShares[runner.id] || 0,
-            }
-          : undefined,
-        marginPct: pRes.marginPct,
-        marginVotes: Math.max(
-          0,
-          (pRes.partyVotes[pRes.leadingPartyId] || 0) - (runner ? pRes.partyVotes[runner.id] || 0 : 0)
-        ),
-        topEntries,
+        leader:
+          !isSenateNoVote && partyMap[pRes.leadingPartyId]
+            ? {
+                shortName: partyMap[pRes.leadingPartyId].shortName,
+                color: partyMap[pRes.leadingPartyId].color,
+                share: pRes.partyShares[pRes.leadingPartyId] || 0,
+              }
+            : undefined,
+        runnerUp:
+          !isSenateNoVote && runner
+            ? {
+                shortName: runner.shortName,
+                color: runner.color,
+                share: pRes.partyShares[runner.id] || 0,
+              }
+            : undefined,
+        marginPct: isSenateNoVote ? 0 : pRes.marginPct,
+        marginVotes: isSenateNoVote
+          ? 0
+          : Math.max(
+              0,
+              (pRes.partyVotes[pRes.leadingPartyId] || 0) -
+                (runner ? pRes.partyVotes[runner.id] || 0 : 0)
+            ),
+        topEntries: isSenateNoVote ? [] : topEntries,
         barEntries,
         mpCount: pRes.mpCount,
         closestChallengerShort: challenger?.shortName,

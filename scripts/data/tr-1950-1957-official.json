@@ -1,0 +1,3087 @@
+{
+  "1950": {
+    "year": 1950,
+    "provinceCount": 63,
+    "totalMps": 479,
+    "totalValidVotes": 7865427,
+    "natVotes": {
+      "DP": 4256229,
+      "CHP": 3191255,
+      "IND": 151328,
+      "MP": 250225,
+      "OTHER": 3510
+    },
+    "natSeats": {
+      "DP": 409,
+      "CHP": 74,
+      "MP": 1,
+      "IND": 1
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1950 Türkiye genel seçimleri",
+        "plate": "10",
+        "registeredVoters": 272943,
+        "validVotes": 242919,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 142239,
+          "CHP": 100680
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1950 Türkiye genel seçimleri",
+        "plate": "11",
+        "registeredVoters": 67848,
+        "validVotes": 60385,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 32613,
+          "CHP": 27772
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1950 Türkiye genel seçimleri",
+        "plate": "12",
+        "registeredVoters": 28765,
+        "validVotes": 25601,
+        "mpCount": 2,
+        "partyVotes": {
+          "CHP": 15700,
+          "DP": 8341,
+          "IND": 1560
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1950 Türkiye genel seçimleri",
+        "plate": "13",
+        "registeredVoters": 32299,
+        "validVotes": 28746,
+        "mpCount": 2,
+        "partyVotes": {
+          "CHP": 16025,
+          "DP": 7989,
+          "IND": 4732
+        },
+        "partySeats": {
+          "CHP": 2
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1950 Türkiye genel seçimleri",
+        "plate": "14",
+        "registeredVoters": 138521,
+        "validVotes": 123284,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 80675,
+          "CHP": 38577,
+          "MP": 4032
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1950 Türkiye genel seçimleri",
+        "plate": "15",
+        "registeredVoters": 72888,
+        "validVotes": 64870,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 29783,
+          "IND": 20419,
+          "CHP": 14479,
+          "MP": 189
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1950 Türkiye genel seçimleri",
+        "plate": "16",
+        "registeredVoters": 265143,
+        "validVotes": 235977,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 138445,
+          "CHP": 97532
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1950 Türkiye genel seçimleri",
+        "plate": "17",
+        "registeredVoters": 132208,
+        "validVotes": 117665,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 77296,
+          "CHP": 40180,
+          "IND": 189
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1950 Türkiye genel seçimleri",
+        "plate": "18",
+        "registeredVoters": 87206,
+        "validVotes": 77613,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 47769,
+          "CHP": 20013,
+          "IND": 5695,
+          "MP": 4136
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1950 Türkiye genel seçimleri",
+        "plate": "19",
+        "registeredVoters": 153358,
+        "validVotes": 136489,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 89390,
+          "CHP": 47099
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1950 Türkiye genel seçimleri",
+        "plate": "20",
+        "registeredVoters": 144369,
+        "validVotes": 128488,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 76760,
+          "CHP": 51728
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1950 Türkiye genel seçimleri",
+        "plate": "21",
+        "registeredVoters": 114260,
+        "validVotes": 101691,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 53691,
+          "CHP": 48000
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1950 Türkiye genel seçimleri",
+        "plate": "22",
+        "registeredVoters": 99035,
+        "validVotes": 88141,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 47715,
+          "CHP": 36238,
+          "MP": 4178,
+          "IND": 10
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1950 Türkiye genel seçimleri",
+        "plate": "23",
+        "registeredVoters": 79725,
+        "validVotes": 70955,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 37983,
+          "CHP": 32972
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1950 Türkiye genel seçimleri",
+        "plate": "24",
+        "registeredVoters": 71845,
+        "validVotes": 63942,
+        "mpCount": 5,
+        "partyVotes": {
+          "CHP": 38631,
+          "DP": 25311
+        },
+        "partySeats": {
+          "CHP": 5
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1950 Türkiye genel seçimleri",
+        "plate": "25",
+        "registeredVoters": 154978,
+        "validVotes": 137930,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 88711,
+          "CHP": 49219
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1950 Türkiye genel seçimleri",
+        "plate": "26",
+        "registeredVoters": 121235,
+        "validVotes": 107899,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 65368,
+          "CHP": 37343,
+          "MP": 4096,
+          "IND": 1092
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1950 Türkiye genel seçimleri",
+        "plate": "27",
+        "registeredVoters": 133848,
+        "validVotes": 119125,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 69792,
+          "CHP": 49333
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1950 Türkiye genel seçimleri",
+        "plate": "28",
+        "registeredVoters": 111734,
+        "validVotes": 99443,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 62026,
+          "CHP": 37417
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1950 Türkiye genel seçimleri",
+        "plate": "29",
+        "registeredVoters": 89262,
+        "validVotes": 79443,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 36778,
+          "CHP": 29616,
+          "IND": 13049
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1950 Türkiye genel seçimleri",
+        "plate": "30",
+        "registeredVoters": 13915,
+        "validVotes": 12384,
+        "mpCount": 1,
+        "partyVotes": {
+          "CHP": 12384
+        },
+        "partySeats": {
+          "CHP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1950 Türkiye genel seçimleri",
+        "plate": "31",
+        "registeredVoters": 115796,
+        "validVotes": 103058,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 53818,
+          "DP": 49240
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1950 Türkiye genel seçimleri",
+        "plate": "32",
+        "registeredVoters": 84704,
+        "validVotes": 75387,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 45154,
+          "CHP": 30233
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "33": {
+        "title": "İçel'de 1950 Türkiye genel seçimleri",
+        "plate": "33",
+        "registeredVoters": 135205,
+        "validVotes": 118207,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 73269,
+          "CHP": 43814,
+          "MP": 1124
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1950 Türkiye genel seçimleri",
+        "plate": "34",
+        "registeredVoters": 509283,
+        "validVotes": 453262,
+        "mpCount": 27,
+        "partyVotes": {
+          "DP": 238763,
+          "CHP": 110299,
+          "MP": 72737
+        },
+        "partySeats": {
+          "DP": 27
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1950 Türkiye genel seçimleri",
+        "plate": "35",
+        "registeredVoters": 373187,
+        "validVotes": 332136,
+        "mpCount": 16,
+        "partyVotes": {
+          "DP": 188476,
+          "CHP": 137622,
+          "MP": 6038
+        },
+        "partySeats": {
+          "DP": 16
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1950 Türkiye genel seçimleri",
+        "plate": "36",
+        "registeredVoters": 147854,
+        "validVotes": 131590,
+        "mpCount": 10,
+        "partyVotes": {
+          "CHP": 76561,
+          "DP": 54112,
+          "IND": 917
+        },
+        "partySeats": {
+          "CHP": 10
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1950 Türkiye genel seçimleri",
+        "plate": "37",
+        "registeredVoters": 180380,
+        "validVotes": 160538,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 70422,
+          "CHP": 63809,
+          "MP": 26307
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1950 Türkiye genel seçimleri",
+        "plate": "38",
+        "registeredVoters": 168327,
+        "validVotes": 149811,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 100268,
+          "CHP": 47946,
+          "MP": 1597
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1950 Türkiye genel seçimleri",
+        "plate": "39",
+        "registeredVoters": 89266,
+        "validVotes": 79447,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 42840,
+          "CHP": 36607
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1950 Türkiye genel seçimleri",
+        "plate": "40",
+        "registeredVoters": 74113,
+        "validVotes": 65961,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 23568,
+          "CHP": 21408,
+          "MP": 17675,
+          "IND": 3310
+        },
+        "partySeats": {
+          "DP": 1,
+          "CHP": 1,
+          "MP": 1
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1950 Türkiye genel seçimleri",
+        "plate": "41",
+        "registeredVoters": 201111,
+        "validVotes": 178989,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 105910,
+          "CHP": 64828,
+          "MP": 8251
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      },
+      "42": {
+        "title": "Konya'da 1950 Türkiye genel seçimleri",
+        "plate": "42",
+        "registeredVoters": 310038,
+        "validVotes": 275934,
+        "mpCount": 17,
+        "partyVotes": {
+          "DP": 163222,
+          "CHP": 111139,
+          "IND": 1573
+        },
+        "partySeats": {
+          "DP": 17
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1950 Türkiye genel seçimleri",
+        "plate": "43",
+        "registeredVoters": 191125,
+        "validVotes": 170101,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 87792,
+          "CHP": 62992,
+          "MP": 19317
+        },
+        "partySeats": {
+          "DP": 9,
+          "CHP": 1
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1950 Türkiye genel seçimleri",
+        "plate": "44",
+        "registeredVoters": 179226,
+        "validVotes": 159511,
+        "mpCount": 11,
+        "partyVotes": {
+          "CHP": 94677,
+          "DP": 64834
+        },
+        "partySeats": {
+          "CHP": 11
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1950 Türkiye genel seçimleri",
+        "plate": "45",
+        "registeredVoters": 245630,
+        "validVotes": 218611,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 128199,
+          "CHP": 90412
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1950 Türkiye genel seçimleri",
+        "plate": "46",
+        "registeredVoters": 132572,
+        "validVotes": 117989,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 52823,
+          "CHP": 39045,
+          "IND": 26121
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1950 Türkiye genel seçimleri",
+        "plate": "47",
+        "registeredVoters": 154754,
+        "validVotes": 137731,
+        "mpCount": 7,
+        "partyVotes": {
+          "IND": 47771,
+          "DP": 45078,
+          "CHP": 44882
+        },
+        "partySeats": {
+          "IND": 1,
+          "DP": 3,
+          "CHP": 3
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1950 Türkiye genel seçimleri",
+        "plate": "48",
+        "registeredVoters": 109619,
+        "validVotes": 97561,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 53719,
+          "CHP": 43842
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1950 Türkiye genel seçimleri",
+        "plate": "49",
+        "registeredVoters": 36989,
+        "validVotes": 32920,
+        "mpCount": 2,
+        "partyVotes": {
+          "DP": 16880,
+          "CHP": 16040
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1950 Türkiye genel seçimleri",
+        "plate": "51",
+        "registeredVoters": 143618,
+        "validVotes": 127820,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 70796,
+          "CHP": 55175,
+          "MP": 1849
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1950 Türkiye genel seçimleri",
+        "plate": "52",
+        "registeredVoters": 137410,
+        "validVotes": 122295,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 61184,
+          "CHP": 61111
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 6
+        }
+      },
+      "53": {
+        "title": "Rize'de 1950 Türkiye genel seçimleri",
+        "plate": "53",
+        "registeredVoters": 71295,
+        "validVotes": 63577,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 42037,
+          "CHP": 18030,
+          "OTHER": 3510
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1950 Türkiye genel seçimleri",
+        "plate": "55",
+        "registeredVoters": 192020,
+        "validVotes": 170898,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 98336,
+          "CHP": 71678,
+          "MP": 884
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1950 Türkiye genel seçimleri",
+        "plate": "56",
+        "registeredVoters": 55570,
+        "validVotes": 37507,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 22144,
+          "CHP": 15363
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1950 Türkiye genel seçimleri",
+        "plate": "57",
+        "registeredVoters": 98951,
+        "validVotes": 88066,
+        "mpCount": 5,
+        "partyVotes": {
+          "CHP": 55348,
+          "MP": 23196,
+          "DP": 9522
+        },
+        "partySeats": {
+          "CHP": 5
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1950 Türkiye genel seçimleri",
+        "plate": "58",
+        "registeredVoters": 214157,
+        "validVotes": 190600,
+        "mpCount": 13,
+        "partyVotes": {
+          "DP": 103586,
+          "CHP": 87014
+        },
+        "partySeats": {
+          "DP": 12,
+          "CHP": 1
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1950 Türkiye genel seçimleri",
+        "plate": "59",
+        "registeredVoters": 102321,
+        "validVotes": 91066,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 53660,
+          "CHP": 36916,
+          "IND": 490
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1950 Türkiye genel seçimleri",
+        "plate": "60",
+        "registeredVoters": 165239,
+        "validVotes": 147063,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 81822,
+          "CHP": 65241
+        },
+        "partySeats": {
+          "DP": 8,
+          "CHP": 1
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1950 Türkiye genel seçimleri",
+        "plate": "61",
+        "registeredVoters": 147634,
+        "validVotes": 131394,
+        "mpCount": 12,
+        "partyVotes": {
+          "CHP": 63684,
+          "DP": 60871,
+          "MP": 6839
+        },
+        "partySeats": {
+          "CHP": 9,
+          "DP": 3
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1950 Türkiye genel seçimleri",
+        "plate": "62",
+        "registeredVoters": 25054,
+        "validVotes": 22298,
+        "mpCount": 2,
+        "partyVotes": {
+          "DP": 13089,
+          "CHP": 9209
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1950 Türkiye genel seçimleri",
+        "plate": "63",
+        "registeredVoters": 121217,
+        "validVotes": 107883,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 55959,
+          "CHP": 51924
+        },
+        "partySeats": {
+          "DP": 6,
+          "CHP": 1
+        }
+      },
+      "65": {
+        "title": "Van'da 1950 Türkiye genel seçimleri",
+        "plate": "65",
+        "registeredVoters": 53721,
+        "validVotes": 47812,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 20653,
+          "CHP": 16785,
+          "IND": 10374
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1950 Türkiye genel seçimleri",
+        "plate": "66",
+        "registeredVoters": 134646,
+        "validVotes": 119835,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 68969,
+          "CHP": 50866
+        },
+        "partySeats": {
+          "DP": 6,
+          "CHP": 1
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1950 Türkiye genel seçimleri",
+        "plate": "67",
+        "registeredVoters": 190880,
+        "validVotes": 169883,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 107863,
+          "CHP": 62020
+        },
+        "partySeats": {
+          "DP": 9,
+          "CHP": 1
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1950 Türkiye genel seçimleri",
+        "plate": "07",
+        "registeredVoters": 129517,
+        "validVotes": 109643,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 67867,
+          "CHP": 37025,
+          "IND": 4751
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1950 Türkiye genel seçimleri",
+        "plate": "09",
+        "registeredVoters": 154371,
+        "validVotes": 140576,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 76896,
+          "CHP": 60860,
+          "MP": 2820
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1950 Türkiye genel seçimleri",
+        "plate": "04",
+        "registeredVoters": 59452,
+        "validVotes": 52912,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 34115,
+          "CHP": 18797
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1950 Türkiye genel seçimleri",
+        "plate": "05",
+        "registeredVoters": 71204,
+        "validVotes": 63372,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 33824,
+          "CHP": 48131
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1950 Türkiye genel seçimleri",
+        "plate": "03",
+        "registeredVoters": 160594,
+        "validVotes": 142929,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 81505,
+          "CHP": 48131,
+          "MP": 13293
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1950 Türkiye genel seçimleri",
+        "plate": "06",
+        "registeredVoters": 336127,
+        "validVotes": 299153,
+        "mpCount": 18,
+        "partyVotes": {
+          "DP": 146876,
+          "CHP": 126081,
+          "MP": 26196
+        },
+        "partySeats": {
+          "DP": 18
+        }
+      },
+      "08": {
+        "title": "Çoruh'ta 1950 Türkiye genel seçimleri",
+        "plate": "08",
+        "registeredVoters": 63384,
+        "validVotes": 56412,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 30691,
+          "CHP": 23765,
+          "MP": 1956
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "01": {
+        "title": "Seyhan'da 1950 Türkiye genel seçimleri",
+        "plate": "01",
+        "registeredVoters": 203033,
+        "validVotes": 180699,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 90720,
+          "CHP": 77189,
+          "IND": 9275,
+          "MP": 3515
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      }
+    }
+  },
+  "1954": {
+    "year": 1954,
+    "provinceCount": 64,
+    "totalMps": 541,
+    "totalValidVotes": 8957579,
+    "natVotes": {
+      "DP": 5151550,
+      "CHP": 3162196,
+      "CMP": 434085,
+      "IND": 153227,
+      "KOYLU": 56511
+    },
+    "natSeats": {
+      "DP": 503,
+      "IND": 2,
+      "CHP": 31,
+      "CMP": 5
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1954 Türkiye genel seçimleri",
+        "plate": "10",
+        "registeredVoters": 295421,
+        "validVotes": 262925,
+        "mpCount": 14,
+        "partyVotes": {
+          "DP": 163152,
+          "CHP": 91329,
+          "CMP": 7282,
+          "IND": 1162
+        },
+        "partySeats": {
+          "DP": 14
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1954 Türkiye genel seçimleri",
+        "plate": "11",
+        "registeredVoters": 73448,
+        "validVotes": 65369,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 35346,
+          "CHP": 25678,
+          "IND": 2659,
+          "CMP": 1686
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1954 Türkiye genel seçimleri",
+        "plate": "12",
+        "registeredVoters": 40312,
+        "validVotes": 31610,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 10025,
+          "IND": 8801,
+          "CHP": 8255,
+          "CMP": 4529
+        },
+        "partySeats": {
+          "DP": 2,
+          "IND": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1954 Türkiye genel seçimleri",
+        "plate": "13",
+        "registeredVoters": 36112,
+        "validVotes": 30812,
+        "mpCount": 2,
+        "partyVotes": {
+          "DP": 20707,
+          "CHP": 6904,
+          "IND": 3201
+        },
+        "partySeats": {
+          "DP": 2
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1954 Türkiye genel seçimleri",
+        "plate": "14",
+        "registeredVoters": 147361,
+        "validVotes": 123204,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 85819,
+          "CHP": 31390,
+          "CMP": 5511,
+          "IND": 484
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1954 Türkiye genel seçimleri",
+        "plate": "15",
+        "registeredVoters": 80839,
+        "validVotes": 64282,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 36743,
+          "CHP": 25510,
+          "KOYLU": 2029
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1954 Türkiye genel seçimleri",
+        "plate": "16",
+        "registeredVoters": 294004,
+        "validVotes": 251784,
+        "mpCount": 14,
+        "partyVotes": {
+          "DP": 158361,
+          "CHP": 76363,
+          "CMP": 15724,
+          "IND": 1336
+        },
+        "partySeats": {
+          "DP": 14
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1954 Türkiye genel seçimleri",
+        "plate": "17",
+        "registeredVoters": 148266,
+        "validVotes": 132061,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 80416,
+          "CHP": 41727,
+          "KOYLU": 4135,
+          "CMP": 3062,
+          "IND": 2721
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1954 Türkiye genel seçimleri",
+        "plate": "18",
+        "registeredVoters": 98338,
+        "validVotes": 84726,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 42998,
+          "CHP": 23712,
+          "CMP": 10503,
+          "KOYLU": 6097,
+          "IND": 1416
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1954 Türkiye genel seçimleri",
+        "plate": "19",
+        "registeredVoters": 177395,
+        "validVotes": 152810,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 92332,
+          "CHP": 51246,
+          "IND": 9232
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1954 Türkiye genel seçimleri",
+        "plate": "20",
+        "registeredVoters": 170873,
+        "validVotes": 148379,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 85341,
+          "CHP": 62950,
+          "IND": 88
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1954 Türkiye genel seçimleri",
+        "plate": "21",
+        "registeredVoters": 132535,
+        "validVotes": 119302,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 72907,
+          "CHP": 42333,
+          "KOYLU": 3389,
+          "IND": 673
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1954 Türkiye genel seçimleri",
+        "plate": "22",
+        "registeredVoters": 112497,
+        "validVotes": 102717,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 62916,
+          "CHP": 35624,
+          "CMP": 3821,
+          "IND": 346
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1954 Türkiye genel seçimleri",
+        "plate": "23",
+        "registeredVoters": 97531,
+        "validVotes": 85293,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 48992,
+          "CHP": 32133,
+          "KOYLU": 1784,
+          "CMP": 1399,
+          "IND": 985
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1954 Türkiye genel seçimleri",
+        "plate": "24",
+        "registeredVoters": 83070,
+        "validVotes": 69557,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 35719,
+          "CHP": 33321,
+          "IND": 517
+        },
+        "partySeats": {
+          "DP": 4,
+          "CHP": 1
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1954 Türkiye genel seçimleri",
+        "plate": "25",
+        "registeredVoters": 188996,
+        "validVotes": 166531,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 99304,
+          "CHP": 47013,
+          "CMP": 20065,
+          "IND": 149
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1954 Türkiye genel seçimleri",
+        "plate": "26",
+        "registeredVoters": 140307,
+        "validVotes": 127774,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 80598,
+          "CHP": 34294,
+          "CMP": 8767,
+          "IND": 2436,
+          "KOYLU": 1679
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1954 Türkiye genel seçimleri",
+        "plate": "27",
+        "registeredVoters": 154473,
+        "validVotes": 142785,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 83026,
+          "CHP": 58834,
+          "IND": 925
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1954 Türkiye genel seçimleri",
+        "plate": "28",
+        "registeredVoters": 140168,
+        "validVotes": 119722,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 73445,
+          "CHP": 38364,
+          "CMP": 7816,
+          "IND": 97
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1954 Türkiye genel seçimleri",
+        "plate": "29",
+        "registeredVoters": 93538,
+        "validVotes": 77904,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 38863,
+          "CHP": 32778,
+          "IND": 6263
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1954 Türkiye genel seçimleri",
+        "plate": "30",
+        "registeredVoters": 23068,
+        "validVotes": 18019,
+        "mpCount": 1,
+        "partyVotes": {
+          "DP": 9801,
+          "CHP": 4289,
+          "IND": 3929
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1954 Türkiye genel seçimleri",
+        "plate": "31",
+        "registeredVoters": 140205,
+        "validVotes": 126924,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 76136,
+          "CHP": 48746,
+          "CMP": 2034,
+          "IND": 8
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1954 Türkiye genel seçimleri",
+        "plate": "32",
+        "registeredVoters": 94543,
+        "validVotes": 83515,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 52051,
+          "CHP": 30893,
+          "IND": 571
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "33": {
+        "title": "İçel'de 1954 Türkiye genel seçimleri",
+        "plate": "33",
+        "registeredVoters": 154385,
+        "validVotes": 138818,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 73792,
+          "CHP": 50037,
+          "IND": 11485,
+          "KOYLU": 2166,
+          "CMP": 1338
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1954 Türkiye genel seçimleri",
+        "plate": "34",
+        "registeredVoters": 685091,
+        "validVotes": 539426,
+        "mpCount": 29,
+        "partyVotes": {
+          "DP": 338010,
+          "CHP": 143705,
+          "CMP": 43420,
+          "IND": 10076,
+          "KOYLU": 4215
+        },
+        "partySeats": {
+          "DP": 29
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1954 Türkiye genel seçimleri",
+        "plate": "35",
+        "registeredVoters": 427130,
+        "validVotes": 376767,
+        "mpCount": 20,
+        "partyVotes": {
+          "DP": 230522,
+          "CHP": 145871,
+          "KOYLU": 374
+        },
+        "partySeats": {
+          "DP": 20
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1954 Türkiye genel seçimleri",
+        "plate": "36",
+        "registeredVoters": 177587,
+        "validVotes": 159399,
+        "mpCount": 10,
+        "partyVotes": {
+          "CHP": 79426,
+          "DP": 61573,
+          "CMP": 18400
+        },
+        "partySeats": {
+          "CHP": 10
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1954 Türkiye genel seçimleri",
+        "plate": "37",
+        "registeredVoters": 188451,
+        "validVotes": 155988,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 92135,
+          "CHP": 45591,
+          "CMP": 16044,
+          "KOYLU": 2200,
+          "IND": 18
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1954 Türkiye genel seçimleri",
+        "plate": "38",
+        "registeredVoters": 192151,
+        "validVotes": 169976,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 104862,
+          "CHP": 57329,
+          "CMP": 7257,
+          "IND": 528
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1954 Türkiye genel seçimleri",
+        "plate": "39",
+        "registeredVoters": 99851,
+        "validVotes": 90090,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 56105,
+          "CHP": 31926,
+          "CMP": 1845,
+          "IND": 214
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1954 Türkiye genel seçimleri",
+        "plate": "40",
+        "registeredVoters": 87627,
+        "validVotes": 81192,
+        "mpCount": 5,
+        "partyVotes": {
+          "CMP": 34374,
+          "DP": 24354,
+          "CHP": 18633,
+          "IND": 3717,
+          "KOYLU": 114
+        },
+        "partySeats": {
+          "CMP": 5
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1954 Türkiye genel seçimleri",
+        "plate": "41",
+        "registeredVoters": 230590,
+        "validVotes": 202428,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 127578,
+          "CHP": 60860,
+          "CMP": 12008,
+          "IND": 1184,
+          "KOYLU": 798
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "42": {
+        "title": "Konya'da 1954 Türkiye genel seçimleri",
+        "plate": "42",
+        "registeredVoters": 355095,
+        "validVotes": 305987,
+        "mpCount": 19,
+        "partyVotes": {
+          "DP": 164002,
+          "CHP": 106497,
+          "CMP": 30376,
+          "KOYLU": 4397,
+          "IND": 715
+        },
+        "partySeats": {
+          "DP": 19
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1954 Türkiye genel seçimleri",
+        "plate": "43",
+        "registeredVoters": 155486,
+        "validVotes": 135694,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 87140,
+          "CHP": 35144,
+          "CMP": 12658,
+          "IND": 752
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1954 Türkiye genel seçimleri",
+        "plate": "44",
+        "registeredVoters": 227529,
+        "validVotes": 199098,
+        "mpCount": 12,
+        "partyVotes": {
+          "CHP": 107643,
+          "DP": 88235,
+          "KOYLU": 2171,
+          "CMP": 557,
+          "IND": 492
+        },
+        "partySeats": {
+          "CHP": 12
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1954 Türkiye genel seçimleri",
+        "plate": "45",
+        "registeredVoters": 257448,
+        "validVotes": 234833,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 151569,
+          "CHP": 76069,
+          "CMP": 7195
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1954 Türkiye genel seçimleri",
+        "plate": "46",
+        "registeredVoters": 133897,
+        "validVotes": 119767,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 65777,
+          "CHP": 43501,
+          "KOYLU": 5498,
+          "CMP": 3781,
+          "IND": 1210
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1954 Türkiye genel seçimleri",
+        "plate": "47",
+        "registeredVoters": 133897,
+        "validVotes": 126910,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 60614,
+          "CHP": 44650,
+          "IND": 21646
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1954 Türkiye genel seçimleri",
+        "plate": "48",
+        "registeredVoters": 124140,
+        "validVotes": 106341,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 64467,
+          "CHP": 41755,
+          "IND": 119
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1954 Türkiye genel seçimleri",
+        "plate": "49",
+        "registeredVoters": 48222,
+        "validVotes": 33705,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 12807,
+          "IND": 12413,
+          "CHP": 8485
+        },
+        "partySeats": {
+          "DP": 2,
+          "IND": 1
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1954 Türkiye genel seçimleri",
+        "plate": "51",
+        "registeredVoters": 152089,
+        "validVotes": 139266,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 76613,
+          "CHP": 42347,
+          "CMP": 8673,
+          "IND": 8115,
+          "KOYLU": 3518
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1954 Türkiye genel seçimleri",
+        "plate": "52",
+        "registeredVoters": 158262,
+        "validVotes": 140146,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 77361,
+          "CHP": 62785
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "53": {
+        "title": "Rize'de 1954 Türkiye genel seçimleri",
+        "plate": "53",
+        "registeredVoters": 91673,
+        "validVotes": 76216,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 52952,
+          "CHP": 19264,
+          "CMP": 4000
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1954 Türkiye genel seçimleri",
+        "plate": "55",
+        "registeredVoters": 223983,
+        "validVotes": 200784,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 121098,
+          "CHP": 75329,
+          "CMP": 4357
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1954 Türkiye genel seçimleri",
+        "plate": "56",
+        "registeredVoters": 70510,
+        "validVotes": 50333,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 33097,
+          "CHP": 14583,
+          "IND": 2653
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1954 Türkiye genel seçimleri",
+        "plate": "57",
+        "registeredVoters": 108071,
+        "validVotes": 89177,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 36987,
+          "DP": 30920,
+          "CMP": 21270
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1954 Türkiye genel seçimleri",
+        "plate": "58",
+        "registeredVoters": 243614,
+        "validVotes": 223271,
+        "mpCount": 14,
+        "partyVotes": {
+          "DP": 117204,
+          "CHP": 98996,
+          "CMP": 7071
+        },
+        "partySeats": {
+          "DP": 14
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1954 Türkiye genel seçimleri",
+        "plate": "59",
+        "registeredVoters": 115393,
+        "validVotes": 102712,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 64901,
+          "CHP": 35145,
+          "CMP": 2551,
+          "IND": 115
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1954 Türkiye genel seçimleri",
+        "plate": "60",
+        "registeredVoters": 159591,
+        "validVotes": 145917,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 80537,
+          "CHP": 65380
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1954 Türkiye genel seçimleri",
+        "plate": "61",
+        "registeredVoters": 194974,
+        "validVotes": 152303,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 94121,
+          "CHP": 53957,
+          "CMP": 4225
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1954 Türkiye genel seçimleri",
+        "plate": "62",
+        "registeredVoters": 48139,
+        "validVotes": 36591,
+        "mpCount": 3,
+        "partyVotes": {
+          "CHP": 19567,
+          "DP": 17024
+        },
+        "partySeats": {
+          "CHP": 2,
+          "DP": 1
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1954 Türkiye genel seçimleri",
+        "plate": "63",
+        "registeredVoters": 152089,
+        "validVotes": 131591,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 65070,
+          "CHP": 51127,
+          "IND": 14591,
+          "KOYLU": 803
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1954 Türkiye genel seçimleri",
+        "plate": "64",
+        "registeredVoters": 77912,
+        "validVotes": 69665,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 29973,
+          "CHP": 28042,
+          "CMP": 11650
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "65": {
+        "title": "Van'da 1954 Türkiye genel seçimleri",
+        "plate": "65",
+        "registeredVoters": 59219,
+        "validVotes": 52144,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 33637,
+          "CHP": 18507
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1954 Türkiye genel seçimleri",
+        "plate": "66",
+        "registeredVoters": 154092,
+        "validVotes": 137498,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 79733,
+          "CHP": 45653,
+          "CMP": 7862,
+          "IND": 4250
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1954 Türkiye genel seçimleri",
+        "plate": "67",
+        "registeredVoters": 222141,
+        "validVotes": 195755,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 130759,
+          "CHP": 53539,
+          "CMP": 11338,
+          "IND": 119
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1954 Türkiye genel seçimleri",
+        "plate": "09",
+        "registeredVoters": 183287,
+        "validVotes": 163125,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 105569,
+          "CHP": 53677,
+          "CMP": 3641,
+          "IND": 238
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1954 Türkiye genel seçimleri",
+        "plate": "03",
+        "registeredVoters": 173616,
+        "validVotes": 154518,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 89969,
+          "CHP": 40872,
+          "CMP": 23379,
+          "IND": 298
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1954 Türkiye genel seçimleri",
+        "plate": "04",
+        "registeredVoters": 68165,
+        "validVotes": 60667,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 42222,
+          "CHP": 17209,
+          "IND": 1236
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1954 Türkiye genel seçimleri",
+        "plate": "05",
+        "registeredVoters": 100365,
+        "validVotes": 89325,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 49015,
+          "CHP": 35825,
+          "CMP": 4322,
+          "IND": 163
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1954 Türkiye genel seçimleri",
+        "plate": "07",
+        "registeredVoters": 150463,
+        "validVotes": 133912,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 82337,
+          "CHP": 46824,
+          "IND": 4751
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1954 Türkiye genel seçimleri",
+        "plate": "06",
+        "registeredVoters": 407643,
+        "validVotes": 362802,
+        "mpCount": 21,
+        "partyVotes": {
+          "DP": 181789,
+          "CHP": 142161,
+          "CMP": 35676,
+          "KOYLU": 2966,
+          "IND": 210
+        },
+        "partySeats": {
+          "DP": 21
+        }
+      },
+      "08": {
+        "title": "Çoruh'ta 1954 Türkiye genel seçimleri",
+        "plate": "08",
+        "registeredVoters": 77978,
+        "validVotes": 67137,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 39662,
+          "CHP": 23871,
+          "IND": 3604
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "01": {
+        "title": "Seyhan'da 1954 Türkiye genel seçimleri",
+        "plate": "01",
+        "registeredVoters": 238293,
+        "validVotes": 218300,
+        "mpCount": 13,
+        "partyVotes": {
+          "DP": 107447,
+          "CHP": 99741,
+          "KOYLU": 8178,
+          "CMP": 2618,
+          "IND": 316
+        },
+        "partySeats": {
+          "DP": 13
+        }
+      }
+    }
+  },
+  "1957": {
+    "year": 1957,
+    "provinceCount": 67,
+    "totalMps": 600,
+    "totalValidVotes": 9139063,
+    "natVotes": {
+      "DP": 4384383,
+      "CHP": 3741374,
+      "HP": 355701,
+      "CMP": 651603,
+      "IND": 5803,
+      "VP": 199
+    },
+    "natSeats": {
+      "DP": 433,
+      "CHP": 162,
+      "HP": 4,
+      "CMP": 4
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1957 Türkiye genel seçimleri",
+        "plate": "10",
+        "registeredVoters": 334690,
+        "validVotes": 262604,
+        "mpCount": 15,
+        "partyVotes": {
+          "DP": 143724,
+          "CHP": 92053,
+          "HP": 22561,
+          "CMP": 4266
+        },
+        "partySeats": {
+          "DP": 15
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1957 Türkiye genel seçimleri",
+        "plate": "11",
+        "registeredVoters": 334690,
+        "validVotes": 65072,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 31751,
+          "CHP": 26686,
+          "HP": 4545,
+          "CMP": 2090
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1957 Türkiye genel seçimleri",
+        "plate": "12",
+        "registeredVoters": 47242,
+        "validVotes": 31928,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 13219,
+          "CHP": 11635,
+          "IND": 3665,
+          "CMP": 2209,
+          "HP": 1200
+        },
+        "partySeats": {
+          "DP": 2,
+          "CHP": 1
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1957 Türkiye genel seçimleri",
+        "plate": "13",
+        "registeredVoters": 40836,
+        "validVotes": 32425,
+        "mpCount": 3,
+        "partyVotes": {
+          "DP": 19750,
+          "CHP": 12136,
+          "CMP": 402,
+          "HP": 137
+        },
+        "partySeats": {
+          "DP": 3
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1957 Türkiye genel seçimleri",
+        "plate": "14",
+        "registeredVoters": 163672,
+        "validVotes": 129767,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 70223,
+          "CHP": 49932,
+          "CMP": 9598,
+          "IND": 14
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1957 Türkiye genel seçimleri",
+        "plate": "15",
+        "registeredVoters": 80802,
+        "validVotes": 62324,
+        "mpCount": 4,
+        "partyVotes": {
+          "HP": 22438,
+          "DP": 20460,
+          "CHP": 19218,
+          "CMP": 208
+        },
+        "partySeats": {
+          "HP": 4
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1957 Türkiye genel seçimleri",
+        "plate": "16",
+        "registeredVoters": 338026,
+        "validVotes": 269486,
+        "mpCount": 15,
+        "partyVotes": {
+          "DP": 156590,
+          "CHP": 78061,
+          "HP": 20296,
+          "CMP": 14345,
+          "IND": 194
+        },
+        "partySeats": {
+          "DP": 15
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1957 Türkiye genel seçimleri",
+        "plate": "17",
+        "registeredVoters": 162287,
+        "validVotes": 135667,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 75687,
+          "CHP": 48298,
+          "HP": 5847,
+          "CMP": 5835
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1957 Türkiye genel seçimleri",
+        "plate": "18",
+        "registeredVoters": 106860,
+        "validVotes": 80482,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 30177,
+          "DP": 28533,
+          "CMP": 19786,
+          "HP": 1986
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1957 Türkiye genel seçimleri",
+        "plate": "19",
+        "registeredVoters": 162287,
+        "validVotes": 156217,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 71068,
+          "CHP": 53407,
+          "CMP": 27786,
+          "HP": 3956
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1957 Türkiye genel seçimleri",
+        "plate": "20",
+        "registeredVoters": 192667,
+        "validVotes": 153821,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 78589,
+          "CHP": 68352,
+          "HP": 4785,
+          "CMP": 2095
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1957 Türkiye genel seçimleri",
+        "plate": "21",
+        "registeredVoters": 162287,
+        "validVotes": 113495,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 56309,
+          "CHP": 33820,
+          "HP": 22466,
+          "CMP": 900
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1957 Türkiye genel seçimleri",
+        "plate": "22",
+        "registeredVoters": 122324,
+        "validVotes": 103820,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 55269,
+          "CHP": 38686,
+          "CMP": 6873,
+          "HP": 2992
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1957 Türkiye genel seçimleri",
+        "plate": "23",
+        "registeredVoters": 114767,
+        "validVotes": 82421,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 36630,
+          "DP": 34433,
+          "HP": 8293,
+          "CMP": 3065
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1957 Türkiye genel seçimleri",
+        "plate": "24",
+        "registeredVoters": 93890,
+        "validVotes": 60910,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 34305,
+          "DP": 19611,
+          "CMP": 6593,
+          "HP": 401
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1957 Türkiye genel seçimleri",
+        "plate": "25",
+        "registeredVoters": 208352,
+        "validVotes": 161265,
+        "mpCount": 13,
+        "partyVotes": {
+          "DP": 80990,
+          "CHP": 52090,
+          "CMP": 22061,
+          "HP": 6124
+        },
+        "partySeats": {
+          "DP": 13
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1957 Türkiye genel seçimleri",
+        "plate": "26",
+        "registeredVoters": 173461,
+        "validVotes": 131942,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 68676,
+          "CHP": 48972,
+          "HP": 7875,
+          "CMP": 6419
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1957 Türkiye genel seçimleri",
+        "plate": "27",
+        "registeredVoters": 176236,
+        "validVotes": 147517,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 70848,
+          "CHP": 69762,
+          "HP": 4613,
+          "CMP": 2294
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1957 Türkiye genel seçimleri",
+        "plate": "28",
+        "registeredVoters": 167110,
+        "validVotes": 126641,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 55645,
+          "CHP": 53854,
+          "CMP": 12548,
+          "HP": 4594
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1957 Türkiye genel seçimleri",
+        "plate": "29",
+        "registeredVoters": 106666,
+        "validVotes": 79621,
+        "mpCount": 6,
+        "partyVotes": {
+          "CHP": 39416,
+          "DP": 38074,
+          "HP": 1151,
+          "CMP": 980
+        },
+        "partySeats": {
+          "CHP": 6
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1957 Türkiye genel seçimleri",
+        "plate": "30",
+        "registeredVoters": 25358,
+        "validVotes": 19269,
+        "mpCount": 1,
+        "partyVotes": {
+          "DP": 13068,
+          "CHP": 5907,
+          "HP": 294
+        },
+        "partySeats": {
+          "DP": 1
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1957 Türkiye genel seçimleri",
+        "plate": "31",
+        "registeredVoters": 172193,
+        "validVotes": 133335,
+        "mpCount": 9,
+        "partyVotes": {
+          "CHP": 62562,
+          "DP": 60617,
+          "HP": 7503,
+          "CMP": 2653
+        },
+        "partySeats": {
+          "CHP": 9
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1957 Türkiye genel seçimleri",
+        "plate": "32",
+        "registeredVoters": 106591,
+        "validVotes": 82069,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 36179,
+          "CHP": 26050,
+          "HP": 19265,
+          "CMP": 575
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "33": {
+        "title": "İçel'de 1957 Türkiye genel seçimleri",
+        "plate": "33",
+        "registeredVoters": 190336,
+        "validVotes": 143066,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 67205,
+          "CHP": 63075,
+          "HP": 10754,
+          "CMP": 2032
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1957 Türkiye genel seçimleri",
+        "plate": "34",
+        "registeredVoters": 979044,
+        "validVotes": 606358,
+        "mpCount": 39,
+        "partyVotes": {
+          "DP": 315967,
+          "CHP": 249097,
+          "CMP": 25779,
+          "HP": 15325,
+          "VP": 130,
+          "IND": 60
+        },
+        "partySeats": {
+          "DP": 39
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1957 Türkiye genel seçimleri",
+        "plate": "35",
+        "registeredVoters": 516672,
+        "validVotes": 397998,
+        "mpCount": 22,
+        "partyVotes": {
+          "DP": 217677,
+          "CHP": 166661,
+          "HP": 8768,
+          "CMP": 4814,
+          "VP": 69,
+          "IND": 9
+        },
+        "partySeats": {
+          "DP": 22
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1957 Türkiye genel seçimleri",
+        "plate": "36",
+        "registeredVoters": 194078,
+        "validVotes": 154345,
+        "mpCount": 12,
+        "partyVotes": {
+          "CHP": 90368,
+          "DP": 56742,
+          "HP": 6068,
+          "CMP": 1161,
+          "IND": 6
+        },
+        "partySeats": {
+          "CHP": 12
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1957 Türkiye genel seçimleri",
+        "plate": "37",
+        "registeredVoters": 202230,
+        "validVotes": 154520,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 69027,
+          "CHP": 62343,
+          "CMP": 18326,
+          "HP": 4824
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1957 Türkiye genel seçimleri",
+        "plate": "38",
+        "registeredVoters": 211800,
+        "validVotes": 159343,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 77790,
+          "CHP": 68674,
+          "CMP": 9298,
+          "HP": 3581
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1957 Türkiye genel seçimleri",
+        "plate": "39",
+        "registeredVoters": 110776,
+        "validVotes": 92955,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 49417,
+          "CHP": 36013,
+          "HP": 4204,
+          "CMP": 3319,
+          "IND": 2
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1957 Türkiye genel seçimleri",
+        "plate": "40",
+        "registeredVoters": 74182,
+        "validVotes": 60855,
+        "mpCount": 4,
+        "partyVotes": {
+          "CMP": 38422,
+          "DP": 15460,
+          "CHP": 6973
+        },
+        "partySeats": {
+          "CMP": 4
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1957 Türkiye genel seçimleri",
+        "plate": "41",
+        "registeredVoters": 129281,
+        "validVotes": 97591,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 49517,
+          "CHP": 38300,
+          "CMP": 5727,
+          "HP": 4047
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "42": {
+        "title": "Konya'da 1957 Türkiye genel seçimleri",
+        "plate": "42",
+        "registeredVoters": 416013,
+        "validVotes": 311069,
+        "mpCount": 21,
+        "partyVotes": {
+          "DP": 137709,
+          "CHP": 127132,
+          "CMP": 32501,
+          "HP": 13727
+        },
+        "partySeats": {
+          "DP": 21
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1957 Türkiye genel seçimleri",
+        "plate": "43",
+        "registeredVoters": 174169,
+        "validVotes": 141555,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 73429,
+          "CHP": 43881,
+          "CMP": 16484,
+          "HP": 7761
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1957 Türkiye genel seçimleri",
+        "plate": "44",
+        "registeredVoters": 160416,
+        "validVotes": 119734,
+        "mpCount": 9,
+        "partyVotes": {
+          "CHP": 78175,
+          "DP": 39229,
+          "HP": 1483,
+          "CMP": 847
+        },
+        "partySeats": {
+          "CHP": 9
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1957 Türkiye genel seçimleri",
+        "plate": "45",
+        "registeredVoters": 300137,
+        "validVotes": 246087,
+        "mpCount": 14,
+        "partyVotes": {
+          "DP": 139896,
+          "CHP": 81714,
+          "HP": 18422,
+          "CMP": 6055
+        },
+        "partySeats": {
+          "DP": 14
+        }
+      },
+      "46": {
+        "title": "Maraş'ta 1957 Türkiye genel seçimleri",
+        "plate": "46",
+        "registeredVoters": 153085,
+        "validVotes": 109064,
+        "mpCount": 9,
+        "partyVotes": {
+          "CHP": 49252,
+          "DP": 45890,
+          "CMP": 13922
+        },
+        "partySeats": {
+          "CHP": 9
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1957 Türkiye genel seçimleri",
+        "plate": "47",
+        "registeredVoters": 134107,
+        "validVotes": 104601,
+        "mpCount": 7,
+        "partyVotes": {
+          "CHP": 55571,
+          "DP": 48379,
+          "CMP": 651
+        },
+        "partySeats": {
+          "CHP": 7
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1957 Türkiye genel seçimleri",
+        "plate": "48",
+        "registeredVoters": 137336,
+        "validVotes": 109739,
+        "mpCount": 7,
+        "partyVotes": {
+          "DP": 60321,
+          "CHP": 47305,
+          "CMP": 1201,
+          "HP": 912
+        },
+        "partySeats": {
+          "DP": 7
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1957 Türkiye genel seçimleri",
+        "plate": "49",
+        "registeredVoters": 55529,
+        "validVotes": 44490,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 19360,
+          "CHP": 13500,
+          "HP": 6316,
+          "CMP": 3588,
+          "IND": 1726
+        },
+        "partySeats": {
+          "DP": 3,
+          "CHP": 1
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1957 Türkiye genel seçimleri",
+        "plate": "50",
+        "registeredVoters": 84186,
+        "validVotes": 68177,
+        "mpCount": 4,
+        "partyVotes": {
+          "DP": 28878,
+          "CMP": 19706,
+          "CHP": 19593
+        },
+        "partySeats": {
+          "DP": 4
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1957 Türkiye genel seçimleri",
+        "plate": "51",
+        "registeredVoters": 131692,
+        "validVotes": 100279,
+        "mpCount": 7,
+        "partyVotes": {
+          "CHP": 40817,
+          "DP": 40373,
+          "CMP": 18606,
+          "HP": 483
+        },
+        "partySeats": {
+          "CHP": 6,
+          "DP": 1
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1957 Türkiye genel seçimleri",
+        "plate": "52",
+        "registeredVoters": 185140,
+        "validVotes": 141796,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 72837,
+          "CHP": 61075,
+          "CMP": 6145,
+          "HP": 1739
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "53": {
+        "title": "Rize'de 1957 Türkiye genel seçimleri",
+        "plate": "53",
+        "registeredVoters": 110800,
+        "validVotes": 81163,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 41070,
+          "CHP": 24991,
+          "CMP": 14954,
+          "HP": 148
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1957 Türkiye genel seçimleri",
+        "plate": "54",
+        "registeredVoters": 147842,
+        "validVotes": 119175,
+        "mpCount": 8,
+        "partyVotes": {
+          "DP": 70248,
+          "CHP": 34110,
+          "HP": 8665,
+          "CMP": 6144,
+          "IND": 8
+        },
+        "partySeats": {
+          "DP": 8
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1957 Türkiye genel seçimleri",
+        "plate": "55",
+        "registeredVoters": 276008,
+        "validVotes": 211870,
+        "mpCount": 14,
+        "partyVotes": {
+          "DP": 102213,
+          "CHP": 94774,
+          "CMP": 10452,
+          "HP": 4431
+        },
+        "partySeats": {
+          "DP": 14
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1957 Türkiye genel seçimleri",
+        "plate": "56",
+        "registeredVoters": 74605,
+        "validVotes": 56507,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 27954,
+          "CHP": 24510,
+          "HP": 3620,
+          "CMP": 423
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1957 Türkiye genel seçimleri",
+        "plate": "57",
+        "registeredVoters": 112608,
+        "validVotes": 83643,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 31716,
+          "CHP": 31070,
+          "CMP": 20857
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1957 Türkiye genel seçimleri",
+        "plate": "58",
+        "registeredVoters": 270979,
+        "validVotes": 220129,
+        "mpCount": 15,
+        "partyVotes": {
+          "CHP": 116703,
+          "DP": 87126,
+          "CMP": 16300
+        },
+        "partySeats": {
+          "CHP": 15
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1957 Türkiye genel seçimleri",
+        "plate": "59",
+        "registeredVoters": 129349,
+        "validVotes": 101661,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 52440,
+          "CHP": 42058,
+          "CMP": 7147,
+          "IND": 16
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1957 Türkiye genel seçimleri",
+        "plate": "60",
+        "registeredVoters": 184601,
+        "validVotes": 149823,
+        "mpCount": 10,
+        "partyVotes": {
+          "CHP": 73054,
+          "DP": 67282,
+          "CMP": 6524,
+          "HP": 2963
+        },
+        "partySeats": {
+          "CHP": 10
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1957 Türkiye genel seçimleri",
+        "plate": "61",
+        "registeredVoters": 229851,
+        "validVotes": 132882,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 63237,
+          "CHP": 58833,
+          "CMP": 8550,
+          "HP": 2204,
+          "IND": 58
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1957 Türkiye genel seçimleri",
+        "plate": "62",
+        "registeredVoters": 51929,
+        "validVotes": 37863,
+        "mpCount": 3,
+        "partyVotes": {
+          "CHP": 20266,
+          "DP": 13178,
+          "HP": 4419
+        },
+        "partySeats": {
+          "CHP": 3
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1957 Türkiye genel seçimleri",
+        "plate": "63",
+        "registeredVoters": 166416,
+        "validVotes": 125474,
+        "mpCount": 9,
+        "partyVotes": {
+          "CHP": 65096,
+          "DP": 57017,
+          "CMP": 3136,
+          "HP": 225
+        },
+        "partySeats": {
+          "CHP": 9
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1957 Türkiye genel seçimleri",
+        "plate": "64",
+        "registeredVoters": 86009,
+        "validVotes": 68911,
+        "mpCount": 4,
+        "partyVotes": {
+          "CHP": 28846,
+          "DP": 22613,
+          "CMP": 17138,
+          "HP": 314
+        },
+        "partySeats": {
+          "CHP": 4
+        }
+      },
+      "65": {
+        "title": "Van'da 1957 Türkiye genel seçimleri",
+        "plate": "65",
+        "registeredVoters": 65756,
+        "validVotes": 52848,
+        "mpCount": 5,
+        "partyVotes": {
+          "CHP": 29950,
+          "DP": 22266,
+          "CMP": 632
+        },
+        "partySeats": {
+          "CHP": 5
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1957 Türkiye genel seçimleri",
+        "plate": "66",
+        "registeredVoters": 166850,
+        "validVotes": 136783,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 59933,
+          "CHP": 44756,
+          "CMP": 31922,
+          "HP": 172
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1957 Türkiye genel seçimleri",
+        "plate": "67",
+        "registeredVoters": 255994,
+        "validVotes": 207145,
+        "mpCount": 12,
+        "partyVotes": {
+          "DP": 110136,
+          "CHP": 76683,
+          "CMP": 17202,
+          "HP": 3124
+        },
+        "partySeats": {
+          "DP": 12
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1957 Türkiye genel seçimleri",
+        "plate": "06",
+        "registeredVoters": 580476,
+        "validVotes": 390365,
+        "mpCount": 22,
+        "partyVotes": {
+          "CHP": 178844,
+          "DP": 145836,
+          "CMP": 52250,
+          "HP": 13412,
+          "IND": 23
+        },
+        "partySeats": {
+          "CHP": 22
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1957 Türkiye genel seçimleri",
+        "plate": "04",
+        "registeredVoters": 70664,
+        "validVotes": 57980,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 29079,
+          "CHP": 24028,
+          "CMP": 4851,
+          "IND": 22
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1957 Türkiye genel seçimleri",
+        "plate": "03",
+        "registeredVoters": 198451,
+        "validVotes": 151277,
+        "mpCount": 10,
+        "partyVotes": {
+          "DP": 72811,
+          "CHP": 45271,
+          "CMP": 33195
+        },
+        "partySeats": {
+          "DP": 10
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1957 Türkiye genel seçimleri",
+        "plate": "05",
+        "registeredVoters": 110042,
+        "validVotes": 92747,
+        "mpCount": 6,
+        "partyVotes": {
+          "DP": 42922,
+          "CHP": 41877,
+          "CMP": 6853,
+          "HP": 1095
+        },
+        "partySeats": {
+          "DP": 6
+        }
+      },
+      "01": {
+        "title": "Adana'da 1957 Türkiye genel seçimleri",
+        "plate": "01",
+        "registeredVoters": 298849,
+        "validVotes": 226829,
+        "mpCount": 16,
+        "partyVotes": {
+          "CHP": 125040,
+          "DP": 96197,
+          "CMP": 4897,
+          "HP": 695
+        },
+        "partySeats": {
+          "CHP": 16
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1957 Türkiye genel seçimleri",
+        "plate": "02",
+        "registeredVoters": 92851,
+        "validVotes": 76041,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 37868,
+          "CHP": 28684,
+          "HP": 9236,
+          "CMP": 253
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1957 Türkiye genel seçimleri",
+        "plate": "09",
+        "registeredVoters": 222379,
+        "validVotes": 180961,
+        "mpCount": 11,
+        "partyVotes": {
+          "DP": 109947,
+          "CHP": 62981,
+          "HP": 4073,
+          "CMP": 3960
+        },
+        "partySeats": {
+          "DP": 11
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1957 Türkiye genel seçimleri",
+        "plate": "07",
+        "registeredVoters": 175402,
+        "validVotes": 128540,
+        "mpCount": 9,
+        "partyVotes": {
+          "DP": 65698,
+          "CHP": 52358,
+          "HP": 9065,
+          "CMP": 1419
+        },
+        "partySeats": {
+          "DP": 9
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1957 Türkiye genel seçimleri",
+        "plate": "08",
+        "registeredVoters": 87476,
+        "validVotes": 62726,
+        "mpCount": 5,
+        "partyVotes": {
+          "DP": 31180,
+          "CHP": 25063,
+          "HP": 6104,
+          "CMP": 379
+        },
+        "partySeats": {
+          "DP": 5
+        }
+      }
+    }
+  }
+}

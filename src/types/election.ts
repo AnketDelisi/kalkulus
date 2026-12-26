@@ -1,5 +1,5 @@
 export type ElectionMode = 'parliamentary' | 'presidential' | 'local';
-export type ArchiveCategory = 'general' | 'presidential' | 'local' | 'referendum';
+export type ArchiveCategory = 'general' | 'senate' | 'presidential' | 'local' | 'referendum';
 export type ArchiveElectionId =
   | '2024_local'
   | '2023_pres_r2'
@@ -16,18 +16,39 @@ export type ArchiveElectionId =
   | '2011_general'
   | '2010_ref'
   | '2009_local'
+  | '2007_ref'
   | '2007_general'
+  | '2004_local'
   | '2002_general'
+  | '1999_local'
   | '1999_general'
   | '1995_general'
+  | '1994_local'
   | '1991_general'
+  | '1989_local'
+  | '1988_ref'
+  | '1987_ref'
   | '1987_general'
+  | '1984_local'
   | '1983_general'
+  | '1982_ref'
+  | '1979_senate'
+  | '1977_senate'
   | '1977_general'
+  | '1975_senate'
+  | '1973_senate'
   | '1973_general'
   | '1969_general'
+  | '1968_senate'
+  | '1966_senate'
   | '1965_general'
-  | '1961_general';
+  | '1964_senate'
+  | '1961_senate'
+  | '1961_ref'
+  | '1961_general'
+  | '1957_general'
+  | '1954_general'
+  | '1950_general';
 export type ArchiveComparisonRef = ArchiveElectionId | 'self';
 export type BaselineId = 'blended_90_10' | '2023_general' | 'custom';
 export type LocalBaselineId = '2024_local' | 'local_50_30_20' | 'local_50_50';

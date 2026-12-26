@@ -455,6 +455,19 @@ export const ILCE_MERGES_1995: Record<string, string> = flattenMergeMap({
   ...LAW_4200_1996_MERGES
 });
 
+/** 1994 Local Election (27 Mar 1994): pre-KHK 550 (76 provs -> 906 surviving ilceler) */
+export const ILCE_MERGES_1994: Record<string, string> = flattenMergeMap({
+  ...ILCE_MERGES_1995,
+  ...KHK_550_1995_MERGES
+});
+
+export const ILCE_PROVINCE_OVERRIDES_1994: Record<string, string> = {
+  "77-altinova": "41",
+  "77-armutlu": "16",
+  "78-eskipazar": "18",
+  "78-ovacik": "18"
+};
+
 const raw1991Merges: Record<string, string> = {
   ...ILCE_MERGES_1995,
   ...KHK_550_1995_MERGES,
@@ -594,6 +607,20 @@ export const DISTRICT_RENAMES_67_PROV: Record<string, { id: string; name: string
   "35-1": { id: "35", name: "İzmir" }
 };
 
+/** 1954: 64 provinces (Adıyaman->Malatya, Sakarya->Kocaeli, Nevşehir->Niğde) */
+export const DISTRICT_MERGES_64_PROV: Record<string, string> = {
+  ...DISTRICT_MERGES_67_PROV,
+  "02-1": "44-1",
+  "54-1": "41-1",
+  "50-1": "51-1",
+};
+
+/** 1950: 63 provinces (1954 merges + Uşak->Kütahya) */
+export const DISTRICT_MERGES_63_PROV: Record<string, string> = {
+  ...DISTRICT_MERGES_64_PROV,
+  "64-1": "43-1",
+};
+
 const METRO_MERKEZ_HISTORICAL_NAMES: Record<string, string> = {
   "07-muratpasa": "Antalya Merkez",
   "09-efeler": "Aydın Merkez",
@@ -632,6 +659,13 @@ export const ILCE_RENAMES_1995: Record<string, string> = {
   ...ILCE_RENAMES_1999,
   "09-didim": "Yenihisar",
   "80-merkez": "Osmaniye"
+};
+
+export const ILCE_RENAMES_1994: Record<string, string> = {
+  ...ILCE_RENAMES_1995,
+  "77-merkez": "Yalova",
+  "78-merkez": "Karabük",
+  "79-merkez": "Kilis"
 };
 
 export const ILCE_RENAMES_1991: Record<string, string> = {
@@ -710,6 +744,19 @@ export const ILCE_RENAMES_1961_1969: Record<string, string> = {
   ...PRE_1987_BASE_RENAMES,
   "17-gokceada": "İmroz",
   "46-onikisubat": "Maraş Merkez"
+};
+
+/** Avoid "Merkez" name collisions when 02->44, 50->51, 54->41, and 64->43 are merged */
+export const ILCE_RENAMES_1954: Record<string, string> = {
+  ...ILCE_RENAMES_1961_1969,
+  "02-merkez": "Adıyaman",
+  "50-merkez": "Nevşehir",
+  "54-adapazari": "Adapazarı",
+};
+
+export const ILCE_RENAMES_1950: Record<string, string> = {
+  ...ILCE_RENAMES_1954,
+  "64-merkez": "Uşak",
 };
 
 

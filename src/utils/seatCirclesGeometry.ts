@@ -526,6 +526,81 @@ function buildIstanbulCalloutPanel(
   };
 }
 
+export const COASTAL_NUDGE_OFFSETS: Record<string, [number, number]> = {
+  '77': [-4, -6],
+};
+
+export interface LocalDotOffset {
+  dx: number;
+  dy: number;
+}
+
+/**
+ * Returns harmonious top-heavy centered row counts for a tight MP dot block.
+ */
+function getCenteredBlockRowCounts(count: number): number[] {
+  if (count <= 3) return [Math.max(0, count)];
+  if (count === 4) return [2, 2];
+  if (count === 5) return [3, 2];
+  if (count === 6) return [3, 3];
+  if (count === 7) return [4, 3];
+  if (count === 8) return [4, 4];
+  if (count === 9) return [3, 3, 3];
+  if (count === 10) return [4, 3, 3];
+  if (count === 11) return [4, 4, 3];
+  if (count === 12) return [4, 4, 4];
+  if (count === 13) return [5, 4, 4];
+  if (count === 14) return [5, 5, 4];
+  if (count === 15) return [5, 5, 5];
+  if (count === 16) return [6, 5, 5];
+  if (count === 17) return [6, 6, 5];
+  if (count === 18) return [6, 6, 6];
+
+  const cols = count <= 24 ? 6 : count <= 30 ? 7 : count <= 40 ? 8 : 12;
+  const rows = Math.ceil(count / cols);
+  const base = Math.floor(count / rows);
+  const rem = count % rows;
+  return Array.from({ length: rows }, (_, i) => base + (i < rem ? 1 : 0));
+}
+
+/**
+ * Computes tight, horizontally-centered, top-heavy row-major dot offsets around (0, 0)
+ * so the winning party cleanly occupies the top row(s).
+ */
+export function buildCenteredBlockOffsets(
+  count: number,
+  step: number,
+  dotR: number
+): { offsets: LocalDotOffset[]; halfW: number; halfH: number } {
+  if (count <= 0) {
+    return { offsets: [], halfW: 0, halfH: 0 };
+  }
+
+  const rowCounts = getCenteredBlockRowCounts(count);
+  const rows = rowCounts.length;
+  const rowPitch = step * 0.98;
+  const startY = -((rows - 1) * rowPitch) / 2;
+  const offsets: LocalDotOffset[] = [];
+  let maxCols = 0;
+
+  for (let r = 0; r < rows; r++) {
+    const rowLen = rowCounts[r];
+    if (rowLen > maxCols) maxCols = rowLen;
+    const startX = -((rowLen - 1) * step) / 2;
+    const dy = startY + r * rowPitch;
+    for (let c = 0; c < rowLen; c++) {
+      offsets.push({ dx: startX + c * step, dy });
+    }
+  }
+
+  const pad = dotR + 0.5 * (dotR / 2.45);
+  return {
+    offsets,
+    halfW: ((maxCols - 1) * step) / 2 + pad,
+    halfH: ((rows - 1) * rowPitch) / 2 + pad,
+  };
+}
+
 /**
  * Computes collision-free seat circle clusters across all parliamentary districts/provinces
  * using visual Pole of Inaccessibility anchors, deterministic AABB repulsion, and a clean
@@ -600,8 +675,8 @@ export function computeMapSeatLayouts(params: {
     isDistrictLayer && units.length > 87 ? Math.max(0.78, Math.sqrt(87 / units.length)) : 1;
   const unitScale = params.dotScale ?? (units.length <= 12 ? 2.0 : 1);
   const baseScale = Math.max(0.42, (viewportBox.w / 980) * densityScale * unitScale);
-  const step = 5.5 * baseScale;
-  const dotR = 2.35 * baseScale;
+  const step = 5.55 * baseScale;
+  const dotR = 2.45 * baseScale;
   const gap = 2.4 * baseScale;
 
   interface MutableNode {
@@ -613,10 +688,10 @@ export function computeMapSeatLayouts(params: {
     cy: number;
     halfW: number;
     halfH: number;
-    cols: number;
-    rows: number;
+    localOffsets: LocalDotOffset[];
     colors: string[];
     isIstanbul3Callout: boolean;
+    isCoastalNudge: boolean;
   }
 
   const nodes: MutableNode[] = [];
@@ -633,17 +708,20 @@ export function computeMapSeatLayouts(params: {
       (!isDistrictLayer && u.id === '34') ||
       (isDistrictLayer && !useIstanbulPanel && u.id.startsWith('34-'));
 
-    // Keep familiar Black Sea callout offsets for Istanbul <= 3 districts / 81-il;
-    // rely on Polylabel + collision avoidance everywhere else so neighbors never swap.
     const applyLegacyOffset = isIstanbul3Callout || (!isDistrictLayer && u.id === '35');
-    const [rawOffX, rawOffY] = applyLegacyOffset ? offsetMap[u.id] || [0, 0] : [0, 0];
+    const coastalOff = !applyLegacyOffset ? COASTAL_NUDGE_OFFSETS[u.id] : undefined;
+    const isCoastalNudge = Boolean(coastalOff);
+    const [rawOffX, rawOffY] = applyLegacyOffset
+      ? offsetMap[u.id] || [0, 0]
+      : coastalOff || [0, 0];
     const homeX = anchor[0] + rawOffX * baseScale;
     const homeY = anchor[1] + rawOffY * baseScale;
 
-    const cols = getSeatGridCols(colors.length);
-    const rows = Math.ceil(colors.length / cols);
-    const halfW = ((cols - 1) * step) / 2 + dotR + 0.5 * baseScale;
-    const halfH = ((rows - 1) * step) / 2 + dotR + 0.5 * baseScale;
+    const { offsets: localOffsets, halfW, halfH } = buildCenteredBlockOffsets(
+      colors.length,
+      step,
+      dotR
+    );
 
     nodes.push({
       id: u.id,
@@ -654,10 +732,10 @@ export function computeMapSeatLayouts(params: {
       cy: homeY,
       halfW,
       halfH,
-      cols,
-      rows,
+      localOffsets,
       colors,
       isIstanbul3Callout,
+      isCoastalNudge,
     });
   }
 
@@ -736,15 +814,13 @@ export function computeMapSeatLayouts(params: {
   }
 
   const leaderDistThreshold = 10 * baseScale;
+  const coastalLeaderThreshold = 28 * baseScale;
   const clusters: SeatClusterResult[] = nodes.map((n) => {
-    const startX = n.cx - ((n.cols - 1) * step) / 2;
-    const startY = n.cy - ((n.rows - 1) * step) / 2;
     const dots = n.colors.map((color, idx) => {
-      const r = Math.floor(idx / n.cols);
-      const c = idx % n.cols;
+      const off = n.localOffsets[idx];
       return {
-        x: startX + c * step,
-        y: startY + r * step,
+        x: n.cx + off.dx,
+        y: n.cy + off.dy,
         r: dotR,
         color,
       };
@@ -757,7 +833,8 @@ export function computeMapSeatLayouts(params: {
 
     const disp = Math.hypot(n.cx - n.anchor[0], n.cy - n.anchor[1]);
     let leaderLine: SeatClusterResult['leaderLine'];
-    if (n.isIstanbul3Callout || disp > leaderDistThreshold) {
+    const thresh = n.isCoastalNudge ? coastalLeaderThreshold : leaderDistThreshold;
+    if (n.isIstanbul3Callout || disp > thresh) {
       // Connect anchor to closest point on cluster bbox perimeter so stem doesn't cross dots
       const edgeX = Math.max(minX, Math.min(maxX, n.anchor[0]));
       const edgeY = Math.max(minY, Math.min(maxY, n.anchor[1]));

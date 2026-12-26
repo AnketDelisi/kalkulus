@@ -9,6 +9,9 @@ import {
 import { BaselineDataset, BaselineId, LocalBaselineId } from '../types/election';
 
 export type RawBaselineKey =
+  | 1950
+  | 1954
+  | 1957
   | 1961
   | 1965
   | 1969
@@ -30,6 +33,24 @@ export type RawBaselineKey =
   | 2019
   | 2023
   | 2024
+  | '1961_senate'
+  | '1964_senate'
+  | '1966_senate'
+  | '1968_senate'
+  | '1973_senate'
+  | '1975_senate'
+  | '1977_senate'
+  | '1979_senate'
+  | '1961_ref'
+  | '1982_ref'
+  | '1987_ref'
+  | '1988_ref'
+  | '2007_ref'
+  | '1984_local'
+  | '1989_local'
+  | '1994_local'
+  | '1999_local'
+  | '2004_local'
   | '2023_pres_r1'
   | '2023_pres_r2'
   | '2018_pres'
@@ -37,7 +58,10 @@ export type RawBaselineKey =
   | '2017_ref'
   | '2010_ref';
 const ALL_RAW_KEYS: RawBaselineKey[] = [
-  1961, 1965, 1969, 1973, 1977, 1983, 1987, 1991, 1995, 1999, 2002, 2007, 2009, 2011, 2014, '2015_june', '2015_nov', 2018, 2019, 2023, 2024,
+  1950, 1954, 1957, 1961, 1965, 1969, 1973, 1977, 1983, 1987, 1991, 1995, 1999, 2002, 2007, 2009, 2011, 2014, '2015_june', '2015_nov', 2018, 2019, 2023, 2024,
+  '1961_senate', '1964_senate', '1966_senate', '1968_senate', '1973_senate', '1975_senate', '1977_senate', '1979_senate',
+  '1961_ref', '1982_ref', '1987_ref', '1988_ref', '2007_ref',
+  '1984_local', '1989_local', '1994_local', '1999_local', '2004_local',
   '2023_pres_r1', '2023_pres_r2', '2018_pres', '2014_pres', '2017_ref', '2010_ref',
 ];
 type ParlKey = Exclude<BaselineId, 'custom'>;
@@ -107,6 +131,48 @@ export function loadRawBaseline(key: RawBaselineKey): Promise<BaselineDataset> {
       ? import('./baseline1965.json').then((m) => m.default as unknown as BaselineDataset)
       : key === 1961
       ? import('./baseline1961.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1957
+      ? import('./baseline1957.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1954
+      ? import('./baseline1954.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === 1950
+      ? import('./baseline1950.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1979_senate'
+      ? import('./baseline1979Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1977_senate'
+      ? import('./baseline1977Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1975_senate'
+      ? import('./baseline1975Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1973_senate'
+      ? import('./baseline1973Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1968_senate'
+      ? import('./baseline1968Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1966_senate'
+      ? import('./baseline1966Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1964_senate'
+      ? import('./baseline1964Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1961_senate'
+      ? import('./baseline1961Senate.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '2007_ref'
+      ? import('./baseline2007Ref.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1988_ref'
+      ? import('./baseline1988Ref.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1987_ref'
+      ? import('./baseline1987Ref.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1982_ref'
+      ? import('./baseline1982Ref.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1961_ref'
+      ? import('./baseline1961Ref.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '2004_local'
+      ? import('./baseline2004Local.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1999_local'
+      ? import('./baseline1999Local.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1994_local'
+      ? import('./baseline1994Local.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1989_local'
+      ? import('./baseline1989Local.json').then((m) => m.default as unknown as BaselineDataset)
+      : key === '1984_local'
+      ? import('./baseline1984Local.json').then((m) => m.default as unknown as BaselineDataset)
       : key === '2023_pres_r1'
       ? import('./baseline2023PresR1.json').then((m) => m.default as unknown as BaselineDataset)
       : key === '2023_pres_r2'

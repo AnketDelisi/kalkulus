@@ -168,7 +168,7 @@ function buildProjectedMapPane(
     fill:
       feat.properties.isKktc === false
         ? mutedContextFill
-        : fillById[feat.properties.id] || '#CBD5E1',
+        : fillById[feat.properties.id] || mutedContextFill,
   }));
   const borders = borderFeatures.map((f) => pathFn(f as never) || '').filter(Boolean);
 
@@ -2104,7 +2104,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     r={dot.r}
                     fill={dot.color}
                     stroke="#090A0F"
-                    strokeWidth={0.55}
+                    strokeWidth={0.5}
                   />
                 ))}
               </g>
@@ -3544,7 +3544,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                         r={dot.r}
                         fill={dot.color}
                         stroke="#090A0F"
-                        strokeWidth={0.55}
+                        strokeWidth={0.5}
                       />
                     ))}
                   </g>
@@ -4125,7 +4125,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     r={dot.r}
                     fill={dot.color}
                     stroke="#090A0F"
-                    strokeWidth={0.55}
+                    strokeWidth={0.5}
                   />
                 ))}
               </g>

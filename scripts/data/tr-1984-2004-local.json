@@ -1,0 +1,6893 @@
+{
+  "1984": {
+    "year": 1984,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 7338975,
+    "totalValidVotes": 5961984,
+    "totalInvalidVotes": 373499,
+    "natVotes": {
+      "ANAP": 2862035,
+      "SODEP": 1559361,
+      "DP": 460569,
+      "MDP": 263654,
+      "HP": 469694,
+      "SAADET": 280122,
+      "IND": 63876
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1984 Türkiye yerel seçimleri",
+        "plate": "10",
+        "registeredVoters": 67652,
+        "validVotes": 59922,
+        "invalidVotes": 2648,
+        "partyVotes": {
+          "ANAP": 30163,
+          "SODEP": 10754,
+          "DP": 9398,
+          "MDP": 5809,
+          "HP": 2161,
+          "SAADET": 1637,
+          "IND": 0
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1984 Türkiye yerel seçimleri",
+        "plate": "11",
+        "registeredVoters": 7345,
+        "validVotes": 6436,
+        "invalidVotes": 233,
+        "partyVotes": {
+          "ANAP": 3881,
+          "SODEP": 2196,
+          "DP": 194,
+          "MDP": 109,
+          "IND": 56
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1984 Türkiye yerel seçimleri",
+        "plate": "12",
+        "registeredVoters": 9258,
+        "validVotes": 7193,
+        "invalidVotes": 864,
+        "partyVotes": {
+          "ANAP": 2241,
+          "SODEP": 1912,
+          "DP": 1446,
+          "HP": 681,
+          "MDP": 457,
+          "SAADET": 456
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1984 Türkiye yerel seçimleri",
+        "plate": "13",
+        "registeredVoters": 9525,
+        "validVotes": 7435,
+        "invalidVotes": 851,
+        "partyVotes": {
+          "SODEP": 2680,
+          "ANAP": 2257,
+          "DP": 1624,
+          "MDP": 533,
+          "SAADET": 318,
+          "IND": 23
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1984 Türkiye yerel seçimleri",
+        "plate": "14",
+        "registeredVoters": 19406,
+        "validVotes": 16598,
+        "invalidVotes": 788,
+        "partyVotes": {
+          "ANAP": 8147,
+          "SODEP": 4895,
+          "MDP": 1171,
+          "HP": 1138,
+          "DP": 822,
+          "SAADET": 403,
+          "IND": 22
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1984 Türkiye yerel seçimleri",
+        "plate": "15",
+        "registeredVoters": 22095,
+        "validVotes": 19740,
+        "invalidVotes": 1150,
+        "partyVotes": {
+          "SODEP": 6798,
+          "ANAP": 6412,
+          "DP": 4500,
+          "HP": 1322,
+          "SAADET": 708
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1984 Türkiye yerel seçimleri",
+        "plate": "16",
+        "registeredVoters": 277931,
+        "validVotes": 241172,
+        "invalidVotes": 17261,
+        "partyVotes": {
+          "ANAP": 116466,
+          "SODEP": 47543,
+          "DP": 26402,
+          "HP": 22349,
+          "MDP": 16175,
+          "SAADET": 10947,
+          "IND": 1290
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1984 Türkiye yerel seçimleri",
+        "plate": "17",
+        "registeredVoters": 20765,
+        "validVotes": 18097,
+        "invalidVotes": 664,
+        "partyVotes": {
+          "ANAP": 5126,
+          "DP": 4666,
+          "IND": 4249,
+          "SODEP": 2881,
+          "MDP": 1175
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1984 Türkiye yerel seçimleri",
+        "plate": "18",
+        "registeredVoters": 16257,
+        "validVotes": 13682,
+        "invalidVotes": 761,
+        "partyVotes": {
+          "ANAP": 8355,
+          "SODEP": 2662,
+          "DP": 1370,
+          "MDP": 936,
+          "SAADET": 359
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1984 Türkiye yerel seçimleri",
+        "plate": "19",
+        "registeredVoters": 37984,
+        "validVotes": 31397,
+        "invalidVotes": 2380,
+        "partyVotes": {
+          "ANAP": 11539,
+          "MDP": 5804,
+          "HP": 5567,
+          "SODEP": 5295,
+          "DP": 1704,
+          "SAADET": 1488
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1984 Türkiye yerel seçimleri",
+        "plate": "20",
+        "registeredVoters": 62188,
+        "validVotes": 54456,
+        "invalidVotes": 3354,
+        "partyVotes": {
+          "ANAP": 19591,
+          "DP": 16528,
+          "SODEP": 10910,
+          "HP": 4762,
+          "MDP": 1306,
+          "SAADET": 1026
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1984 Türkiye yerel seçimleri",
+        "plate": "21",
+        "registeredVoters": 84670,
+        "validVotes": 54017,
+        "invalidVotes": 4629,
+        "partyVotes": {
+          "ANAP": 14262,
+          "SODEP": 13169,
+          "HP": 6644,
+          "IND": 13170,
+          "DP": 2859,
+          "SAADET": 2647,
+          "MDP": 1266
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1984 Türkiye yerel seçimleri",
+        "plate": "22",
+        "registeredVoters": 36887,
+        "validVotes": 31728,
+        "invalidVotes": 1875,
+        "partyVotes": {
+          "ANAP": 14351,
+          "SODEP": 9343,
+          "HP": 3326,
+          "DP": 2653,
+          "SAADET": 1054,
+          "MDP": 1001
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1984 Türkiye yerel seçimleri",
+        "plate": "23",
+        "registeredVoters": 65329,
+        "validVotes": 51365,
+        "invalidVotes": 3944,
+        "partyVotes": {
+          "ANAP": 29115,
+          "SODEP": 11082,
+          "MDP": 4282,
+          "SAADET": 3646,
+          "DP": 1680,
+          "HP": 976,
+          "IND": 584
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1984 Türkiye yerel seçimleri",
+        "plate": "24",
+        "registeredVoters": 26604,
+        "validVotes": 21689,
+        "invalidVotes": 1105,
+        "partyVotes": {
+          "ANAP": 13109,
+          "SODEP": 5455,
+          "DP": 1741,
+          "MDP": 499,
+          "SAADET": 472,
+          "HP": 252,
+          "IND": 161
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1984 Türkiye yerel seçimleri",
+        "plate": "25",
+        "registeredVoters": 78317,
+        "validVotes": 61484,
+        "invalidVotes": 4645,
+        "partyVotes": {
+          "ANAP": 34860,
+          "DP": 12097,
+          "SODEP": 5108,
+          "MDP": 4118,
+          "SAADET": 3122,
+          "HP": 2179
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1984 Türkiye yerel seçimleri",
+        "plate": "26",
+        "registeredVoters": 172084,
+        "validVotes": 153776,
+        "invalidVotes": 6957,
+        "partyVotes": {
+          "ANAP": 73528,
+          "SODEP": 32922,
+          "DP": 16528,
+          "HP": 14396,
+          "SAADET": 8087,
+          "MDP": 7666,
+          "IND": 649
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1984 Türkiye yerel seçimleri",
+        "plate": "27",
+        "registeredVoters": 159001,
+        "validVotes": 123162,
+        "invalidVotes": 11963,
+        "partyVotes": {
+          "ANAP": 49889,
+          "SODEP": 36284,
+          "HP": 18669,
+          "DP": 7288,
+          "SAADET": 7241,
+          "MDP": 3418,
+          "IND": 373
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1984 Türkiye yerel seçimleri",
+        "plate": "28",
+        "registeredVoters": 21311,
+        "validVotes": 18428,
+        "invalidVotes": 1138,
+        "partyVotes": {
+          "ANAP": 8538,
+          "SODEP": 6778,
+          "DP": 1247,
+          "SAADET": 712,
+          "HP": 694,
+          "MDP": 459
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1984 Türkiye yerel seçimleri",
+        "plate": "29",
+        "registeredVoters": 6611,
+        "validVotes": 5111,
+        "invalidVotes": 255,
+        "partyVotes": {
+          "ANAP": 2188,
+          "SODEP": 1439,
+          "DP": 987,
+          "IND": 391,
+          "HP": 106
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1984 Türkiye yerel seçimleri",
+        "plate": "30",
+        "registeredVoters": 5692,
+        "validVotes": 4544,
+        "invalidVotes": 359,
+        "partyVotes": {
+          "ANAP": 1858,
+          "HP": 1575,
+          "SODEP": 879,
+          "IND": 232
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1984 Türkiye yerel seçimleri",
+        "plate": "31",
+        "registeredVoters": 40174,
+        "validVotes": 32738,
+        "invalidVotes": 1736,
+        "partyVotes": {
+          "ANAP": 15154,
+          "SODEP": 6719,
+          "HP": 5148,
+          "DP": 4133,
+          "MDP": 754,
+          "SAADET": 724,
+          "IND": 106
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1984 Türkiye yerel seçimleri",
+        "plate": "32",
+        "registeredVoters": 40773,
+        "validVotes": 36035,
+        "invalidVotes": 2033,
+        "partyVotes": {
+          "ANAP": 19404,
+          "DP": 13009,
+          "SODEP": 2271,
+          "SAADET": 1351,
+          "MDP": 0
+        }
+      },
+      "33": {
+        "title": "İçel'de 1984 Türkiye yerel seçimleri",
+        "plate": "33",
+        "registeredVoters": 109389,
+        "validVotes": 89535,
+        "invalidVotes": 4173,
+        "partyVotes": {
+          "ANAP": 40076,
+          "SODEP": 24218,
+          "HP": 18307,
+          "DP": 2789,
+          "SAADET": 1809,
+          "MDP": 1624,
+          "IND": 712
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1984 Türkiye yerel seçimleri",
+        "plate": "34",
+        "registeredVoters": 2391942,
+        "validVotes": 1890000,
+        "invalidVotes": 125895,
+        "partyVotes": {
+          "ANAP": 939190,
+          "SODEP": 496723,
+          "HP": 181136,
+          "SAADET": 88249,
+          "DP": 88052,
+          "MDP": 87945,
+          "IND": 8705
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1984 Türkiye yerel seçimleri",
+        "plate": "35",
+        "registeredVoters": 682917,
+        "validVotes": 582779,
+        "invalidVotes": 32861,
+        "partyVotes": {
+          "ANAP": 279456,
+          "SODEP": 190569,
+          "HP": 41005,
+          "MDP": 32069,
+          "DP": 26310,
+          "SAADET": 11095,
+          "IND": 2275
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1984 Türkiye yerel seçimleri",
+        "plate": "36",
+        "registeredVoters": 21287,
+        "validVotes": 16537,
+        "invalidVotes": 1106,
+        "partyVotes": {
+          "SODEP": 5602,
+          "ANAP": 4363,
+          "DP": 2812,
+          "HP": 1728,
+          "MDP": 769,
+          "SAADET": 656,
+          "IND": 607
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1984 Türkiye yerel seçimleri",
+        "plate": "37",
+        "registeredVoters": 21363,
+        "validVotes": 16577,
+        "invalidVotes": 1591,
+        "partyVotes": {
+          "ANAP": 8298,
+          "SODEP": 5160,
+          "MDP": 1220,
+          "DP": 1014,
+          "HP": 885
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1984 Türkiye yerel seçimleri",
+        "plate": "38",
+        "registeredVoters": 137430,
+        "validVotes": 116858,
+        "invalidVotes": 5997,
+        "partyVotes": {
+          "ANAP": 53184,
+          "DP": 24881,
+          "SODEP": 16605,
+          "HP": 15884,
+          "MDP": 2897,
+          "SAADET": 3407,
+          "IND": 0
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1984 Türkiye yerel seçimleri",
+        "plate": "39",
+        "registeredVoters": 17704,
+        "validVotes": 15166,
+        "invalidVotes": 701,
+        "partyVotes": {
+          "SODEP": 4721,
+          "DP": 3217,
+          "ANAP": 2952,
+          "IND": 2205,
+          "HP": 1495,
+          "MDP": 576
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1984 Türkiye yerel seçimleri",
+        "plate": "40",
+        "registeredVoters": 20851,
+        "validVotes": 16708,
+        "invalidVotes": 1468,
+        "partyVotes": {
+          "ANAP": 7354,
+          "SODEP": 4010,
+          "DP": 2248,
+          "HP": 1224,
+          "SAADET": 910,
+          "MDP": 635,
+          "IND": 327
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1984 Türkiye yerel seçimleri",
+        "plate": "41",
+        "registeredVoters": 95207,
+        "validVotes": 78748,
+        "invalidVotes": 5524,
+        "partyVotes": {
+          "ANAP": 30964,
+          "SODEP": 26329,
+          "DP": 8774,
+          "HP": 5187,
+          "SAADET": 4531,
+          "MDP": 2236,
+          "IND": 927
+        }
+      },
+      "42": {
+        "title": "Konya'da 1984 Türkiye yerel seçimleri",
+        "plate": "42",
+        "registeredVoters": 162587,
+        "validVotes": 141601,
+        "invalidVotes": 7960,
+        "partyVotes": {
+          "ANAP": 78793,
+          "SAADET": 24354,
+          "SODEP": 17398,
+          "DP": 9639,
+          "MDP": 5476,
+          "HP": 4710,
+          "IND": 1231
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1984 Türkiye yerel seçimleri",
+        "plate": "43",
+        "registeredVoters": 49493,
+        "validVotes": 43949,
+        "invalidVotes": 2187,
+        "partyVotes": {
+          "ANAP": 25979,
+          "SODEP": 5795,
+          "DP": 5084,
+          "MDP": 2693,
+          "SAADET": 2258,
+          "HP": 1846,
+          "IND": 294
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1984 Türkiye yerel seçimleri",
+        "plate": "44",
+        "registeredVoters": 85771,
+        "validVotes": 67887,
+        "invalidVotes": 3996,
+        "partyVotes": {
+          "ANAP": 36681,
+          "SODEP": 16308,
+          "SAADET": 6714,
+          "HP": 2881,
+          "DP": 2498,
+          "MDP": 2165,
+          "IND": 640
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1984 Türkiye yerel seçimleri",
+        "plate": "45",
+        "registeredVoters": 53130,
+        "validVotes": 48179,
+        "invalidVotes": 2436,
+        "partyVotes": {
+          "ANAP": 26724,
+          "DP": 9598,
+          "SODEP": 7046,
+          "HP": 2325,
+          "MDP": 2486
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 1984 Türkiye yerel seçimleri",
+        "plate": "46",
+        "registeredVoters": 57087,
+        "validVotes": 46671,
+        "invalidVotes": 2848,
+        "partyVotes": {
+          "ANAP": 25175,
+          "DP": 9712,
+          "SODEP": 4952,
+          "SAADET": 4909,
+          "MDP": 969,
+          "HP": 681,
+          "IND": 273
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1984 Türkiye yerel seçimleri",
+        "plate": "47",
+        "registeredVoters": 14103,
+        "validVotes": 10634,
+        "invalidVotes": 1222,
+        "partyVotes": {
+          "ANAP": 3709,
+          "SODEP": 2605,
+          "IND": 2013,
+          "DP": 1037,
+          "MDP": 792,
+          "HP": 478
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1984 Türkiye yerel seçimleri",
+        "plate": "48",
+        "registeredVoters": 15079,
+        "validVotes": 13213,
+        "invalidVotes": 708,
+        "partyVotes": {
+          "SODEP": 5649,
+          "ANAP": 5244,
+          "HP": 1271,
+          "DP": 857,
+          "SAADET": 192
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1984 Türkiye yerel seçimleri",
+        "plate": "49",
+        "registeredVoters": 9392,
+        "validVotes": 6780,
+        "invalidVotes": 485,
+        "partyVotes": {
+          "ANAP": 2129,
+          "IND": 1970,
+          "SAADET": 933,
+          "DP": 728,
+          "SODEP": 381,
+          "MDP": 346,
+          "HP": 293
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1984 Türkiye yerel seçimleri",
+        "plate": "50",
+        "registeredVoters": 20166,
+        "validVotes": 16641,
+        "invalidVotes": 1204,
+        "partyVotes": {
+          "ANAP": 6590,
+          "SODEP": 3500,
+          "DP": 3022,
+          "SAADET": 2004,
+          "IND": 1525
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1984 Türkiye yerel seçimleri",
+        "plate": "51",
+        "registeredVoters": 19441,
+        "validVotes": 16142,
+        "invalidVotes": 995,
+        "partyVotes": {
+          "MDP": 4263,
+          "ANAP": 3934,
+          "SODEP": 3758,
+          "DP": 1902,
+          "SAADET": 1331,
+          "HP": 743,
+          "IND": 211
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1984 Türkiye yerel seçimleri",
+        "plate": "52",
+        "registeredVoters": 24121,
+        "validVotes": 19996,
+        "invalidVotes": 1060,
+        "partyVotes": {
+          "SODEP": 6615,
+          "ANAP": 6300,
+          "DP": 5846,
+          "HP": 438,
+          "SAADET": 362,
+          "MDP": 321,
+          "IND": 114
+        }
+      },
+      "53": {
+        "title": "Rize'de 1984 Türkiye yerel seçimleri",
+        "plate": "53",
+        "registeredVoters": 18881,
+        "validVotes": 15044,
+        "invalidVotes": 872,
+        "partyVotes": {
+          "ANAP": 6554,
+          "SODEP": 4134,
+          "DP": 2888,
+          "HP": 780,
+          "SAADET": 590,
+          "IND": 98
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1984 Türkiye yerel seçimleri",
+        "plate": "54",
+        "registeredVoters": 69291,
+        "validVotes": 59055,
+        "invalidVotes": 2886,
+        "partyVotes": {
+          "ANAP": 25419,
+          "SODEP": 18283,
+          "DP": 7666,
+          "SAADET": 3174,
+          "HP": 2426,
+          "MDP": 2087
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1984 Türkiye yerel seçimleri",
+        "plate": "55",
+        "registeredVoters": 100681,
+        "validVotes": 81160,
+        "invalidVotes": 4762,
+        "partyVotes": {
+          "ANAP": 35135,
+          "SODEP": 28019,
+          "DP": 12997,
+          "SAADET": 2707,
+          "HP": 2302,
+          "MDP": 0
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1984 Türkiye yerel seçimleri",
+        "plate": "56",
+        "registeredVoters": 14709,
+        "validVotes": 12105,
+        "invalidVotes": 860,
+        "partyVotes": {
+          "ANAP": 4057,
+          "DP": 2878,
+          "SAADET": 2313,
+          "SODEP": 1584,
+          "MDP": 1105,
+          "HP": 168
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1984 Türkiye yerel seçimleri",
+        "plate": "57",
+        "registeredVoters": 9305,
+        "validVotes": 8030,
+        "invalidVotes": 546,
+        "partyVotes": {
+          "ANAP": 3139,
+          "IND": 1685,
+          "SODEP": 1604,
+          "HP": 1247,
+          "DP": 405
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1984 Türkiye yerel seçimleri",
+        "plate": "58",
+        "registeredVoters": 71305,
+        "validVotes": 60485,
+        "invalidVotes": 2270,
+        "partyVotes": {
+          "ANAP": 36030,
+          "SODEP": 12870,
+          "SAADET": 6201,
+          "HP": 2419,
+          "MDP": 1487,
+          "DP": 1267,
+          "IND": 211
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1984 Türkiye yerel seçimleri",
+        "plate": "59",
+        "registeredVoters": 27375,
+        "validVotes": 23734,
+        "invalidVotes": 1240,
+        "partyVotes": {
+          "ANAP": 10442,
+          "SODEP": 6645,
+          "DP": 3235,
+          "HP": 1537,
+          "MDP": 877,
+          "SAADET": 815,
+          "IND": 183
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1984 Türkiye yerel seçimleri",
+        "plate": "60",
+        "registeredVoters": 28717,
+        "validVotes": 24383,
+        "invalidVotes": 1826,
+        "partyVotes": {
+          "ANAP": 11872,
+          "DP": 5059,
+          "SODEP": 4016,
+          "SAADET": 2682,
+          "HP": 754
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1984 Türkiye yerel seçimleri",
+        "plate": "61",
+        "registeredVoters": 48200,
+        "validVotes": 39053,
+        "invalidVotes": 1343,
+        "partyVotes": {
+          "ANAP": 19069,
+          "SODEP": 8644,
+          "HP": 5652,
+          "DP": 2730,
+          "SAADET": 1830,
+          "MDP": 1128
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1984 Türkiye yerel seçimleri",
+        "plate": "62",
+        "registeredVoters": 21287,
+        "validVotes": 3853,
+        "invalidVotes": 220,
+        "partyVotes": {
+          "SODEP": 1381,
+          "IND": 1511,
+          "ANAP": 726,
+          "HP": 166,
+          "DP": 69
+        }
+      },
+      "63": {
+        "title": "Urfa'da 1984 Türkiye yerel seçimleri",
+        "plate": "63",
+        "registeredVoters": 50730,
+        "validVotes": 32773,
+        "invalidVotes": 3618,
+        "partyVotes": {
+          "SAADET": 11379,
+          "ANAP": 7163,
+          "SODEP": 3419,
+          "HP": 3257,
+          "DP": 2566,
+          "IND": 3502,
+          "MDP": 1487
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1984 Türkiye yerel seçimleri",
+        "plate": "64",
+        "registeredVoters": 36602,
+        "validVotes": 32039,
+        "invalidVotes": 2351,
+        "partyVotes": {
+          "ANAP": 12433,
+          "SODEP": 9531,
+          "DP": 4900,
+          "HP": 2175,
+          "SAADET": 1975,
+          "MDP": 887,
+          "IND": 138
+        }
+      },
+      "65": {
+        "title": "Van'da 1984 Türkiye yerel seçimleri",
+        "plate": "65",
+        "registeredVoters": 31037,
+        "validVotes": 22758,
+        "invalidVotes": 2424,
+        "partyVotes": {
+          "SAADET": 5265,
+          "IND": 4148,
+          "MDP": 3403,
+          "SODEP": 3249,
+          "ANAP": 3118,
+          "HP": 2197,
+          "DP": 1378
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1984 Türkiye yerel seçimleri",
+        "plate": "66",
+        "registeredVoters": 15167,
+        "validVotes": 13107,
+        "invalidVotes": 646,
+        "partyVotes": {
+          "ANAP": 8417,
+          "SAADET": 1735,
+          "SODEP": 1648,
+          "DP": 688,
+          "HP": 263,
+          "MDP": 257,
+          "IND": 99
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1984 Türkiye yerel seçimleri",
+        "plate": "67",
+        "registeredVoters": 50928,
+        "validVotes": 43360,
+        "invalidVotes": 3260,
+        "partyVotes": {
+          "ANAP": 16969,
+          "SODEP": 13783,
+          "HP": 5825,
+          "DP": 3632,
+          "SAADET": 1917,
+          "MDP": 1234
+        }
+      },
+      "01": {
+        "title": "Adana'da 1984 Türkiye yerel seçimleri",
+        "plate": "01",
+        "registeredVoters": 281937,
+        "validVotes": 220287,
+        "invalidVotes": 12726,
+        "partyVotes": {
+          "ANAP": 93985,
+          "SODEP": 78547,
+          "HP": 19415,
+          "SAADET": 9959,
+          "DP": 7055,
+          "MDP": 6685,
+          "IND": 2051
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1984 Türkiye yerel seçimleri",
+        "plate": "02",
+        "registeredVoters": 22645,
+        "validVotes": 17596,
+        "invalidVotes": 1503,
+        "partyVotes": {
+          "MDP": 4638,
+          "ANAP": 3737,
+          "DP": 3195,
+          "HP": 3047,
+          "SODEP": 1713,
+          "SAADET": 1266
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1984 Türkiye yerel seçimleri",
+        "plate": "04",
+        "registeredVoters": 12564,
+        "validVotes": 8681,
+        "invalidVotes": 632,
+        "partyVotes": {
+          "ANAP": 3420,
+          "MDP": 3212,
+          "SAADET": 1332,
+          "SODEP": 410,
+          "DP": 307
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1984 Türkiye yerel seçimleri",
+        "plate": "03",
+        "registeredVoters": 36327,
+        "validVotes": 31515,
+        "invalidVotes": 1891,
+        "partyVotes": {
+          "ANAP": 17453,
+          "MDP": 3493,
+          "SODEP": 2539,
+          "DP": 2417,
+          "HP": 2315,
+          "SAADET": 1235,
+          "IND": 2063
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1984 Türkiye yerel seçimleri",
+        "plate": "05",
+        "registeredVoters": 21998,
+        "validVotes": 18272,
+        "invalidVotes": 1464,
+        "partyVotes": {
+          "ANAP": 10843,
+          "SODEP": 5505,
+          "DP": 710,
+          "HP": 628,
+          "SAADET": 387,
+          "MDP": 199
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1984 Türkiye yerel seçimleri",
+        "plate": "06",
+        "registeredVoters": 921111,
+        "validVotes": 737210,
+        "invalidVotes": 42158,
+        "partyVotes": {
+          "ANAP": 391975,
+          "SODEP": 243354,
+          "HP": 32278,
+          "DP": 30034,
+          "SAADET": 20167,
+          "MDP": 18240,
+          "IND": 1162
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1984 Türkiye yerel seçimleri",
+        "plate": "08",
+        "registeredVoters": 6785,
+        "validVotes": 5895,
+        "invalidVotes": 282,
+        "partyVotes": {
+          "SODEP": 2302,
+          "ANAP": 2153,
+          "DP": 678,
+          "MDP": 581,
+          "SAADET": 181
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1984 Türkiye yerel seçimleri",
+        "plate": "07",
+        "registeredVoters": 104900,
+        "validVotes": 88577,
+        "invalidVotes": 6166,
+        "partyVotes": {
+          "ANAP": 44454,
+          "SODEP": 19090,
+          "DP": 14780,
+          "HP": 4681,
+          "MDP": 3365,
+          "SAADET": 2010,
+          "IND": 197
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1984 Türkiye yerel seçimleri",
+        "plate": "09",
+        "registeredVoters": 40174,
+        "validVotes": 38206,
+        "invalidVotes": 1543,
+        "partyVotes": {
+          "ANAP": 15943,
+          "SODEP": 9172,
+          "DP": 6139,
+          "MDP": 2869,
+          "HP": 1700,
+          "SAADET": 890,
+          "IND": 1493
+        }
+      }
+    }
+  },
+  "1989": {
+    "year": 1989,
+    "expectedProvinceCount": 67,
+    "provinceCount": 67,
+    "totalRegisteredVoters": 10885861,
+    "totalValidVotes": 7640100,
+    "totalInvalidVotes": 370922,
+    "natVotes": {
+      "DP": 1587287,
+      "CHP": 2745706,
+      "ANAP": 1718381,
+      "SAADET": 730894,
+      "DSP": 578076,
+      "MHP": 213041,
+      "IDP": 38522,
+      "IND": 28193
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1989 Türkiye yerel seçimleri",
+        "plate": "10",
+        "registeredVoters": 97918,
+        "validVotes": 74646,
+        "invalidVotes": 2834,
+        "partyVotes": {
+          "DP": 29266,
+          "CHP": 22675,
+          "ANAP": 15625,
+          "SAADET": 3840,
+          "DSP": 1979,
+          "MHP": 976,
+          "IDP": 245,
+          "IND": 40
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1989 Türkiye yerel seçimleri",
+        "plate": "11",
+        "registeredVoters": 10177,
+        "validVotes": 8357,
+        "invalidVotes": 281,
+        "partyVotes": {
+          "CHP": 3736,
+          "DP": 2375,
+          "ANAP": 1357,
+          "DSP": 509,
+          "SAADET": 190,
+          "MHP": 190
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1989 Türkiye yerel seçimleri",
+        "plate": "12",
+        "registeredVoters": 15791,
+        "validVotes": 10077,
+        "invalidVotes": 1628,
+        "partyVotes": {
+          "CHP": 2502,
+          "DP": 2392,
+          "IND": 2338,
+          "ANAP": 1619,
+          "SAADET": 1027,
+          "MHP": 199,
+          "DSP": 0
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1989 Türkiye yerel seçimleri",
+        "plate": "13",
+        "registeredVoters": 13311,
+        "validVotes": 10405,
+        "invalidVotes": 541,
+        "partyVotes": {
+          "ANAP": 5385,
+          "CHP": 3439,
+          "SAADET": 649,
+          "DP": 527,
+          "DSP": 331,
+          "MHP": 74
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1989 Türkiye yerel seçimleri",
+        "plate": "14",
+        "registeredVoters": 28348,
+        "validVotes": 22135,
+        "invalidVotes": 660,
+        "partyVotes": {
+          "CHP": 9685,
+          "DP": 5894,
+          "ANAP": 4939,
+          "SAADET": 853,
+          "DSP": 475,
+          "MHP": 289
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1989 Türkiye yerel seçimleri",
+        "plate": "15",
+        "registeredVoters": 29790,
+        "validVotes": 24336,
+        "invalidVotes": 919,
+        "partyVotes": {
+          "CHP": 8447,
+          "DP": 6524,
+          "ANAP": 5786,
+          "DSP": 1523,
+          "SAADET": 1343,
+          "MHP": 567,
+          "IDP": 146
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1989 Türkiye yerel seçimleri",
+        "plate": "16",
+        "registeredVoters": 436322,
+        "validVotes": 323121,
+        "invalidVotes": 18133,
+        "partyVotes": {
+          "DP": 103893,
+          "CHP": 79016,
+          "ANAP": 62983,
+          "DSP": 41376,
+          "SAADET": 27787,
+          "MHP": 5905,
+          "IDP": 1959,
+          "IND": 202
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1989 Türkiye yerel seçimleri",
+        "plate": "17",
+        "registeredVoters": 29688,
+        "validVotes": 23662,
+        "invalidVotes": 463,
+        "partyVotes": {
+          "CHP": 13118,
+          "ANAP": 5230,
+          "DP": 4243,
+          "DSP": 351,
+          "SAADET": 342,
+          "MHP": 276,
+          "IDP": 102
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1989 Türkiye yerel seçimleri",
+        "plate": "18",
+        "registeredVoters": 22699,
+        "validVotes": 18505,
+        "invalidVotes": 726,
+        "partyVotes": {
+          "DP": 7759,
+          "MHP": 4496,
+          "ANAP": 2926,
+          "SAADET": 1726,
+          "CHP": 1508,
+          "IDP": 90
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1989 Türkiye yerel seçimleri",
+        "plate": "19",
+        "registeredVoters": 57908,
+        "validVotes": 46051,
+        "invalidVotes": 1545,
+        "partyVotes": {
+          "CHP": 16038,
+          "ANAP": 13561,
+          "DP": 10267,
+          "SAADET": 3665,
+          "DSP": 1178,
+          "MHP": 1033,
+          "IDP": 309
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1989 Türkiye yerel seçimleri",
+        "plate": "20",
+        "registeredVoters": 104814,
+        "validVotes": 82226,
+        "invalidVotes": 2740,
+        "partyVotes": {
+          "CHP": 31246,
+          "DP": 29105,
+          "ANAP": 17065,
+          "DSP": 2049,
+          "SAADET": 1779,
+          "MHP": 663,
+          "IDP": 319
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1989 Türkiye yerel seçimleri",
+        "plate": "21",
+        "registeredVoters": 129406,
+        "validVotes": 72696,
+        "invalidVotes": 8691,
+        "partyVotes": {
+          "CHP": 18498,
+          "SAADET": 15327,
+          "DSP": 12533,
+          "IND": 12958,
+          "ANAP": 7997,
+          "DP": 4662,
+          "MHP": 721
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1989 Türkiye yerel seçimleri",
+        "plate": "22",
+        "registeredVoters": 51701,
+        "validVotes": 35880,
+        "invalidVotes": 3152,
+        "partyVotes": {
+          "CHP": 15313,
+          "ANAP": 7021,
+          "DP": 6181,
+          "IND": 2864,
+          "DSP": 2774,
+          "SAADET": 1579,
+          "IDP": 148
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1989 Türkiye yerel seçimleri",
+        "plate": "23",
+        "registeredVoters": 91933,
+        "validVotes": 62463,
+        "invalidVotes": 4912,
+        "partyVotes": {
+          "MHP": 13528,
+          "SAADET": 12921,
+          "DP": 12592,
+          "CHP": 11589,
+          "ANAP": 7778,
+          "IND": 3120,
+          "IDP": 474,
+          "DSP": 461
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1989 Türkiye yerel seçimleri",
+        "plate": "24",
+        "registeredVoters": 38428,
+        "validVotes": 27964,
+        "invalidVotes": 744,
+        "partyVotes": {
+          "MHP": 7761,
+          "DP": 7303,
+          "CHP": 6792,
+          "ANAP": 4335,
+          "SAADET": 1212,
+          "DSP": 561
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1989 Türkiye yerel seçimleri",
+        "plate": "25",
+        "registeredVoters": 110122,
+        "validVotes": 74430,
+        "invalidVotes": 3552,
+        "partyVotes": {
+          "DP": 26773,
+          "SAADET": 16814,
+          "MHP": 13703,
+          "ANAP": 9761,
+          "CHP": 4648,
+          "DSP": 2133,
+          "IDP": 598
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1989 Türkiye yerel seçimleri",
+        "plate": "26",
+        "registeredVoters": 237964,
+        "validVotes": 185038,
+        "invalidVotes": 6834,
+        "partyVotes": {
+          "CHP": 79767,
+          "DP": 51869,
+          "ANAP": 35396,
+          "SAADET": 7193,
+          "DSP": 7175,
+          "MHP": 2170,
+          "IDP": 1405,
+          "IND": 63
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1989 Türkiye yerel seçimleri",
+        "plate": "27",
+        "registeredVoters": 238879,
+        "validVotes": 167086,
+        "invalidVotes": 9617,
+        "partyVotes": {
+          "CHP": 69323,
+          "DP": 52407,
+          "ANAP": 22406,
+          "SAADET": 11815,
+          "DSP": 6264,
+          "MHP": 3743,
+          "IDP": 1098,
+          "IND": 30
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1989 Türkiye yerel seçimleri",
+        "plate": "28",
+        "registeredVoters": 31694,
+        "validVotes": 24150,
+        "invalidVotes": 932,
+        "partyVotes": {
+          "CHP": 10100,
+          "SAADET": 5535,
+          "ANAP": 4481,
+          "DP": 3076,
+          "MHP": 554,
+          "DSP": 294,
+          "IDP": 110
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1989 Türkiye yerel seçimleri",
+        "plate": "29",
+        "registeredVoters": 9363,
+        "validVotes": 7059,
+        "invalidVotes": 262,
+        "partyVotes": {
+          "DP": 2827,
+          "CHP": 1643,
+          "ANAP": 1289,
+          "MHP": 757,
+          "SAADET": 370,
+          "DSP": 173
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1989 Türkiye yerel seçimleri",
+        "plate": "30",
+        "registeredVoters": 10129,
+        "validVotes": 7359,
+        "invalidVotes": 440,
+        "partyVotes": {
+          "ANAP": 3154,
+          "CHP": 3070,
+          "DP": 1019,
+          "SAADET": 66,
+          "MHP": 34,
+          "IDP": 16,
+          "DSP": 0
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1989 Türkiye yerel seçimleri",
+        "plate": "31",
+        "registeredVoters": 59660,
+        "validVotes": 44441,
+        "invalidVotes": 1909,
+        "partyVotes": {
+          "CHP": 17516,
+          "ANAP": 15849,
+          "DP": 8740,
+          "SAADET": 953,
+          "MHP": 716,
+          "DSP": 633,
+          "IND": 34
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1989 Türkiye yerel seçimleri",
+        "plate": "32",
+        "registeredVoters": 57636,
+        "validVotes": 46351,
+        "invalidVotes": 1143,
+        "partyVotes": {
+          "DP": 31843,
+          "ANAP": 6477,
+          "CHP": 4261,
+          "SAADET": 2236,
+          "MHP": 1278,
+          "IDP": 256,
+          "DSP": 0
+        }
+      },
+      "33": {
+        "title": "İçel'de 1989 Türkiye yerel seçimleri",
+        "plate": "33",
+        "registeredVoters": 175357,
+        "validVotes": 120357,
+        "invalidVotes": 5733,
+        "partyVotes": {
+          "CHP": 61008,
+          "ANAP": 37691,
+          "DP": 8479,
+          "SAADET": 6843,
+          "DSP": 4396,
+          "MHP": 1438,
+          "IDP": 454,
+          "IND": 48
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1989 Türkiye yerel seçimleri",
+        "plate": "34",
+        "registeredVoters": 3520723,
+        "validVotes": 2277364,
+        "invalidVotes": 115639,
+        "partyVotes": {
+          "CHP": 818756,
+          "ANAP": 594845,
+          "DP": 315591,
+          "DSP": 278294,
+          "SAADET": 238745,
+          "MHP": 22278,
+          "IDP": 7241,
+          "IND": 1614
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1989 Türkiye yerel seçimleri",
+        "plate": "35",
+        "registeredVoters": 981771,
+        "validVotes": 698389,
+        "invalidVotes": 28688,
+        "partyVotes": {
+          "CHP": 365980,
+          "ANAP": 169672,
+          "DP": 97183,
+          "DSP": 39186,
+          "SAADET": 18815,
+          "MHP": 5326,
+          "IDP": 2227
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1989 Türkiye yerel seçimleri",
+        "plate": "36",
+        "registeredVoters": 30198,
+        "validVotes": 20045,
+        "invalidVotes": 1226,
+        "partyVotes": {
+          "CHP": 8999,
+          "ANAP": 7983,
+          "DSP": 1863,
+          "DP": 479,
+          "SAADET": 315,
+          "MHP": 267,
+          "IDP": 139
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1989 Türkiye yerel seçimleri",
+        "plate": "37",
+        "registeredVoters": 29419,
+        "validVotes": 20077,
+        "invalidVotes": 1494,
+        "partyVotes": {
+          "CHP": 7263,
+          "DP": 6089,
+          "ANAP": 2260,
+          "MHP": 1673,
+          "DSP": 1389,
+          "SAADET": 761,
+          "IND": 552,
+          "IDP": 90
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1989 Türkiye yerel seçimleri",
+        "plate": "38",
+        "registeredVoters": 202819,
+        "validVotes": 139952,
+        "invalidVotes": 7515,
+        "partyVotes": {
+          "CHP": 38836,
+          "ANAP": 37059,
+          "DP": 32230,
+          "SAADET": 15216,
+          "MHP": 9118,
+          "DSP": 6589,
+          "IDP": 904
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1989 Türkiye yerel seçimleri",
+        "plate": "39",
+        "registeredVoters": 23106,
+        "validVotes": 17694,
+        "invalidVotes": 1058,
+        "partyVotes": {
+          "CHP": 5297,
+          "DP": 5056,
+          "ANAP": 3900,
+          "DSP": 2655,
+          "SAADET": 294,
+          "MHP": 174,
+          "IND": 260,
+          "IDP": 58
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1989 Türkiye yerel seçimleri",
+        "plate": "40",
+        "registeredVoters": 35404,
+        "validVotes": 25072,
+        "invalidVotes": 1151,
+        "partyVotes": {
+          "CHP": 9661,
+          "MHP": 5009,
+          "DP": 4168,
+          "ANAP": 2881,
+          "SAADET": 2037,
+          "DSP": 1316,
+          "IDP": 0
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1989 Türkiye yerel seçimleri",
+        "plate": "41",
+        "registeredVoters": 142833,
+        "validVotes": 103357,
+        "invalidVotes": 4145,
+        "partyVotes": {
+          "CHP": 33239,
+          "DP": 29513,
+          "DSP": 15199,
+          "ANAP": 13534,
+          "SAADET": 9628,
+          "MHP": 1743,
+          "IDP": 482,
+          "IND": 19
+        }
+      },
+      "42": {
+        "title": "Konya'da 1989 Türkiye yerel seçimleri",
+        "plate": "42",
+        "registeredVoters": 251975,
+        "validVotes": 183911,
+        "invalidVotes": 8513,
+        "partyVotes": {
+          "SAADET": 76621,
+          "DP": 44568,
+          "ANAP": 31091,
+          "CHP": 15294,
+          "MHP": 8033,
+          "DSP": 7282,
+          "IDP": 1022
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1989 Türkiye yerel seçimleri",
+        "plate": "43",
+        "registeredVoters": 70255,
+        "validVotes": 52257,
+        "invalidVotes": 2406,
+        "partyVotes": {
+          "DP": 27778,
+          "ANAP": 9473,
+          "SAADET": 6017,
+          "CHP": 5888,
+          "DSP": 1802,
+          "MHP": 754,
+          "IDP": 484,
+          "IND": 61
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1989 Türkiye yerel seçimleri",
+        "plate": "44",
+        "registeredVoters": 130580,
+        "validVotes": 87284,
+        "invalidVotes": 4262,
+        "partyVotes": {
+          "ANAP": 38478,
+          "CHP": 24854,
+          "SAADET": 9898,
+          "MHP": 5729,
+          "DP": 5477,
+          "DSP": 2055,
+          "IDP": 660,
+          "IND": 133
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1989 Türkiye yerel seçimleri",
+        "plate": "45",
+        "registeredVoters": 77522,
+        "validVotes": 64125,
+        "invalidVotes": 2615,
+        "partyVotes": {
+          "DP": 22406,
+          "CHP": 21302,
+          "ANAP": 10873,
+          "SAADET": 6612,
+          "DSP": 2023,
+          "MHP": 652,
+          "IDP": 257
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 1989 Türkiye yerel seçimleri",
+        "plate": "46",
+        "registeredVoters": 82303,
+        "validVotes": 62723,
+        "invalidVotes": 2339,
+        "partyVotes": {
+          "SAADET": 17910,
+          "DP": 17316,
+          "MHP": 13466,
+          "ANAP": 9947,
+          "CHP": 3430,
+          "DSP": 433,
+          "IDP": 221
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1989 Türkiye yerel seçimleri",
+        "plate": "47",
+        "registeredVoters": 20207,
+        "validVotes": 13617,
+        "invalidVotes": 801,
+        "partyVotes": {
+          "CHP": 5161,
+          "SAADET": 2582,
+          "ANAP": 2293,
+          "DP": 2180,
+          "DSP": 1274,
+          "MHP": 127
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1989 Türkiye yerel seçimleri",
+        "plate": "48",
+        "registeredVoters": 20476,
+        "validVotes": 15867,
+        "invalidVotes": 795,
+        "partyVotes": {
+          "CHP": 7578,
+          "ANAP": 4534,
+          "DP": 2789,
+          "DSP": 543,
+          "SAADET": 262,
+          "MHP": 116,
+          "IDP": 45
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1989 Türkiye yerel seçimleri",
+        "plate": "49",
+        "registeredVoters": 17214,
+        "validVotes": 10768,
+        "invalidVotes": 745,
+        "partyVotes": {
+          "DP": 4024,
+          "SAADET": 4019,
+          "ANAP": 1388,
+          "CHP": 1099,
+          "DSP": 225,
+          "IND": 13
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1989 Türkiye yerel seçimleri",
+        "plate": "50",
+        "registeredVoters": 26939,
+        "validVotes": 20101,
+        "invalidVotes": 691,
+        "partyVotes": {
+          "DP": 10042,
+          "ANAP": 4850,
+          "SAADET": 3155,
+          "CHP": 1320,
+          "MHP": 396,
+          "DSP": 250,
+          "IDP": 88
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1989 Türkiye yerel seçimleri",
+        "plate": "51",
+        "registeredVoters": 27144,
+        "validVotes": 20602,
+        "invalidVotes": 921,
+        "partyVotes": {
+          "CHP": 8436,
+          "DP": 4585,
+          "SAADET": 2740,
+          "ANAP": 2312,
+          "MHP": 2014,
+          "DSP": 515
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1989 Türkiye yerel seçimleri",
+        "plate": "52",
+        "registeredVoters": 37801,
+        "validVotes": 28091,
+        "invalidVotes": 1172,
+        "partyVotes": {
+          "CHP": 10451,
+          "DSP": 7612,
+          "DP": 5103,
+          "ANAP": 3545,
+          "SAADET": 770,
+          "MHP": 456,
+          "IDP": 154
+        }
+      },
+      "53": {
+        "title": "Rize'de 1989 Türkiye yerel seçimleri",
+        "plate": "53",
+        "registeredVoters": 29691,
+        "validVotes": 21779,
+        "invalidVotes": 627,
+        "partyVotes": {
+          "DP": 7332,
+          "SAADET": 4851,
+          "ANAP": 3726,
+          "DSP": 3237,
+          "CHP": 2406,
+          "MHP": 227
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1989 Türkiye yerel seçimleri",
+        "plate": "54",
+        "registeredVoters": 95514,
+        "validVotes": 70070,
+        "invalidVotes": 2377,
+        "partyVotes": {
+          "CHP": 25245,
+          "DP": 20005,
+          "ANAP": 12873,
+          "SAADET": 7650,
+          "DSP": 3174,
+          "MHP": 914,
+          "IDP": 209
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1989 Türkiye yerel seçimleri",
+        "plate": "55",
+        "registeredVoters": 158887,
+        "validVotes": 114153,
+        "invalidVotes": 4243,
+        "partyVotes": {
+          "CHP": 44002,
+          "DP": 38585,
+          "ANAP": 15179,
+          "SAADET": 7032,
+          "DSP": 5574,
+          "MHP": 3315,
+          "IDP": 466
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1989 Türkiye yerel seçimleri",
+        "plate": "56",
+        "registeredVoters": 23637,
+        "validVotes": 16798,
+        "invalidVotes": 1339,
+        "partyVotes": {
+          "CHP": 5656,
+          "ANAP": 4745,
+          "SAADET": 4146,
+          "DP": 1417,
+          "DSP": 554,
+          "MHP": 272,
+          "IND": 8,
+          "IDP": 0
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1989 Türkiye yerel seçimleri",
+        "plate": "57",
+        "registeredVoters": 14085,
+        "validVotes": 11072,
+        "invalidVotes": 418,
+        "partyVotes": {
+          "CHP": 4462,
+          "DSP": 2754,
+          "ANAP": 2495,
+          "DP": 1007,
+          "SAADET": 340,
+          "IND": 14,
+          "MHP": 0
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1989 Türkiye yerel seçimleri",
+        "plate": "58",
+        "registeredVoters": 102477,
+        "validVotes": 76993,
+        "invalidVotes": 3353,
+        "partyVotes": {
+          "SAADET": 27985,
+          "CHP": 20789,
+          "ANAP": 16299,
+          "MHP": 5832,
+          "DP": 3571,
+          "DSP": 1682,
+          "IDP": 746,
+          "IND": 89
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1989 Türkiye yerel seçimleri",
+        "plate": "59",
+        "registeredVoters": 39634,
+        "validVotes": 29446,
+        "invalidVotes": 1179,
+        "partyVotes": {
+          "CHP": 10691,
+          "DP": 9728,
+          "ANAP": 6147,
+          "DSP": 1490,
+          "SAADET": 1282,
+          "IDP": 77,
+          "IND": 31
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1989 Türkiye yerel seçimleri",
+        "plate": "60",
+        "registeredVoters": 42755,
+        "validVotes": 31272,
+        "invalidVotes": 1407,
+        "partyVotes": {
+          "DP": 11220,
+          "ANAP": 6725,
+          "CHP": 5883,
+          "SAADET": 4316,
+          "MHP": 2382,
+          "DSP": 462,
+          "IDP": 284
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1989 Türkiye yerel seçimleri",
+        "plate": "61",
+        "registeredVoters": 65214,
+        "validVotes": 46532,
+        "invalidVotes": 1866,
+        "partyVotes": {
+          "CHP": 18154,
+          "DP": 12162,
+          "ANAP": 8156,
+          "SAADET": 3596,
+          "DSP": 2931,
+          "MHP": 1315,
+          "IDP": 218
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1989 Türkiye yerel seçimleri",
+        "plate": "62",
+        "registeredVoters": 8836,
+        "validVotes": 5636,
+        "invalidVotes": 521,
+        "partyVotes": {
+          "IND": 2745,
+          "CHP": 2136,
+          "DSP": 451,
+          "ANAP": 150,
+          "SAADET": 57,
+          "MHP": 51,
+          "DP": 46,
+          "IDP": 0
+        }
+      },
+      "63": {
+        "title": "Şanlıurfa'da 1989 Türkiye yerel seçimleri",
+        "plate": "63",
+        "registeredVoters": 77741,
+        "validVotes": 46017,
+        "invalidVotes": 4365,
+        "partyVotes": {
+          "SAADET": 17026,
+          "CHP": 11373,
+          "DP": 7994,
+          "ANAP": 6961,
+          "DSP": 2221,
+          "IDP": 442
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1989 Türkiye yerel seçimleri",
+        "plate": "64",
+        "registeredVoters": 52311,
+        "validVotes": 41017,
+        "invalidVotes": 1732,
+        "partyVotes": {
+          "CHP": 15515,
+          "DP": 13399,
+          "ANAP": 7761,
+          "SAADET": 2159,
+          "DSP": 1209,
+          "MHP": 798,
+          "IDP": 176
+        }
+      },
+      "65": {
+        "title": "Van'da 1989 Türkiye yerel seçimleri",
+        "plate": "65",
+        "registeredVoters": 52706,
+        "validVotes": 35700,
+        "invalidVotes": 2392,
+        "partyVotes": {
+          "SAADET": 9482,
+          "DP": 9426,
+          "DSP": 6052,
+          "CHP": 4462,
+          "ANAP": 3047,
+          "IDP": 2741,
+          "MHP": 457,
+          "IND": 33
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1989 Türkiye yerel seçimleri",
+        "plate": "66",
+        "registeredVoters": 23852,
+        "validVotes": 18439,
+        "invalidVotes": 757,
+        "partyVotes": {
+          "MHP": 9064,
+          "ANAP": 3799,
+          "CHP": 1512,
+          "SAADET": 1447,
+          "DP": 1324,
+          "IDP": 1016,
+          "DSP": 277
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1989 Türkiye yerel seçimleri",
+        "plate": "67",
+        "registeredVoters": 70312,
+        "validVotes": 49587,
+        "invalidVotes": 2399,
+        "partyVotes": {
+          "CHP": 14234,
+          "DP": 14029,
+          "ANAP": 10608,
+          "DSP": 6895,
+          "SAADET": 3213,
+          "MHP": 340,
+          "IDP": 268
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1989 Türkiye yerel seçimleri",
+        "plate": "02",
+        "registeredVoters": 43720,
+        "validVotes": 29724,
+        "invalidVotes": 1424,
+        "partyVotes": {
+          "CHP": 8102,
+          "DP": 7201,
+          "SAADET": 6450,
+          "ANAP": 5885,
+          "MHP": 1143,
+          "IDP": 943
+        }
+      },
+      "01": {
+        "title": "Adana'da 1989 Türkiye yerel seçimleri",
+        "plate": "01",
+        "registeredVoters": 435602,
+        "validVotes": 280501,
+        "invalidVotes": 14346,
+        "partyVotes": {
+          "CHP": 112556,
+          "ANAP": 80810,
+          "DP": 53113,
+          "DSP": 16770,
+          "SAADET": 12933,
+          "MHP": 2899,
+          "IDP": 1420
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1989 Türkiye yerel seçimleri",
+        "plate": "04",
+        "registeredVoters": 21199,
+        "validVotes": 11631,
+        "invalidVotes": 1480,
+        "partyVotes": {
+          "CHP": 3185,
+          "DP": 2169,
+          "DSP": 2082,
+          "ANAP": 1623,
+          "SAADET": 1619,
+          "IND": 391,
+          "MHP": 311,
+          "IDP": 251
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1989 Türkiye yerel seçimleri",
+        "plate": "03",
+        "registeredVoters": 49291,
+        "validVotes": 37648,
+        "invalidVotes": 1637,
+        "partyVotes": {
+          "DP": 17305,
+          "ANAP": 10264,
+          "CHP": 4957,
+          "SAADET": 1872,
+          "DSP": 1472,
+          "IDP": 956,
+          "MHP": 822
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1989 Türkiye yerel seçimleri",
+        "plate": "05",
+        "registeredVoters": 29218,
+        "validVotes": 23370,
+        "invalidVotes": 897,
+        "partyVotes": {
+          "DP": 9380,
+          "CHP": 6551,
+          "ANAP": 5473,
+          "SAADET": 977,
+          "MHP": 574,
+          "DSP": 294,
+          "IDP": 121
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1989 Türkiye yerel seçimleri",
+        "plate": "06",
+        "registeredVoters": 1382505,
+        "validVotes": 1074252,
+        "invalidVotes": 51779,
+        "partyVotes": {
+          "CHP": 474349,
+          "DP": 218893,
+          "ANAP": 216485,
+          "SAADET": 62968,
+          "DSP": 53776,
+          "MHP": 41694,
+          "IDP": 5554,
+          "IND": 533
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1989 Türkiye yerel seçimleri",
+        "plate": "08",
+        "registeredVoters": 10516,
+        "validVotes": 8037,
+        "invalidVotes": 376,
+        "partyVotes": {
+          "CHP": 3342,
+          "DP": 2372,
+          "ANAP": 1935,
+          "SAADET": 217,
+          "DSP": 171,
+          "IDP": 0
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1989 Türkiye yerel seçimleri",
+        "plate": "07",
+        "registeredVoters": 179930,
+        "validVotes": 135090,
+        "invalidVotes": 3912,
+        "partyVotes": {
+          "DP": 52287,
+          "CHP": 45117,
+          "ANAP": 25982,
+          "DSP": 5135,
+          "SAADET": 4277,
+          "MHP": 1644,
+          "IDP": 648
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1989 Türkiye yerel seçimleri",
+        "plate": "09",
+        "registeredVoters": 58501,
+        "validVotes": 45245,
+        "invalidVotes": 1529,
+        "partyVotes": {
+          "DP": 16729,
+          "CHP": 13245,
+          "ANAP": 10224,
+          "SAADET": 2537,
+          "DSP": 1740,
+          "MHP": 585,
+          "IDP": 185
+        }
+      }
+    }
+  },
+  "1994": {
+    "year": 1994,
+    "expectedProvinceCount": 76,
+    "provinceCount": 76,
+    "totalRegisteredVoters": 14037680,
+    "totalValidVotes": 11811018,
+    "totalInvalidVotes": 781380,
+    "natVotes": {
+      "DP": 1929154,
+      "ANAP": 2567708,
+      "SAADET": 2689211,
+      "DSP": 1143663,
+      "IND": 29970,
+      "SHP": 2149269,
+      "CHP": 430706,
+      "MHP": 657125,
+      "BBP": 107357,
+      "VP": 22677,
+      "OTHER": 48524,
+      "MP": 35527
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1994 Türkiye yerel seçimleri",
+        "plate": "10",
+        "registeredVoters": 114480,
+        "validVotes": 102725,
+        "invalidVotes": 5444,
+        "partyVotes": {
+          "DP": 30755,
+          "ANAP": 24132,
+          "SAADET": 13891,
+          "DSP": 7623,
+          "IND": 7315,
+          "SHP": 7068,
+          "CHP": 6088,
+          "MHP": 4289,
+          "BBP": 661,
+          "VP": 546,
+          "OTHER": 357
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1994 Türkiye yerel seçimleri",
+        "plate": "11",
+        "registeredVoters": 12972,
+        "validVotes": 11794,
+        "invalidVotes": 580,
+        "partyVotes": {
+          "DP": 3132,
+          "ANAP": 3021,
+          "SHP": 2250,
+          "CHP": 1386,
+          "SAADET": 1238,
+          "DSP": 419,
+          "MHP": 332,
+          "VP": 16
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1994 Türkiye yerel seçimleri",
+        "plate": "12",
+        "registeredVoters": 24948,
+        "validVotes": 19292,
+        "invalidVotes": 2403,
+        "partyVotes": {
+          "SAADET": 7712,
+          "DP": 4067,
+          "SHP": 3632,
+          "ANAP": 2048,
+          "MHP": 1555,
+          "BBP": 241,
+          "VP": 37
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1994 Türkiye yerel seçimleri",
+        "plate": "13",
+        "registeredVoters": 15151,
+        "validVotes": 11636,
+        "invalidVotes": 1959,
+        "partyVotes": {
+          "SAADET": 3363,
+          "SHP": 2784,
+          "DP": 2554,
+          "ANAP": 1590,
+          "MHP": 759,
+          "CHP": 242,
+          "DSP": 212,
+          "IND": 102,
+          "VP": 30,
+          "OTHER": 0
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1994 Türkiye yerel seçimleri",
+        "plate": "14",
+        "registeredVoters": 39999,
+        "validVotes": 36326,
+        "invalidVotes": 1473,
+        "partyVotes": {
+          "SHP": 9069,
+          "ANAP": 7756,
+          "DP": 6108,
+          "SAADET": 5275,
+          "MHP": 3671,
+          "DSP": 2907,
+          "CHP": 1350,
+          "OTHER": 109,
+          "VP": 81
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1994 Türkiye yerel seçimleri",
+        "plate": "15",
+        "registeredVoters": 33939,
+        "validVotes": 31132,
+        "invalidVotes": 1417,
+        "partyVotes": {
+          "SHP": 7551,
+          "DP": 7054,
+          "DSP": 5486,
+          "ANAP": 4649,
+          "SAADET": 3918,
+          "MHP": 952,
+          "CHP": 739,
+          "BBP": 457,
+          "IND": 281,
+          "VP": 45
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1994 Türkiye yerel seçimleri",
+        "plate": "16",
+        "registeredVoters": 590162,
+        "validVotes": 518917,
+        "invalidVotes": 35692,
+        "partyVotes": {
+          "ANAP": 144309,
+          "DP": 123734,
+          "SAADET": 96113,
+          "DSP": 94228,
+          "SHP": 32313,
+          "MHP": 16160,
+          "CHP": 5130,
+          "MP": 2184,
+          "BBP": 1409,
+          "OTHER": 2081,
+          "VP": 955,
+          "IND": 301
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1994 Türkiye yerel seçimleri",
+        "plate": "17",
+        "registeredVoters": 36675,
+        "validVotes": 32921,
+        "invalidVotes": 1550,
+        "partyVotes": {
+          "CHP": 9943,
+          "ANAP": 7173,
+          "DP": 5559,
+          "SHP": 4094,
+          "MHP": 2865,
+          "DSP": 1914,
+          "SAADET": 1143,
+          "OTHER": 182,
+          "VP": 48
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1994 Türkiye yerel seçimleri",
+        "plate": "18",
+        "registeredVoters": 28140,
+        "validVotes": 25771,
+        "invalidVotes": 1171,
+        "partyVotes": {
+          "MHP": 9138,
+          "DP": 6208,
+          "SAADET": 5185,
+          "ANAP": 3483,
+          "SHP": 700,
+          "BBP": 413,
+          "DSP": 409,
+          "CHP": 150,
+          "OTHER": 43,
+          "VP": 42
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1994 Türkiye yerel seçimleri",
+        "plate": "19",
+        "registeredVoters": 73877,
+        "validVotes": 67661,
+        "invalidVotes": 2719,
+        "partyVotes": {
+          "SAADET": 23121,
+          "SHP": 20982,
+          "ANAP": 15830,
+          "DP": 2826,
+          "MHP": 1829,
+          "DSP": 1201,
+          "CHP": 960,
+          "BBP": 715,
+          "IND": 101,
+          "VP": 96
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1994 Türkiye yerel seçimleri",
+        "plate": "20",
+        "registeredVoters": 133721,
+        "validVotes": 119514,
+        "invalidVotes": 6910,
+        "partyVotes": {
+          "CHP": 34063,
+          "DP": 22608,
+          "ANAP": 21250,
+          "SAADET": 19305,
+          "DSP": 9456,
+          "SHP": 7710,
+          "MHP": 3463,
+          "BBP": 475,
+          "OTHER": 595,
+          "IND": 336,
+          "VP": 253
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1994 Türkiye yerel seçimleri",
+        "plate": "21",
+        "registeredVoters": 169466,
+        "validVotes": 86302,
+        "invalidVotes": 33452,
+        "partyVotes": {
+          "SAADET": 31865,
+          "ANAP": 18826,
+          "DP": 13691,
+          "SHP": 12588,
+          "MHP": 3755,
+          "CHP": 1846,
+          "IND": 1837,
+          "OTHER": 674,
+          "BBP": 672,
+          "VP": 548
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1994 Türkiye yerel seçimleri",
+        "plate": "22",
+        "registeredVoters": 66315,
+        "validVotes": 59489,
+        "invalidVotes": 2707,
+        "partyVotes": {
+          "CHP": 18595,
+          "DP": 10211,
+          "ANAP": 8961,
+          "DSP": 7267,
+          "MHP": 4911,
+          "SHP": 4306,
+          "SAADET": 4229,
+          "IND": 655,
+          "BBP": 139,
+          "VP": 114,
+          "OTHER": 101
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1994 Türkiye yerel seçimleri",
+        "plate": "23",
+        "registeredVoters": 123562,
+        "validVotes": 102500,
+        "invalidVotes": 7629,
+        "partyVotes": {
+          "SAADET": 35487,
+          "MHP": 31093,
+          "SHP": 13944,
+          "DP": 7254,
+          "ANAP": 7222,
+          "BBP": 5755,
+          "DSP": 1311,
+          "VP": 434
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1994 Türkiye yerel seçimleri",
+        "plate": "24",
+        "registeredVoters": 38860,
+        "validVotes": 31874,
+        "invalidVotes": 1234,
+        "partyVotes": {
+          "MHP": 10765,
+          "SAADET": 7751,
+          "ANAP": 5510,
+          "SHP": 5106,
+          "DP": 1580,
+          "CHP": 616,
+          "DSP": 448,
+          "VP": 98
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1994 Türkiye yerel seçimleri",
+        "plate": "25",
+        "registeredVoters": 133846,
+        "validVotes": 111942,
+        "invalidVotes": 7140,
+        "partyVotes": {
+          "SAADET": 41965,
+          "MHP": 28370,
+          "ANAP": 23775,
+          "DP": 10129,
+          "BBP": 1978,
+          "SHP": 1838,
+          "DSP": 1516,
+          "OTHER": 991,
+          "MP": 593,
+          "CHP": 575,
+          "VP": 212
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1994 Türkiye yerel seçimleri",
+        "plate": "26",
+        "registeredVoters": 282758,
+        "validVotes": 256919,
+        "invalidVotes": 11494,
+        "partyVotes": {
+          "DP": 52665,
+          "DSP": 52128,
+          "ANAP": 49045,
+          "SAADET": 35615,
+          "SHP": 26984,
+          "CHP": 21371,
+          "MHP": 13131,
+          "IND": 2933,
+          "MP": 930,
+          "OTHER": 1142,
+          "BBP": 546,
+          "VP": 429
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1994 Türkiye yerel seçimleri",
+        "plate": "27",
+        "registeredVoters": 325128,
+        "validVotes": 255113,
+        "invalidVotes": 24324,
+        "partyVotes": {
+          "SHP": 70466,
+          "SAADET": 69817,
+          "ANAP": 37042,
+          "DP": 27423,
+          "MHP": 19067,
+          "DSP": 16534,
+          "CHP": 9866,
+          "BBP": 1731,
+          "OTHER": 1366,
+          "MP": 1003,
+          "VP": 798
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1994 Türkiye yerel seçimleri",
+        "plate": "28",
+        "registeredVoters": 38251,
+        "validVotes": 33144,
+        "invalidVotes": 1902,
+        "partyVotes": {
+          "ANAP": 10540,
+          "SHP": 9370,
+          "SAADET": 6022,
+          "DP": 4080,
+          "CHP": 1234,
+          "DSP": 826,
+          "MHP": 706,
+          "BBP": 311,
+          "VP": 55
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1994 Türkiye yerel seçimleri",
+        "plate": "29",
+        "registeredVoters": 11863,
+        "validVotes": 10425,
+        "invalidVotes": 462,
+        "partyVotes": {
+          "DP": 3140,
+          "ANAP": 2203,
+          "MHP": 2098,
+          "SAADET": 1917,
+          "SHP": 1048,
+          "VP": 19,
+          "OTHER": 0
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1994 Türkiye yerel seçimleri",
+        "plate": "30",
+        "registeredVoters": 13996,
+        "validVotes": 9975,
+        "invalidVotes": 2471,
+        "partyVotes": {
+          "SHP": 3490,
+          "ANAP": 2571,
+          "DP": 2406,
+          "SAADET": 1464,
+          "VP": 44
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1994 Türkiye yerel seçimleri",
+        "plate": "31",
+        "registeredVoters": 70640,
+        "validVotes": 61163,
+        "invalidVotes": 2679,
+        "partyVotes": {
+          "ANAP": 18163,
+          "SHP": 17862,
+          "DP": 13987,
+          "SAADET": 5435,
+          "CHP": 3083,
+          "MHP": 1795,
+          "DSP": 395,
+          "OTHER": 177,
+          "MP": 170,
+          "VP": 96
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1994 Türkiye yerel seçimleri",
+        "plate": "32",
+        "registeredVoters": 71572,
+        "validVotes": 64199,
+        "invalidVotes": 3351,
+        "partyVotes": {
+          "DP": 23845,
+          "ANAP": 12732,
+          "SAADET": 11547,
+          "MHP": 11498,
+          "SHP": 2910,
+          "CHP": 875,
+          "BBP": 624,
+          "VP": 168
+        }
+      },
+      "33": {
+        "title": "İçel'de 1994 Türkiye yerel seçimleri",
+        "plate": "33",
+        "registeredVoters": 239391,
+        "validVotes": 176698,
+        "invalidVotes": 17169,
+        "partyVotes": {
+          "ANAP": 65879,
+          "SHP": 41531,
+          "DP": 20470,
+          "SAADET": 14184,
+          "CHP": 13972,
+          "DSP": 9817,
+          "MHP": 9037,
+          "VP": 591,
+          "BBP": 481,
+          "MP": 371,
+          "OTHER": 365
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1994 Türkiye yerel seçimleri",
+        "plate": "34",
+        "registeredVoters": 4585817,
+        "validVotes": 3865126,
+        "invalidVotes": 213780,
+        "partyVotes": {
+          "SAADET": 973704,
+          "ANAP": 855897,
+          "SHP": 784693,
+          "DP": 597461,
+          "DSP": 478612,
+          "MHP": 72121,
+          "CHP": 54028,
+          "BBP": 13662,
+          "MP": 12294,
+          "OTHER": 15054,
+          "VP": 5215,
+          "IND": 2388
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1994 Türkiye yerel seçimleri",
+        "plate": "35",
+        "registeredVoters": 1245691,
+        "validVotes": 1061184,
+        "invalidVotes": 71524,
+        "partyVotes": {
+          "DP": 297472,
+          "SHP": 281721,
+          "ANAP": 208607,
+          "DSP": 159394,
+          "SAADET": 74120,
+          "CHP": 26909,
+          "OTHER": 5342,
+          "MP": 2776,
+          "IND": 2678,
+          "VP": 2165
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1994 Türkiye yerel seçimleri",
+        "plate": "36",
+        "registeredVoters": 32060,
+        "validVotes": 25142,
+        "invalidVotes": 2020,
+        "partyVotes": {
+          "MHP": 7987,
+          "SHP": 5634,
+          "DP": 3924,
+          "ANAP": 3813,
+          "SAADET": 1828,
+          "CHP": 1618,
+          "BBP": 229,
+          "VP": 109
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1994 Türkiye yerel seçimleri",
+        "plate": "37",
+        "registeredVoters": 33981,
+        "validVotes": 29631,
+        "invalidVotes": 1905,
+        "partyVotes": {
+          "MHP": 7415,
+          "SHP": 5881,
+          "DP": 5378,
+          "ANAP": 4063,
+          "DSP": 3724,
+          "SAADET": 1789,
+          "CHP": 1113,
+          "OTHER": 189,
+          "VP": 79
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1994 Türkiye yerel seçimleri",
+        "plate": "38",
+        "registeredVoters": 256656,
+        "validVotes": 221202,
+        "invalidVotes": 15322,
+        "partyVotes": {
+          "SAADET": 68665,
+          "MHP": 56546,
+          "ANAP": 33800,
+          "SHP": 27747,
+          "DP": 16882,
+          "DSP": 8773,
+          "CHP": 5368,
+          "BBP": 1413,
+          "OTHER": 937,
+          "MP": 733,
+          "VP": 338
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1994 Türkiye yerel seçimleri",
+        "plate": "39",
+        "registeredVoters": 26765,
+        "validVotes": 24419,
+        "invalidVotes": 869,
+        "partyVotes": {
+          "SHP": 7143,
+          "ANAP": 6224,
+          "DP": 4000,
+          "MHP": 2394,
+          "DSP": 1843,
+          "CHP": 1348,
+          "SAADET": 751,
+          "IND": 614,
+          "OTHER": 45,
+          "BBP": 32,
+          "VP": 25
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1994 Türkiye yerel seçimleri",
+        "plate": "40",
+        "registeredVoters": 38462,
+        "validVotes": 33659,
+        "invalidVotes": 1578,
+        "partyVotes": {
+          "MHP": 9713,
+          "SHP": 9015,
+          "ANAP": 5919,
+          "SAADET": 4463,
+          "DP": 1739,
+          "DSP": 1706,
+          "CHP": 959,
+          "VP": 82,
+          "OTHER": 63
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1994 Türkiye yerel seçimleri",
+        "plate": "41",
+        "registeredVoters": 119255,
+        "validVotes": 103310,
+        "invalidVotes": 6598,
+        "partyVotes": {
+          "SHP": 31487,
+          "SAADET": 26688,
+          "DP": 20780,
+          "ANAP": 10087,
+          "DSP": 8966,
+          "CHP": 2477,
+          "MHP": 2043,
+          "BBP": 286,
+          "OTHER": 206,
+          "MP": 180,
+          "VP": 110
+        }
+      },
+      "42": {
+        "title": "Konya'da 1994 Türkiye yerel seçimleri",
+        "plate": "42",
+        "registeredVoters": 302033,
+        "validVotes": 266484,
+        "invalidVotes": 15384,
+        "partyVotes": {
+          "SAADET": 130353,
+          "ANAP": 86956,
+          "MHP": 21058,
+          "DP": 11202,
+          "DSP": 5173,
+          "SHP": 4971,
+          "MP": 2580,
+          "BBP": 1605,
+          "CHP": 1190,
+          "OTHER": 781,
+          "VP": 316,
+          "IND": 299
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1994 Türkiye yerel seçimleri",
+        "plate": "43",
+        "registeredVoters": 85553,
+        "validVotes": 76600,
+        "invalidVotes": 3582,
+        "partyVotes": {
+          "SAADET": 24000,
+          "ANAP": 19503,
+          "DP": 19937,
+          "DSP": 6210,
+          "MHP": 2448,
+          "SHP": 1896,
+          "BBP": 1163,
+          "CHP": 712,
+          "OTHER": 417,
+          "MP": 206,
+          "VP": 108
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1994 Türkiye yerel seçimleri",
+        "plate": "44",
+        "registeredVoters": 146242,
+        "validVotes": 122293,
+        "invalidVotes": 5885,
+        "partyVotes": {
+          "SAADET": 50796,
+          "ANAP": 27957,
+          "SHP": 23218,
+          "DP": 7770,
+          "MHP": 5019,
+          "DSP": 2382,
+          "CHP": 1862,
+          "BBP": 1768,
+          "MP": 676,
+          "OTHER": 439,
+          "IND": 254,
+          "VP": 152
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1994 Türkiye yerel seçimleri",
+        "plate": "45",
+        "registeredVoters": 103741,
+        "validVotes": 91171,
+        "invalidVotes": 6500,
+        "partyVotes": {
+          "ANAP": 23221,
+          "DP": 23747,
+          "SAADET": 18782,
+          "SHP": 12035,
+          "DSP": 5132,
+          "MHP": 5110,
+          "CHP": 1985,
+          "BBP": 493,
+          "OTHER": 522,
+          "VP": 144
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 1994 Türkiye yerel seçimleri",
+        "plate": "46",
+        "registeredVoters": 105221,
+        "validVotes": 88133,
+        "invalidVotes": 5089,
+        "partyVotes": {
+          "SAADET": 29040,
+          "ANAP": 28739,
+          "DP": 17422,
+          "MHP": 6310,
+          "SHP": 2336,
+          "BBP": 2256,
+          "DSP": 911,
+          "CHP": 442,
+          "MP": 224,
+          "OTHER": 311,
+          "VP": 142
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1994 Türkiye yerel seçimleri",
+        "plate": "47",
+        "registeredVoters": 24901,
+        "validVotes": 19015,
+        "invalidVotes": 2820,
+        "partyVotes": {
+          "DP": 6324,
+          "SAADET": 5058,
+          "SHP": 3880,
+          "ANAP": 3204,
+          "MHP": 412,
+          "OTHER": 91,
+          "VP": 46
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1994 Türkiye yerel seçimleri",
+        "plate": "48",
+        "registeredVoters": 24282,
+        "validVotes": 21949,
+        "invalidVotes": 1191,
+        "partyVotes": {
+          "SHP": 6611,
+          "ANAP": 6155,
+          "DP": 5711,
+          "CHP": 1395,
+          "DSP": 1031,
+          "MHP": 457,
+          "SAADET": 452,
+          "VP": 86,
+          "OTHER": 51
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1994 Türkiye yerel seçimleri",
+        "plate": "49",
+        "registeredVoters": 20449,
+        "validVotes": 14863,
+        "invalidVotes": 1550,
+        "partyVotes": {
+          "SAADET": 6522,
+          "MHP": 3038,
+          "DP": 3016,
+          "ANAP": 1486,
+          "SHP": 405,
+          "BBP": 356,
+          "VP": 40
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1994 Türkiye yerel seçimleri",
+        "plate": "50",
+        "registeredVoters": 30408,
+        "validVotes": 26193,
+        "invalidVotes": 810,
+        "partyVotes": {
+          "SAADET": 11833,
+          "DP": 8741,
+          "ANAP": 4934,
+          "DSP": 300,
+          "CHP": 157,
+          "BBP": 142,
+          "OTHER": 56,
+          "VP": 30,
+          "MHP": 0,
+          "SHP": 0,
+          "IND": 0
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1994 Türkiye yerel seçimleri",
+        "plate": "51",
+        "registeredVoters": 30725,
+        "validVotes": 27015,
+        "invalidVotes": 1416,
+        "partyVotes": {
+          "SHP": 8965,
+          "MHP": 8083,
+          "SAADET": 5266,
+          "DP": 2356,
+          "ANAP": 944,
+          "CHP": 680,
+          "DSP": 395,
+          "BBP": 238,
+          "VP": 88,
+          "OTHER": 0
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1994 Türkiye yerel seçimleri",
+        "plate": "52",
+        "registeredVoters": 48677,
+        "validVotes": 40728,
+        "invalidVotes": 1824,
+        "partyVotes": {
+          "ANAP": 14087,
+          "SHP": 7468,
+          "CHP": 6167,
+          "DP": 5253,
+          "MHP": 2601,
+          "SAADET": 2425,
+          "DSP": 2131,
+          "BBP": 320,
+          "OTHER": 214,
+          "VP": 62
+        }
+      },
+      "53": {
+        "title": "Rize'de 1994 Türkiye yerel seçimleri",
+        "plate": "53",
+        "registeredVoters": 35490,
+        "validVotes": 29716,
+        "invalidVotes": 1221,
+        "partyVotes": {
+          "SAADET": 11740,
+          "ANAP": 10258,
+          "DP": 3321,
+          "SHP": 2520,
+          "MHP": 558,
+          "DSP": 503,
+          "CHP": 375,
+          "BBP": 301,
+          "VP": 80,
+          "OTHER": 60
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1994 Türkiye yerel seçimleri",
+        "plate": "54",
+        "registeredVoters": 110157,
+        "validVotes": 96487,
+        "invalidVotes": 4597,
+        "partyVotes": {
+          "SAADET": 31712,
+          "SHP": 23949,
+          "ANAP": 18833,
+          "DP": 11021,
+          "DSP": 4684,
+          "MHP": 3203,
+          "CHP": 2558,
+          "BBP": 350,
+          "VP": 177
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1994 Türkiye yerel seçimleri",
+        "plate": "55",
+        "registeredVoters": 190549,
+        "validVotes": 163168,
+        "invalidVotes": 10112,
+        "partyVotes": {
+          "CHP": 52147,
+          "DP": 30422,
+          "SAADET": 27631,
+          "ANAP": 21815,
+          "MHP": 13470,
+          "DSP": 7806,
+          "SHP": 7070,
+          "BBP": 970,
+          "MP": 754,
+          "OTHER": 828,
+          "VP": 255
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1994 Türkiye yerel seçimleri",
+        "plate": "56",
+        "registeredVoters": 31230,
+        "validVotes": 22246,
+        "invalidVotes": 6009,
+        "partyVotes": {
+          "SAADET": 10099,
+          "DP": 4225,
+          "SHP": 4219,
+          "ANAP": 2191,
+          "MHP": 775,
+          "BBP": 331,
+          "CHP": 218,
+          "OTHER": 112,
+          "VP": 76
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1994 Türkiye yerel seçimleri",
+        "plate": "57",
+        "registeredVoters": 17000,
+        "validVotes": 15196,
+        "invalidVotes": 761,
+        "partyVotes": {
+          "SHP": 4889,
+          "ANAP": 4668,
+          "DP": 1966,
+          "DSP": 1058,
+          "SAADET": 1020,
+          "CHP": 861,
+          "MHP": 529,
+          "OTHER": 178,
+          "VP": 27
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1994 Türkiye yerel seçimleri",
+        "plate": "58",
+        "registeredVoters": 123092,
+        "validVotes": 109370,
+        "invalidVotes": 4825,
+        "partyVotes": {
+          "SAADET": 41908,
+          "BBP": 33467,
+          "DP": 23986,
+          "ANAP": 5760,
+          "MHP": 1587,
+          "DSP": 1450,
+          "MP": 688,
+          "OTHER": 226,
+          "VP": 190,
+          "IND": 108
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1994 Türkiye yerel seçimleri",
+        "plate": "59",
+        "registeredVoters": 52553,
+        "validVotes": 46363,
+        "invalidVotes": 2217,
+        "partyVotes": {
+          "ANAP": 11581,
+          "DP": 11230,
+          "DSP": 8230,
+          "SHP": 6726,
+          "SAADET": 4386,
+          "CHP": 1902,
+          "MHP": 1898,
+          "IND": 171,
+          "BBP": 101,
+          "OTHER": 89,
+          "VP": 49
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1994 Türkiye yerel seçimleri",
+        "plate": "60",
+        "registeredVoters": 51764,
+        "validVotes": 45493,
+        "invalidVotes": 2342,
+        "partyVotes": {
+          "SAADET": 14516,
+          "ANAP": 9335,
+          "DP": 8026,
+          "SHP": 6539,
+          "MHP": 4463,
+          "BBP": 1673,
+          "DSP": 567,
+          "MP": 187,
+          "OTHER": 114,
+          "VP": 73
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1994 Türkiye yerel seçimleri",
+        "plate": "61",
+        "registeredVoters": 89903,
+        "validVotes": 74313,
+        "invalidVotes": 3914,
+        "partyVotes": {
+          "SAADET": 22606,
+          "ANAP": 20244,
+          "CHP": 9761,
+          "DP": 8031,
+          "MHP": 6318,
+          "DSP": 3189,
+          "SHP": 3186,
+          "BBP": 330,
+          "OTHER": 418,
+          "MP": 154,
+          "VP": 76
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1994 Türkiye yerel seçimleri",
+        "plate": "62",
+        "registeredVoters": 10065,
+        "validVotes": 6906,
+        "invalidVotes": 1870,
+        "partyVotes": {
+          "SHP": 3783,
+          "DP": 1084,
+          "ANAP": 883,
+          "DSP": 374,
+          "CHP": 254,
+          "MHP": 243,
+          "SAADET": 191,
+          "BBP": 40,
+          "IND": 54
+        }
+      },
+      "63": {
+        "title": "Şanlıurfa'da 1994 Türkiye yerel seçimleri",
+        "plate": "63",
+        "registeredVoters": 104470,
+        "validVotes": 75597,
+        "invalidVotes": 9170,
+        "partyVotes": {
+          "SAADET": 33844,
+          "DP": 19595,
+          "ANAP": 14448,
+          "SHP": 4485,
+          "DSP": 1108,
+          "MHP": 901,
+          "BBP": 741,
+          "MP": 345,
+          "VP": 130,
+          "OTHER": 0
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1994 Türkiye yerel seçimleri",
+        "plate": "64",
+        "registeredVoters": 68397,
+        "validVotes": 61170,
+        "invalidVotes": 3953,
+        "partyVotes": {
+          "DP": 12248,
+          "ANAP": 11772,
+          "DSP": 10967,
+          "SAADET": 10088,
+          "SHP": 8602,
+          "MHP": 3302,
+          "CHP": 2504,
+          "BBP": 902,
+          "IND": 374,
+          "VP": 267,
+          "OTHER": 144
+        }
+      },
+      "65": {
+        "title": "Van'da 1994 Türkiye yerel seçimleri",
+        "plate": "65",
+        "registeredVoters": 75392,
+        "validVotes": 49200,
+        "invalidVotes": 12999,
+        "partyVotes": {
+          "SAADET": 20765,
+          "ANAP": 13641,
+          "SHP": 4940,
+          "MHP": 3264,
+          "DP": 3504,
+          "OTHER": 1231,
+          "DSP": 890,
+          "CHP": 724,
+          "VP": 241
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1994 Türkiye yerel seçimleri",
+        "plate": "66",
+        "registeredVoters": 27088,
+        "validVotes": 24402,
+        "invalidVotes": 1096,
+        "partyVotes": {
+          "MHP": 10684,
+          "SAADET": 5445,
+          "ANAP": 4171,
+          "DP": 1439,
+          "SHP": 1334,
+          "IND": 527,
+          "BBP": 462,
+          "DSP": 231,
+          "VP": 56,
+          "OTHER": 53
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1994 Türkiye yerel seçimleri",
+        "plate": "67",
+        "registeredVoters": 67472,
+        "validVotes": 57452,
+        "invalidVotes": 3326,
+        "partyVotes": {
+          "ANAP": 20765,
+          "SHP": 10953,
+          "DSP": 9878,
+          "SAADET": 7463,
+          "DP": 5643,
+          "CHP": 1344,
+          "MHP": 539,
+          "BBP": 323,
+          "OTHER": 215,
+          "VP": 195,
+          "MP": 134
+        }
+      },
+      "68": {
+        "title": "Aksaray'da 1994 Türkiye yerel seçimleri",
+        "plate": "68",
+        "registeredVoters": 48693,
+        "validVotes": 42163,
+        "invalidVotes": 1970,
+        "partyVotes": {
+          "SAADET": 9625,
+          "CHP": 9083,
+          "MHP": 8762,
+          "ANAP": 6658,
+          "BBP": 4026,
+          "DP": 2129,
+          "SHP": 1439,
+          "MP": 267,
+          "OTHER": 96,
+          "VP": 78
+        }
+      },
+      "69": {
+        "title": "Bayburt'ta 1994 Türkiye yerel seçimleri",
+        "plate": "69",
+        "registeredVoters": 12817,
+        "validVotes": 10795,
+        "invalidVotes": 495,
+        "partyVotes": {
+          "SAADET": 3132,
+          "ANAP": 2666,
+          "MHP": 2214,
+          "DP": 2026,
+          "SHP": 622,
+          "BBP": 124,
+          "VP": 11
+        }
+      },
+      "70": {
+        "title": "Karaman'da 1994 Türkiye yerel seçimleri",
+        "plate": "70",
+        "registeredVoters": 46286,
+        "validVotes": 42678,
+        "invalidVotes": 1525,
+        "partyVotes": {
+          "CHP": 12977,
+          "SAADET": 12582,
+          "MHP": 7601,
+          "ANAP": 5149,
+          "DP": 1932,
+          "SHP": 1368,
+          "DSP": 937,
+          "VP": 67,
+          "OTHER": 65,
+          "MP": 0
+        }
+      },
+      "71": {
+        "title": "Kırıkkale'de 1994 Türkiye yerel seçimleri",
+        "plate": "71",
+        "registeredVoters": 89286,
+        "validVotes": 78763,
+        "invalidVotes": 3878,
+        "partyVotes": {
+          "ANAP": 16362,
+          "SAADET": 16006,
+          "MHP": 12518,
+          "SHP": 12132,
+          "BBP": 10074,
+          "DP": 7860,
+          "DSP": 1278,
+          "OTHER": 1058,
+          "CHP": 1050,
+          "MP": 258,
+          "VP": 167
+        }
+      },
+      "72": {
+        "title": "Batman'da 1994 Türkiye yerel seçimleri",
+        "plate": "72",
+        "registeredVoters": 63492,
+        "validVotes": 41335,
+        "invalidVotes": 14163,
+        "partyVotes": {
+          "SAADET": 14058,
+          "ANAP": 13485,
+          "DP": 11108,
+          "SHP": 1362,
+          "OTHER": 690,
+          "MHP": 483,
+          "VP": 149
+        }
+      },
+      "73": {
+        "title": "Şırnak'ta 1994 Türkiye yerel seçimleri",
+        "plate": "73",
+        "registeredVoters": 10362,
+        "validVotes": 7361,
+        "invalidVotes": 1321,
+        "partyVotes": {
+          "ANAP": 4055,
+          "SHP": 1398,
+          "DP": 837,
+          "SAADET": 594,
+          "MHP": 216,
+          "OTHER": 138,
+          "BBP": 95,
+          "VP": 28
+        }
+      },
+      "74": {
+        "title": "Bartın'da 1994 Türkiye yerel seçimleri",
+        "plate": "74",
+        "registeredVoters": 20210,
+        "validVotes": 17758,
+        "invalidVotes": 1410,
+        "partyVotes": {
+          "ANAP": 5430,
+          "IND": 3949,
+          "DP": 2996,
+          "SHP": 2275,
+          "SAADET": 1240,
+          "DSP": 789,
+          "MHP": 619,
+          "CHP": 322,
+          "BBP": 95,
+          "VP": 43,
+          "OTHER": 0
+        }
+      },
+      "75": {
+        "title": "Ardahan'da 1994 Türkiye yerel seçimleri",
+        "plate": "75",
+        "registeredVoters": 6871,
+        "validVotes": 5746,
+        "invalidVotes": 381,
+        "partyVotes": {
+          "DP": 2144,
+          "SHP": 1099,
+          "CHP": 973,
+          "ANAP": 915,
+          "DSP": 292,
+          "SAADET": 199,
+          "MHP": 114,
+          "VP": 10
+        }
+      },
+      "76": {
+        "title": "Iğdır'da 1994 Türkiye yerel seçimleri",
+        "plate": "76",
+        "registeredVoters": 16595,
+        "validVotes": 11482,
+        "invalidVotes": 1130,
+        "partyVotes": {
+          "DP": 5053,
+          "ANAP": 3209,
+          "SAADET": 1213,
+          "IND": 1125,
+          "SHP": 414,
+          "MHP": 346,
+          "BBP": 85,
+          "VP": 37
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1994 Türkiye yerel seçimleri",
+        "plate": "02",
+        "registeredVoters": 57860,
+        "validVotes": 47091,
+        "invalidVotes": 4640,
+        "partyVotes": {
+          "SAADET": 16691,
+          "ANAP": 10179,
+          "SHP": 9274,
+          "DP": 5017,
+          "MHP": 3767,
+          "BBP": 735,
+          "CHP": 669,
+          "DSP": 649,
+          "VP": 110
+        }
+      },
+      "01": {
+        "title": "Adana'da 1994 Türkiye yerel seçimleri",
+        "plate": "01",
+        "registeredVoters": 527161,
+        "validVotes": 402367,
+        "invalidVotes": 33416,
+        "partyVotes": {
+          "ANAP": 126829,
+          "SHP": 70121,
+          "DSP": 53636,
+          "DP": 45434,
+          "SAADET": 44709,
+          "MHP": 34034,
+          "CHP": 20480,
+          "IND": 2225,
+          "OTHER": 1880,
+          "VP": 1036,
+          "BBP": 1016,
+          "MP": 967
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1994 Türkiye yerel seçimleri",
+        "plate": "04",
+        "registeredVoters": 25262,
+        "validVotes": 19768,
+        "invalidVotes": 1801,
+        "partyVotes": {
+          "SAADET": 6138,
+          "ANAP": 4241,
+          "MHP": 2726,
+          "SHP": 2678,
+          "CHP": 2285,
+          "DP": 1586,
+          "VP": 114
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1994 Türkiye yerel seçimleri",
+        "plate": "03",
+        "registeredVoters": 58989,
+        "validVotes": 52107,
+        "invalidVotes": 3013,
+        "partyVotes": {
+          "ANAP": 19716,
+          "DP": 15324,
+          "SAADET": 8809,
+          "MHP": 3370,
+          "DSP": 1856,
+          "SHP": 1470,
+          "CHP": 714,
+          "IND": 317,
+          "BBP": 225,
+          "MP": 215,
+          "VP": 61
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1994 Türkiye yerel seçimleri",
+        "plate": "05",
+        "registeredVoters": 34063,
+        "validVotes": 30284,
+        "invalidVotes": 1455,
+        "partyVotes": {
+          "MHP": 6725,
+          "ANAP": 6346,
+          "SAADET": 5362,
+          "DP": 4175,
+          "CHP": 4063,
+          "SHP": 2777,
+          "BBP": 720,
+          "OTHER": 61,
+          "VP": 55
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1994 Türkiye yerel seçimleri",
+        "plate": "07",
+        "registeredVoters": 260054,
+        "validVotes": 214775,
+        "invalidVotes": 15275,
+        "partyVotes": {
+          "DP": 71325,
+          "ANAP": 40895,
+          "CHP": 22164,
+          "MHP": 20717,
+          "SAADET": 19442,
+          "SHP": 18382,
+          "DSP": 18351,
+          "OTHER": 1461,
+          "MP": 796,
+          "BBP": 641,
+          "VP": 601
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1994 Türkiye yerel seçimleri",
+        "plate": "06",
+        "registeredVoters": 1670867,
+        "validVotes": 1439838,
+        "invalidVotes": 85554,
+        "partyVotes": {
+          "SAADET": 393623,
+          "SHP": 387152,
+          "ANAP": 268519,
+          "DP": 119824,
+          "DSP": 111740,
+          "MHP": 104304,
+          "CHP": 30082,
+          "BBP": 8649,
+          "MP": 5727,
+          "OTHER": 6169,
+          "VP": 3023,
+          "IND": 1026
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1994 Türkiye yerel seçimleri",
+        "plate": "08",
+        "registeredVoters": 11893,
+        "validVotes": 10480,
+        "invalidVotes": 574,
+        "partyVotes": {
+          "DP": 3274,
+          "ANAP": 2300,
+          "SHP": 2009,
+          "CHP": 1540,
+          "SAADET": 745,
+          "MHP": 382,
+          "DSP": 157,
+          "BBP": 35,
+          "OTHER": 22,
+          "VP": 16
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1994 Türkiye yerel seçimleri",
+        "plate": "09",
+        "registeredVoters": 71666,
+        "validVotes": 63599,
+        "invalidVotes": 3988,
+        "partyVotes": {
+          "ANAP": 17083,
+          "DP": 16768,
+          "CHP": 11162,
+          "SAADET": 7532,
+          "SHP": 5400,
+          "MHP": 2499,
+          "DSP": 2263,
+          "BBP": 275,
+          "OTHER": 315,
+          "MP": 115,
+          "VP": 87
+        }
+      }
+    }
+  },
+  "1999": {
+    "year": 1999,
+    "expectedProvinceCount": 80,
+    "provinceCount": 80,
+    "totalRegisteredVoters": 16832104,
+    "totalValidVotes": 13614736,
+    "totalInvalidVotes": 651506,
+    "natVotes": {
+      "ANAP": 2209189,
+      "DSP": 2378785,
+      "DP": 1194016,
+      "SAADET": 3124809,
+      "MHP": 1694787,
+      "CHP": 2068847,
+      "ODP": 63333,
+      "BBP": 142727,
+      "OTHER": 111395,
+      "VP": 16114,
+      "IND": 22091,
+      "DEM": 565204,
+      "MP": 23443
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 1999 Türkiye yerel seçimleri",
+        "plate": "10",
+        "registeredVoters": 132746,
+        "validVotes": 113206,
+        "invalidVotes": 3996,
+        "partyVotes": {
+          "ANAP": 33344,
+          "DSP": 24998,
+          "DP": 19657,
+          "SAADET": 15412,
+          "MHP": 13348,
+          "CHP": 4021,
+          "ODP": 682,
+          "BBP": 671,
+          "OTHER": 862,
+          "VP": 211
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 1999 Türkiye yerel seçimleri",
+        "plate": "11",
+        "registeredVoters": 16219,
+        "validVotes": 13962,
+        "invalidVotes": 142,
+        "partyVotes": {
+          "CHP": 5991,
+          "MHP": 4372,
+          "DSP": 1551,
+          "ANAP": 967,
+          "SAADET": 823,
+          "DP": 212,
+          "BBP": 29,
+          "VP": 9,
+          "OTHER": 8,
+          "IND": 0
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 1999 Türkiye yerel seçimleri",
+        "plate": "12",
+        "registeredVoters": 30142,
+        "validVotes": 21035,
+        "invalidVotes": 2656,
+        "partyVotes": {
+          "DEM": 5605,
+          "SAADET": 5290,
+          "BBP": 3362,
+          "DP": 2346,
+          "ANAP": 1598,
+          "MHP": 1458,
+          "CHP": 507,
+          "DSP": 451,
+          "IND": 308,
+          "OTHER": 110
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 1999 Türkiye yerel seçimleri",
+        "plate": "13",
+        "registeredVoters": 17006,
+        "validVotes": 12601,
+        "invalidVotes": 1481,
+        "partyVotes": {
+          "SAADET": 2945,
+          "DP": 2891,
+          "DEM": 2179,
+          "ANAP": 1681,
+          "OTHER": 1045,
+          "CHP": 770,
+          "DSP": 564,
+          "MHP": 306,
+          "BBP": 203,
+          "VP": 17
+        }
+      },
+      "14": {
+        "title": "Bolu'da 1999 Türkiye yerel seçimleri",
+        "plate": "14",
+        "registeredVoters": 47684,
+        "validVotes": 40816,
+        "invalidVotes": 1649,
+        "partyVotes": {
+          "DSP": 10531,
+          "CHP": 7681,
+          "MHP": 7429,
+          "SAADET": 5877,
+          "ANAP": 4644,
+          "DP": 3874,
+          "BBP": 292,
+          "IND": 268,
+          "ODP": 153,
+          "VP": 67
+        }
+      },
+      "15": {
+        "title": "Burdur'da 1999 Türkiye yerel seçimleri",
+        "plate": "15",
+        "registeredVoters": 38669,
+        "validVotes": 33940,
+        "invalidVotes": 1709,
+        "partyVotes": {
+          "CHP": 10513,
+          "DP": 9577,
+          "DSP": 4564,
+          "MHP": 3283,
+          "ANAP": 2560,
+          "SAADET": 2156,
+          "OTHER": 661,
+          "ODP": 260,
+          "BBP": 238,
+          "MP": 128
+        }
+      },
+      "16": {
+        "title": "Bursa'da 1999 Türkiye yerel seçimleri",
+        "plate": "16",
+        "registeredVoters": 703153,
+        "validVotes": 591465,
+        "invalidVotes": 31589,
+        "partyVotes": {
+          "DSP": 171157,
+          "ANAP": 122319,
+          "DP": 118992,
+          "SAADET": 94018,
+          "MHP": 44647,
+          "CHP": 15620,
+          "DEM": 8263,
+          "OTHER": 7071,
+          "ODP": 3779,
+          "BBP": 2418,
+          "IND": 1483,
+          "MP": 1040,
+          "VP": 658
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 1999 Türkiye yerel seçimleri",
+        "plate": "17",
+        "registeredVoters": 46014,
+        "validVotes": 38405,
+        "invalidVotes": 1449,
+        "partyVotes": {
+          "CHP": 9405,
+          "ANAP": 8147,
+          "DSP": 7543,
+          "MHP": 6918,
+          "DP": 4856,
+          "SAADET": 1210,
+          "ODP": 192,
+          "BBP": 91,
+          "OTHER": 43
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 1999 Türkiye yerel seçimleri",
+        "plate": "18",
+        "registeredVoters": 31979,
+        "validVotes": 27836,
+        "invalidVotes": 1315,
+        "partyVotes": {
+          "MHP": 12385,
+          "SAADET": 5767,
+          "DP": 3723,
+          "ANAP": 3088,
+          "DSP": 1623,
+          "CHP": 919,
+          "BBP": 211,
+          "MP": 56,
+          "OTHER": 64,
+          "VP": 0
+        }
+      },
+      "19": {
+        "title": "Çorum'da 1999 Türkiye yerel seçimleri",
+        "plate": "19",
+        "registeredVoters": 92449,
+        "validVotes": 79609,
+        "invalidVotes": 3593,
+        "partyVotes": {
+          "SAADET": 24905,
+          "CHP": 24282,
+          "MHP": 18105,
+          "DSP": 3296,
+          "DP": 3417,
+          "ANAP": 3207,
+          "BBP": 795,
+          "OTHER": 1046,
+          "ODP": 397,
+          "VP": 159
+        }
+      },
+      "20": {
+        "title": "Denizli'de 1999 Türkiye yerel seçimleri",
+        "plate": "20",
+        "registeredVoters": 156157,
+        "validVotes": 131319,
+        "invalidVotes": 6910,
+        "partyVotes": {
+          "DP": 29767,
+          "DSP": 28257,
+          "CHP": 26801,
+          "ANAP": 16133,
+          "MHP": 13453,
+          "SAADET": 12701,
+          "DEM": 2224,
+          "ODP": 804,
+          "BBP": 513,
+          "MP": 268,
+          "VP": 220,
+          "OTHER": 178
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 1999 Türkiye yerel seçimleri",
+        "plate": "21",
+        "registeredVoters": 237798,
+        "validVotes": 166329,
+        "invalidVotes": 8520,
+        "partyVotes": {
+          "DEM": 104130,
+          "SAADET": 40415,
+          "ANAP": 5810,
+          "DSP": 3964,
+          "DP": 4728,
+          "CHP": 2313,
+          "MHP": 1435,
+          "OTHER": 2607,
+          "BBP": 748,
+          "VP": 179
+        }
+      },
+      "22": {
+        "title": "Edirne'de 1999 Türkiye yerel seçimleri",
+        "plate": "22",
+        "registeredVoters": 74095,
+        "validVotes": 61941,
+        "invalidVotes": 2768,
+        "partyVotes": {
+          "ANAP": 18955,
+          "DSP": 18369,
+          "CHP": 13894,
+          "SAADET": 3286,
+          "MHP": 3165,
+          "DP": 2632,
+          "ODP": 849,
+          "OTHER": 414,
+          "BBP": 279,
+          "VP": 98
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 1999 Türkiye yerel seçimleri",
+        "plate": "23",
+        "registeredVoters": 153778,
+        "validVotes": 111814,
+        "invalidVotes": 7985,
+        "partyVotes": {
+          "SAADET": 47919,
+          "MHP": 39853,
+          "CHP": 5882,
+          "DEM": 4364,
+          "DSP": 4062,
+          "ANAP": 3879,
+          "DP": 3037,
+          "BBP": 1543,
+          "IND": 1103,
+          "OTHER": 172
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 1999 Türkiye yerel seçimleri",
+        "plate": "24",
+        "registeredVoters": 42600,
+        "validVotes": 33383,
+        "invalidVotes": 1380,
+        "partyVotes": {
+          "MHP": 11175,
+          "SAADET": 7184,
+          "DP": 5277,
+          "CHP": 5057,
+          "DSP": 1750,
+          "ANAP": 1585,
+          "BBP": 863,
+          "ODP": 338,
+          "OTHER": 102,
+          "VP": 52
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 1999 Türkiye yerel seçimleri",
+        "plate": "25",
+        "registeredVoters": 157550,
+        "validVotes": 119845,
+        "invalidVotes": 6077,
+        "partyVotes": {
+          "MHP": 43626,
+          "SAADET": 31390,
+          "DP": 23869,
+          "ANAP": 7078,
+          "DSP": 4942,
+          "BBP": 4241,
+          "CHP": 3625,
+          "OTHER": 845,
+          "VP": 229
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 1999 Türkiye yerel seçimleri",
+        "plate": "26",
+        "registeredVoters": 313487,
+        "validVotes": 272812,
+        "invalidVotes": 12560,
+        "partyVotes": {
+          "DSP": 116979,
+          "DP": 65609,
+          "ANAP": 26087,
+          "SAADET": 25267,
+          "MHP": 23195,
+          "CHP": 10281,
+          "OTHER": 1823,
+          "BBP": 1022,
+          "DEM": 907,
+          "ODP": 906,
+          "MP": 467,
+          "VP": 269
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 1999 Türkiye yerel seçimleri",
+        "plate": "27",
+        "registeredVoters": 396478,
+        "validVotes": 303419,
+        "invalidVotes": 19299,
+        "partyVotes": {
+          "CHP": 97015,
+          "SAADET": 62220,
+          "MHP": 41176,
+          "DSP": 40731,
+          "ANAP": 19213,
+          "DEM": 18755,
+          "DP": 14519,
+          "BBP": 3536,
+          "IND": 1773,
+          "OTHER": 2082,
+          "ODP": 970,
+          "MP": 924,
+          "VP": 505
+        }
+      },
+      "28": {
+        "title": "Giresun'da 1999 Türkiye yerel seçimleri",
+        "plate": "28",
+        "registeredVoters": 45397,
+        "validVotes": 35788,
+        "invalidVotes": 1785,
+        "partyVotes": {
+          "CHP": 11140,
+          "SAADET": 9450,
+          "ANAP": 4722,
+          "DSP": 3861,
+          "MHP": 2814,
+          "DP": 2157,
+          "OTHER": 1086,
+          "BBP": 425,
+          "ODP": 123
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 1999 Türkiye yerel seçimleri",
+        "plate": "29",
+        "registeredVoters": 14755,
+        "validVotes": 11553,
+        "invalidVotes": 489,
+        "partyVotes": {
+          "MHP": 3847,
+          "SAADET": 2882,
+          "DP": 1998,
+          "ANAP": 1575,
+          "DSP": 817,
+          "CHP": 427,
+          "VP": 7
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 1999 Türkiye yerel seçimleri",
+        "plate": "30",
+        "registeredVoters": 21944,
+        "validVotes": 16694,
+        "invalidVotes": 1103,
+        "partyVotes": {
+          "DEM": 9312,
+          "ANAP": 3521,
+          "DP": 1915,
+          "SAADET": 997,
+          "CHP": 513,
+          "DSP": 393,
+          "OTHER": 43,
+          "ODP": 0
+        }
+      },
+      "31": {
+        "title": "Hatay'da 1999 Türkiye yerel seçimleri",
+        "plate": "31",
+        "registeredVoters": 83190,
+        "validVotes": 67440,
+        "invalidVotes": 3094,
+        "partyVotes": {
+          "CHP": 17265,
+          "ANAP": 16493,
+          "SAADET": 13278,
+          "MHP": 9434,
+          "DP": 6917,
+          "DSP": 2029,
+          "OTHER": 1104,
+          "DEM": 481,
+          "ODP": 368,
+          "VP": 61,
+          "MP": 7,
+          "BBP": 3
+        }
+      },
+      "32": {
+        "title": "Isparta'da 1999 Türkiye yerel seçimleri",
+        "plate": "32",
+        "registeredVoters": 80024,
+        "validVotes": 68865,
+        "invalidVotes": 3073,
+        "partyVotes": {
+          "MHP": 27187,
+          "DP": 21484,
+          "SAADET": 6540,
+          "ANAP": 5672,
+          "DSP": 3795,
+          "CHP": 2210,
+          "IND": 1072,
+          "BBP": 540,
+          "MP": 189,
+          "OTHER": 176
+        }
+      },
+      "33": {
+        "title": "İçel'de 1999 Türkiye yerel seçimleri",
+        "plate": "33",
+        "registeredVoters": 292800,
+        "validVotes": 215615,
+        "invalidVotes": 10444,
+        "partyVotes": {
+          "DSP": 41726,
+          "CHP": 39758,
+          "MHP": 39213,
+          "DEM": 37693,
+          "ANAP": 27380,
+          "SAADET": 14000,
+          "DP": 9829,
+          "ODP": 1288,
+          "OTHER": 2983,
+          "BBP": 816,
+          "MP": 620,
+          "VP": 309,
+          "IND": 0
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 1999 Türkiye yerel seçimleri",
+        "plate": "34",
+        "registeredVoters": 5521300,
+        "validVotes": 4368656,
+        "invalidVotes": 170650,
+        "partyVotes": {
+          "SAADET": 1202050,
+          "ANAP": 977920,
+          "DSP": 882923,
+          "CHP": 607895,
+          "MHP": 320734,
+          "DP": 175109,
+          "DEM": 114339,
+          "ODP": 23864,
+          "BBP": 23010,
+          "OTHER": 27428,
+          "VP": 5072,
+          "MP": 4462,
+          "IND": 3850
+        }
+      },
+      "35": {
+        "title": "İzmir'de 1999 Türkiye yerel seçimleri",
+        "plate": "35",
+        "registeredVoters": 1469795,
+        "validVotes": 1206091,
+        "invalidVotes": 58944,
+        "partyVotes": {
+          "DSP": 367553,
+          "ANAP": 230673,
+          "CHP": 217337,
+          "DP": 202053,
+          "MHP": 82140,
+          "DEM": 45559,
+          "SAADET": 41200,
+          "ODP": 7470,
+          "OTHER": 7887,
+          "VP": 1712,
+          "MP": 1288,
+          "IND": 1219
+        }
+      },
+      "36": {
+        "title": "Kars'ta 1999 Türkiye yerel seçimleri",
+        "plate": "36",
+        "registeredVoters": 34059,
+        "validVotes": 23899,
+        "invalidVotes": 1945,
+        "partyVotes": {
+          "ANAP": 6296,
+          "MHP": 5196,
+          "CHP": 5030,
+          "DSP": 3153,
+          "SAADET": 1373,
+          "DEM": 1334,
+          "DP": 1147,
+          "ODP": 199,
+          "BBP": 105,
+          "OTHER": 66
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 1999 Türkiye yerel seçimleri",
+        "plate": "37",
+        "registeredVoters": 40562,
+        "validVotes": 33034,
+        "invalidVotes": 1970,
+        "partyVotes": {
+          "MHP": 9614,
+          "DSP": 8364,
+          "DP": 6807,
+          "ANAP": 4202,
+          "SAADET": 2759,
+          "CHP": 804,
+          "OTHER": 263,
+          "ODP": 142,
+          "MP": 79
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 1999 Türkiye yerel seçimleri",
+        "plate": "38",
+        "registeredVoters": 302251,
+        "validVotes": 246926,
+        "invalidVotes": 10102,
+        "partyVotes": {
+          "SAADET": 96289,
+          "MHP": 65581,
+          "DSP": 38828,
+          "ANAP": 12728,
+          "DP": 11996,
+          "CHP": 11701,
+          "BBP": 4977,
+          "DEM": 2396,
+          "MP": 638,
+          "OTHER": 1100,
+          "ODP": 430,
+          "VP": 262
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 1999 Türkiye yerel seçimleri",
+        "plate": "39",
+        "registeredVoters": 30664,
+        "validVotes": 26148,
+        "invalidVotes": 997,
+        "partyVotes": {
+          "MHP": 6329,
+          "CHP": 5019,
+          "DSP": 4957,
+          "DP": 4930,
+          "ANAP": 3199,
+          "ODP": 859,
+          "SAADET": 506,
+          "OTHER": 268,
+          "BBP": 61,
+          "VP": 20
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 1999 Türkiye yerel seçimleri",
+        "plate": "40",
+        "registeredVoters": 46681,
+        "validVotes": 38396,
+        "invalidVotes": 1676,
+        "partyVotes": {
+          "MHP": 13791,
+          "CHP": 10212,
+          "SAADET": 5499,
+          "DSP": 3588,
+          "ANAP": 2005,
+          "DP": 1547,
+          "DEM": 921,
+          "ODP": 339,
+          "BBP": 271,
+          "OTHER": 187,
+          "VP": 36
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 1999 Türkiye yerel seçimleri",
+        "plate": "41",
+        "registeredVoters": 141169,
+        "validVotes": 116213,
+        "invalidVotes": 6411,
+        "partyVotes": {
+          "CHP": 46747,
+          "SAADET": 31359,
+          "DSP": 12809,
+          "DP": 9101,
+          "ANAP": 7454,
+          "MHP": 6304,
+          "BBP": 797,
+          "DEM": 690,
+          "ODP": 375,
+          "MP": 300,
+          "OTHER": 197,
+          "VP": 80
+        }
+      },
+      "42": {
+        "title": "Konya'da 1999 Türkiye yerel seçimleri",
+        "plate": "42",
+        "registeredVoters": 363921,
+        "validVotes": 310116,
+        "invalidVotes": 11813,
+        "partyVotes": {
+          "SAADET": 150515,
+          "MHP": 82008,
+          "DP": 31121,
+          "DSP": 15537,
+          "ANAP": 12801,
+          "CHP": 6320,
+          "BBP": 5008,
+          "DEM": 3703,
+          "MP": 1073,
+          "OTHER": 1228,
+          "ODP": 414,
+          "VP": 388
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 1999 Türkiye yerel seçimleri",
+        "plate": "43",
+        "registeredVoters": 101055,
+        "validVotes": 87871,
+        "invalidVotes": 3492,
+        "partyVotes": {
+          "SAADET": 24872,
+          "DP": 18406,
+          "MHP": 16007,
+          "ANAP": 12247,
+          "DSP": 10530,
+          "CHP": 2653,
+          "OTHER": 1477,
+          "BBP": 1286,
+          "MP": 276,
+          "VP": 117
+        }
+      },
+      "44": {
+        "title": "Malatya'da 1999 Türkiye yerel seçimleri",
+        "plate": "44",
+        "registeredVoters": 170486,
+        "validVotes": 126311,
+        "invalidVotes": 5512,
+        "partyVotes": {
+          "MHP": 46135,
+          "SAADET": 41355,
+          "CHP": 14697,
+          "DP": 7564,
+          "DSP": 5476,
+          "ANAP": 5183,
+          "DEM": 1836,
+          "BBP": 1592,
+          "IND": 970,
+          "ODP": 716,
+          "MP": 256,
+          "VP": 228,
+          "OTHER": 303
+        }
+      },
+      "45": {
+        "title": "Manisa'da 1999 Türkiye yerel seçimleri",
+        "plate": "45",
+        "registeredVoters": 126842,
+        "validVotes": 106718,
+        "invalidVotes": 5723,
+        "partyVotes": {
+          "ANAP": 25927,
+          "DSP": 22617,
+          "MHP": 19574,
+          "DP": 16115,
+          "DEM": 8577,
+          "SAADET": 7774,
+          "CHP": 3492,
+          "OTHER": 1415,
+          "BBP": 625,
+          "ODP": 370,
+          "MP": 232
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 1999 Türkiye yerel seçimleri",
+        "plate": "46",
+        "registeredVoters": 129085,
+        "validVotes": 99580,
+        "invalidVotes": 4386,
+        "partyVotes": {
+          "SAADET": 36109,
+          "MHP": 26193,
+          "DP": 19235,
+          "ANAP": 10955,
+          "BBP": 2923,
+          "DSP": 1822,
+          "CHP": 1491,
+          "OTHER": 439,
+          "MP": 224,
+          "VP": 189
+        }
+      },
+      "47": {
+        "title": "Mardin'de 1999 Türkiye yerel seçimleri",
+        "plate": "47",
+        "registeredVoters": 31628,
+        "validVotes": 22670,
+        "invalidVotes": 1758,
+        "partyVotes": {
+          "DP": 6532,
+          "DEM": 5712,
+          "SAADET": 3596,
+          "DSP": 2722,
+          "ANAP": 1742,
+          "OTHER": 1538,
+          "CHP": 441,
+          "MHP": 203,
+          "BBP": 184
+        }
+      },
+      "48": {
+        "title": "Muğla'da 1999 Türkiye yerel seçimleri",
+        "plate": "48",
+        "registeredVoters": 28272,
+        "validVotes": 23829,
+        "invalidVotes": 1329,
+        "partyVotes": {
+          "CHP": 8856,
+          "ANAP": 6187,
+          "DP": 3567,
+          "DSP": 2699,
+          "MHP": 1684,
+          "SAADET": 312,
+          "DEM": 258,
+          "ODP": 123,
+          "OTHER": 103,
+          "VP": 40
+        }
+      },
+      "49": {
+        "title": "Muş'ta 1999 Türkiye yerel seçimleri",
+        "plate": "49",
+        "registeredVoters": 23758,
+        "validVotes": 16261,
+        "invalidVotes": 2175,
+        "partyVotes": {
+          "MHP": 3531,
+          "SAADET": 3111,
+          "DEM": 2859,
+          "DP": 2605,
+          "BBP": 1932,
+          "DSP": 863,
+          "ANAP": 728,
+          "CHP": 391,
+          "IND": 195,
+          "VP": 46
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 1999 Türkiye yerel seçimleri",
+        "plate": "50",
+        "registeredVoters": 35009,
+        "validVotes": 30018,
+        "invalidVotes": 1207,
+        "partyVotes": {
+          "SAADET": 9050,
+          "MHP": 8423,
+          "DP": 6941,
+          "ANAP": 3525,
+          "CHP": 1278,
+          "BBP": 574,
+          "MP": 90,
+          "ODP": 74,
+          "VP": 63
+        }
+      },
+      "51": {
+        "title": "Niğde'de 1999 Türkiye yerel seçimleri",
+        "plate": "51",
+        "registeredVoters": 40467,
+        "validVotes": 33597,
+        "invalidVotes": 1456,
+        "partyVotes": {
+          "MHP": 10740,
+          "SAADET": 6939,
+          "CHP": 5934,
+          "DP": 5332,
+          "DSP": 3204,
+          "ANAP": 1206,
+          "ODP": 100,
+          "OTHER": 99,
+          "VP": 43
+        }
+      },
+      "52": {
+        "title": "Ordu'da 1999 Türkiye yerel seçimleri",
+        "plate": "52",
+        "registeredVoters": 46966,
+        "validVotes": 44953,
+        "invalidVotes": 2013,
+        "partyVotes": {
+          "ANAP": 13085,
+          "CHP": 10135,
+          "DSP": 7202,
+          "MHP": 6428,
+          "SAADET": 4124,
+          "DP": 2533,
+          "ODP": 440,
+          "BBP": 437,
+          "OTHER": 336,
+          "IND": 145,
+          "VP": 88
+        }
+      },
+      "53": {
+        "title": "Rize'de 1999 Türkiye yerel seçimleri",
+        "plate": "53",
+        "registeredVoters": 33748,
+        "validVotes": 32356,
+        "invalidVotes": 1392,
+        "partyVotes": {
+          "ANAP": 15645,
+          "SAADET": 10134,
+          "DSP": 1826,
+          "DP": 1732,
+          "MHP": 1690,
+          "CHP": 871,
+          "BBP": 218,
+          "OTHER": 128,
+          "ODP": 112
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 1999 Türkiye yerel seçimleri",
+        "plate": "54",
+        "registeredVoters": 122155,
+        "validVotes": 102236,
+        "invalidVotes": 3800,
+        "partyVotes": {
+          "SAADET": 36678,
+          "CHP": 18921,
+          "ANAP": 14171,
+          "DSP": 12877,
+          "MHP": 10056,
+          "DP": 7733,
+          "BBP": 561,
+          "ODP": 290,
+          "OTHER": 658,
+          "VP": 147,
+          "MP": 144,
+          "DEM": 0
+        }
+      },
+      "55": {
+        "title": "Samsun'da 1999 Türkiye yerel seçimleri",
+        "plate": "55",
+        "registeredVoters": 219146,
+        "validVotes": 172790,
+        "invalidVotes": 10433,
+        "partyVotes": {
+          "ANAP": 48330,
+          "CHP": 42080,
+          "SAADET": 37831,
+          "MHP": 23543,
+          "DP": 13976,
+          "OTHER": 3562,
+          "BBP": 1746,
+          "ODP": 1090,
+          "MP": 333,
+          "VP": 299
+        }
+      },
+      "56": {
+        "title": "Siirt'te 1999 Türkiye yerel seçimleri",
+        "plate": "56",
+        "registeredVoters": 32726,
+        "validVotes": 29897,
+        "invalidVotes": 2829,
+        "partyVotes": {
+          "DEM": 11546,
+          "DP": 9104,
+          "ANAP": 2659,
+          "SAADET": 2571,
+          "CHP": 2316,
+          "DSP": 777,
+          "MHP": 547,
+          "OTHER": 257,
+          "BBP": 120
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 1999 Türkiye yerel seçimleri",
+        "plate": "57",
+        "registeredVoters": 19265,
+        "validVotes": 15923,
+        "invalidVotes": 782,
+        "partyVotes": {
+          "ANAP": 3721,
+          "IND": 3809,
+          "CHP": 2690,
+          "DSP": 1947,
+          "MHP": 1769,
+          "DP": 1141,
+          "SAADET": 428,
+          "OTHER": 378,
+          "VP": 40
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 1999 Türkiye yerel seçimleri",
+        "plate": "58",
+        "registeredVoters": 117832,
+        "validVotes": 113393,
+        "invalidVotes": 4439,
+        "partyVotes": {
+          "SAADET": 46154,
+          "BBP": 34019,
+          "MHP": 12620,
+          "CHP": 6946,
+          "DSP": 5314,
+          "DP": 4385,
+          "ANAP": 2442,
+          "ODP": 718,
+          "MP": 423,
+          "OTHER": 372
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 1999 Türkiye yerel seçimleri",
+        "plate": "59",
+        "registeredVoters": 66038,
+        "validVotes": 52517,
+        "invalidVotes": 2919,
+        "partyVotes": {
+          "ANAP": 15313,
+          "DSP": 13292,
+          "DP": 9948,
+          "MHP": 5446,
+          "SAADET": 3597,
+          "CHP": 2968,
+          "OTHER": 714,
+          "DEM": 586,
+          "ODP": 444,
+          "BBP": 161,
+          "VP": 48
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 1999 Türkiye yerel seçimleri",
+        "plate": "60",
+        "registeredVoters": 60256,
+        "validVotes": 48672,
+        "invalidVotes": 2494,
+        "partyVotes": {
+          "SAADET": 15594,
+          "MHP": 13295,
+          "ANAP": 5585,
+          "BBP": 5272,
+          "DP": 3051,
+          "CHP": 2912,
+          "DSP": 2441,
+          "OTHER": 223,
+          "MP": 166,
+          "ODP": 133
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 1999 Türkiye yerel seçimleri",
+        "plate": "61",
+        "registeredVoters": 89935,
+        "validVotes": 86186,
+        "invalidVotes": 3749,
+        "partyVotes": {
+          "SAADET": 29591,
+          "ANAP": 26595,
+          "DSP": 10641,
+          "MHP": 9529,
+          "CHP": 4659,
+          "DP": 3879,
+          "BBP": 432,
+          "ODP": 392,
+          "MP": 206,
+          "OTHER": 141,
+          "VP": 121
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 1999 Türkiye yerel seçimleri",
+        "plate": "62",
+        "registeredVoters": 13318,
+        "validVotes": 9828,
+        "invalidVotes": 557,
+        "partyVotes": {
+          "CHP": 2513,
+          "DEM": 2436,
+          "OTHER": 2691,
+          "DP": 853,
+          "DSP": 505,
+          "SAADET": 496,
+          "MHP": 157,
+          "ANAP": 102,
+          "VP": 75
+        }
+      },
+      "63": {
+        "title": "Şanlıurfa'da 1999 Türkiye yerel seçimleri",
+        "plate": "63",
+        "registeredVoters": 102747,
+        "validVotes": 95316,
+        "invalidVotes": 7431,
+        "partyVotes": {
+          "SAADET": 39468,
+          "DP": 16964,
+          "DEM": 13891,
+          "ANAP": 9517,
+          "MHP": 5127,
+          "DSP": 3221,
+          "CHP": 2124,
+          "OTHER": 2585,
+          "BBP": 1784,
+          "MP": 416,
+          "VP": 219
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 1999 Türkiye yerel seçimleri",
+        "plate": "64",
+        "registeredVoters": 68959,
+        "validVotes": 68959,
+        "invalidVotes": 3908,
+        "partyVotes": {
+          "MHP": 26615,
+          "DSP": 13007,
+          "CHP": 9238,
+          "DP": 6310,
+          "ANAP": 5445,
+          "SAADET": 4908,
+          "OTHER": 1563,
+          "ODP": 891,
+          "BBP": 502,
+          "IND": 312,
+          "VP": 168
+        }
+      },
+      "65": {
+        "title": "Van'da 1999 Türkiye yerel seçimleri",
+        "plate": "65",
+        "registeredVoters": 78395,
+        "validVotes": 72616,
+        "invalidVotes": 5779,
+        "partyVotes": {
+          "DEM": 32404,
+          "SAADET": 24678,
+          "MHP": 3343,
+          "DP": 3324,
+          "DSP": 2712,
+          "ANAP": 2472,
+          "CHP": 1510,
+          "BBP": 964,
+          "MP": 624,
+          "OTHER": 419,
+          "VP": 166
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 1999 Türkiye yerel seçimleri",
+        "plate": "66",
+        "registeredVoters": 30738,
+        "validVotes": 25899,
+        "invalidVotes": 1055,
+        "partyVotes": {
+          "MHP": 10687,
+          "SAADET": 6033,
+          "ANAP": 3569,
+          "MP": 2688,
+          "BBP": 875,
+          "DP": 867,
+          "DSP": 674,
+          "CHP": 477,
+          "VP": 29
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 1999 Türkiye yerel seçimleri",
+        "plate": "67",
+        "registeredVoters": 68262,
+        "validVotes": 54213,
+        "invalidVotes": 3148,
+        "partyVotes": {
+          "DSP": 30534,
+          "DP": 5670,
+          "SAADET": 4804,
+          "MHP": 4555,
+          "ANAP": 3879,
+          "CHP": 3781,
+          "ODP": 462,
+          "BBP": 385,
+          "MP": 117,
+          "VP": 116,
+          "OTHER": 110
+        }
+      },
+      "68": {
+        "title": "Aksaray'da 1999 Türkiye yerel seçimleri",
+        "plate": "68",
+        "registeredVoters": 55598,
+        "validVotes": 44021,
+        "invalidVotes": 2116,
+        "partyVotes": {
+          "MHP": 20652,
+          "CHP": 8873,
+          "SAADET": 7832,
+          "ANAP": 1694,
+          "DSP": 1643,
+          "DP": 1517,
+          "BBP": 1436,
+          "MP": 309,
+          "VP": 65
+        }
+      },
+      "69": {
+        "title": "Bayburt'ta 1999 Türkiye yerel seçimleri",
+        "plate": "69",
+        "registeredVoters": 15290,
+        "validVotes": 11415,
+        "invalidVotes": 538,
+        "partyVotes": {
+          "MHP": 3534,
+          "SAADET": 2660,
+          "ANAP": 2382,
+          "DP": 2301,
+          "DSP": 204,
+          "IND": 156,
+          "BBP": 128,
+          "OTHER": 35,
+          "VP": 15
+        }
+      },
+      "70": {
+        "title": "Karaman'da 1999 Türkiye yerel seçimleri",
+        "plate": "70",
+        "registeredVoters": 56054,
+        "validVotes": 49469,
+        "invalidVotes": 1916,
+        "partyVotes": {
+          "MHP": 15701,
+          "SAADET": 15627,
+          "CHP": 7989,
+          "ANAP": 3661,
+          "DSP": 3637,
+          "DP": 1992,
+          "BBP": 558,
+          "ODP": 179,
+          "VP": 72,
+          "OTHER": 53,
+          "MP": 0
+        }
+      },
+      "71": {
+        "title": "Kırıkkale'de 1999 Türkiye yerel seçimleri",
+        "plate": "71",
+        "registeredVoters": 97019,
+        "validVotes": 79484,
+        "invalidVotes": 4271,
+        "partyVotes": {
+          "MHP": 22174,
+          "SAADET": 20264,
+          "ANAP": 16561,
+          "DP": 7570,
+          "DSP": 7051,
+          "CHP": 2670,
+          "BBP": 2542,
+          "OTHER": 325,
+          "VP": 141,
+          "MP": 0
+        }
+      },
+      "72": {
+        "title": "Batman'da 1999 Türkiye yerel seçimleri",
+        "plate": "72",
+        "registeredVoters": 91681,
+        "validVotes": 70932,
+        "invalidVotes": 5203,
+        "partyVotes": {
+          "DEM": 40679,
+          "SAADET": 18033,
+          "DP": 4583,
+          "ANAP": 4233,
+          "DSP": 751,
+          "CHP": 673,
+          "MHP": 612,
+          "OTHER": 921,
+          "BBP": 447
+        }
+      },
+      "73": {
+        "title": "Şırnak'ta 1999 Türkiye yerel seçimleri",
+        "plate": "73",
+        "registeredVoters": 15333,
+        "validVotes": 10874,
+        "invalidVotes": 1073,
+        "partyVotes": {
+          "ANAP": 3788,
+          "DP": 3315,
+          "DSP": 1975,
+          "CHP": 1107,
+          "SAADET": 512,
+          "OTHER": 177
+        }
+      },
+      "74": {
+        "title": "Bartın'da 1999 Türkiye yerel seçimleri",
+        "plate": "74",
+        "registeredVoters": 23708,
+        "validVotes": 19782,
+        "invalidVotes": 910,
+        "partyVotes": {
+          "DSP": 6744,
+          "MHP": 4376,
+          "ANAP": 3295,
+          "DP": 2671,
+          "SAADET": 1239,
+          "CHP": 1176,
+          "ODP": 204,
+          "BBP": 48,
+          "MP": 29
+        }
+      },
+      "75": {
+        "title": "Ardahan'da 1999 Türkiye yerel seçimleri",
+        "plate": "75",
+        "registeredVoters": 8266,
+        "validVotes": 6054,
+        "invalidVotes": 320,
+        "partyVotes": {
+          "DSP": 1678,
+          "DP": 1457,
+          "ANAP": 926,
+          "CHP": 555,
+          "MHP": 485,
+          "SAADET": 347,
+          "ODP": 233,
+          "DEM": 161,
+          "IND": 145,
+          "OTHER": 53,
+          "BBP": 14
+        }
+      },
+      "76": {
+        "title": "Iğdır'da 1999 Türkiye yerel seçimleri",
+        "plate": "76",
+        "registeredVoters": 24748,
+        "validVotes": 17013,
+        "invalidVotes": 1194,
+        "partyVotes": {
+          "MHP": 6845,
+          "DEM": 5955,
+          "DP": 1426,
+          "ANAP": 1262,
+          "SAADET": 551,
+          "DSP": 475,
+          "CHP": 434,
+          "BBP": 65
+        }
+      },
+      "77": {
+        "title": "Yalova'da 1999 Türkiye yerel seçimleri",
+        "plate": "77",
+        "registeredVoters": 54756,
+        "validVotes": 43994,
+        "invalidVotes": 2111,
+        "partyVotes": {
+          "ANAP": 10690,
+          "SAADET": 8881,
+          "DSP": 7440,
+          "DP": 7079,
+          "CHP": 4993,
+          "MHP": 3100,
+          "DEM": 971,
+          "BBP": 278,
+          "ODP": 239,
+          "OTHER": 236,
+          "VP": 87
+        }
+      },
+      "78": {
+        "title": "Karabük'te 1999 Türkiye yerel seçimleri",
+        "plate": "78",
+        "registeredVoters": 58319,
+        "validVotes": 48659,
+        "invalidVotes": 3363,
+        "partyVotes": {
+          "DP": 12131,
+          "ANAP": 10448,
+          "SAADET": 9084,
+          "DSP": 7314,
+          "MHP": 6619,
+          "CHP": 1992,
+          "BBP": 413,
+          "OTHER": 283,
+          "ODP": 257,
+          "MP": 118
+        }
+      },
+      "79": {
+        "title": "Kilis'te 1999 Türkiye yerel seçimleri",
+        "plate": "79",
+        "registeredVoters": 35411,
+        "validVotes": 28935,
+        "invalidVotes": 1880,
+        "partyVotes": {
+          "DSP": 8809,
+          "MHP": 6372,
+          "DP": 6341,
+          "SAADET": 4484,
+          "ANAP": 1649,
+          "CHP": 990,
+          "BBP": 199,
+          "MP": 91
+        }
+      },
+      "80": {
+        "title": "Osmaniye'de 1999 Türkiye yerel seçimleri",
+        "plate": "80",
+        "registeredVoters": 63685,
+        "validVotes": 61115,
+        "invalidVotes": 2570,
+        "partyVotes": {
+          "MHP": 24430,
+          "SAADET": 15539,
+          "DP": 6521,
+          "CHP": 5111,
+          "DSP": 3168,
+          "ANAP": 2627,
+          "DEM": 1775,
+          "BBP": 1025,
+          "OTHER": 623,
+          "MP": 188,
+          "VP": 108
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 1999 Türkiye yerel seçimleri",
+        "plate": "02",
+        "registeredVoters": 71019,
+        "validVotes": 54169,
+        "invalidVotes": 3973,
+        "partyVotes": {
+          "SAADET": 14632,
+          "CHP": 11972,
+          "DP": 7874,
+          "BBP": 5129,
+          "DEM": 4665,
+          "ANAP": 3851,
+          "MHP": 3104,
+          "DSP": 1275,
+          "MP": 635,
+          "OTHER": 758,
+          "IND": 274
+        }
+      },
+      "01": {
+        "title": "Adana'da 1999 Türkiye yerel seçimleri",
+        "plate": "01",
+        "registeredVoters": 629778,
+        "validVotes": 479558,
+        "invalidVotes": 27627,
+        "partyVotes": {
+          "ANAP": 126605,
+          "DSP": 96105,
+          "MHP": 71789,
+          "CHP": 53448,
+          "SAADET": 52463,
+          "DEM": 41823,
+          "DP": 21663,
+          "IND": 5009,
+          "ODP": 2815,
+          "OTHER": 4899,
+          "BBP": 1356,
+          "MP": 919,
+          "VP": 664
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 1999 Türkiye yerel seçimleri",
+        "plate": "04",
+        "registeredVoters": 30916,
+        "validVotes": 21640,
+        "invalidVotes": 1948,
+        "partyVotes": {
+          "DEM": 4245,
+          "MHP": 3355,
+          "CHP": 3012,
+          "SAADET": 2930,
+          "DP": 2312,
+          "ANAP": 1783,
+          "OTHER": 1654,
+          "BBP": 1199,
+          "DSP": 1042,
+          "MP": 108
+        }
+      },
+      "03": {
+        "title": "Afyon'da 1999 Türkiye yerel seçimleri",
+        "plate": "03",
+        "registeredVoters": 64750,
+        "validVotes": 55122,
+        "invalidVotes": 3045,
+        "partyVotes": {
+          "MHP": 17121,
+          "SAADET": 10889,
+          "DSP": 7088,
+          "ANAP": 6807,
+          "OTHER": 6140,
+          "DP": 3661,
+          "CHP": 2170,
+          "BBP": 867,
+          "MP": 303,
+          "VP": 76
+        }
+      },
+      "05": {
+        "title": "Amasya'da 1999 Türkiye yerel seçimleri",
+        "plate": "05",
+        "registeredVoters": 41414,
+        "validVotes": 33080,
+        "invalidVotes": 1716,
+        "partyVotes": {
+          "MHP": 7971,
+          "SAADET": 7115,
+          "CHP": 5104,
+          "ANAP": 4975,
+          "DP": 2893,
+          "BBP": 2813,
+          "DSP": 1962,
+          "OTHER": 247
+        }
+      },
+      "07": {
+        "title": "Antalya'da 1999 Türkiye yerel seçimleri",
+        "plate": "07",
+        "registeredVoters": 336572,
+        "validVotes": 260989,
+        "invalidVotes": 10858,
+        "partyVotes": {
+          "CHP": 57275,
+          "DP": 48521,
+          "DSP": 48347,
+          "MHP": 44893,
+          "ANAP": 28813,
+          "SAADET": 17544,
+          "DEM": 10463,
+          "OTHER": 2186,
+          "ODP": 1169,
+          "BBP": 928,
+          "MP": 544,
+          "VP": 306
+        }
+      },
+      "06": {
+        "title": "Ankara'da 1999 Türkiye yerel seçimleri",
+        "plate": "06",
+        "registeredVoters": 1924115,
+        "validVotes": 1602528,
+        "invalidVotes": 87999,
+        "partyVotes": {
+          "SAADET": 541515,
+          "CHP": 512083,
+          "MHP": 189400,
+          "DSP": 169490,
+          "ANAP": 106540,
+          "DP": 44739,
+          "DEM": 9631,
+          "BBP": 9312,
+          "ODP": 6315,
+          "OTHER": 9422,
+          "MP": 2375,
+          "VP": 1706
+        }
+      },
+      "08": {
+        "title": "Artvin'de 1999 Türkiye yerel seçimleri",
+        "plate": "08",
+        "registeredVoters": 13055,
+        "validVotes": 10626,
+        "invalidVotes": 410,
+        "partyVotes": {
+          "CHP": 3279,
+          "DP": 2028,
+          "ANAP": 1839,
+          "SAADET": 1501,
+          "DSP": 980,
+          "MHP": 899,
+          "ODP": 88,
+          "VP": 12
+        }
+      },
+      "09": {
+        "title": "Aydın'da 1999 Türkiye yerel seçimleri",
+        "plate": "09",
+        "registeredVoters": 87013,
+        "validVotes": 73497,
+        "invalidVotes": 3125,
+        "partyVotes": {
+          "ANAP": 27594,
+          "DP": 16560,
+          "MHP": 9937,
+          "DSP": 9039,
+          "CHP": 3612,
+          "SAADET": 3478,
+          "DEM": 1876,
+          "OTHER": 723,
+          "BBP": 310,
+          "ODP": 278,
+          "MP": 90
+        }
+      }
+    }
+  },
+  "2004": {
+    "year": 2004,
+    "expectedProvinceCount": 81,
+    "provinceCount": 81,
+    "totalRegisteredVoters": 20043154,
+    "totalValidVotes": 13629158,
+    "totalInvalidVotes": 548376,
+    "natVotes": {
+      "AKP": 6175803,
+      "CHP": 3051115,
+      "MHP": 940612,
+      "DP": 847547,
+      "ANAP": 133618,
+      "GP": 360512,
+      "SAADET": 610130,
+      "BBP": 78888,
+      "YTP": 12829,
+      "DSP": 285792,
+      "BTP": 40894,
+      "OTHER": 16345,
+      "TKP": 22458,
+      "VP": 22687,
+      "DEM": 975271,
+      "IND": 46102,
+      "MP": 7078,
+      "ODP": 1528
+    },
+    "provinces": {
+      "10": {
+        "title": "Balıkesir'de 2004 Türkiye yerel seçimleri",
+        "plate": "10",
+        "registeredVoters": 155193,
+        "validVotes": 112819,
+        "invalidVotes": 3826,
+        "partyVotes": {
+          "AKP": 50094,
+          "CHP": 36734,
+          "MHP": 10495,
+          "DP": 5535,
+          "ANAP": 2704,
+          "GP": 2314,
+          "SAADET": 1466,
+          "BBP": 758,
+          "YTP": 712,
+          "DSP": 691,
+          "BTP": 395,
+          "OTHER": 647,
+          "TKP": 137,
+          "VP": 137
+        }
+      },
+      "11": {
+        "title": "Bilecik'te 2004 Türkiye yerel seçimleri",
+        "plate": "11",
+        "registeredVoters": 19144,
+        "validVotes": 15264,
+        "invalidVotes": 535,
+        "partyVotes": {
+          "AKP": 5945,
+          "DP": 3409,
+          "CHP": 2421,
+          "MHP": 1377,
+          "SAADET": 713,
+          "DEM": 623,
+          "GP": 400,
+          "DSP": 255,
+          "BTP": 82,
+          "TKP": 39
+        }
+      },
+      "12": {
+        "title": "Bingöl'de 2004 Türkiye yerel seçimleri",
+        "plate": "12",
+        "registeredVoters": 35969,
+        "validVotes": 22459,
+        "invalidVotes": 1356,
+        "partyVotes": {
+          "AKP": 8940,
+          "DEM": 6348,
+          "SAADET": 4061,
+          "DP": 1430,
+          "GP": 748,
+          "MHP": 295,
+          "CHP": 244,
+          "BTP": 130,
+          "IND": 126,
+          "DSP": 99,
+          "TKP": 38,
+          "BBP": 0
+        }
+      },
+      "13": {
+        "title": "Bitlis'te 2004 Türkiye yerel seçimleri",
+        "plate": "13",
+        "registeredVoters": 19619,
+        "validVotes": 12883,
+        "invalidVotes": 782,
+        "partyVotes": {
+          "AKP": 3728,
+          "DEM": 3503,
+          "SAADET": 1485,
+          "ANAP": 1456,
+          "DP": 1341,
+          "GP": 821,
+          "CHP": 350,
+          "MHP": 75,
+          "DSP": 59,
+          "BTP": 43,
+          "TKP": 22
+        }
+      },
+      "14": {
+        "title": "Bolu'da 2004 Türkiye yerel seçimleri",
+        "plate": "14",
+        "registeredVoters": 56137,
+        "validVotes": 42957,
+        "invalidVotes": 1264,
+        "partyVotes": {
+          "AKP": 20307,
+          "CHP": 16591,
+          "DP": 1606,
+          "MHP": 1567,
+          "SAADET": 787,
+          "GP": 589,
+          "DEM": 579,
+          "DSP": 308,
+          "ANAP": 232,
+          "BBP": 163,
+          "BTP": 104,
+          "VP": 73,
+          "TKP": 51
+        }
+      },
+      "15": {
+        "title": "Burdur'da 2004 Türkiye yerel seçimleri",
+        "plate": "15",
+        "registeredVoters": 42842,
+        "validVotes": 34111,
+        "invalidVotes": 1315,
+        "partyVotes": {
+          "AKP": 15837,
+          "CHP": 15456,
+          "MHP": 1245,
+          "DP": 618,
+          "SAADET": 343,
+          "GP": 296,
+          "DSP": 173,
+          "BTP": 60,
+          "TKP": 47,
+          "IND": 36
+        }
+      },
+      "16": {
+        "title": "Bursa'da 2004 Türkiye yerel seçimleri",
+        "plate": "16",
+        "registeredVoters": 820333,
+        "validVotes": 572398,
+        "invalidVotes": 25907,
+        "partyVotes": {
+          "AKP": 307960,
+          "CHP": 98986,
+          "DP": 68146,
+          "SAADET": 22058,
+          "MHP": 20171,
+          "GP": 17641,
+          "DSP": 13012,
+          "DEM": 9530,
+          "ANAP": 6019,
+          "BBP": 2725,
+          "BTP": 2379,
+          "OTHER": 1089,
+          "TKP": 1062,
+          "IND": 846,
+          "MP": 774
+        }
+      },
+      "17": {
+        "title": "Çanakkale'de 2004 Türkiye yerel seçimleri",
+        "plate": "17",
+        "registeredVoters": 54036,
+        "validVotes": 35780,
+        "invalidVotes": 1161,
+        "partyVotes": {
+          "CHP": 16033,
+          "AKP": 13483,
+          "DP": 2141,
+          "MHP": 1506,
+          "GP": 1153,
+          "DSP": 410,
+          "ODP": 289,
+          "ANAP": 248,
+          "YTP": 177,
+          "SAADET": 91,
+          "BBP": 88,
+          "TKP": 61,
+          "VP": 52,
+          "BTP": 48
+        }
+      },
+      "18": {
+        "title": "Çankırı'da 2004 Türkiye yerel seçimleri",
+        "plate": "18",
+        "registeredVoters": 37548,
+        "validVotes": 29233,
+        "invalidVotes": 1098,
+        "partyVotes": {
+          "AKP": 16891,
+          "MHP": 9702,
+          "DP": 955,
+          "CHP": 702,
+          "SAADET": 308,
+          "BBP": 286,
+          "GP": 124,
+          "ANAP": 89,
+          "BTP": 66,
+          "TKP": 45,
+          "VP": 44,
+          "MP": 21
+        }
+      },
+      "19": {
+        "title": "Çorum'da 2004 Türkiye yerel seçimleri",
+        "plate": "19",
+        "registeredVoters": 113923,
+        "validVotes": 85325,
+        "invalidVotes": 2958,
+        "partyVotes": {
+          "AKP": 38940,
+          "CHP": 28998,
+          "DP": 10856,
+          "MHP": 2806,
+          "SAADET": 2131,
+          "GP": 551,
+          "OTHER": 357,
+          "VP": 171,
+          "DSP": 155,
+          "BTP": 133,
+          "ANAP": 100,
+          "IND": 67,
+          "TKP": 60
+        }
+      },
+      "20": {
+        "title": "Denizli'de 2004 Türkiye yerel seçimleri",
+        "plate": "20",
+        "registeredVoters": 172278,
+        "validVotes": 127276,
+        "invalidVotes": 4697,
+        "partyVotes": {
+          "AKP": 65563,
+          "CHP": 34907,
+          "DP": 15605,
+          "MHP": 3531,
+          "GP": 2017,
+          "DEM": 1644,
+          "DSP": 1311,
+          "SAADET": 981,
+          "ANAP": 555,
+          "VP": 281,
+          "BTP": 195,
+          "MP": 192,
+          "ODP": 178,
+          "IND": 161,
+          "TKP": 155
+        }
+      },
+      "21": {
+        "title": "Diyarbakır'da 2004 Türkiye yerel seçimleri",
+        "plate": "21",
+        "registeredVoters": 272935,
+        "validVotes": 152493,
+        "invalidVotes": 5513,
+        "partyVotes": {
+          "DEM": 88907,
+          "AKP": 53816,
+          "DP": 2299,
+          "SAADET": 1468,
+          "CHP": 1332,
+          "MHP": 1155,
+          "BBP": 775,
+          "ANAP": 645,
+          "DSP": 533,
+          "GP": 511,
+          "BTP": 349,
+          "IND": 317,
+          "TKP": 208,
+          "VP": 178
+        }
+      },
+      "22": {
+        "title": "Edirne'de 2004 Türkiye yerel seçimleri",
+        "plate": "22",
+        "registeredVoters": 82708,
+        "validVotes": 57745,
+        "invalidVotes": 1903,
+        "partyVotes": {
+          "CHP": 18461,
+          "AKP": 17493,
+          "DP": 8114,
+          "GP": 3850,
+          "ANAP": 2616,
+          "MHP": 2194,
+          "DSP": 1930,
+          "DEM": 1411,
+          "SAADET": 1077,
+          "IND": 261,
+          "BTP": 144,
+          "TKP": 112,
+          "VP": 82
+        }
+      },
+      "23": {
+        "title": "Elazığ'da 2004 Türkiye yerel seçimleri",
+        "plate": "23",
+        "registeredVoters": 186628,
+        "validVotes": 109187,
+        "invalidVotes": 4629,
+        "partyVotes": {
+          "DP": 40565,
+          "AKP": 29255,
+          "SAADET": 21347,
+          "CHP": 6673,
+          "MHP": 6289,
+          "DEM": 3200,
+          "BBP": 645,
+          "BTP": 333,
+          "GP": 258,
+          "DSP": 256,
+          "VP": 199,
+          "TKP": 167
+        }
+      },
+      "24": {
+        "title": "Erzincan'da 2004 Türkiye yerel seçimleri",
+        "plate": "24",
+        "registeredVoters": 49252,
+        "validVotes": 31621,
+        "invalidVotes": 794,
+        "partyVotes": {
+          "AKP": 16265,
+          "MHP": 9079,
+          "CHP": 5029,
+          "SAADET": 339,
+          "DP": 335,
+          "ODP": 301,
+          "GP": 83,
+          "DSP": 83,
+          "BTP": 54,
+          "VP": 29,
+          "TKP": 24
+        }
+      },
+      "25": {
+        "title": "Erzurum'da 2004 Türkiye yerel seçimleri",
+        "plate": "25",
+        "registeredVoters": 189595,
+        "validVotes": 110270,
+        "invalidVotes": 3911,
+        "partyVotes": {
+          "AKP": 67463,
+          "MHP": 32640,
+          "SAADET": 3914,
+          "DP": 2033,
+          "CHP": 1702,
+          "BBP": 928,
+          "GP": 755,
+          "DSP": 240,
+          "BTP": 212,
+          "ANAP": 190,
+          "TKP": 118,
+          "VP": 75
+        }
+      },
+      "26": {
+        "title": "Eskişehir'de 2004 Türkiye yerel seçimleri",
+        "plate": "26",
+        "registeredVoters": 363459,
+        "validVotes": 283431,
+        "invalidVotes": 10425,
+        "partyVotes": {
+          "DSP": 126854,
+          "AKP": 117205,
+          "DP": 23719,
+          "MHP": 6128,
+          "GP": 3446,
+          "SAADET": 2223,
+          "BBP": 1004,
+          "ANAP": 965,
+          "BTP": 456,
+          "VP": 385,
+          "OTHER": 375,
+          "IND": 375,
+          "TKP": 296
+        }
+      },
+      "27": {
+        "title": "Gaziantep'te 2004 Türkiye yerel seçimleri",
+        "plate": "27",
+        "registeredVoters": 479412,
+        "validVotes": 309061,
+        "invalidVotes": 16184,
+        "partyVotes": {
+          "AKP": 177529,
+          "CHP": 103342,
+          "SAADET": 10839,
+          "MHP": 5391,
+          "GP": 2315,
+          "DP": 1985,
+          "BBP": 1806,
+          "DSP": 1170,
+          "BTP": 1088,
+          "VP": 683,
+          "TKP": 668,
+          "OTHER": 640,
+          "MP": 611,
+          "ANAP": 580,
+          "IND": 414
+        }
+      },
+      "28": {
+        "title": "Giresun'da 2004 Türkiye yerel seçimleri",
+        "plate": "28",
+        "registeredVoters": 52278,
+        "validVotes": 33769,
+        "invalidVotes": 1192,
+        "partyVotes": {
+          "AKP": 12862,
+          "CHP": 11801,
+          "DP": 4562,
+          "SAADET": 1773,
+          "MHP": 1155,
+          "DEM": 484,
+          "GP": 315,
+          "DSP": 307,
+          "ANAP": 211,
+          "BBP": 211,
+          "BTP": 95,
+          "TKP": 44
+        }
+      },
+      "29": {
+        "title": "Gümüşhane'de 2004 Türkiye yerel seçimleri",
+        "plate": "29",
+        "registeredVoters": 19652,
+        "validVotes": 12432,
+        "invalidVotes": 446,
+        "partyVotes": {
+          "MHP": 4392,
+          "ANAP": 3656,
+          "DP": 3114,
+          "CHP": 609,
+          "SAADET": 521,
+          "BTP": 70,
+          "GP": 53,
+          "TKP": 11,
+          "VP": 6
+        }
+      },
+      "30": {
+        "title": "Hakkâri'de 2004 Türkiye yerel seçimleri",
+        "plate": "30",
+        "registeredVoters": 28579,
+        "validVotes": 17967,
+        "invalidVotes": 1152,
+        "partyVotes": {
+          "DEM": 11040,
+          "AKP": 5622,
+          "GP": 315,
+          "MHP": 250,
+          "SAADET": 225,
+          "CHP": 200,
+          "DSP": 150,
+          "BTP": 74,
+          "TKP": 46,
+          "VP": 45
+        }
+      },
+      "31": {
+        "title": "Hatay'da 2004 Türkiye yerel seçimleri",
+        "plate": "31",
+        "registeredVoters": 94217,
+        "validVotes": 66081,
+        "invalidVotes": 2089,
+        "partyVotes": {
+          "AKP": 32662,
+          "CHP": 24159,
+          "DP": 3220,
+          "MHP": 3114,
+          "SAADET": 522,
+          "GP": 476,
+          "ANAP": 466,
+          "BBP": 399,
+          "YTP": 330,
+          "BTP": 210,
+          "OTHER": 180,
+          "DSP": 112,
+          "TKP": 95,
+          "IND": 85,
+          "VP": 51
+        }
+      },
+      "32": {
+        "title": "Isparta'da 2004 Türkiye yerel seçimleri",
+        "plate": "32",
+        "registeredVoters": 98421,
+        "validVotes": 75823,
+        "invalidVotes": 2818,
+        "partyVotes": {
+          "AKP": 37627,
+          "MHP": 26128,
+          "DP": 4478,
+          "CHP": 4428,
+          "SAADET": 860,
+          "IND": 631,
+          "GP": 446,
+          "DEM": 367,
+          "BBP": 245,
+          "DSP": 220,
+          "VP": 119,
+          "BTP": 111,
+          "TKP": 104,
+          "YTP": 59
+        }
+      },
+      "33": {
+        "title": "Mersin'de 2004 Türkiye yerel seçimleri",
+        "plate": "33",
+        "registeredVoters": 340440,
+        "validVotes": 231563,
+        "invalidVotes": 10566,
+        "partyVotes": {
+          "CHP": 78830,
+          "DEM": 52189,
+          "AKP": 46209,
+          "MHP": 43033,
+          "GP": 3421,
+          "DP": 2338,
+          "IND": 1618,
+          "SAADET": 1357,
+          "DSP": 920,
+          "ANAP": 462,
+          "VP": 368,
+          "MP": 305,
+          "BTP": 289,
+          "TKP": 224
+        }
+      },
+      "34": {
+        "title": "İstanbul'da 2004 Türkiye yerel seçimleri",
+        "plate": "34",
+        "registeredVoters": 6440606,
+        "validVotes": 4231487,
+        "invalidVotes": 169150,
+        "partyVotes": {
+          "AKP": 1917577,
+          "CHP": 1223856,
+          "SAADET": 228615,
+          "DP": 206410,
+          "MHP": 173274,
+          "DEM": 153840,
+          "GP": 145120,
+          "DSP": 57957,
+          "ANAP": 51979,
+          "BBP": 20560,
+          "BTP": 13312,
+          "YTP": 8818,
+          "OTHER": 8364,
+          "TKP": 8199,
+          "VP": 7919,
+          "IND": 5687
+        }
+      },
+      "35": {
+        "title": "İzmir'de 2004 Türkiye yerel seçimleri",
+        "plate": "35",
+        "registeredVoters": 1668368,
+        "validVotes": 1192541,
+        "invalidVotes": 47374,
+        "partyVotes": {
+          "CHP": 562561,
+          "AKP": 388336,
+          "GP": 71671,
+          "DEM": 49382,
+          "MHP": 48535,
+          "DP": 32708,
+          "DSP": 11527,
+          "ANAP": 10939,
+          "SAADET": 6516,
+          "VP": 2777,
+          "BTP": 2323,
+          "MP": 2134,
+          "TKP": 2040,
+          "IND": 1092
+        }
+      },
+      "36": {
+        "title": "Kars'ta 2004 Türkiye yerel seçimleri",
+        "plate": "36",
+        "registeredVoters": 46918,
+        "validVotes": 27114,
+        "invalidVotes": 1091,
+        "partyVotes": {
+          "AKP": 13313,
+          "MHP": 9251,
+          "CHP": 2226,
+          "DEM": 1156,
+          "DP": 782,
+          "SAADET": 113,
+          "GP": 82,
+          "TKP": 72,
+          "BTP": 68,
+          "VP": 51
+        }
+      },
+      "37": {
+        "title": "Kastamonu'da 2004 Türkiye yerel seçimleri",
+        "plate": "37",
+        "registeredVoters": 47677,
+        "validVotes": 34633,
+        "invalidVotes": 1545,
+        "partyVotes": {
+          "MHP": 16684,
+          "AKP": 9260,
+          "CHP": 6033,
+          "DP": 763,
+          "DSP": 686,
+          "GP": 579,
+          "SAADET": 318,
+          "OTHER": 117,
+          "BTP": 73,
+          "VP": 62,
+          "TKP": 58
+        }
+      },
+      "38": {
+        "title": "Kayseri'de 2004 Türkiye yerel seçimleri",
+        "plate": "38",
+        "registeredVoters": 353715,
+        "validVotes": 232235,
+        "invalidVotes": 6196,
+        "partyVotes": {
+          "AKP": 163141,
+          "CHP": 21580,
+          "MHP": 21259,
+          "SAADET": 8125,
+          "DP": 6547,
+          "BBP": 3953,
+          "GP": 2607,
+          "DSP": 1174,
+          "BTP": 894,
+          "OTHER": 765,
+          "YTP": 600,
+          "IND": 575,
+          "VP": 438,
+          "MP": 329,
+          "TKP": 248
+        }
+      },
+      "39": {
+        "title": "Kırklareli'de 2004 Türkiye yerel seçimleri",
+        "plate": "39",
+        "registeredVoters": 36392,
+        "validVotes": 27803,
+        "invalidVotes": 893,
+        "partyVotes": {
+          "CHP": 8659,
+          "MHP": 7657,
+          "AKP": 6831,
+          "DP": 3161,
+          "DSP": 491,
+          "GP": 458,
+          "ANAP": 154,
+          "IND": 149,
+          "BTP": 87,
+          "SAADET": 75,
+          "VP": 29,
+          "BBP": 26,
+          "TKP": 26
+        }
+      },
+      "40": {
+        "title": "Kırşehir'de 2004 Türkiye yerel seçimleri",
+        "plate": "40",
+        "registeredVoters": 54440,
+        "validVotes": 38435,
+        "invalidVotes": 1316,
+        "partyVotes": {
+          "AKP": 13350,
+          "MHP": 11640,
+          "DEM": 6496,
+          "CHP": 4787,
+          "DP": 1080,
+          "SAADET": 348,
+          "DSP": 275,
+          "GP": 156,
+          "ANAP": 125,
+          "BTP": 67,
+          "TKP": 59,
+          "VP": 52,
+          "BBP": 0
+        }
+      },
+      "41": {
+        "title": "Kocaeli'de 2004 Türkiye yerel seçimleri",
+        "plate": "41",
+        "registeredVoters": 157106,
+        "validVotes": 112289,
+        "invalidVotes": 4457,
+        "partyVotes": {
+          "AKP": 57295,
+          "CHP": 36176,
+          "SAADET": 5186,
+          "DP": 4554,
+          "MHP": 2613,
+          "DEM": 2325,
+          "GP": 1634,
+          "DSP": 796,
+          "BTP": 381,
+          "ANAP": 378,
+          "YTP": 363,
+          "BBP": 243,
+          "IND": 175,
+          "TKP": 170
+        }
+      },
+      "42": {
+        "title": "Konya'da 2004 Türkiye yerel seçimleri",
+        "plate": "42",
+        "registeredVoters": 441115,
+        "validVotes": 334946,
+        "invalidVotes": 10200,
+        "partyVotes": {
+          "AKP": 207721,
+          "SAADET": 88463,
+          "MHP": 19975,
+          "CHP": 7676,
+          "DEM": 2381,
+          "DP": 2076,
+          "BBP": 1602,
+          "ANAP": 1108,
+          "GP": 1017,
+          "IND": 996,
+          "BTP": 684,
+          "DSP": 624,
+          "VP": 336,
+          "TKP": 287
+        }
+      },
+      "43": {
+        "title": "Kütahya'da 2004 Türkiye yerel seçimleri",
+        "plate": "43",
+        "registeredVoters": 115502,
+        "validVotes": 91238,
+        "invalidVotes": 2788,
+        "partyVotes": {
+          "AKP": 52547,
+          "MHP": 12395,
+          "SAADET": 9422,
+          "DP": 6873,
+          "CHP": 5661,
+          "ANAP": 1825,
+          "GP": 691,
+          "BBP": 664,
+          "DSP": 494,
+          "BTP": 431,
+          "VP": 131,
+          "TKP": 104
+        }
+      },
+      "44": {
+        "title": "Malatya'da 2004 Türkiye yerel seçimleri",
+        "plate": "44",
+        "registeredVoters": 207399,
+        "validVotes": 122218,
+        "invalidVotes": 3326,
+        "partyVotes": {
+          "AKP": 62895,
+          "MHP": 40642,
+          "CHP": 12706,
+          "SAADET": 1856,
+          "OTHER": 1102,
+          "DP": 1068,
+          "GP": 493,
+          "BTP": 432,
+          "IND": 531,
+          "VP": 244,
+          "TKP": 125,
+          "MP": 124
+        }
+      },
+      "45": {
+        "title": "Manisa'da 2004 Türkiye yerel seçimleri",
+        "plate": "45",
+        "registeredVoters": 147814,
+        "validVotes": 113898,
+        "invalidVotes": 4642,
+        "partyVotes": {
+          "AKP": 42970,
+          "ANAP": 23938,
+          "DP": 20691,
+          "CHP": 10378,
+          "DEM": 7147,
+          "MHP": 3882,
+          "GP": 2453,
+          "DSP": 847,
+          "SAADET": 660,
+          "BTP": 374,
+          "TKP": 243,
+          "MP": 165,
+          "IND": 150
+        }
+      },
+      "46": {
+        "title": "Kahramanmaraş'ta 2004 Türkiye yerel seçimleri",
+        "plate": "46",
+        "registeredVoters": 161394,
+        "validVotes": 103606,
+        "invalidVotes": 3909,
+        "partyVotes": {
+          "AKP": 67826,
+          "DP": 14918,
+          "MHP": 9664,
+          "SAADET": 5180,
+          "CHP": 2016,
+          "BBP": 1858,
+          "GP": 962,
+          "BTP": 408,
+          "IND": 313,
+          "DSP": 238,
+          "VP": 112,
+          "TKP": 111
+        }
+      },
+      "47": {
+        "title": "Mardin'de 2004 Türkiye yerel seçimleri",
+        "plate": "47",
+        "registeredVoters": 40301,
+        "validVotes": 22878,
+        "invalidVotes": 1322,
+        "partyVotes": {
+          "SAADET": 12056,
+          "DEM": 6107,
+          "DP": 3451,
+          "CHP": 720,
+          "MHP": 278,
+          "IND": 87,
+          "BTP": 68,
+          "GP": 64,
+          "TKP": 26,
+          "VP": 21
+        }
+      },
+      "48": {
+        "title": "Muğla'da 2004 Türkiye yerel seçimleri",
+        "plate": "48",
+        "registeredVoters": 32652,
+        "validVotes": 24387,
+        "invalidVotes": 901,
+        "partyVotes": {
+          "CHP": 10511,
+          "DP": 6080,
+          "AKP": 6045,
+          "GP": 533,
+          "MHP": 475,
+          "DSP": 246,
+          "BBP": 212,
+          "OTHER": 102,
+          "VP": 65,
+          "SAADET": 46,
+          "TKP": 44,
+          "BTP": 28
+        }
+      },
+      "49": {
+        "title": "Muş'ta 2004 Türkiye yerel seçimleri",
+        "plate": "49",
+        "registeredVoters": 29885,
+        "validVotes": 19090,
+        "invalidVotes": 1003,
+        "partyVotes": {
+          "AKP": 6807,
+          "DEM": 4792,
+          "DP": 4656,
+          "SAADET": 2273,
+          "CHP": 214,
+          "MHP": 170,
+          "GP": 65,
+          "BTP": 59,
+          "TKP": 54
+        }
+      },
+      "50": {
+        "title": "Nevşehir'de 2004 Türkiye yerel seçimleri",
+        "plate": "50",
+        "registeredVoters": 41291,
+        "validVotes": 32186,
+        "invalidVotes": 1082,
+        "partyVotes": {
+          "AKP": 14699,
+          "IND": 6812,
+          "MHP": 6162,
+          "DP": 1262,
+          "SAADET": 1108,
+          "BTP": 895,
+          "CHP": 496,
+          "BBP": 296,
+          "GP": 160,
+          "ANAP": 119,
+          "DSP": 114,
+          "VP": 33,
+          "TKP": 30
+        }
+      },
+      "51": {
+        "title": "Niğde'de 2004 Türkiye yerel seçimleri",
+        "plate": "51",
+        "registeredVoters": 51181,
+        "validVotes": 35892,
+        "invalidVotes": 1268,
+        "partyVotes": {
+          "MHP": 13657,
+          "AKP": 10684,
+          "CHP": 8923,
+          "DP": 1044,
+          "SAADET": 759,
+          "BBP": 229,
+          "OTHER": 178,
+          "GP": 118,
+          "DSP": 91,
+          "TKP": 83,
+          "VP": 82,
+          "BTP": 44,
+          "YTP": 0
+        }
+      },
+      "52": {
+        "title": "Ordu'da 2004 Türkiye yerel seçimleri",
+        "plate": "52",
+        "registeredVoters": 62816,
+        "validVotes": 43712,
+        "invalidVotes": 1561,
+        "partyVotes": {
+          "DSP": 16923,
+          "AKP": 13537,
+          "MHP": 8427,
+          "CHP": 2455,
+          "DP": 688,
+          "BBP": 429,
+          "GP": 403,
+          "ANAP": 303,
+          "SAADET": 217,
+          "BTP": 134,
+          "ODP": 97,
+          "TKP": 53,
+          "VP": 46
+        }
+      },
+      "53": {
+        "title": "Rize'de 2004 Türkiye yerel seçimleri",
+        "plate": "53",
+        "registeredVoters": 50733,
+        "validVotes": 28952,
+        "invalidVotes": 1058,
+        "partyVotes": {
+          "AKP": 15117,
+          "ANAP": 7066,
+          "CHP": 2388,
+          "DP": 1355,
+          "MHP": 1287,
+          "SAADET": 1112,
+          "IND": 220,
+          "BTP": 156,
+          "DSP": 127,
+          "GP": 70,
+          "TKP": 54
+        }
+      },
+      "54": {
+        "title": "Sakarya'da 2004 Türkiye yerel seçimleri",
+        "plate": "54",
+        "registeredVoters": 239466,
+        "validVotes": 175701,
+        "invalidVotes": 5806,
+        "partyVotes": {
+          "AKP": 65847,
+          "DP": 40684,
+          "GP": 19541,
+          "MHP": 18589,
+          "SAADET": 14150,
+          "CHP": 10942,
+          "DEM": 1528,
+          "ANAP": 1195,
+          "DSP": 883,
+          "IND": 852,
+          "BBP": 570,
+          "BTP": 504,
+          "TKP": 225,
+          "VP": 191
+        }
+      },
+      "55": {
+        "title": "Samsun'da 2004 Türkiye yerel seçimleri",
+        "plate": "55",
+        "registeredVoters": 240250,
+        "validVotes": 163763,
+        "invalidVotes": 8067,
+        "partyVotes": {
+          "AKP": 75741,
+          "CHP": 53531,
+          "DP": 10975,
+          "MHP": 9469,
+          "SAADET": 7670,
+          "GP": 2098,
+          "DEM": 2064,
+          "BBP": 788,
+          "DSP": 705,
+          "BTP": 416,
+          "TKP": 306
+        }
+      },
+      "56": {
+        "title": "Siirt'te 2004 Türkiye yerel seçimleri",
+        "plate": "56",
+        "registeredVoters": 46896,
+        "validVotes": 33831,
+        "invalidVotes": 1586,
+        "partyVotes": {
+          "AKP": 18110,
+          "DEM": 14490,
+          "DP": 298,
+          "CHP": 234,
+          "SAADET": 190,
+          "MHP": 146,
+          "GP": 127,
+          "BTP": 80,
+          "DSP": 72,
+          "VP": 54,
+          "TKP": 30
+        }
+      },
+      "57": {
+        "title": "Sinop'ta 2004 Türkiye yerel seçimleri",
+        "plate": "57",
+        "registeredVoters": 22044,
+        "validVotes": 16347,
+        "invalidVotes": 637,
+        "partyVotes": {
+          "AKP": 4977,
+          "CHP": 4971,
+          "DP": 4842,
+          "MHP": 902,
+          "DEM": 220,
+          "DSP": 199,
+          "GP": 106,
+          "SAADET": 105,
+          "TKP": 25
+        }
+      },
+      "58": {
+        "title": "Sivas'ta 2004 Türkiye yerel seçimleri",
+        "plate": "58",
+        "registeredVoters": 168009,
+        "validVotes": 108712,
+        "invalidVotes": 3393,
+        "partyVotes": {
+          "AKP": 54650,
+          "BBP": 22149,
+          "SAADET": 18329,
+          "CHP": 7690,
+          "MHP": 3420,
+          "DP": 784,
+          "GP": 547,
+          "ODP": 311,
+          "BTP": 283,
+          "DSP": 279,
+          "VP": 172,
+          "TKP": 98
+        }
+      },
+      "59": {
+        "title": "Tekirdağ'da 2004 Türkiye yerel seçimleri",
+        "plate": "59",
+        "registeredVoters": 76769,
+        "validVotes": 52803,
+        "invalidVotes": 1840,
+        "partyVotes": {
+          "AKP": 17135,
+          "CHP": 13019,
+          "GP": 7518,
+          "MHP": 4472,
+          "ANAP": 4392,
+          "DP": 4184,
+          "DEM": 525,
+          "SAADET": 511,
+          "DSP": 435,
+          "YTP": 184,
+          "IND": 137,
+          "BBP": 127,
+          "BTP": 111,
+          "TKP": 53
+        }
+      },
+      "60": {
+        "title": "Tokat'ta 2004 Türkiye yerel seçimleri",
+        "plate": "60",
+        "registeredVoters": 74595,
+        "validVotes": 48982,
+        "invalidVotes": 1915,
+        "partyVotes": {
+          "AKP": 23115,
+          "SAADET": 16772,
+          "CHP": 4384,
+          "MHP": 2928,
+          "DP": 571,
+          "BBP": 515,
+          "GP": 264,
+          "DSP": 146,
+          "BTP": 122,
+          "IND": 85,
+          "OTHER": 43,
+          "TKP": 37
+        }
+      },
+      "61": {
+        "title": "Trabzon'da 2004 Türkiye yerel seçimleri",
+        "plate": "61",
+        "registeredVoters": 135193,
+        "validVotes": 73965,
+        "invalidVotes": 2530,
+        "partyVotes": {
+          "CHP": 26612,
+          "AKP": 26240,
+          "SAADET": 10152,
+          "MHP": 4980,
+          "DP": 2565,
+          "ANAP": 826,
+          "BTP": 645,
+          "DEM": 500,
+          "DSP": 385,
+          "GP": 374,
+          "BBP": 297,
+          "IND": 255,
+          "VP": 69,
+          "TKP": 65
+        }
+      },
+      "62": {
+        "title": "Tunceli'de 2004 Türkiye yerel seçimleri",
+        "plate": "62",
+        "registeredVoters": 16803,
+        "validVotes": 10653,
+        "invalidVotes": 306,
+        "partyVotes": {
+          "DEM": 3812,
+          "IND": 3997,
+          "DSP": 934,
+          "AKP": 826,
+          "CHP": 825,
+          "BTP": 76,
+          "TKP": 74,
+          "MHP": 50,
+          "GP": 33,
+          "DP": 26
+        }
+      },
+      "63": {
+        "title": "Şanlıurfa'da 2004 Türkiye yerel seçimleri",
+        "plate": "63",
+        "registeredVoters": 151230,
+        "validVotes": 95751,
+        "invalidVotes": 5317,
+        "partyVotes": {
+          "AKP": 58402,
+          "DEM": 22766,
+          "SAADET": 8933,
+          "CHP": 1176,
+          "MHP": 1047,
+          "DP": 884,
+          "GP": 445,
+          "BTP": 438,
+          "BBP": 429,
+          "IND": 404,
+          "DSP": 333,
+          "ANAP": 230,
+          "TKP": 132,
+          "VP": 132
+        }
+      },
+      "64": {
+        "title": "Uşak'ta 2004 Türkiye yerel seçimleri",
+        "plate": "64",
+        "registeredVoters": 88913,
+        "validVotes": 70511,
+        "invalidVotes": 3131,
+        "partyVotes": {
+          "AKP": 24773,
+          "MHP": 21889,
+          "CHP": 17337,
+          "GP": 1590,
+          "DP": 1565,
+          "SAADET": 1153,
+          "DSP": 597,
+          "BTP": 291,
+          "OTHER": 286,
+          "ODP": 274,
+          "YTP": 239,
+          "VP": 155,
+          "ANAP": 151,
+          "IND": 139,
+          "TKP": 72
+        }
+      },
+      "65": {
+        "title": "Van'da 2004 Türkiye yerel seçimleri",
+        "plate": "65",
+        "registeredVoters": 131251,
+        "validVotes": 76950,
+        "invalidVotes": 3716,
+        "partyVotes": {
+          "AKP": 41474,
+          "DEM": 31500,
+          "SAADET": 1035,
+          "DP": 763,
+          "CHP": 591,
+          "MHP": 407,
+          "GP": 330,
+          "DSP": 329,
+          "BTP": 241,
+          "VP": 152,
+          "TKP": 128
+        }
+      },
+      "66": {
+        "title": "Yozgat'ta 2004 Türkiye yerel seçimleri",
+        "plate": "66",
+        "registeredVoters": 39506,
+        "validVotes": 28837,
+        "invalidVotes": 1044,
+        "partyVotes": {
+          "AKP": 17322,
+          "MHP": 9646,
+          "SAADET": 674,
+          "CHP": 617,
+          "DP": 241,
+          "GP": 206,
+          "BTP": 60,
+          "DSP": 40,
+          "TKP": 31
+        }
+      },
+      "67": {
+        "title": "Zonguldak'ta 2004 Türkiye yerel seçimleri",
+        "plate": "67",
+        "registeredVoters": 76547,
+        "validVotes": 49715,
+        "invalidVotes": 2645,
+        "partyVotes": {
+          "AKP": 18214,
+          "CHP": 16918,
+          "DP": 6514,
+          "DEM": 1907,
+          "SAADET": 1664,
+          "GP": 1593,
+          "MHP": 1107,
+          "DSP": 815,
+          "YTP": 461,
+          "BBP": 221,
+          "VP": 118,
+          "BTP": 100,
+          "TKP": 83,
+          "ANAP": 0
+        }
+      },
+      "68": {
+        "title": "Aksaray'da 2004 Türkiye yerel seçimleri",
+        "plate": "68",
+        "registeredVoters": 73806,
+        "validVotes": 52009,
+        "invalidVotes": 1910,
+        "partyVotes": {
+          "AKP": 23046,
+          "MHP": 18448,
+          "CHP": 8872,
+          "DP": 670,
+          "SAADET": 429,
+          "BTP": 204,
+          "GP": 159,
+          "DSP": 116,
+          "TKP": 65
+        }
+      },
+      "69": {
+        "title": "Bayburt'ta 2004 Türkiye yerel seçimleri",
+        "plate": "69",
+        "registeredVoters": 20129,
+        "validVotes": 11924,
+        "invalidVotes": 384,
+        "partyVotes": {
+          "AKP": 3606,
+          "MHP": 3597,
+          "DP": 2662,
+          "SAADET": 1789,
+          "CHP": 82,
+          "IND": 52,
+          "GP": 50,
+          "BTP": 36,
+          "DSP": 22,
+          "VP": 16,
+          "TKP": 12
+        }
+      },
+      "70": {
+        "title": "Karaman'da 2004 Türkiye yerel seçimleri",
+        "plate": "70",
+        "registeredVoters": 65820,
+        "validVotes": 54490,
+        "invalidVotes": 1685,
+        "partyVotes": {
+          "AKP": 22758,
+          "CHP": 14220,
+          "MHP": 13564,
+          "SAADET": 2524,
+          "DP": 708,
+          "GP": 315,
+          "DSP": 174,
+          "BTP": 162,
+          "TKP": 65
+        }
+      },
+      "71": {
+        "title": "Kırıkkale'de 2004 Türkiye yerel seçimleri",
+        "plate": "71",
+        "registeredVoters": 112295,
+        "validVotes": 80665,
+        "invalidVotes": 2981,
+        "partyVotes": {
+          "AKP": 31292,
+          "DP": 19776,
+          "MHP": 16617,
+          "SAADET": 7371,
+          "CHP": 3810,
+          "GP": 731,
+          "BBP": 572,
+          "DSP": 198,
+          "BTP": 187,
+          "TKP": 111
+        }
+      },
+      "72": {
+        "title": "Batman'da 2004 Türkiye yerel seçimleri",
+        "plate": "72",
+        "registeredVoters": 115949,
+        "validVotes": 64404,
+        "invalidVotes": 5505,
+        "partyVotes": {
+          "DEM": 47112,
+          "SAADET": 11478,
+          "BBP": 1983,
+          "GP": 1007,
+          "CHP": 988,
+          "MHP": 920,
+          "DSP": 312,
+          "BTP": 231,
+          "TKP": 194,
+          "VP": 179
+        }
+      },
+      "73": {
+        "title": "Şırnak'ta 2004 Türkiye yerel seçimleri",
+        "plate": "73",
+        "registeredVoters": 22532,
+        "validVotes": 13738,
+        "invalidVotes": 667,
+        "partyVotes": {
+          "DEM": 5614,
+          "AKP": 4100,
+          "IND": 1699,
+          "DP": 1331,
+          "GP": 764,
+          "CHP": 87,
+          "BTP": 65,
+          "SAADET": 56,
+          "TKP": 11,
+          "VP": 11
+        }
+      },
+      "74": {
+        "title": "Bartın'da 2004 Türkiye yerel seçimleri",
+        "plate": "74",
+        "registeredVoters": 28472,
+        "validVotes": 20777,
+        "invalidVotes": 792,
+        "partyVotes": {
+          "DSP": 12605,
+          "AKP": 4481,
+          "MHP": 1538,
+          "CHP": 1070,
+          "DP": 552,
+          "SAADET": 352,
+          "GP": 125,
+          "BTP": 31,
+          "TKP": 23
+        }
+      },
+      "75": {
+        "title": "Ardahan'da 2004 Türkiye yerel seçimleri",
+        "plate": "75",
+        "registeredVoters": 10050,
+        "validVotes": 6253,
+        "invalidVotes": 242,
+        "partyVotes": {
+          "IND": 1661,
+          "CHP": 1558,
+          "DP": 1220,
+          "AKP": 1103,
+          "DEM": 365,
+          "MHP": 111,
+          "BTP": 73,
+          "DSP": 67,
+          "GP": 46,
+          "SAADET": 36,
+          "TKP": 13
+        }
+      },
+      "76": {
+        "title": "Iğdır'da 2004 Türkiye yerel seçimleri",
+        "plate": "76",
+        "registeredVoters": 37012,
+        "validVotes": 23117,
+        "invalidVotes": 1103,
+        "partyVotes": {
+          "MHP": 9753,
+          "DEM": 7719,
+          "AKP": 4783,
+          "IND": 193,
+          "SAADET": 181,
+          "GP": 175,
+          "CHP": 131,
+          "DP": 86,
+          "BTP": 39,
+          "TKP": 31,
+          "VP": 26
+        }
+      },
+      "77": {
+        "title": "Yalova'da 2004 Türkiye yerel seçimleri",
+        "plate": "77",
+        "registeredVoters": 61558,
+        "validVotes": 41199,
+        "invalidVotes": 1647,
+        "partyVotes": {
+          "AKP": 12463,
+          "IND": 10602,
+          "DP": 7571,
+          "CHP": 4953,
+          "MHP": 1180,
+          "BTP": 1116,
+          "DEM": 1011,
+          "SAADET": 990,
+          "GP": 496,
+          "DSP": 347,
+          "BBP": 269,
+          "OTHER": 92,
+          "TKP": 56,
+          "VP": 53
+        }
+      },
+      "78": {
+        "title": "Karabük'te 2004 Türkiye yerel seçimleri",
+        "plate": "78",
+        "registeredVoters": 63447,
+        "validVotes": 45612,
+        "invalidVotes": 2345,
+        "partyVotes": {
+          "AKP": 26490,
+          "DP": 9921,
+          "CHP": 4190,
+          "SAADET": 2426,
+          "MHP": 1579,
+          "GP": 374,
+          "DSP": 264,
+          "BTP": 208,
+          "TKP": 160
+        }
+      },
+      "79": {
+        "title": "Kilis'te 2004 Türkiye yerel seçimleri",
+        "plate": "79",
+        "registeredVoters": 40083,
+        "validVotes": 28831,
+        "invalidVotes": 1253,
+        "partyVotes": {
+          "AKP": 16548,
+          "CHP": 8962,
+          "MHP": 1520,
+          "BTP": 876,
+          "DP": 381,
+          "SAADET": 201,
+          "GP": 141,
+          "DSP": 82,
+          "VP": 61,
+          "TKP": 59
+        }
+      },
+      "80": {
+        "title": "Osmaniye'de 2004 Türkiye yerel seçimleri",
+        "plate": "80",
+        "registeredVoters": 96060,
+        "validVotes": 66676,
+        "invalidVotes": 2415,
+        "partyVotes": {
+          "AKP": 25518,
+          "MHP": 23114,
+          "DP": 5736,
+          "CHP": 5702,
+          "SAADET": 5044,
+          "OTHER": 780,
+          "GP": 268,
+          "DSP": 178,
+          "VP": 138,
+          "BTP": 114,
+          "TKP": 84
+        }
+      },
+      "81": {
+        "title": "Düzce'de 2004 Türkiye yerel seçimleri",
+        "plate": "81",
+        "registeredVoters": 43401,
+        "validVotes": 36462,
+        "invalidVotes": 1525,
+        "partyVotes": {
+          "AKP": 23299,
+          "DP": 6475,
+          "CHP": 2370,
+          "MHP": 1385,
+          "IND": 899,
+          "SAADET": 639,
+          "GP": 459,
+          "DSP": 320,
+          "BTP": 314,
+          "DEM": 227,
+          "TKP": 75
+        }
+      },
+      "01": {
+        "title": "Adana'da 2004 Türkiye yerel seçimleri",
+        "plate": "01",
+        "registeredVoters": 715938,
+        "validVotes": 461381,
+        "invalidVotes": 23348,
+        "partyVotes": {
+          "AKP": 183376,
+          "CHP": 83119,
+          "DP": 58885,
+          "DEM": 55537,
+          "MHP": 43178,
+          "GP": 14863,
+          "SAADET": 9877,
+          "DSP": 4248,
+          "BBP": 1758,
+          "OTHER": 1096,
+          "BTP": 939,
+          "YTP": 886,
+          "VP": 785,
+          "TKP": 718,
+          "MP": 589,
+          "IND": 1527
+        }
+      },
+      "02": {
+        "title": "Adıyaman'da 2004 Türkiye yerel seçimleri",
+        "plate": "02",
+        "registeredVoters": 90750,
+        "validVotes": 59895,
+        "invalidVotes": 2612,
+        "partyVotes": {
+          "AKP": 27187,
+          "SAADET": 15192,
+          "CHP": 6899,
+          "DEM": 5353,
+          "MHP": 3060,
+          "DP": 1275,
+          "DSP": 401,
+          "GP": 287,
+          "BTP": 153,
+          "TKP": 88
+        }
+      },
+      "03": {
+        "title": "Afyonkarahisar'da 2004 Türkiye yerel seçimleri",
+        "plate": "03",
+        "registeredVoters": 75839,
+        "validVotes": 60650,
+        "invalidVotes": 2038,
+        "partyVotes": {
+          "AKP": 30740,
+          "MHP": 20833,
+          "DP": 3149,
+          "CHP": 2950,
+          "SAADET": 1232,
+          "GP": 988,
+          "ANAP": 276,
+          "DSP": 240,
+          "BTP": 110,
+          "VP": 88,
+          "TKP": 44
+        }
+      },
+      "04": {
+        "title": "Ağrı'da 2004 Türkiye yerel seçimleri",
+        "plate": "04",
+        "registeredVoters": 39562,
+        "validVotes": 20678,
+        "invalidVotes": 1234,
+        "partyVotes": {
+          "AKP": 10124,
+          "DEM": 6000,
+          "SAADET": 1952,
+          "ANAP": 739,
+          "MHP": 530,
+          "CHP": 468,
+          "DP": 450,
+          "GP": 136,
+          "BTP": 120,
+          "MP": 64,
+          "VP": 58,
+          "TKP": 37
+        }
+      },
+      "05": {
+        "title": "Amasya'da 2004 Türkiye yerel seçimleri",
+        "plate": "05",
+        "registeredVoters": 53650,
+        "validVotes": 33901,
+        "invalidVotes": 1146,
+        "partyVotes": {
+          "AKP": 16258,
+          "DP": 10322,
+          "MHP": 3684,
+          "CHP": 2495,
+          "SAADET": 543,
+          "GP": 216,
+          "OTHER": 132,
+          "DSP": 129,
+          "BTP": 77,
+          "TKP": 45
+        }
+      },
+      "06": {
+        "title": "Ankara'da 2004 Türkiye yerel seçimleri",
+        "plate": "06",
+        "registeredVoters": 2269442,
+        "validVotes": 1636633,
+        "invalidVotes": 67211,
+        "partyVotes": {
+          "AKP": 901001,
+          "DEM": 341231,
+          "CHP": 206630,
+          "MHP": 74815,
+          "DP": 32376,
+          "GP": 26477,
+          "DSP": 14905,
+          "SAADET": 11205,
+          "BBP": 8379,
+          "ANAP": 5986,
+          "VP": 4313,
+          "BTP": 3897,
+          "TKP": 2775,
+          "IND": 1386,
+          "MP": 1257
+        }
+      },
+      "07": {
+        "title": "Antalya'da 2004 Türkiye yerel seçimleri",
+        "plate": "07",
+        "registeredVoters": 413294,
+        "validVotes": 268678,
+        "invalidVotes": 9518,
+        "partyVotes": {
+          "AKP": 92419,
+          "CHP": 70119,
+          "DP": 69891,
+          "MHP": 15201,
+          "DEM": 10273,
+          "GP": 4011,
+          "DSP": 1961,
+          "SAADET": 1348,
+          "BBP": 724,
+          "ANAP": 695,
+          "MP": 513,
+          "TKP": 421,
+          "IND": 384,
+          "BTP": 364,
+          "VP": 354
+        }
+      },
+      "08": {
+        "title": "Artvin'de 2004 Türkiye yerel seçimleri",
+        "plate": "08",
+        "registeredVoters": 14708,
+        "validVotes": 10435,
+        "invalidVotes": 326,
+        "partyVotes": {
+          "CHP": 4849,
+          "AKP": 3715,
+          "DP": 1167,
+          "MHP": 224,
+          "DSP": 131,
+          "GP": 115,
+          "ODP": 78,
+          "SAADET": 76,
+          "BTP": 66,
+          "TKP": 12,
+          "BBP": 2
+        }
+      },
+      "09": {
+        "title": "Aydın'da 2004 Türkiye yerel seçimleri",
+        "plate": "09",
+        "registeredVoters": 99982,
+        "validVotes": 72741,
+        "invalidVotes": 2953,
+        "partyVotes": {
+          "AKP": 33023,
+          "CHP": 19734,
+          "DP": 9476,
+          "MHP": 5064,
+          "DEM": 2066,
+          "GP": 1303,
+          "DSP": 1082,
+          "SAADET": 514,
+          "VP": 186,
+          "BTP": 107,
+          "IND": 106,
+          "TKP": 80
+        }
+      }
+    }
+  }
+}

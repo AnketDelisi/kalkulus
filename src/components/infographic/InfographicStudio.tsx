@@ -347,7 +347,6 @@ export const InfographicStudio: React.FC = () => {
     minVoteCutoffPct: 0.5,
     showMap: true,
     showSeatCircles: true,
-    showIstanbulInset: false,
     showPartyLogos: true,
     showVisualSummary: true,
     showTable: true,
@@ -1568,36 +1567,17 @@ export const InfographicStudio: React.FC = () => {
             </div>
 
             {electionMode === 'parliamentary' && (
-              <div className="space-y-1.5 pt-1 border-t border-[#090A0F]/15">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-micro font-medium">
-                  <input
-                    type="checkbox"
-                    checked={config.showSeatCircles}
-                    onChange={(e) =>
-                      setConfig((p) => ({ ...p, showSeatCircles: e.target.checked }))
-                    }
-                    className="accent-[#090A0F] w-3.5 h-3.5"
-                  />
-                  <span>{lang === 'tr' ? 'Haritada MV Daireleri' : 'Seat Circles on Map'}</span>
-                </label>
-                {config.showSeatCircles && (
-                  <label className="flex items-center gap-2 pl-5 cursor-pointer select-none text-micro font-medium text-slate-700">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(config.showIstanbulInset)}
-                      onChange={(e) =>
-                        setConfig((p) => ({ ...p, showIstanbulInset: e.target.checked }))
-                      }
-                      className="accent-[#090A0F] w-3.5 h-3.5"
-                    />
-                    <span>
-                      {lang === 'tr'
-                        ? 'Yakınlaştırılmış İstanbul Kutusu'
-                        : 'Zoomed Istanbul Inset'}
-                    </span>
-                  </label>
-                )}
-              </div>
+              <label className="flex items-center gap-2 cursor-pointer select-none text-micro font-medium pt-1 border-t border-[#090A0F]/15">
+                <input
+                  type="checkbox"
+                  checked={config.showSeatCircles}
+                  onChange={(e) =>
+                    setConfig((p) => ({ ...p, showSeatCircles: e.target.checked }))
+                  }
+                  className="accent-[#090A0F] w-3.5 h-3.5"
+                />
+                <span>{lang === 'tr' ? 'Haritada MV Daireleri' : 'Seat Circles on Map'}</span>
+              </label>
             )}
           </div>
         )}

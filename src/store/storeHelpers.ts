@@ -538,33 +538,106 @@ export function remapArchiveScopeAndZoom(
   return { activeScope: prevScope, zoomedProvinceId };
 }
 
+const derivedLocalWinnersCache = new Map<
+  ArchiveElectionId,
+  { year: number; provinces: Record<string, string>; ilceler: Record<string, string> }
+>();
+
+function topPartyFromShares(shares: Record<string, number> | undefined): string | null {
+  if (!shares) return null;
+  let bestId: string | null = null;
+  let bestVal = -1;
+  for (const [pid, val] of Object.entries(shares)) {
+    if (typeof val !== 'number' || val <= 0) continue;
+    if (val > bestVal) {
+      bestVal = val;
+      bestId = pid;
+    }
+  }
+  return bestId;
+}
+
 export function getLocalWinnersForArchive(
   id: ArchiveElectionId
 ): {
-  year: 2009 | 2014 | 2019 | 2024;
+  year: number;
   provinces: Record<string, string>;
   ilceler: Record<string, string>;
 } | null {
-  const base =
+  const staticBase =
     id === '2024_local'
-      ? { year: 2024 as const, provinces: WINNERS_2024_PROVINCES, ilceler: WINNERS_2024_ILCELER }
+      ? { year: 2024, provinces: WINNERS_2024_PROVINCES, ilceler: WINNERS_2024_ILCELER }
       : id === '2019_local'
-      ? { year: 2019 as const, provinces: WINNERS_2019_PROVINCES, ilceler: WINNERS_2019_ILCELER }
+      ? { year: 2019, provinces: WINNERS_2019_PROVINCES, ilceler: WINNERS_2019_ILCELER }
       : id === '2014_local'
-      ? { year: 2014 as const, provinces: WINNERS_2014_PROVINCES, ilceler: WINNERS_2014_ILCELER }
+      ? { year: 2014, provinces: WINNERS_2014_PROVINCES, ilceler: WINNERS_2014_ILCELER }
       : id === '2009_local'
-      ? { year: 2009 as const, provinces: WINNERS_2009_PROVINCES, ilceler: WINNERS_2009_ILCELER }
+      ? { year: 2009, provinces: WINNERS_2009_PROVINCES, ilceler: WINNERS_2009_ILCELER }
       : null;
-  if (!base) return null;
-  const mergeMap = ARCHIVE_ELECTIONS[id]?.ilceMergeMap;
-  if (!mergeMap) return base;
-  const ilcelerWithParents = { ...base.ilceler };
-  for (const [childId, parentId] of Object.entries(mergeMap)) {
-    if (!ilcelerWithParents[childId] && ilcelerWithParents[parentId]) {
-      ilcelerWithParents[childId] = ilcelerWithParents[parentId];
+
+  let base = staticBase;
+  if (!base) {
+    const cached = derivedLocalWinnersCache.get(id);
+    if (cached) {
+      base = cached;
+    } else {
+      const cfg = ARCHIVE_ELECTIONS[id];
+      if (!cfg || cfg.defaultMode !== 'local') return null;
+      const raw = getCachedRawBaseline(cfg.baselineKey);
+      if (!raw) return null;
+      const provinces: Record<string, string> = {};
+      const ilceler: Record<string, string> = {};
+      for (const prov of raw.provinces) {
+        const w = topPartyFromShares(prov.mayorPartyShares);
+        if (w) {
+          provinces[prov.id] = w;
+        } else {
+          // Aggregate ilçe mayor shares fallback
+          const agg: Record<string, number> = {};
+          for (const ilce of raw.ilceler) {
+            if (ilce.ilId !== prov.id) continue;
+            const valid = ilce.registeredVoters * (ilce.turnout / 100) * (ilce.validVoteRatio / 100);
+            const src = ilce.mayorPartyShares || ilce.partyShares;
+            for (const [pid, pct] of Object.entries(src || {})) {
+              agg[pid] = (agg[pid] || 0) + valid * (pct / 100);
+            }
+          }
+          const aw = topPartyFromShares(agg);
+          if (aw) provinces[prov.id] = aw;
+        }
+      }
+      for (const ilce of raw.ilceler) {
+        const w = topPartyFromShares(ilce.mayorPartyShares || ilce.partyShares);
+        if (w) ilceler[ilce.id] = w;
+      }
+      const built = { year: cfg.year, provinces, ilceler };
+      derivedLocalWinnersCache.set(id, built);
+      base = built;
     }
   }
-  return { ...base, ilceler: ilcelerWithParents };
+
+  const cfg = ARCHIVE_ELECTIONS[id];
+  const provMergeMap = cfg?.provinceMergeMap;
+  const provincesWithParents = provMergeMap ? { ...base.provinces } : base.provinces;
+  if (provMergeMap) {
+    for (const [childId, parentId] of Object.entries(provMergeMap)) {
+      if (!provincesWithParents[childId] && provincesWithParents[parentId]) {
+        provincesWithParents[childId] = provincesWithParents[parentId];
+      }
+    }
+  }
+
+  const mergeMap = cfg?.ilceMergeMap;
+  const ilcelerWithParents = mergeMap ? { ...base.ilceler } : base.ilceler;
+  if (mergeMap) {
+    for (const [childId, parentId] of Object.entries(mergeMap)) {
+      if (!ilcelerWithParents[childId] && ilcelerWithParents[parentId]) {
+        ilcelerWithParents[childId] = ilcelerWithParents[parentId];
+      }
+    }
+  }
+
+  return { year: base.year, provinces: provincesWithParents, ilceler: ilcelerWithParents };
 }
 
 export function recomputeLocal(state: {
@@ -638,7 +711,7 @@ export function recomputeLocal(state: {
     partyTurnoutMultipliers: state.localPartyTurnoutMultipliers,
     provinceTurnoutMultipliers: state.localProvinceTurnoutMultipliers,
     buyuksehirIds: getArchiveBuyuksehirIds(state.activeArchiveId),
-    referenceYear: refWinners?.year ?? 2024,
+    referenceYear: refWinners?.year ?? (isArchiveLocal && activeCfg ? activeCfg.year : 2024),
     referenceProvinceWinners: refWinners?.provinces,
     referenceIlceWinners: refWinners?.ilceler,
   });

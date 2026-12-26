@@ -144,6 +144,7 @@ export function createArchiveSlice({ set, get }: StoreSliceContext): Pick<Electi
       if (cfg.defaultCompareId) {
         const cmpCfg = ARCHIVE_ELECTIONS[cfg.defaultCompareId];
         if (targetRuntimeMode === 'local' && archiveFamily(cmpCfg) === 'local') {
+          await loadRawBaseline(cmpCfg.baselineKey);
           resolvedDefaultCompare = cfg.defaultCompareId;
         } else if (
           targetRuntimeMode === 'presidential' &&
@@ -425,8 +426,19 @@ export function createArchiveSlice({ set, get }: StoreSliceContext): Pick<Electi
         compareId !== curState.activeArchiveId &&
         ARCHIVE_ELECTIONS[compareId]?.defaultMode === 'local'
       ) {
+        const cmpCfg = ARCHIVE_ELECTIONS[compareId];
+        set({ archiveLoading: true });
+        try {
+          await loadRawBaseline(cmpCfg.baselineKey);
+        } catch {
+          set({ archiveLoading: false });
+          return;
+        }
         set((state) => {
-          const next = { ...state, archiveComparisonId: compareId };
+          if (state.activeArchiveId !== activeCfg.id) {
+            return { archiveLoading: false };
+          }
+          const next = { ...state, archiveLoading: false, archiveComparisonId: compareId };
           return { ...next, localProjection: recomputeLocal(next) };
         });
       }

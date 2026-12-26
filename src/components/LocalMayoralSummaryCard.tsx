@@ -16,6 +16,11 @@ export const LocalMayoralSummaryCard: React.FC = () => {
   }))
 );
   const refYear = localProjection.referenceYear ?? 2024;
+  const provValues = Object.values(localProjection.provinceResults);
+  const totalProvs = provValues.length || 81;
+  const bbCount = provValues.filter((p) => p.isBuyuksehir).length;
+  const ilMerkezCount = Math.max(0, totalProvs - bbCount);
+  const totalIlces = Object.keys(localProjection.ilceResults).length || 973;
 
   const orderedParties = parties
     .filter((p) => !p.isOther)
@@ -41,36 +46,42 @@ export const LocalMayoralSummaryCard: React.FC = () => {
           <p className="text-micro text-slate-600">
             {localProvinceMode === 'merkez_ilce'
               ? lang === 'tr'
-                ? '30 Büyükşehir (İl) + 51 İl (Merkez İlçe) + 973 İlçe'
-                : '30 Metropolitan + 51 Merkez + 973 Districts'
+                ? `${bbCount} Büyükşehir (İl) + ${ilMerkezCount} İl (Merkez İlçe) + ${totalIlces} İlçe`
+                : `${bbCount} Metropolitan + ${ilMerkezCount} Merkez + ${totalIlces} Districts`
               : lang === 'tr'
-              ? '81 İl (İl Geneli) + 973 İlçe'
-              : '81 Provinces (Wide) + 973 Districts'}
+              ? `${totalProvs} İl (İl Geneli) + ${totalIlces} İlçe`
+              : `${totalProvs} Provinces (Wide) + ${totalIlces} Districts`}
             {' · '}
             <span className="font-semibold text-[#090A0F]">
               {localDefections.referenceBaseline === 'current'
                 ? lang === 'tr'
                   ? `Baz: Mevcut Yönetim${localDefections.includeKayyim ? ' (+Kayyım)' : ''}`
                   : `Ref: Current Control${localDefections.includeKayyim ? ' (+Trustees)' : ''}`
+                : refYear === 2024
+                ? lang === 'tr'
+                  ? 'Baz: 31 Mart 2024'
+                  : 'Ref: March 2024'
                 : lang === 'tr'
-                ? `Baz: 31 Mart ${refYear}`
-                : `Ref: March ${refYear}`}
+                ? `Baz: ${refYear} Yerel`
+                : `Ref: ${refYear} Local`}
             </span>
           </p>
         </div>
 
         <span className="px-2 py-1 text-micro font-mono font-bold bg-[#090A0F] text-white shrink-0">
-          81 İL / 973 İLÇE
+          {totalProvs} İL / {totalIlces} İLÇE
         </span>
       </div>
 
       <div className="p-4 space-y-4">
-        {/* 81 İl Bar (30 BB + 51 İl) */}
+        {/* Provincial Bar */}
         <div>
           <div className="flex items-center justify-between text-micro mb-1">
             <span className="font-semibold text-[#090A0F] flex items-center gap-1">
               <Building2 className="w-3.5 h-3.5" />
-              {lang === 'tr' ? '81 İl Belediyesi (30 BB + 51 İl)' : '81 Provincial Mayoralties'}
+              {lang === 'tr'
+                ? `${totalProvs} İl Belediyesi (${bbCount} BB + ${ilMerkezCount} İl)`
+                : `${totalProvs} Provincial Mayoralties`}
             </span>
             <span className="font-mono text-slate-500 tabular-nums">
               {localProjection.flippedProvinceIds.length}{' '}
@@ -85,7 +96,7 @@ export const LocalMayoralSummaryCard: React.FC = () => {
                 <div
                   key={party.id}
                   style={{
-                    width: `${(summary.totalProvinceWins / 81) * 100}%`,
+                    width: `${(summary.totalProvinceWins / totalProvs) * 100}%`,
                     backgroundColor: party.color,
                   }}
                   title={`${party.shortName}: ${summary.totalProvinceWins} il (${summary.buyuksehirWins} BB + ${summary.ilMerkezWins} İl)`}
@@ -95,12 +106,14 @@ export const LocalMayoralSummaryCard: React.FC = () => {
           </div>
         </div>
 
-        {/* 973 İlçe Bar */}
+        {/* District Bar */}
         <div>
           <div className="flex items-center justify-between text-micro mb-1">
             <span className="font-semibold text-[#090A0F] flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5" />
-              {lang === 'tr' ? '973 İlçe Belediyesi' : '973 District Mayoralties'}
+              {lang === 'tr'
+                ? `${totalIlces} İlçe Belediyesi`
+                : `${totalIlces} District Mayoralties`}
             </span>
             <span className="font-mono text-slate-500 tabular-nums">
               {localProjection.flippedIlceIds.length} {lang === 'tr' ? 'el değiştirme' : 'flips'}
@@ -114,7 +127,7 @@ export const LocalMayoralSummaryCard: React.FC = () => {
                 <div
                   key={party.id}
                   style={{
-                    width: `${(summary.ilceWins / 973) * 100}%`,
+                    width: `${(summary.ilceWins / totalIlces) * 100}%`,
                     backgroundColor: party.color,
                   }}
                   title={`${party.shortName}: ${summary.ilceWins} ilçe`}

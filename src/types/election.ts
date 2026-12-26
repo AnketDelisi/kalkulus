@@ -625,7 +625,7 @@ export interface LocalPartySeatSummary {
 export interface ComputedLocalProjection {
   referenceBaseline: LocalReferenceBaseline;
   /** Optional historical election year displayed on delta labels (defaults to 2024) */
-  referenceYear?: 2009 | 2014 | 2019 | 2024;
+  referenceYear?: number;
   totalRegisteredVoters: number;
   totalVotesCast: number;
   totalValidVotes: number;

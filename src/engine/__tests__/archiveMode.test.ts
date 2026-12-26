@@ -869,9 +869,14 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(st14.localProjection.provinceResults['47'].winnerPartyId).toBe('OTHER');
 
     await useElectionStore.getState().enterArchiveElection('2009_local', false);
+    const st09Auto = useElectionStore.getState();
+    expect(st09Auto.activeArchiveId).toBe('2009_local');
+    expect(st09Auto.archiveComparisonId).toBe('2004_local');
+    expect(st09Auto.localProjection.referenceYear).toBe(2004);
+    expect(st09Auto.localProjection.flippedProvinceIds.length).toBeGreaterThan(0);
+
+    await useElectionStore.getState().setArchiveComparisonId('self');
     const st09 = useElectionStore.getState();
-    expect(st09.activeArchiveId).toBe('2009_local');
-    expect(st09.archiveComparisonId).toBe('2004_local');
     expect(st09.localProjection.referenceYear).toBe(2009);
     expect(Object.keys(st09.localProjection.provinceResults).length).toBe(81);
     expect(Object.keys(st09.localProjection.ilceResults).length).toBe(955);
@@ -883,6 +888,19 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(st09.localProjection.provinceResults['63'].winnerPartyId).toBe('OTHER');
     expect(st09.localProjection.provinceResults['58'].winnerPartyId).toBe('BBP');
     expect(st09.localProjection.provinceResults['26'].winnerPartyId).toBe('DSP');
+
+    await useElectionStore.getState().enterArchiveElection('1994_local', false);
+    const st94 = useElectionStore.getState();
+    expect(st94.archiveComparisonId).toBe('1989_local');
+    expect(st94.localProjection.referenceYear).toBe(1989);
+    expect(st94.localProjection.flippedProvinceIds.length).toBeGreaterThan(0);
+
+    await useElectionStore.getState().enterArchiveElection('1984_local', false);
+    const st84 = useElectionStore.getState();
+    expect(st84.archiveComparisonId).toBe('self');
+    expect(st84.localProjection.referenceYear).toBe(1984);
+    expect(st84.localProjection.flippedProvinceIds).toEqual([]);
+    expect(st84.localProjection.flippedIlceIds).toEqual([]);
 
     useElectionStore.getState().exitArchiveMode();
   });

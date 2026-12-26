@@ -51,7 +51,7 @@ export interface LocalEngineInput {
   partyTurnoutMultipliers?: Record<string, number>;
   provinceTurnoutMultipliers?: Record<string, Record<string, number>>;
   /** Optional historical reference year and winners for Archive Mode comparisons */
-  referenceYear?: 2009 | 2014 | 2019 | 2024;
+  referenceYear?: number;
   referenceProvinceWinners?: Record<string, string>;
   referenceIlceWinners?: Record<string, string>;
   /** Optional set of province IDs treated as Büyükşehir (e.g. 16 metros in 2009 vs 30 post-2014) */

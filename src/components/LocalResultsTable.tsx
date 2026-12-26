@@ -32,6 +32,14 @@ export const LocalResultsTable: React.FC = () => {
 
   const hasCustomSel = hasCustomSelection(customSelection);
   const effectiveType = forceNational ? 'national' : activeScope.type;
+  const provValues = useMemo(
+    () => Object.values(localProjection.provinceResults),
+    [localProjection.provinceResults]
+  );
+  const totalProvs = provValues.length || 81;
+  const bbCount = provValues.filter((p) => p.isBuyuksehir).length;
+  const ilMerkezCount = Math.max(0, totalProvs - bbCount);
+  const totalIlces = Object.keys(localProjection.ilceResults).length || 973;
 
   const scopedUnit = useMemo(() => {
     if (!forceNational && hasCustomSel) {
@@ -148,11 +156,11 @@ export const LocalResultsTable: React.FC = () => {
               ? scopedUnit.subtitle
               : localProvinceMode === 'merkez_ilce'
               ? lang === 'tr'
-                ? '51 ilde Merkez İlçe oyları, 30 büyükşehirde il toplamı esas alınır'
-                : 'Merkez ilçe used in 51 provinces, province-wide in 30 metropolitans'
+                ? `${ilMerkezCount} ilde Merkez İlçe oyları, ${bbCount} büyükşehirde il toplamı esas alınır`
+                : `Merkez ilçe used in ${ilMerkezCount} provinces, province-wide in ${bbCount} metropolitans`
               : lang === 'tr'
-              ? 'Tüm 81 ilde il geneli oy toplamı esas alınır'
-              : 'Province-wide totals used across all 81 provinces'}
+              ? `Tüm ${totalProvs} ilde il geneli oy toplamı esas alınır`
+              : `Province-wide totals used across all ${totalProvs} provinces`}
           </p>
         </div>
 
@@ -246,7 +254,9 @@ export const LocalResultsTable: React.FC = () => {
                     ? `±${refYear} İl`
                     : `±${refYear} Prov`}
                 </th>
-                <th className="py-2.5 px-3 text-right">{lang === 'tr' ? 'İlçe (973)' : 'Dist (973)'}</th>
+                <th className="py-2.5 px-3 text-right">
+                  {lang === 'tr' ? `İlçe (${totalIlces})` : `Dist (${totalIlces})`}
+                </th>
                 <th className="py-2.5 px-4 text-right">
                   {localProjection.referenceBaseline === 'current'
                     ? lang === 'tr'

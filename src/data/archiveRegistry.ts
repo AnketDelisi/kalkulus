@@ -1568,7 +1568,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
       },
       [
         ANAP_PARTY,
-        { id: 'SODEP', shortName: 'SODEP', fullName: 'Sosyal Demokrasi Partisi', color: PARTY_COLORS.SODEP, logoUrl: 'logos/SHP.svg', allianceId: null },
+        { id: 'SODEP', shortName: 'SODEP', fullName: 'Sosyal Demokrasi Partisi', color: PARTY_COLORS.SODEP, logoUrl: 'logos/SODEP.svg', allianceId: null },
         { id: 'HP', shortName: 'HP', fullName: 'Halkçı Parti', color: PARTY_COLORS.HP, logoUrl: 'logos/HP.svg', allianceId: null },
         MDP_PARTY,
         IND_PARTY,

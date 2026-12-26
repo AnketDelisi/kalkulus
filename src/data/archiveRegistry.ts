@@ -25,6 +25,7 @@ import {
   ILCE_MERGES_1969_1977,
   ILCE_MERGES_1983,
   ILCE_MERGES_1987,
+  ILCE_MERGES_1989,
   ILCE_MERGES_1991,
   ILCE_MERGES_1994,
   ILCE_MERGES_1995,
@@ -1523,7 +1524,7 @@ const RAW_ARCHIVE_ELECTIONS: Record<ArchiveElectionId, RawArchiveConfig> = {
     ilceProvinceOverrides: ILCE_PROVINCE_OVERRIDES_1987,
     districtMergeMap: DISTRICT_MERGES_67_PROV,
     districtRenameMap: DISTRICT_RENAMES_67_PROV,
-    ilceMergeMap: ILCE_MERGES_1987,
+    ilceMergeMap: ILCE_MERGES_1989,
     ilceRenameMap: ILCE_RENAMES_1987,
     alliances: [],
     parties: buildPartiesForArchive(

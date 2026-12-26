@@ -6,11 +6,63 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const b83 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1983.json'), 'utf8'));
-const b87 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1987.json'), 'utf8'));
+const b91 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1991.json'), 'utf8'));
 const b95 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1995.json'), 'utf8'));
 const b99 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1999.json'), 'utf8'));
 const b02 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline2002.json'), 'utf8'));
 const localIlceData = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/tr-1984-2004-local-ilceler.json'), 'utf8'));
+
+// Extract exact 1989-1990 merge & province-override maps directly from historicalElectoralRegions.ts
+const histSrc = fs.readFileSync(path.join(ROOT, 'src/data/historicalElectoralRegions.ts'), 'utf8');
+function pickHistObj(name) {
+  const m = histSrc.match(new RegExp(`export const ${name}[^=]*=\\s*(\\{[\\s\\S]*?\\});`));
+  if (!m) throw new Error(`Missing ${name} in historicalElectoralRegions.ts`);
+  return Function(`return (${m[1]})`)();
+}
+const LAW_3647_1990 = pickHistObj('LAW_3647_1990_MERGES');
+const LAW_3644_1990 = pickHistObj('LAW_3644_1990_MERGES');
+const LAW_3578_1989 = pickHistObj('LAW_3578_1989_MERGES');
+const ILCE_PROV_OVR_1987 = pickHistObj('ILCE_PROVINCE_OVERRIDES_1987');
+const PROV_MERGE_1989 = {
+  '81': '14', '80': '01', '79': '27', '78': '67', '77': '34', '76': '36', '75': '36',
+  '74': '67', '73': '56', '72': '56', '71': '06', '70': '42', '69': '29', '68': '51',
+};
+const ILCE_MERGE_1989_FROM_91 = { ...LAW_3647_1990, ...LAW_3644_1990, ...LAW_3578_1989 };
+
+function resolveMerge(id, map) {
+  let cur = id;
+  const seen = new Set();
+  while (map[cur] && !seen.has(cur)) {
+    seen.add(cur);
+    cur = map[cur];
+  }
+  return cur;
+}
+
+function collapseTemplate1989(src) {
+  const provinces = src.provinces
+    .filter((p) => !PROV_MERGE_1989[p.id])
+    .map((p) => ({ ...p, districtIds: [p.id] }));
+  const groups = new Map();
+  const order = [];
+  for (const ilce of src.ilceler) {
+    const targetId = resolveMerge(ilce.id, ILCE_MERGE_1989_FROM_91);
+    const targetIl = ILCE_PROV_OVR_1987[targetId] || ILCE_PROV_OVR_1987[ilce.id] || PROV_MERGE_1989[ilce.ilId] || ilce.ilId;
+    if (!groups.has(targetId)) {
+      groups.set(targetId, { base: ilce.id === targetId ? ilce : null, fallback: ilce, ilId: targetIl, reg: 0 });
+      order.push(targetId);
+    }
+    const g = groups.get(targetId);
+    if (ilce.id === targetId) g.base = ilce;
+    g.reg += ilce.registeredVoters || 0;
+  }
+  const ilceler = order.map((id) => {
+    const g = groups.get(id);
+    const b = g.base || g.fallback;
+    return { ...b, id, ilId: g.ilId, districtId: g.ilId, registeredVoters: g.reg };
+  });
+  return { provinces, ilceler };
+}
 
 // 1994 had 76 provinces (pre-1995 KHK 550: Yalova->34, Karabük->67, Kilis->27)
 const PROV_MERGE_1994 = { '77': '34', '78': '67', '79': '27' };
@@ -268,7 +320,7 @@ function getTemplate(year) {
   if (year === 2004) return { provinces: b02.provinces, ilceler: b02.ilceler };
   if (year === 1999) return { provinces: b99.provinces, ilceler: b99.ilceler };
   if (year === 1994) return collapseTemplate1994(b95);
-  if (year === 1989) return { provinces: b87.provinces, ilceler: b87.ilceler };
+  if (year === 1989) return collapseTemplate1989(b91);
   return { provinces: b83.provinces, ilceler: b83.ilceler };
 }
 
@@ -326,6 +378,8 @@ function matchIlce(baseIlce, provName, scrapedIlceler) {
   }
   if (baseIlce.id === '77-merkez') candidates.add('yalova');
   if (baseIlce.id === '79-merkez') candidates.add('kilis');
+  if (baseIlce.id === '71-merkez') candidates.add('kirikkale');
+  if (baseIlce.id === '70-merkez') candidates.add('karaman');
   if (baseIlce.id === '41-i-zmit') { candidates.add('izmit'); candidates.add('kocaeli'); }
   if (baseIlce.id === '55-i-lkadim') { candidates.add('ilkadim'); candidates.add('samsun'); }
   if (baseIlce.id === '54-adapazari') { candidates.add('adapazari'); candidates.add('sakarya'); }
@@ -373,6 +427,7 @@ for (const year of [2004, 1999, 1994, 1989, 1984]) {
   let matchedCount = 0;
   const unmatched = [];
 
+  const provincesOut = [];
   for (const prov of provinces) {
     const pWrap = yrRec.provinces[prov.id];
     if (!pWrap) throw new Error(`[${year}] Missing province ${prov.id} (${prov.name})`);
@@ -380,6 +435,7 @@ for (const year of [2004, 1999, 1994, 1989, 1984]) {
     const scrapedList = pWrap.ilceler || [];
 
     const { shares: provShares, bucketed: provBucketed } = computeShares(provRec.partyVotes, partyKeys, allowedSet);
+    provincesOut.push({ ...prov, mayorPartyShares: provShares });
     for (const pk of partyKeys) natVotes[pk] += provBucketed[pk] || 0;
 
     const provInvalid = provRec.invalidVotes || 0;
@@ -461,7 +517,7 @@ for (const year of [2004, 1999, 1994, 1989, 1984]) {
 
   const dataset = {
     ...NAMES_BY_YEAR[year],
-    provinces,
+    provinces: provincesOut,
     districts,
     ilceler,
     abroad: {

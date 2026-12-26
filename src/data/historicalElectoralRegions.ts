@@ -481,6 +481,19 @@ delete raw1991Merges["34-bahcelievler"];
 /** 1991 General Election (20 Oct 1991): 82 merges -> 891 surviving ilceler */
 export const ILCE_MERGES_1991: Record<string, string> = flattenMergeMap(raw1991Merges);
 
+/** 1989 Local Election (26 Mar 1989): post-Law 3392 & 1987-88 metro splits, pre-June 1989 Law 3578 */
+export const ILCE_MERGES_1989: Record<string, string> = flattenMergeMap({
+  ...ILCE_MERGES_BASE_2007,
+  ...LAW_584_1999_MERGES,
+  ...LAW_4200_1996_MERGES,
+  ...KHK_550_1995_MERGES,
+  ...LAW_3949_1993_MERGES,
+  ...LAW_3806_1992_MERGES,
+  ...LAW_3647_1990_MERGES,
+  ...LAW_3644_1990_MERGES,
+  ...LAW_3578_1989_MERGES,
+});
+
 const rawPre1987Base: Record<string, string> = {
   ...ILCE_MERGES_BASE_2007,
   ...LAW_584_1999_MERGES,

@@ -127,7 +127,7 @@ const EXPECTED_COUNTS: Record<ArchiveElectionId, { provs: number; dists: number;
   '1995_general': { provs: 79, dists: 83, ilces: 914 },
   '1994_local': { provs: 76, dists: 82, ilces: 906 },
   '1991_general': { provs: 74, dists: 107, ilces: 891 },
-  '1989_local': { provs: 67, dists: 67, ilces: 646 },
+  '1989_local': { provs: 67, dists: 67, ilces: 752 },
   '1988_ref': { provs: 67, dists: 67, ilces: 646 },
   '1987_ref': { provs: 67, dists: 67, ilces: 646 },
   '1987_general': { provs: 67, dists: 104, ilces: 646 },

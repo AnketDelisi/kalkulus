@@ -42,6 +42,7 @@ export interface InfographicConfig {
   minVoteCutoffPct: number;
   showMap: boolean;
   showSeatCircles: boolean;
+  showIstanbulInset?: boolean;
   showPartyLogos: boolean;
   showVisualSummary: boolean;
   showTable: boolean;

@@ -129,10 +129,8 @@ interface IstanbulGeoInset {
   y: number;
   w: number;
   h: number;
-  headerH: number;
   districtCount: number;
   totalMps: number;
-  stem: { x1: number; y1: number; x2: number; y2: number };
   paths: Array<{ id: string; d: string; fill: string }>;
   clusters: Array<{
     id: string;
@@ -141,7 +139,7 @@ interface IstanbulGeoInset {
 }
 
 interface ProjectedMapPane {
-  paths: { id: string; d: string; fill: string }[];
+  paths: { id: string; d: string; fill: string; isCutout?: boolean }[];
   borders: string[];
   seatClusters: {
     id: string;
@@ -163,6 +161,8 @@ function buildProjectedMapPane(
     seatMap: Record<string, { seats: Record<string, number>; votes: Record<string, number> }>;
     partyColorMap: Record<string, string>;
     isDistrictLayer: boolean;
+    showIstanbulInset?: boolean;
+    cutoutFill?: string;
   },
   mutedContextFill = '#E2E8F0'
 ): ProjectedMapPane {
@@ -170,172 +170,195 @@ function buildProjectedMapPane(
     return { paths: [], borders: [], seatClusters: [], istanbulPanel: null };
   }
 
-  const proj = geoMercator();
-  proj.fitExtent(
-    [
-      [box.x + 10, box.y + 8],
-      [box.x + box.w - 10, box.y + box.h - 8],
-    ],
-    fitCollection as never
-  );
+  const allSeatUnits = seatConfig?.enabled
+    ? features
+        .map((feat) => {
+          if (feat.properties.isKktc === false) return null;
+          const id = feat.properties.id;
+          const entry = seatConfig.seatMap[id];
+          if (!entry) return null;
+          return {
+            id,
+            ilId: feat.properties.ilId || id.split('-')[0],
+            feature: feat,
+            partySeats: entry.seats,
+            partyVotes: entry.votes,
+          };
+        })
+        .filter((u): u is NonNullable<typeof u> => u !== null)
+    : [];
 
+  const istanbulUnits = allSeatUnits.filter(
+    (u) => u.ilId === '34' || u.id === '34' || u.id.startsWith('34-')
+  );
+  const useGeoInset =
+    Boolean(seatConfig?.enabled) &&
+    Boolean(seatConfig?.showIstanbulInset) &&
+    features.length >= 60 &&
+    istanbulUnits.length >= 1 &&
+    istanbulUnits.length <= 3;
+
+  const proj = geoMercator();
+  if (useGeoInset) {
+    proj.fitExtent(
+      [
+        [box.x + 10, box.y + Math.round(box.h * 0.14)],
+        [box.x + box.w - 10, box.y + box.h - 6],
+      ],
+      fitCollection as never
+    );
+  } else {
+    proj.fitExtent(
+      [
+        [box.x + 10, box.y + 8],
+        [box.x + box.w - 10, box.y + box.h - 8],
+      ],
+      fitCollection as never
+    );
+  }
+
+  const istanbulIdSet = useGeoInset ? new Set(istanbulUnits.map((u) => u.id)) : null;
+  const cutoutFill = seatConfig?.cutoutFill || '#FFFFFF';
   const pathFn = geoPath().projection(proj);
-  const paths = features.map((feat) => ({
-    id: feat.properties.id,
-    d: pathFn(feat as never) || '',
-    fill:
-      feat.properties.isKktc === false
+  const paths = features.map((feat) => {
+    const id = feat.properties.id;
+    const isCutout = Boolean(istanbulIdSet?.has(id));
+    return {
+      id,
+      d: pathFn(feat as never) || '',
+      fill: isCutout
+        ? cutoutFill
+        : feat.properties.isKktc === false
         ? mutedContextFill
-        : fillById[feat.properties.id] || mutedContextFill,
-  }));
+        : fillById[id] || mutedContextFill,
+      ...(isCutout ? { isCutout: true } : {}),
+    };
+  });
   const borders = borderFeatures.map((f) => pathFn(f as never) || '').filter(Boolean);
 
   let seatClusters: ProjectedMapPane['seatClusters'] = [];
   let istanbulPanel: IstanbulCalloutPanel | null = null;
   let istanbulGeoInset: IstanbulGeoInset | null = null;
   if (seatConfig?.enabled) {
-    const allUnits = features
-      .map((feat) => {
-        if (feat.properties.isKktc === false) return null;
-        const id = feat.properties.id;
-        const entry = seatConfig.seatMap[id];
-        if (!entry) return null;
-        return {
-          id,
-          ilId: feat.properties.ilId || id.split('-')[0],
-          feature: feat,
-          partySeats: entry.seats,
-          partyVotes: entry.votes,
-        };
-      })
-      .filter((u): u is NonNullable<typeof u> => u !== null);
+    let unitsForMainLayout = allSeatUnits;
+    if (useGeoInset && istanbulIdSet) {
+      const ix = box.x + 8;
+      const iy = box.y + 6;
+      const panelW = Math.min(box.w * 0.27, 230);
+      let panelH = Math.min(box.h * 0.27, 118);
+      const captionReserve = Math.max(12, Math.min(16, panelH * 0.16));
 
-    // Build a zoomed geographic inset map of İstanbul in the Black Sea pocket for 1–3 İstanbul units
-    const istanbulUnits = allUnits.filter(
-      (u) => u.ilId === '34' || u.id === '34' || u.id.startsWith('34-')
-    );
-    const useGeoInset =
-      features.length >= 60 && istanbulUnits.length >= 1 && istanbulUnits.length <= 3;
-
-    let unitsForMainLayout = allUnits;
-    if (useGeoInset) {
-      let mapMinX = Infinity;
-      let mapMinY = Infinity;
-      let mapMaxX = -Infinity;
-      let mapMaxY = -Infinity;
+      let minLandY = Infinity;
       for (const feat of features) {
+        if (feat.properties.isKktc === false) continue;
         const b = pathFn.bounds(feat as never);
-        if (!Number.isFinite(b[0][0]) || !Number.isFinite(b[1][0])) continue;
-        if (b[0][0] < mapMinX) mapMinX = b[0][0];
-        if (b[0][1] < mapMinY) mapMinY = b[0][1];
-        if (b[1][0] > mapMaxX) mapMaxX = b[1][0];
-        if (b[1][1] > mapMaxY) mapMaxY = b[1][1];
-      }
-      if (Number.isFinite(mapMinX)) {
-        const tW = Math.max(120, mapMaxX - mapMinX);
-        const tH = Math.max(60, mapMaxY - mapMinY);
-        const scaleP = tW / 936;
-        const panelW = Math.min(box.w * 0.28, tW * 0.215);
-        const headerH = Math.max(8, Math.min(13.5, 13 * scaleP));
-        const bodyH = Math.max(46, Math.min(box.h * 0.24, tH * 0.215));
-        const panelH = headerH + bodyH;
-        const rawX = mapMinX + tW * 0.132;
-        const ix = Math.max(box.x + 2, Math.min(box.x + box.w - panelW - 2, rawX));
-        const idealBottom = mapMinY + tH * 0.088;
-        const iy = Math.max(box.y + 3, Math.min(idealBottom - panelH, box.y + box.h - panelH - 2));
-
-        const istCol: GeoCollection = {
-          type: 'FeatureCollection',
-          features: istanbulUnits.map((u) => u.feature),
-        };
-        const istProj = geoMercator().fitExtent(
-          [
-            [ix + 6, iy + headerH + 4],
-            [ix + panelW - 6, iy + panelH - 4],
-          ],
-          istCol as never
-        );
-        const istPath = geoPath().projection(istProj);
-        const insetPaths = istanbulUnits.map((u) => ({
-          id: u.id,
-          d: istPath(u.feature as never) || '',
-          fill: fillById[u.id] || mutedContextFill,
-        }));
-
-        // Order west -> east (34-3, 34-2, 34-1) and fit crisp dot blocks inside the zoomed map
-        const sortedIst = [...istanbulUnits].sort((a, b) => {
-          const ca = istPath.centroid(a.feature as never);
-          const cb = istPath.centroid(b.feature as never);
-          return (ca?.[0] || 0) - (cb?.[0] || 0);
-        });
-        const totalMps = sortedIst.reduce(
-          (sum, u) => sum + Object.values(u.partySeats).reduce((a, b) => a + b, 0),
-          0
-        );
-        const slotW = (panelW - 12) / Math.max(1, sortedIst.length);
-        const dotScale = Math.max(0.45, Math.min(1.0, (slotW / 44) * (totalMps > 60 ? 0.92 : 1.05)));
-        const iStep = 5.4 * dotScale;
-        const iDotR = 2.35 * dotScale;
-        const insetClusters = sortedIst.map((u, idx) => {
-          const colors = buildOrderedSeatColors(u.partySeats, u.partyVotes, seatConfig.partyColorMap);
-          const { offsets } = buildCenteredBlockOffsets(colors.length, iStep, iDotR);
-          const cent = istPath.centroid(u.feature as never);
-          const slotCenterX = ix + 6 + slotW * (idx + 0.5);
-          const cx =
-            sortedIst.length === 1 && Number.isFinite(cent?.[0])
-              ? cent[0]
-              : slotCenterX;
-          const cy =
-            Number.isFinite(cent?.[1])
-              ? Math.max(
-                  iy + headerH + 14,
-                  Math.min(iy + panelH - 12, cent[1])
-                )
-              : iy + headerH + bodyH * 0.5;
-          return {
-            id: u.id,
-            dots: colors.map((color, dIdx) => ({
-              x: cx + offsets[dIdx].dx,
-              y: cy + offsets[dIdx].dy,
-              r: iDotR,
-              color,
-            })),
-          };
-        });
-
-        let sumX = 0;
-        let sumY = 0;
-        let cnt = 0;
-        for (const u of istanbulUnits) {
-          const c = pathFn.centroid(u.feature as never);
-          if (Number.isFinite(c?.[0]) && Number.isFinite(c?.[1])) {
-            sumX += c[0];
-            sumY += c[1];
-            cnt++;
-          }
+        if (!Number.isFinite(b[0][0]) || !Number.isFinite(b[0][1])) continue;
+        const ilId = feat.properties.ilId || feat.properties.id.split('-')[0];
+        const overlapsX = b[0][0] < ix + panelW + 6 && b[1][0] > ix - 2;
+        if (overlapsX || ilId === '22' || ilId === '39' || ilId === '59' || ilId === '34') {
+          if (b[0][1] < minLandY) minLandY = b[0][1];
         }
-        const tx = cnt > 0 ? sumX / cnt : ix + panelW * 0.4;
-        const ty = cnt > 0 ? sumY / cnt : iy + panelH + 14;
-        istanbulGeoInset = {
-          x: ix,
-          y: iy,
-          w: panelW,
-          h: panelH,
-          headerH,
-          districtCount: istanbulUnits.length,
-          totalMps,
-          stem: {
-            x1: Math.max(ix + 8, Math.min(ix + panelW - 8, tx)),
-            y1: iy + panelH,
-            x2: tx,
-            y2: ty,
-          },
-          paths: insetPaths,
-          clusters: insetClusters,
-        };
-        const insetIds = new Set(istanbulUnits.map((u) => u.id));
-        unitsForMainLayout = allUnits.filter((u) => !insetIds.has(u.id));
       }
+      if (Number.isFinite(minLandY)) {
+        const maxH = minLandY - captionReserve - 4 - iy;
+        if (maxH >= 36 && maxH < panelH) {
+          panelH = maxH;
+        }
+      }
+
+      const innerPad = 6;
+      const innerW = Math.max(24, panelW - innerPad * 2);
+      const innerH = Math.max(20, panelH - innerPad * 2);
+
+      const istCol: GeoCollection = {
+        type: 'FeatureCollection',
+        features: istanbulUnits.map((u) => u.feature),
+      };
+      const istProj = geoMercator().fitExtent(
+        [
+          [ix + innerPad, iy + innerPad],
+          [ix + panelW - innerPad, iy + panelH - innerPad],
+        ],
+        istCol as never
+      );
+      const istPath = geoPath().projection(istProj);
+      const insetPaths = istanbulUnits.map((u) => ({
+        id: u.id,
+        d: istPath(u.feature as never) || '',
+        fill: fillById[u.id] || mutedContextFill,
+      }));
+
+      // Order west -> east (34-3, 34-2, 34-1) and fit dot blocks strictly inside the frame
+      const sortedIst = [...istanbulUnits].sort((a, b) => {
+        const ca = istPath.centroid(a.feature as never);
+        const cb = istPath.centroid(b.feature as never);
+        return (ca?.[0] || 0) - (cb?.[0] || 0);
+      });
+      const totalMps = sortedIst.reduce(
+        (sum, u) => sum + Object.values(u.partySeats).reduce((a, b) => a + b, 0),
+        0
+      );
+      const colGap = sortedIst.length > 1 ? 5 : 0;
+      const slotW = (innerW - colGap * (sortedIst.length - 1)) / Math.max(1, sortedIst.length);
+      const baseStep = 5.4;
+      const baseDotR = 2.35;
+      let sharedDotScale = Math.min(
+        1.05,
+        Math.max(0.32, (slotW / 44) * (totalMps > 60 ? 0.92 : 1.05))
+      );
+      for (const u of sortedIst) {
+        const cnt = Object.values(u.partySeats).reduce((a, b) => a + b, 0);
+        if (cnt <= 0) continue;
+        const probe = buildCenteredBlockOffsets(cnt, baseStep, baseDotR);
+        if (probe.halfW > 0) {
+          sharedDotScale = Math.min(sharedDotScale, (slotW * 0.96) / (probe.halfW * 2));
+        }
+        if (probe.halfH > 0) {
+          sharedDotScale = Math.min(sharedDotScale, (innerH * 0.94) / (probe.halfH * 2));
+        }
+      }
+      sharedDotScale = Math.max(0.28, sharedDotScale);
+      const iStep = baseStep * sharedDotScale;
+      const iDotR = baseDotR * sharedDotScale;
+
+      const insetClusters = sortedIst.map((u, idx) => {
+        const colors = buildOrderedSeatColors(u.partySeats, u.partyVotes, seatConfig.partyColorMap);
+        const { offsets, halfW, halfH } = buildCenteredBlockOffsets(colors.length, iStep, iDotR);
+        const cent = istPath.centroid(u.feature as never);
+        const slotCenterX = ix + innerPad + slotW * (idx + 0.5) + colGap * idx;
+        const rawCx =
+          sortedIst.length === 1 && Number.isFinite(cent?.[0]) ? cent[0] : slotCenterX;
+        const cx = Math.max(
+          ix + innerPad + halfW,
+          Math.min(ix + panelW - innerPad - halfW, rawCx)
+        );
+        const rawCy = Number.isFinite(cent?.[1]) ? cent[1] : iy + panelH / 2;
+        const cy = Math.max(
+          iy + innerPad + halfH,
+          Math.min(iy + panelH - innerPad - halfH, rawCy)
+        );
+        return {
+          id: u.id,
+          dots: colors.map((color, dIdx) => ({
+            x: cx + offsets[dIdx].dx,
+            y: cy + offsets[dIdx].dy,
+            r: iDotR,
+            color,
+          })),
+        };
+      });
+
+      istanbulGeoInset = {
+        x: ix,
+        y: iy,
+        w: panelW,
+        h: panelH,
+        districtCount: istanbulUnits.length,
+        totalMps,
+        paths: insetPaths,
+        clusters: insetClusters,
+      };
+      unitsForMainLayout = allSeatUnits.filter((u) => !istanbulIdSet.has(u.id));
     }
 
     const layout = computeMapSeatLayouts({
@@ -628,7 +651,10 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
   const dsSeatsBox = { x: padX + dsColW + dsDataGap, y: dsDataY, w: dsRightColW, h: dsDataH };
 
   // Compute primary & optional secondary map panes
-  const { primaryPane, secondaryPane } = useMemo(() => {
+  const { primaryPane, secondaryPane } = useMemo<{
+    primaryPane: ProjectedMapPane;
+    secondaryPane: ProjectedMapPane | null;
+  }>(() => {
     const empty: ProjectedMapPane = { paths: [], borders: [], seatClusters: [] };
     if (!config.showMap) return { primaryPane: empty, secondaryPane: null as ProjectedMapPane | null };
 
@@ -703,6 +729,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               seatMap,
               partyColorMap: colorMap,
               isDistrictLayer: use87,
+              showIstanbulInset: Boolean(config.showIstanbulInset),
+              cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
             }
           : undefined;
 
@@ -939,6 +967,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
                   partyColorMap: data.partyColorMap,
                   isDistrictLayer: use87,
+                  showIstanbulInset: Boolean(config.showIstanbulInset),
+                  cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
                 }
               : undefined,
             mutedFill
@@ -991,6 +1021,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 seatMap: filteredSeatMap,
                 partyColorMap: data.partyColorMap,
                 isDistrictLayer: useDistTop,
+                showIstanbulInset: Boolean(config.showIstanbulInset),
+                cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
               }
             : undefined,
           mutedFill
@@ -1032,6 +1064,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
               partyColorMap: data.partyColorMap,
               isDistrictLayer: use87,
+              showIstanbulInset: Boolean(config.showIstanbulInset),
+              cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
             }
           : undefined,
         mutedFill
@@ -1143,6 +1177,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                   seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
                   partyColorMap: data.partyColorMap,
                   isDistrictLayer: use87,
+                  showIstanbulInset: Boolean(config.showIstanbulInset),
+                  cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
                 }
               : undefined,
             mutedFill
@@ -1245,6 +1281,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
                 partyColorMap: data.partyColorMap,
                 isDistrictLayer: use87,
+                showIstanbulInset: Boolean(config.showIstanbulInset),
+                cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
               }
             : undefined,
           mutedFill
@@ -1328,6 +1366,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
               seatMap: useDistrict87Top ? data.districtSeatMap : data.provinceSeatMap,
               partyColorMap: data.partyColorMap,
               isDistrictLayer: useDistrict87Top,
+              showIstanbulInset: Boolean(config.showIstanbulInset),
+              cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
             }
           : undefined
       );
@@ -1407,6 +1447,8 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             seatMap: use87 ? data.districtSeatMap : data.provinceSeatMap,
             partyColorMap: data.partyColorMap,
             isDistrictLayer: use87,
+            showIstanbulInset: Boolean(config.showIstanbulInset),
+            cutoutFill: isDark ? '#0D111A' : '#FFFFFF',
           }
         : undefined,
       isDark ? '#1E293B' : '#E2E8F0'
@@ -1420,6 +1462,7 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
     config.selectionScope,
     config.selectionMapFraming,
     config.showSeatCircles,
+    config.showIstanbulInset,
     customSelection,
     isSpotlight,
     isDualMap,
@@ -1639,21 +1682,15 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
   const barStartX = colCursorX - barWMax;
 
   const renderIstanbulGeoInset = (inset: IstanbulGeoInset, keyPrefix: string) => {
-    const panelBg = isDark ? '#0D111A' : '#F1F5F9';
+    const panelBg = isDark ? '#0D111A' : '#FFFFFF';
     const panelBorder = isDark ? palette.strongBorder : '#090A0F';
-    const headerFill = isDark ? '#2D3348' : '#090A0F';
-    const hdrFont = Math.max(4.6, Math.min(7.2, inset.headerH * 0.56));
+    const captionFont = Math.max(7.5, Math.min(11, inset.h * 0.105));
+    const subCaptionFont = Math.max(6.5, captionFont * 0.85);
+    const captionY = inset.y + inset.h + captionFont + 2.5;
+    const istTitle = lang === 'tr' ? 'İstanbul' : 'Istanbul';
+    const mpLabel = lang === 'tr' ? `${inset.totalMps} MV` : `${inset.totalMps} MPs`;
     return (
       <g key={`${keyPrefix}-ist-geo-wrap`}>
-        <line
-          x1={inset.stem.x1}
-          y1={inset.stem.y1}
-          x2={inset.stem.x2}
-          y2={inset.stem.y2}
-          stroke={isDark ? '#E2E8F0' : '#090A0F'}
-          strokeWidth={0.85}
-          strokeOpacity={0.55}
-        />
         <rect
           x={inset.x}
           y={inset.y}
@@ -1661,32 +1698,15 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
           height={inset.h}
           fill={panelBg}
           stroke={panelBorder}
-          strokeWidth={1.1}
+          strokeWidth={0.9}
         />
-        <rect x={inset.x} y={inset.y} width={inset.w} height={inset.headerH} fill={headerFill} />
-        <text
-          x={inset.x + 3.5}
-          y={inset.y + inset.headerH * 0.74}
-          fontSize={hdrFont}
-          fontWeight={700}
-          letterSpacing={0.25}
-          fill="#FFFFFF"
-        >
-          {inset.districtCount > 1
-            ? lang === 'tr'
-              ? `İSTANBUL · ${inset.districtCount} BÖLGE (${inset.totalMps} MV)`
-              : `ISTANBUL · ${inset.districtCount} DIST. (${inset.totalMps} MPs)`
-            : lang === 'tr'
-            ? `İSTANBUL (${inset.totalMps} MV)`
-            : `ISTANBUL (${inset.totalMps} MPs)`}
-        </text>
         {inset.paths.map((ip) => (
           <path
             key={`${keyPrefix}-ist-p-${ip.id}`}
             d={ip.d}
             fill={ip.fill}
-            stroke="#090A0F"
-            strokeWidth={0.6}
+            stroke={isDark ? '#090A0F' : '#FFFFFF'}
+            strokeWidth={0.65}
             strokeLinejoin="round"
           />
         ))}
@@ -1705,6 +1725,19 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
             ))}
           </g>
         ))}
+        <text
+          x={inset.x + inset.w / 2}
+          y={captionY}
+          textAnchor="middle"
+          fontSize={captionFont}
+          fontWeight={700}
+          fill={palette.ink}
+        >
+          {istTitle}
+          <tspan fontSize={subCaptionFont} fontWeight={500} fill={palette.muted}>
+            {` · ${mpLabel}`}
+          </tspan>
+        </text>
       </g>
     );
   };
@@ -2279,14 +2312,24 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                 fillRule="evenodd"
                 strokeLinejoin="round"
                 stroke={
-                  isSpotlight
+                  f.isCutout
+                    ? isDark
+                      ? '#94A3B8'
+                      : '#090A0F'
+                    : isSpotlight
                     ? '#090A0F'
                     : !isDualMap && config.mapLayer === '973_ilce'
                     ? '#FFFFFF'
                     : palette.strokeMap
                 }
                 strokeWidth={
-                  isSpotlight ? 1.1 : !isDualMap && config.mapLayer === '973_ilce' ? 0.3 : 0.75
+                  f.isCutout
+                    ? 0.75
+                    : isSpotlight
+                    ? 1.1
+                    : !isDualMap && config.mapLayer === '973_ilce'
+                    ? 0.3
+                    : 0.75
                 }
               />
             ))}
@@ -3728,7 +3771,13 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     fill={f.fill}
                     fillRule="evenodd"
                     strokeLinejoin="round"
-                    stroke={palette.strokeMap}
+                    stroke={
+                      f.isCutout
+                        ? isDark
+                          ? '#94A3B8'
+                          : '#090A0F'
+                        : palette.strokeMap
+                    }
                     strokeWidth={0.75}
                   />
                 ))}
@@ -4697,8 +4746,16 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                     fill={f.fill}
                     fillRule="evenodd"
                     strokeLinejoin="round"
-                    stroke={isCmpIlceLayer ? '#FFFFFF' : palette.strokeMap}
-                    strokeWidth={isCmpIlceLayer ? 0.25 : 0.75}
+                    stroke={
+                      f.isCutout
+                        ? isDark
+                          ? '#94A3B8'
+                          : '#090A0F'
+                        : isCmpIlceLayer
+                        ? '#FFFFFF'
+                        : palette.strokeMap
+                    }
+                    strokeWidth={isCmpIlceLayer && !f.isCutout ? 0.25 : 0.75}
                   />
                 ))}
                 {primaryPane.borders.map((d, idx) => (
@@ -4723,8 +4780,16 @@ export const InfographicSvgCanvas: React.FC<InfographicSvgCanvasProps> = ({
                         fill={f.fill}
                         fillRule="evenodd"
                         strokeLinejoin="round"
-                        stroke={isCmpIlceLayer ? '#FFFFFF' : palette.strokeMap}
-                        strokeWidth={isCmpIlceLayer ? 0.25 : 0.75}
+                        stroke={
+                          f.isCutout
+                            ? isDark
+                              ? '#94A3B8'
+                              : '#090A0F'
+                            : isCmpIlceLayer
+                            ? '#FFFFFF'
+                            : palette.strokeMap
+                        }
+                        strokeWidth={isCmpIlceLayer && !f.isCutout ? 0.25 : 0.75}
                       />
                     ))}
                     {secondaryPane.borders.map((d, idx) => (

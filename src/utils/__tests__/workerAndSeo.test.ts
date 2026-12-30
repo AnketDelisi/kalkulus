@@ -86,30 +86,42 @@ describe('Turkish search normalization', () => {
   });
 });
 
-describe('SEO route parity across src, worker, and sitemap', () => {
-  it('keeps all 48 archive slugs and 3 mode routes in 1-to-1 sync', () => {
-    const seoSrc = readFileSync(resolve(repoRoot, 'src/utils/seoRoutes.ts'), 'utf8');
-    const workerSrc = readFileSync(resolve(repoRoot, 'worker/index.mjs'), 'utf8');
+describe('SEO route parity across manifest, client matcher, worker, and sitemap', () => {
+  it('keeps all 48 archive slugs and 3 mode routes in 1-to-1 sync with seoRoutes.json', async () => {
+    const manifest = JSON.parse(
+      readFileSync(resolve(repoRoot, 'src/data/seoRoutes.json'), 'utf8')
+    ) as {
+      routes: Array<{ path: string; kind: 'mode' | 'archive'; mode?: string; archiveId?: string }>;
+    };
     const sitemapSrc = readFileSync(resolve(repoRoot, 'public/sitemap.xml'), 'utf8');
 
-    const srcArchiveRoutes = [...seoSrc.matchAll(/'([0-9]{4}-[a-z0-9-]+)':/g)]
-      .map((m) => `/arsiv/${m[1]}`)
-      .sort();
-    const workerArchiveRoutes = [...workerSrc.matchAll(/'(\/arsiv\/[^']+)':/g)]
-      .map((m) => m[1])
+    const manifestArchiveRoutes = manifest.routes
+      .filter((r) => r.kind === 'archive')
+      .map((r) => r.path)
       .sort();
     const sitemapArchiveRoutes = [...sitemapSrc.matchAll(/kalkulus\.org(\/arsiv\/[^<]+)/g)]
       .map((m) => m[1])
       .sort();
 
-    expect(srcArchiveRoutes.length).toBe(48);
-    expect(workerArchiveRoutes).toEqual(srcArchiveRoutes);
-    expect(sitemapArchiveRoutes).toEqual(srcArchiveRoutes);
+    expect(manifestArchiveRoutes.length).toBe(48);
+    expect(sitemapArchiveRoutes).toEqual(manifestArchiveRoutes);
 
-    for (const modeRoute of ['/genel', '/cumhurbaskanligi', '/yerel']) {
-      expect(matchSeoRoute(modeRoute)).not.toBeNull();
-      expect(workerSrc).toContain(`'${modeRoute}':`);
-      expect(sitemapSrc).toContain(`https://kalkulus.org${modeRoute}`);
+    for (const route of manifest.routes) {
+      const matched = matchSeoRoute(route.path);
+      expect(matched).not.toBeNull();
+      if (route.kind === 'mode') {
+        expect(matched).toEqual({ kind: 'mode', mode: route.mode });
+      } else {
+        expect(matched).toEqual({ kind: 'archive', archiveId: route.archiveId });
+      }
+      expect(sitemapSrc).toContain(`https://kalkulus.org${route.path}`);
+    }
+
+    const worker = await loadWorker();
+    const env = createMockEnv();
+    for (const route of ['/genel', '/cumhurbaskanligi', '/yerel', '/arsiv/1950-genel', '/arsiv/2024-yerel']) {
+      const res = await worker.fetch(new Request(`https://kalkulus.org${route}`), env);
+      expect(res.status).toBe(200);
     }
   });
 });

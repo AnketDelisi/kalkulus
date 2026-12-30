@@ -1,35 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kalkulus.org/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://kalkulus.org/kktc/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://kalkulus.org/genel</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://kalkulus.org/cumhurbaskanligi</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://kalkulus.org/yerel</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
+  <url><loc>https://kalkulus.org/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kalkulus.org/kktc/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kalkulus.org/genel</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://kalkulus.org/cumhurbaskanligi</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://kalkulus.org/yerel</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://kalkulus.org/arsiv/2024-yerel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://kalkulus.org/arsiv/2023-genel</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://kalkulus.org/arsiv/2023-cb-1</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>

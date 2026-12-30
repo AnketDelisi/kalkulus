@@ -34,13 +34,22 @@ export const LOGO_CATALOG: readonly LogoCatalogEntry[] = [
   { id: 'VP', logoUrl: 'logos/VP.svg', shortLabel: 'VATAN', nameTr: 'Vatan Partisi', nameEn: 'Patriotic Party', category: 'current', keywords: 'vatan vp perinçek' },
   { id: 'ABP', logoUrl: 'logos/ABP.svg', shortLabel: 'ABP', nameTr: 'Anadolu Birliği Partisi', nameEn: 'Anatolian Union Party', category: 'current', keywords: 'abp anadolu birliği el sıkışma tokalaşma' },
 
-  // Historical Parties (27)
+  // Historical Parties (36)
   { id: 'AP', logoUrl: 'logos/AP.svg', shortLabel: 'AP', nameTr: 'Adalet Partisi', nameEn: 'Justice Party', category: 'historical', keywords: 'ap adalet kırat 1961 1977' },
   { id: 'DYP', logoUrl: 'logos/DYP.svg', shortLabel: 'DYP', nameTr: 'Doğru Yol Partisi', nameEn: 'True Path Party', category: 'historical', keywords: 'dyp doğru yol kırat 1987 2002' },
   { id: 'ANAP', logoUrl: 'logos/ANAP.svg', shortLabel: 'ANAP', nameTr: 'Anavatan Partisi', nameEn: 'Motherland Party', category: 'historical', keywords: 'anap anavatan arı 1983 1999' },
   { id: 'SHP', logoUrl: 'logos/SHP.svg', shortLabel: 'SHP', nameTr: 'Sosyaldemokrat Halkçı Parti', nameEn: 'SHP', category: 'historical', keywords: 'shp sosyaldemokrat 1987 1991' },
+  { id: 'SHP2004', logoUrl: 'logos/SHP2004.svg', shortLabel: 'SHP (2004)', nameTr: 'Sosyaldemokrat Halk Partisi (2004)', nameEn: "Social Democratic People's Party (2004)", category: 'historical', keywords: 'shp dehap 2004 yerel' },
+  { id: 'SODEP', logoUrl: 'logos/SODEP.svg', shortLabel: 'SODEP', nameTr: 'Sosyal Demokrasi Partisi (1984)', nameEn: 'Social Democracy Party (1984)', category: 'historical', keywords: 'sodep sosyal demokrasi 1984 yerel' },
   { id: 'DSP', logoUrl: 'logos/DSP.svg', shortLabel: 'DSP', nameTr: 'Demokratik Sol Parti', nameEn: 'Democratic Left Party', category: 'historical', keywords: 'dsp demokratik sol ak güvercin' },
   { id: 'HP', logoUrl: 'logos/HP.svg', shortLabel: 'HP', nameTr: 'Halkçı Parti (1983)', nameEn: 'Populist Party (1983)', category: 'historical', keywords: 'hp halkçı 1983' },
+  { id: 'HPold', logoUrl: 'logos/HPold.svg', shortLabel: 'HP (1957)', nameTr: 'Hürriyet Partisi (1957)', nameEn: 'Freedom Party (1957)', category: 'historical', keywords: 'hp hürriyet partisi 1957 eski' },
+  { id: 'DPold', logoUrl: 'logos/DPold.svg', shortLabel: 'DP (1950)', nameTr: 'Demokrat Parti (1950–1957)', nameEn: 'Democrat Party (1950–1957)', category: 'historical', keywords: 'dp demokrat parti 1950 1954 1957 menderes eski' },
+  { id: 'CMP', logoUrl: 'logos/CMP.svg', shortLabel: 'CMP', nameTr: 'Cumhuriyetçi Millet Partisi (1954–1957)', nameEn: 'Republican Nation Party (1954–1957)', category: 'historical', keywords: 'cmp cumhuriyetçi millet 1954 1957' },
+  { id: 'MPold', logoUrl: 'logos/MPold.svg', shortLabel: 'MP (1950)', nameTr: 'Millet Partisi (1950)', nameEn: 'Nation Party (1950)', category: 'historical', keywords: 'mp millet partisi 1950 eski' },
+  { id: 'TKPold', logoUrl: 'logos/TKPold.svg', shortLabel: 'TKP (1954)', nameTr: 'Türkiye Köylü Partisi (1954)', nameEn: "Peasants' Party of Turkey (1954)", category: 'historical', keywords: 'tkp türkiye köylü partisi 1954 eski' },
+  { id: 'DIP', logoUrl: 'logos/DIP.svg', shortLabel: 'DİP', nameTr: 'Demokrat İşçi Partisi (Tarihsel)', nameEn: "Democratic Workers' Party (Historical)", category: 'historical', keywords: 'dip demokrat işçi partisi 1950' },
+  { id: 'VPold', logoUrl: 'logos/VPold.svg', shortLabel: 'VP (1954)', nameTr: 'Vatan Partisi (1954–1957)', nameEn: 'Homeland Party (1954–1957)', category: 'historical', keywords: 'vp vatan partisi 1954 1957 eski' },
   { id: 'RP', logoUrl: 'logos/RP.svg', shortLabel: 'RP', nameTr: 'Refah Partisi', nameEn: 'Welfare Party', category: 'historical', keywords: 'rp refah 1987 1995' },
   { id: 'FP', logoUrl: 'logos/FP.svg', shortLabel: 'FP', nameTr: 'Fazilet Partisi (1999)', nameEn: 'Virtue Party (1999)', category: 'historical', keywords: 'fp fazilet 1999' },
   { id: 'MSP', logoUrl: 'logos/MSP.svg', shortLabel: 'MSP', nameTr: 'Millî Selamet Partisi (1973–1977)', nameEn: 'National Salvation Party', category: 'historical', keywords: 'msp milli selamet 1973 1977' },

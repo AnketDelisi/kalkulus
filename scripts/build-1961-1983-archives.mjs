@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apportionInts, resolveMerge } from './lib/apportion.mjs';
 import {
   CUSTOM_DISTRICTS_1983,
   ILCE_MERGES_1961,
@@ -40,16 +41,6 @@ for (const feat of geo.features) {
 }
 const b87ProvById = new Map(baseline87.provinces.map((p) => [p.id, p]));
 
-function resolveMerge(id, mergeMap) {
-  let cur = id;
-  const seen = new Set();
-  while (mergeMap[cur] && !seen.has(cur)) {
-    seen.add(cur);
-    cur = mergeMap[cur];
-  }
-  return cur;
-}
-
 function normalizeTr(str) {
   return String(str || '')
     .toLocaleLowerCase('tr-TR')
@@ -65,28 +56,6 @@ function normalizeTr(str) {
     .replace(/[îÎ]/g, 'i')
     .replace(/[ûÛ]/g, 'u')
     .replace(/[^a-z0-9]/g, '');
-}
-
-/** Hamilton / largest-remainder integer apportioning so exact sum === targetSum */
-function apportionInts(weights, targetSum) {
-  const n = weights.length;
-  if (n === 0) return [];
-  const totalW = weights.reduce((a, b) => a + b, 0);
-  if (totalW <= 0) {
-    const out = new Array(n).fill(0);
-    for (let i = 0; i < targetSum; i++) out[i % n]++;
-    return out;
-  }
-  const exact = weights.map((w) => (w / totalW) * targetSum);
-  const floors = exact.map((e) => Math.floor(e));
-  let rem = targetSum - floors.reduce((a, b) => a + b, 0);
-  const order = exact
-    .map((e, i) => ({ i, frac: e - floors[i], w: weights[i] }))
-    .sort((a, b) => b.frac - a.frac || b.w - a.w || a.i - b.i);
-  for (let k = 0; k < rem; k++) {
-    floors[order[k].i]++;
-  }
-  return floors;
 }
 
 /** Integerize a float matrix R[row][col] while preserving exact rowSums and colSums. */

@@ -1,3 +1,4 @@
+import { existsSync } from 'fs';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -33,7 +34,8 @@ export default defineConfig(({ command }) => ({
       input: {
         main: resolve(__dirname, 'index.html'),
         kktc: resolve(__dirname, 'kktc/index.html'),
-        ...(command === 'serve' || process.env.BUILD_ANKET === '1'
+        ...((command === 'serve' || process.env.BUILD_ANKET === '1') &&
+        existsSync(resolve(__dirname, 'anket/index.html'))
           ? { anket: resolve(__dirname, 'anket/index.html') }
           : {}),
       },

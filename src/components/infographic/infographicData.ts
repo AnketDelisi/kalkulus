@@ -136,12 +136,6 @@ export function buildInfographicDataModel(input: BuildInfographicInput): Infogra
     const mode = base.presRoundMode ?? 'round1';
     const isR2 = mode === 'round2';
     const activeStats = isR2 ? sum.round2 : sum.round1;
-    const activeCandIds =
-      mode === 'combined'
-        ? presCandidates.filter((c) => !c.isOther).map((c) => c.id)
-        : isR2 && input.presidentialProjection.topTwoCandidateIds.length >= 2
-        ? input.presidentialProjection.topTwoCandidateIds
-        : presCandidates.filter((c) => !c.isOther).map((c) => c.id);
 
     const buildCandRows = (
       stats: typeof sum.round1,

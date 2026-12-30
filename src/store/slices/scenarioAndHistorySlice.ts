@@ -1,4 +1,3 @@
-import { captureScenarioSnapshot } from '../storeHistory';
 import { upgradeLegacyDefaultBuff } from '../../data/localBuffDefaults';
 import { clearAutoSaveDraft } from '../../utils/scenarioPersistence';
 import {
@@ -6,89 +5,31 @@ import {
   getCachedBaseline,
   getCachedLocalBaseline,
   getCachedRaw2023,
-  getCachedRawBaseline,
   hasCachedLocalBaseline,
   initCoreBaselines,
   loadLocalBaseline,
-  loadRawBaseline,
 } from '../../data/baselineCache';
 import { loadDistricts87Geo, loadProvincesGeo } from '../../data/geoCache';
 import { matchSeoRoute } from '../../utils/seoRoutes';
-import {
-  ARCHIVE_ELECTIONS,
-  ARCHIVE_ELECTION_LIST,
-  ArchiveElectionConfig,
-  isArchiveAbroadUiEnabled,
-  isArchiveIlceDrilldownEnabled,
-} from '../../data/archiveRegistry';
-import {
-  alignParliamentaryComparison,
-  alignPresidentialComparison,
-  archiveFamily,
-  prepareArchiveRaw,
-} from '../../utils/archiveCompare';
-import { computePresidentialProjection } from '../../engine/presidential';
-import {
-  normalizeSharesTo100,
-  runMultiLayerProjection,
-  sendRemainderToOther,
-} from '../../engine/swing';
+import { runMultiLayerProjection } from '../../engine/swing';
 import type {
   AbroadVoteConfig,
-  ArchiveComparisonRef,
-  ArchiveElectionId,
-  BaselineDataset,
   BaselineId,
-  ComputedElectionProjection,
-  ComputedPresidentialProjection,
   ElectionMode,
-  JointListRule,
   LocalBaselineId,
-  LocalBuffRule,
-  LocalProvinceMode,
-  MajorityBonusConfig,
   MapColorMode,
   MapLayerMode,
-  PartyConfig,
-  PresidentialCandidateConfig,
-  PresidentialTransferSplit,
-  SwingMode,
 } from '../../types/election';
 import {
   DEFAULT_ALLIANCES,
-  DEFAULT_LOCAL_ALLIANCE_RULES,
   DEFAULT_PARTIES,
-  DEFAULT_PRESIDENTIAL_CANDIDATES,
   DEFAULT_TARGET_SHARES,
-  buildArchiveCouncilDataset,
-  buildArchiveMayoralDataset,
   buildDefaultLocalBuffs,
-  buildDefaultLocalDefectionConfig,
-  buildDefaultLocalIncumbencyConfig,
-  buildDefaultPresidentialR2Dynamics,
-  buildDefaultTransferMatrix,
-  deriveCandidateSharesFromParties,
   getActiveBaseline,
-  getLocalWinnersForArchive,
   historyManager,
-  initialBaseline,
-  initialBaselineProjection,
-  initialLocalBaseline,
-  initialLocalBuffs,
-  initialLocalDefections,
-  initialLocalIncumbency,
-  initialLocalProjection,
-  initialPresAbroadConfig,
-  initialPresR2Dynamics,
-  initialPresTargetShares,
-  initialPresTransferMatrix,
-  initialPresidentialProjection,
-  initialProjection,
   recompute,
   recomputeLocal,
   recomputePresidential,
-  remapArchiveScopeAndZoom,
-  toAsciiSlug,
 } from '../storeHelpers';
 import type { ActiveEditorScope, ElectionStoreState, StoreSliceContext } from '../storeTypes';
 

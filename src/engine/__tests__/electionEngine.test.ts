@@ -11,7 +11,7 @@ import {
   runMultiLayerProjection,
   sendRemainderToOther,
 } from '../swing';
-import { BaselineDataset } from '../../types/election';
+import { BaselineDataset, PartyConfig } from '../../types/election';
 import { useElectionStore } from '../../store/useElectionStore';
 
 const baseline2023 = baseline2023Raw as unknown as BaselineDataset;
@@ -82,7 +82,7 @@ describe('Kalkülüs Electoral Calculation Engine', () => {
       const actualTotal = Object.values(actualSeats).reduce((a, b) => a + b, 0);
       expect(actualTotal).toBe(expectedPrTotal);
 
-      const mv2023Total = Object.values(expectedMv).reduce((a: number, b: any) => a + Number(b || 0), 0);
+      const mv2023Total = Object.values(expectedMv).reduce((a: number, b: unknown) => a + Number(b || 0), 0);
       if (mv2023Total === expectedPrTotal) {
         expect(actualSeats['AKP'] || 0).toBe(expectedMv['akp'] || 0);
         expect(actualSeats['CHP'] || 0).toBe(expectedMv['chp'] || 0);
@@ -109,7 +109,7 @@ describe('Kalkülüs Electoral Calculation Engine', () => {
     const raw = decodeTopoToGeoCollection(JSON.parse(fs.readFileSync(geoPath, 'utf8')));
     expect(raw.type).toBe('FeatureCollection');
     expect(raw.features.length).toBe(87);
-    const ids = new Set(raw.features.map((f: any) => f.properties.id));
+    const ids = new Set(raw.features.map((f) => f.properties.id));
     expect(ids.has('34-1')).toBe(true);
     expect(ids.has('34-2')).toBe(true);
     expect(ids.has('34-3')).toBe(true);
@@ -345,11 +345,11 @@ describe('Kalkülüs Electoral Calculation Engine', () => {
     // Party B needed votes: 50,000 * 1 = 50,000 (ties C's quotient and votes, wins alphabetical tie-break) -> 50,000 - 45,000 = 5,000 votes
     // True closest challenger must be Party B (5,000 votes), NOT Party A (10,001 votes)!
     const eligible = new Set(['A', 'B', 'C']);
-    const customParties = [
-      { id: 'A', name: 'Party A', shortName: 'A', color: '#ff0000', isOther: false },
-      { id: 'B', name: 'Party B', shortName: 'B', color: '#00ff00', isOther: false },
-      { id: 'C', name: 'Party C', shortName: 'C', color: '#0000ff', isOther: false },
-    ] as any;
+    const customParties: PartyConfig[] = [
+      { id: 'A', fullName: 'Party A', shortName: 'A', color: '#ff0000', allianceId: null, isOther: false },
+      { id: 'B', fullName: 'Party B', shortName: 'B', color: '#00ff00', allianceId: null, isOther: false },
+      { id: 'C', fullName: 'Party C', shortName: 'C', color: '#0000ff', allianceId: null, isOther: false },
+    ];
 
     const out = allocateDistrictSeatsDHondt({
       districtId: 'TEST-1',

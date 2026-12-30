@@ -320,7 +320,7 @@ describe('Zero-noise polygon-clipping geoDissolve across all 48 archives', () =>
     const seref87 = getIlce('1987_general', '06-sereflikochisar');
     expect(seref87.properties.ilId).toBe('06');
     expect(seref87.properties.districtId).toBe('06-1');
-    expect(geoArea(seref87 as any)).toBeGreaterThan(geoArea(serefOrig as any));
+    expect(geoArea(seref87)).toBeGreaterThan(geoArea(serefOrig));
 
     expect(getIlce('1987_general', '06-bala').properties.districtId).toBe('06-1');
     expect(getIlce('1987_general', '71-merkez').properties.districtId).toBe('06-2');

@@ -1,3 +1,4 @@
+import type { Geometry } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { resolveAssetUrl } from '../utils/assetUrl';
@@ -21,7 +22,7 @@ export interface GeoFeature {
     lat: number;
     lng: number;
   };
-  geometry: unknown;
+  geometry: Geometry;
 }
 
 export interface GeoCollection {

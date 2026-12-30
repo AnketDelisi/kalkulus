@@ -25,7 +25,7 @@ interface MapLegendProps {
 
 export const MapLegend: React.FC<MapLegendProps> = ({
   lang,
-  electionMode,
+  electionMode: _electionMode,
   mapColorMode,
   mapLayer,
   mapFocusEntityId,

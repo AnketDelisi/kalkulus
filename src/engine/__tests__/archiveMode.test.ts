@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { MultiPolygon, Polygon } from 'geojson';
 import { geoArea } from 'd3-geo';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { useElectionStore } from '../../store/useElectionStore';
@@ -292,8 +293,8 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     const semOrig = ilcelerGeo.features.find((f) => f.properties.id === '30-semdinli')!;
     const semMerged = dyn18.ilcelerGeo!.features.find((f) => f.properties.id === '30-semdinli')!;
     expect(semMerged.geometry).not.toEqual(semOrig.geometry);
-    expect(geoArea(semMerged as any)).toBeLessThan(0.001);
-    expect(geoArea(semMerged as any)).toBeGreaterThan(geoArea(semOrig as any));
+    expect(geoArea(semMerged)).toBeLessThan(0.001);
+    expect(geoArea(semMerged)).toBeGreaterThan(geoArea(semOrig));
 
     const ank2Orig = districts87Geo.features.find((f) => f.properties.id === '06-2')!;
     const ank3Orig = districts87Geo.features.find((f) => f.properties.id === '06-3')!;
@@ -308,15 +309,15 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(ank2Polys.every((p) => p.length === 1)).toBe(true);
     expect(ank3Geom.type).toBe('Polygon');
     expect(ank3Geom.coordinates.length).toBe(1);
-    expect(geoArea(ank2Dyn as any)).toBeLessThan(0.001);
-    expect(geoArea(ank3Dyn as any)).toBeLessThan(0.001);
-    expect(geoArea(ank2Dyn as any)).toBeGreaterThan(geoArea(ank2Orig as any));
-    expect(geoArea(ank3Dyn as any)).toBeLessThan(geoArea(ank3Orig as any));
+    expect(geoArea(ank2Dyn)).toBeLessThan(0.001);
+    expect(geoArea(ank3Dyn)).toBeLessThan(0.001);
+    expect(geoArea(ank2Dyn)).toBeGreaterThan(geoArea(ank2Orig));
+    expect(geoArea(ank3Dyn)).toBeLessThan(geoArea(ank3Orig));
     expect(
       Math.abs(
-        geoArea(ank2Dyn as any) +
-          geoArea(ank3Dyn as any) -
-          (geoArea(ank2Orig as any) + geoArea(ank3Orig as any))
+        geoArea(ank2Dyn) +
+          geoArea(ank3Dyn) -
+          (geoArea(ank2Orig) + geoArea(ank3Orig))
       )
     ).toBeLessThan(1e-6);
   });
@@ -567,22 +568,22 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
       const a2 = dyn.districts87Geo!.features.find((f) => f.properties.id === '06-2')!;
       const burs = dyn.districts87Geo!.features.find((f) => f.properties.id === '16')!;
       expect(burs.properties.name).toBe('Bursa');
-      expect((a1.geometry as any).type).toBe('Polygon');
-      expect((a1.geometry as any).coordinates.length).toBe(1);
-      expect((a2.geometry as any).type).toBe('Polygon');
-      expect((a2.geometry as any).coordinates.length).toBe(1);
-      expect((burs.geometry as any).type).toBe('Polygon');
-      expect((burs.geometry as any).coordinates.length).toBe(1);
+      expect(a1.geometry.type).toBe('Polygon');
+      expect((a1.geometry as Polygon).coordinates.length).toBe(1);
+      expect(a2.geometry.type).toBe('Polygon');
+      expect((a2.geometry as Polygon).coordinates.length).toBe(1);
+      expect(burs.geometry.type).toBe('Polygon');
+      expect((burs.geometry as Polygon).coordinates.length).toBe(1);
 
       expect(
         Math.abs(
-          geoArea(a1 as any) +
-            geoArea(a2 as any) -
-            (geoArea(ank1Orig as any) + geoArea(ank2Orig as any) + geoArea(ank3Orig as any))
+          geoArea(a1) +
+            geoArea(a2) -
+            (geoArea(ank1Orig) + geoArea(ank2Orig) + geoArea(ank3Orig))
         )
       ).toBeLessThan(1e-5);
       expect(
-        Math.abs(geoArea(burs as any) - (geoArea(bur1Orig as any) + geoArea(bur2Orig as any)))
+        Math.abs(geoArea(burs) - (geoArea(bur1Orig) + geoArea(bur2Orig)))
       ).toBeLessThan(1e-5);
 
       if (id === '2007_general' || id === '2002_general') {
@@ -608,8 +609,8 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
         for (const mId of mergedChecks) {
           const mf = dyn.ilcelerGeo!.features.find((f) => f.properties.id === mId)!;
           expect(mf, `missing merged parent ${mId}`).toBeTruthy();
-          expect(geoArea(mf as any)).toBeLessThan(0.001);
-          expect((mf.geometry as any).coordinates.length).toBeGreaterThanOrEqual(1);
+          expect(geoArea(mf)).toBeLessThan(0.001);
+          expect((mf.geometry as Polygon | MultiPolygon).coordinates.length).toBeGreaterThanOrEqual(1);
         }
       }
     }
@@ -654,10 +655,10 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     expect(p14Merged99).toBeTruthy();
     expect(d14Merged99).toBeTruthy();
     expect(
-      Math.abs(geoArea(p14Merged99 as any) - (geoArea(p14Orig as any) + geoArea(p81Orig as any)))
+      Math.abs(geoArea(p14Merged99) - (geoArea(p14Orig) + geoArea(p81Orig)))
     ).toBeLessThan(1e-5);
     expect(
-      Math.abs(geoArea(d14Merged99 as any) - (geoArea(d14Orig as any) + geoArea(d81Orig as any)))
+      Math.abs(geoArea(d14Merged99) - (geoArea(d14Orig) + geoArea(d81Orig)))
     ).toBeLessThan(1e-5);
     const duzceIlces99 = dyn99.ilcelerGeo!.features.filter((f) => f.properties.id.startsWith('81-'));
     expect(duzceIlces99.length).toBeGreaterThan(0);
@@ -686,16 +687,16 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     const p14Merged95 = dyn95.provincesGeo!.features.find((f) => f.properties.id === '14')!;
     const d14Merged95 = dyn95.districts87Geo!.features.find((f) => f.properties.id === '14')!;
     expect(
-      Math.abs(geoArea(p01Merged95 as any) - (geoArea(p01Orig as any) + geoArea(p80Orig as any)))
+      Math.abs(geoArea(p01Merged95) - (geoArea(p01Orig) + geoArea(p80Orig)))
     ).toBeLessThan(1e-5);
     expect(
-      Math.abs(geoArea(d01Merged95 as any) - (geoArea(d01Orig as any) + geoArea(d80Orig as any)))
+      Math.abs(geoArea(d01Merged95) - (geoArea(d01Orig) + geoArea(d80Orig)))
     ).toBeLessThan(1e-5);
     expect(
-      Math.abs(geoArea(p14Merged95 as any) - (geoArea(p14Orig as any) + geoArea(p81Orig as any)))
+      Math.abs(geoArea(p14Merged95) - (geoArea(p14Orig) + geoArea(p81Orig)))
     ).toBeLessThan(1e-5);
     expect(
-      Math.abs(geoArea(d14Merged95 as any) - (geoArea(d14Orig as any) + geoArea(d81Orig as any)))
+      Math.abs(geoArea(d14Merged95) - (geoArea(d14Orig) + geoArea(d81Orig)))
     ).toBeLessThan(1e-5);
 
     const duzceIlces95 = dyn95.ilcelerGeo!.features.filter((f) => f.properties.id.startsWith('81-'));
@@ -1059,13 +1060,13 @@ describe('Interactive Past Election Archive (Auto-Loaded Studio Mode)', () => {
     const p34Merged91 = dyn91.provincesGeo!.features.find((f) => f.properties.id === '34')!;
     const p16Merged91 = dyn91.provincesGeo!.features.find((f) => f.properties.id === '16')!;
     const p41Merged91 = dyn91.provincesGeo!.features.find((f) => f.properties.id === '41')!;
-    expect(geoArea(p34Merged91 as any)).toBeGreaterThan(geoArea(p34Orig as any));
+    expect(geoArea(p34Merged91)).toBeGreaterThan(geoArea(p34Orig));
     expect(
       Math.abs(
-        geoArea(p34Merged91 as any) +
-          geoArea(p16Merged91 as any) +
-          geoArea(p41Merged91 as any) -
-          (geoArea(p34Orig as any) + geoArea(p16Orig as any) + geoArea(p41Orig as any) + geoArea(p77Orig as any))
+        geoArea(p34Merged91) +
+          geoArea(p16Merged91) +
+          geoArea(p41Merged91) -
+          (geoArea(p34Orig) + geoArea(p16Orig) + geoArea(p41Orig) + geoArea(p77Orig))
       )
     ).toBeLessThan(1e-5);
     const yalovaIlce91 = dyn91.ilcelerGeo!.features.find((f) => f.properties.id === '77-merkez')!;

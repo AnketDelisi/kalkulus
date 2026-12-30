@@ -521,7 +521,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
             [48, 36],
             [width - 48, height - 36],
           ],
-          pFeat as any
+          pFeat
         );
         return { mapProjection: proj, pathGenerator: geoPath().projection(proj) };
       }
@@ -534,7 +534,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           [22, 18],
           [width - 22, height - 18],
         ],
-        baseGeo as any
+        baseGeo
       );
     } else {
       proj.center([35.3, 39.0]).scale(2500).translate([width / 2, height / 2]);
@@ -547,7 +547,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     if (!activeIlcelerGeo) return new Map<string, string>();
     const map = new Map<string, string>();
     for (const feat of activeIlcelerGeo.features) {
-      map.set(feat.properties.id, pathGenerator(feat as any) || '');
+      map.set(feat.properties.id, pathGenerator(feat) || '');
     }
     return map;
   }, [activeIlcelerGeo, pathGenerator]);
@@ -556,7 +556,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     if (!activeProvincesGeo) return new Map<string, string>();
     const map = new Map<string, string>();
     for (const feat of activeProvincesGeo.features) {
-      map.set(feat.properties.id, pathGenerator(feat as any) || '');
+      map.set(feat.properties.id, pathGenerator(feat) || '');
     }
     return map;
   }, [activeProvincesGeo, pathGenerator]);
@@ -565,7 +565,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
     if (!activeDistricts87Geo) return new Map<string, string>();
     const map = new Map<string, string>();
     for (const feat of activeDistricts87Geo.features) {
-      map.set(feat.properties.id, pathGenerator(feat as any) || '');
+      map.set(feat.properties.id, pathGenerator(feat) || '');
     }
     return map;
   }, [activeDistricts87Geo, pathGenerator]);
@@ -580,7 +580,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
           [16, 16],
           [width - 16, height - 16],
         ],
-        worldGeo as any
+        worldGeo
       );
     }
     return geoPath().projection(proj);
@@ -1956,7 +1956,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({ onEditUnitMobile }) => {
                       return (
                         <path
                           key={`${ilceId}-${idx}`}
-                          d={ilcePathMap.get(ilceId) || pathGenerator(feat as any) || ''}
+                          d={ilcePathMap.get(ilceId) || pathGenerator(feat) || ''}
                           fill={view.fill}
                           fillOpacity={hasMultiSel && !isMultiSelected ? 0.25 : 1}
                           fillRule="evenodd"

@@ -1,0 +1,43 @@
+# Kalkülüs — Mimari Genel Bakış
+
+Bu belge, Kalkülüs seçim simülasyonu ve analiz stüdyosunun temel modül haritasını, veri akışını ve çalışma sınırlarını özetler.
+
+## 1. Giriş Noktaları ve Yayın Topolojisi
+
+```text
+Tarayıcı
+  ├── / (ve /genel, /cumhurbaskanligi, /yerel, /arsiv/*, /s/:id)
+  │     └── Cloudflare Worker (worker/index.mjs)
+  │           ├── SEO/OG meta enjeksiyonu + /api/share (KV: SCENARIOS) + /og/:id.{png,svg} + /api/polls
+  │           └── Static Assets (dist/index.html → src/main.tsx → src/App.tsx)
+  └── /kktc/
+        └── Static Assets (dist/kktc/index.html → src/kktc/main.tsx → src/kktc/KktcApp.tsx)
+```
+
+- **Cloudflare Workers (`wrangler.jsonc`, `worker/index.mjs`):** Dinamik SEO rotaları (48 arşiv + 3 mod), kısa link paylaşımı (`SCENARIOS` KV namespace) ve dinamik OG kart üretimi.
+- **Vite Çoklu Giriş (`vite.config.ts`):** Ana Türkiye uygulaması (`index.html`) ve KKTC uygulaması (`kktc/index.html`); ağır kütüphaneler (`polygon-clipping`, `d3-geo`/`topojson-client`, `lucide-react`, `react`/`zustand`) ve büyük veri dosyaları ayrı chunk'lara bölünür.
+
+## 2. Veri Hattı (`scripts/` → `src/data/` & `public/`)
+
+1. Ham seçim ve sınır kaynakları `scripts/data/` altında saklanır.
+2. `scripts/build-*.mjs` ve `npm run build:data` / `npm run build:topo` betikleri, çalışma zamanı JSON bazlarını (`src/data/baseline*.json`) ve TopoJSON harita katmanlarını (`public/*.topo.json`) üretir.
+3. Çalışma zamanında `src/data/baselineCache.ts` ve `src/data/archiveRegistry.ts` tarihsel bazları dinamik `import()` ile tembel yükler; `src/utils/geoDissolve.ts` dönemsel il/çevre/ilçe sınırlarını `polygon-clipping` ile birleştirir.
+
+## 3. Çekirdek Motor (`src/engine/`) ve Durum Yönetimi (`src/store/`)
+
+- **Seçim Motoru (`src/engine/`):**
+  - `swing.ts` & `corridorFlow.ts`: Çok katmanlı salınım modelleri (Corridor Flow, Log-Odds, PS, UNS) ve hiyerarşik kilitleme.
+  - `dhondt.ts`: 10 farklı seçim sistemi (2022/2018 D'Hondt, Sainte-Laguë, Hare/Milli Bakiye, FPTP, 1987 kontenjan vb.).
+  - `presidential.ts`, `local.ts`, `abroad.ts`, `buffs.ts`: Cumhurbaşkanlığı 1./2. tur, yerel belediye başkanlığı (defection + incumbency), yurt dışı (73 ülke + gümrük) ve yerel güç çarpanları.
+- **Zustand Store (`src/store/`):** `useElectionStore.ts`, `slices/` altındaki 7 dilimi (`ui`, `archive`, `parliamentary`, `rulesAndParties`, `presidential`, `local`, `scenarioAndHistory`) ve `storeHistory.ts` geri/ileri alma yöneticisini birleştirir.
+
+## 4. Arayüz Katmanı (`src/components/` & `src/kktc/`)
+
+- **Ana Stüdyo:** `HeaderBar`, `MapPanel` (+ `map/` alt bileşenleri), `InputEditorPanel`, `ParliamentHemicycle`, mod bazlı özet ve yarış tabloları.
+- **İnfografik & Yayın Stüdyoları:** `components/infographic/` (`InfographicStudio`, `InfographicSvgCanvas`, `infographicData`) ve `components/night/` (`ElectionNightStudio`).
+- **KKTC Modülü:** `src/kktc/` altında kendi Zustand store'u (`useKktcStore.ts`), motoru (`kktcEngine.ts`) ve bileşenleriyle bağımsız çalışır.
+
+## 5. Doğrulama Sınırları
+
+- `npx tsc --noEmit`: Katı TypeScript tip kontrolü (`strict: true`).
+- `npm test`: Vitest ile motor, geometri, veri bütünlüğü, logo kataloğu, Worker/SEO parity ve UI testleri.

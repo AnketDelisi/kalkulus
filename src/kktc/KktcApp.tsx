@@ -19,9 +19,9 @@ const KktcInfographicStudio = lazy(() =>
   import('./KktcInfographicStudio').then((m) => ({ default: m.KktcInfographicStudio }))
 );
 
-const PanelFallback: React.FC = () => (
+const PanelFallback: React.FC<{ lang?: 'tr' | 'en' }> = ({ lang = 'tr' }) => (
   <div className="bg-white border border-[#090A0F] p-6 text-center font-mono text-xs text-slate-500 uppercase tracking-wider">
-    Yükleniyor...
+    {lang === 'tr' ? 'Yükleniyor...' : 'Loading...'}
   </div>
 );
 
@@ -127,7 +127,7 @@ export const KktcApp: React.FC = () => {
           )}
 
           {activeTab === 'tables' && (
-            <Suspense fallback={<PanelFallback />}>
+            <Suspense fallback={<PanelFallback lang={lang} />}>
               <div className="flex flex-col gap-5">
                 <KktcDistrictsTable onSelectAndGoToMap={() => setActiveTab('studio')} />
                 <KktcResultsTable />
@@ -136,7 +136,7 @@ export const KktcApp: React.FC = () => {
           )}
 
           {activeTab === 'infographic' && (
-            <Suspense fallback={<PanelFallback />}>
+            <Suspense fallback={<PanelFallback lang={lang} />}>
               <KktcInfographicStudio />
             </Suspense>
           )}

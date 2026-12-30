@@ -144,9 +144,17 @@ export function deleteSavedScenarioSlot(id: string): SavedScenarioSlot[] {
 
 export function loadSavedTheme(): 'light' | 'dark' {
   const s = getStorage();
-  if (!s) return 'light';
   try {
-    return s.getItem(KALKULUS_THEME_KEY) === 'dark' ? 'dark' : 'light';
+    const saved = s?.getItem(KALKULUS_THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    ) {
+      return 'dark';
+    }
+    return 'light';
   } catch {
     return 'light';
   }

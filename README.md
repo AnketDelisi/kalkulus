@@ -65,4 +65,8 @@ npm run build:topo
 - **Ortam Değişkenleri:** İsteğe bağlı değişkenler ve açıklamaları [`.env.example`](.env.example) dosyasında listelenmiştir.
 - **Mimari & Yol Haritası:** Sistem mimarisi için [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), güncel özellikler için [`ROADMAP.md`](ROADMAP.md) ve değişiklik geçmişi için [`CHANGELOG.md`](CHANGELOG.md) dosyalarına bakın.
 
+## Lisans
+
+Bu proje **PolyForm Noncommercial License 1.0.0** ile lisanslanmıştır. Kişisel, akademik ve ticari olmayan kullanımlar serbesttir; **ticari kullanım yasaktır**. Ayrıntılar için [`LICENSE`](LICENSE) dosyasına bakın.
+
 ---

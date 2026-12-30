@@ -8,7 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - `src/utils/text.ts` shared `normalizeTr()` helper for Turkish diacritic-insensitive search across race tables, defections, and buff selectors.
 - `src/utils/__tests__/workerAndSeo.test.ts` automated tests covering Cloudflare Worker `/api/share`, `/s/:id`, `/og/:id.svg`, `/api/polls`, origin/rate-limit enforcement, 48-archive SEO/sitemap parity, and Turkish search normalization.
-- `docs/ARCHITECTURE.md`, `.env.example`, `AGENTS.md`, and `CLAUDE.md`.
+- `docs/ARCHITECTURE.md`, `.env.example`, `AGENTS.md`, `CLAUDE.md`, and `LICENSE` (`PolyForm-Noncommercial-1.0.0`, noncommercial use only).
 
 ### Changed
 - `worker/index.mjs`: hardened `POST /api/share` with strict `Origin` requirement, in-memory IP rate limiting (`429 Retry-After`), tighter scenario payload validation, consistent security headers (`X-Frame-Options: DENY`, SVG CSP sandbox), and all 21 previously missing archive routes (`1950–2007` general/senate/referendum/local).

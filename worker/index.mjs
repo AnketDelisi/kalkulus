@@ -6,16 +6,41 @@ const ONE_YEAR_SECONDS = 31536000;
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
 };
 const ALLOWED_SHARE_ORIGINS = new Set([
   'https://kalkulus.org',
   'https://www.kalkulus.org',
 ]);
+const SHARE_RATE_LIMIT_WINDOW_MS = 60_000;
+const SHARE_RATE_LIMIT_MAX_REQUESTS = 20;
+const shareRateLimitStore = new Map();
 
 function isAllowedShareOrigin(originHeader) {
-  if (!originHeader) return true;
+  if (!originHeader) return false;
   if (ALLOWED_SHARE_ORIGINS.has(originHeader)) return true;
   return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader);
+}
+
+function checkShareRateLimit(clientKey, now = Date.now()) {
+  if (shareRateLimitStore.size > 2000) {
+    for (const [k, entry] of shareRateLimitStore.entries()) {
+      if (now >= entry.resetAt) shareRateLimitStore.delete(k);
+    }
+  }
+  const current = shareRateLimitStore.get(clientKey);
+  if (!current || now >= current.resetAt) {
+    shareRateLimitStore.set(clientKey, { count: 1, resetAt: now + SHARE_RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (current.count >= SHARE_RATE_LIMIT_MAX_REQUESTS) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)),
+    };
+  }
+  current.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
 }
 
 function decodeBase64ToBytes(b64) {
@@ -70,9 +95,11 @@ function sanitizeShareSummary(raw) {
         if (!it || typeof it !== 'object') return null;
         const shareNum = Number(it.share);
         const seatsNum = it.seats !== undefined ? Number(it.seats) : undefined;
+        const displayName = String(it.name ?? it.label ?? it.shortName ?? '').slice(0, 24);
         return {
-          label: String(it.label ?? it.shortName ?? '').slice(0, 24),
-          shortName: String(it.shortName ?? it.label ?? '').slice(0, 24),
+          name: displayName,
+          label: String(it.label ?? displayName).slice(0, 24),
+          shortName: String(it.shortName ?? displayName).slice(0, 24),
           color: safeColor(it.color),
           share: Number.isFinite(shareNum) ? Math.max(0, Math.min(100, Number(shareNum.toFixed(2)))) : 0,
           ...(seatsNum !== undefined && Number.isFinite(seatsNum)
@@ -153,7 +180,7 @@ function buildOgSvg(record, id) {
   } else {
     items.forEach((item, idx) => {
       const y = 248 + idx * 62;
-      const name = escapeXml(String(item.name || '').slice(0, 14));
+      const name = escapeXml(String(item.name || item.shortName || item.label || '').slice(0, 14));
       const color = safeColor(item.color);
       const share = Number(item.share) || 0;
       const seats = Number.isFinite(Number(item.seats)) ? Number(item.seats) : null;
@@ -209,14 +236,15 @@ function buildDescription(record) {
   const mode = record?.summary?.mode;
   return items
     .map((it) => {
+      const displayName = String(it.name || it.shortName || it.label || '').trim() || '—';
       const share = `%${formatSharePct(it.share)}`;
       if (mode === 'parliamentary' && Number.isFinite(Number(it.seats))) {
-        return `${it.name}: ${it.seats} MV (${share})`;
+        return `${displayName}: ${it.seats} MV (${share})`;
       }
       if (mode === 'local' && Number.isFinite(Number(it.seats))) {
-        return `${it.name}: ${it.seats} İl (${share})`;
+        return `${displayName}: ${it.seats} İl (${share})`;
       }
-      return `${it.name}: ${share}`;
+      return `${displayName}: ${share}`;
     })
     .join(' · ');
 }
@@ -455,13 +483,25 @@ const SEO_LANDING_ROUTES = {
     title: '2009 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
     description: '29 Mart 2009 Mahalli İdareler Seçimi il ve ilçe sonuçları.',
   },
+  '/arsiv/2007-referandum': {
+    title: '2007 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '21 Ekim 2007 halkoylaması Evet/Hayır 81 il sonuçları ve haritası.',
+  },
   '/arsiv/2007-genel': {
     title: '2007 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
     description: '22 Temmuz 2007 Milletvekili Genel Seçimi il ve ilçe sonuçları.',
   },
+  '/arsiv/2004-yerel': {
+    title: '2004 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '28 Mart 2004 Mahalli İdareler Seçimi il ve ilçe belediye başkanlığı sonuçları.',
+  },
   '/arsiv/2002-genel': {
     title: '2002 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
     description: '3 Kasım 2002 Milletvekili Genel Seçimi %10 barajlı 550 sandalye dağılımı.',
+  },
+  '/arsiv/1999-yerel': {
+    title: '1999 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '18 Nisan 1999 Mahalli İdareler Seçimi il ve ilçe belediye başkanlığı sonuçları.',
   },
   '/arsiv/1999-genel': {
     title: '1999 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
@@ -471,21 +511,61 @@ const SEO_LANDING_ROUTES = {
     title: '1995 Genel Seçim Sonuçları (550 MV) & Harita — KALKÜLÜS',
     description: '24 Aralık 1995 Milletvekili Genel Seçimi il ve ilçe sonuçları.',
   },
+  '/arsiv/1994-yerel': {
+    title: '1994 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '27 Mart 1994 Mahalli İdareler Seçimi il ve ilçe belediye başkanlığı sonuçları.',
+  },
   '/arsiv/1991-genel': {
     title: '1991 Genel Seçim Sonuçları (450 MV, 107 Çevre) — KALKÜLÜS',
     description: '20 Ekim 1991 Milletvekili Genel Seçimi 74 il ve 107 seçim çevresi sonuçları.',
+  },
+  '/arsiv/1989-yerel': {
+    title: '1989 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '26 Mart 1989 Mahalli İdareler Seçimi il ve ilçe belediye başkanlığı sonuçları.',
+  },
+  '/arsiv/1988-referandum': {
+    title: '1988 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '25 Eylül 1988 halkoylaması Evet/Hayır 67 il sonuçları ve haritası.',
+  },
+  '/arsiv/1987-referandum': {
+    title: '1987 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '6 Eylül 1987 siyasi yasaklar halkoylaması Evet/Hayır 67 il sonuçları ve haritası.',
   },
   '/arsiv/1987-genel': {
     title: '1987 Genel Seçim Sonuçları (450 MV, 104 Çevre) — KALKÜLÜS',
     description: '29 Kasım 1987 Milletvekili Genel Seçimi 67 il, 104 seçim çevresi ve kontenjan sonuçları.',
   },
+  '/arsiv/1984-yerel': {
+    title: '1984 Yerel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '25 Mart 1984 Mahalli İdareler Seçimi 67 il ve ilçe belediye başkanlığı sonuçları.',
+  },
   '/arsiv/1983-genel': {
     title: '1983 Genel Seçim Sonuçları (399 MV) & Harita — KALKÜLÜS',
     description: '6 Kasım 1983 Milletvekili Genel Seçimi 67 il ve 83 seçim çevresi sonuçları.',
   },
+  '/arsiv/1982-referandum': {
+    title: '1982 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '7 Kasım 1982 Anayasa halkoylaması Evet/Hayır 67 il sonuçları ve haritası.',
+  },
+  '/arsiv/1979-senato': {
+    title: '1979 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '14 Ekim 1979 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
+  '/arsiv/1977-senato': {
+    title: '1977 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '5 Haziran 1977 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
   '/arsiv/1977-genel': {
     title: '1977 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
     description: '5 Haziran 1977 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1975-senato': {
+    title: '1975 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '12 Ekim 1975 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
+  '/arsiv/1973-senato': {
+    title: '1973 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '14 Ekim 1973 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
   },
   '/arsiv/1973-genel': {
     title: '1973 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
@@ -495,13 +575,45 @@ const SEO_LANDING_ROUTES = {
     title: '1969 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
     description: '12 Ekim 1969 Milletvekili Genel Seçimi 67 il sonuçları.',
   },
+  '/arsiv/1968-senato': {
+    title: '1968 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '2 Haziran 1968 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
+  '/arsiv/1966-senato': {
+    title: '1966 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '5 Haziran 1966 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
   '/arsiv/1965-genel': {
     title: '1965 Genel Seçim Sonuçları (Milli Bakiye, 450 MV) — KALKÜLÜS',
     description: '10 Ekim 1965 Milletvekili Genel Seçimi 533 sayılı kanun Milli Bakiye sonuçları.',
   },
+  '/arsiv/1964-senato': {
+    title: '1964 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '7 Haziran 1964 Cumhuriyet Senatosu üçte bir yenileme seçimi il sonuçları.',
+  },
+  '/arsiv/1961-senato': {
+    title: '1961 Cumhuriyet Senatosu Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '15 Ekim 1961 Cumhuriyet Senatosu seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1961-referandum': {
+    title: '1961 Anayasa Referandumu Sonuçları & Harita — KALKÜLÜS',
+    description: '9 Temmuz 1961 Anayasa halkoylaması Evet/Hayır 67 il sonuçları ve haritası.',
+  },
   '/arsiv/1961-genel': {
     title: '1961 Genel Seçim Sonuçları (450 MV) & Harita — KALKÜLÜS',
     description: '15 Ekim 1961 Milletvekili Genel Seçimi 67 il sonuçları.',
+  },
+  '/arsiv/1957-genel': {
+    title: '1957 Genel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '27 Ekim 1957 Milletvekili Genel Seçimi 67 il sonuçları ve haritası.',
+  },
+  '/arsiv/1954-genel': {
+    title: '1954 Genel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '2 Mayıs 1954 Milletvekili Genel Seçimi il sonuçları ve haritası.',
+  },
+  '/arsiv/1950-genel': {
+    title: '1950 Genel Seçim Sonuçları & Harita — KALKÜLÜS',
+    description: '14 Mayıs 1950 Milletvekili Genel Seçimi il sonuçları ve haritası.',
   },
 };
 
@@ -558,6 +670,7 @@ export default {
               headers: {
                 'Content-Type': 'application/json; charset=utf-8',
                 'Cache-Control': 'public, max-age=60',
+                ...SECURITY_HEADERS,
               },
             })
           : jsonResponse(
@@ -586,6 +699,7 @@ export default {
                 headers: {
                   'Content-Type': 'application/json; charset=utf-8',
                   'Cache-Control': 'no-store',
+                  ...SECURITY_HEADERS,
                 },
               })
             : jsonResponse(
@@ -597,6 +711,7 @@ export default {
         const headers = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'public, max-age=300, stale-while-revalidate=900',
+          ...SECURITY_HEADERS,
         };
         if (isHead) return new Response(null, { status: 200, headers });
         return jsonResponse(
@@ -616,6 +731,7 @@ export default {
               headers: {
                 'Content-Type': 'application/json; charset=utf-8',
                 'Cache-Control': 'no-store',
+                ...SECURITY_HEADERS,
               },
             })
           : jsonResponse(
@@ -634,6 +750,18 @@ export default {
       const originHeader = request.headers.get('Origin');
       if (!isAllowedShareOrigin(originHeader)) {
         return jsonResponse({ error: 'FORBIDDEN_ORIGIN' }, 403);
+      }
+      const clientKey =
+        request.headers.get('CF-Connecting-IP') ||
+        request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+        'unknown';
+      const rateCheck = checkShareRateLimit(clientKey);
+      if (!rateCheck.allowed) {
+        return jsonResponse(
+          { error: 'RATE_LIMITED' },
+          429,
+          { 'Retry-After': String(rateCheck.retryAfterSec) }
+        );
       }
       const contentType = (request.headers.get('Content-Type') || '').toLowerCase();
       if (!contentType.startsWith('application/json')) {
@@ -658,7 +786,11 @@ export default {
         typeof payload !== 'object' ||
         !payload.scenario ||
         typeof payload.scenario !== 'object' ||
-        !payload.scenario.nationalTargetShares
+        Array.isArray(payload.scenario) ||
+        !payload.scenario.nationalTargetShares ||
+        typeof payload.scenario.nationalTargetShares !== 'object' ||
+        Array.isArray(payload.scenario.nationalTargetShares) ||
+        Object.keys(payload.scenario.nationalTargetShares).length > 200
       ) {
         return jsonResponse({ error: 'INVALID_SCENARIO' }, 400);
       }
@@ -776,6 +908,8 @@ export default {
         headers: {
           'Content-Type': 'image/svg+xml; charset=utf-8',
           'Cache-Control': record ? 'public, max-age=86400' : 'public, max-age=300',
+          'Content-Security-Policy': "default-src 'none'; sandbox",
+          ...SECURITY_HEADERS,
         },
       });
     }

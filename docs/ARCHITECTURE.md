@@ -14,7 +14,7 @@ Tarayıcı
         └── Static Assets (dist/kktc/index.html → src/kktc/main.tsx → src/kktc/KktcApp.tsx)
 ```
 
-- **Cloudflare Workers (`wrangler.jsonc`, `worker/index.mjs`):** Dinamik SEO rotaları (48 arşiv + 3 mod), kısa link paylaşımı (`SCENARIOS` KV namespace) ve dinamik OG kart üretimi.
+- **Cloudflare Workers (`wrangler.jsonc`, `worker/`):** Modüler yapı (`index.mjs` yönlendirici, `security.mjs`, `og.mjs`, `polls.mjs`, `seo.mjs`); dinamik SEO rotaları (`src/data/seoRoutes.json` tek kaynağından 48 arşiv + 3 mod), kısa link paylaşımı (`SCENARIOS` KV namespace) ve dinamik OG kart üretimi.
 - **Vite Çoklu Giriş (`vite.config.ts`):** Ana Türkiye uygulaması (`index.html`) ve KKTC uygulaması (`kktc/index.html`); ağır kütüphaneler (`polygon-clipping`, `d3-geo`/`topojson-client`, `lucide-react`, `react`/`zustand`) ve büyük veri dosyaları ayrı chunk'lara bölünür.
 
 ## 2. Veri Hattı (`scripts/` → `src/data/` & `public/`)
@@ -29,7 +29,7 @@ Tarayıcı
   - `swing.ts` & `corridorFlow.ts`: Çok katmanlı salınım modelleri (Corridor Flow, Log-Odds, PS, UNS) ve hiyerarşik kilitleme.
   - `dhondt.ts`: 10 farklı seçim sistemi (2022/2018 D'Hondt, Sainte-Laguë, Hare/Milli Bakiye, FPTP, 1987 kontenjan vb.).
   - `presidential.ts`, `local.ts`, `abroad.ts`, `buffs.ts`: Cumhurbaşkanlığı 1./2. tur, yerel belediye başkanlığı (defection + incumbency), yurt dışı (73 ülke + gümrük) ve yerel güç çarpanları.
-- **Zustand Store (`src/store/`):** `useElectionStore.ts`, `slices/` altındaki 7 dilimi (`ui`, `archive`, `parliamentary`, `rulesAndParties`, `presidential`, `local`, `scenarioAndHistory`) ve `storeHistory.ts` geri/ileri alma yöneticisini birleştirir.
+- **Zustand Store (`src/store/`):** `useElectionStore.ts`, `slices/` altındaki 7 dilimi (`ui`, `archive`, `parliamentary`, `rulesAndParties`, `presidential`, `local`, `scenarioAndHistory`) ve `storeHistory.ts` geri/ileri alma yöneticisini birleştirir. Saf arşiv projeksiyonu ve kapsam eşleme yardımcıları `src/utils/archiveProjection.ts` altında tutulur.
 
 ## 4. Arayüz Katmanı (`src/components/` & `src/kktc/`)
 

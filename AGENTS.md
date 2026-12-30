@@ -7,7 +7,7 @@ Kalkülüs (`kalkulus.org`) is an interactive election simulation, historical ar
 ## Repository layout
 
 - `src/` — React 18 + TypeScript app (`engine/`, `store/slices/`, `components/`, `data/`, `utils/`, `kktc/`, `i18n/`)
-- `worker/index.mjs` — Cloudflare Worker handling `/api/share`, `/api/polls`, `/s/:id`, `/og/:id.{png,svg}`, and 51 SEO landing routes
+- `worker/` — Cloudflare Worker router (`index.mjs`) split into `security.mjs`, `og.mjs`, `polls.mjs`, and `seo.mjs` handling `/api/share`, `/api/polls`, `/s/:id`, `/og/:id.{png,svg}`, and 51 SEO landing routes from `src/data/seoRoutes.json`
 - `public/` — Static TopoJSON maps (`*.topo.json`), 68 party SVG logos (`logos/`), `sitemap.xml`, `_headers`, `_redirects`
 - `scripts/` — Data build and TopoJSON generation scripts (`scripts/data/` holds raw source datasets)
 - `docs/` — Architecture documentation (`docs/ARCHITECTURE.md`) and project banner
@@ -19,14 +19,14 @@ Kalkülüs (`kalkulus.org`) is an interactive election simulation, historical ar
 - Type check: `npx tsc --noEmit`
 - Tests: `npm test`
 - Build: `npm run build` (`tsc -b && vite build`)
-- Data / map rebuilds: `npm run build:data`, `npm run build:topo`
+- Data / map / SEO rebuilds: `npm run build:data`, `npm run build:topo`, `npm run build:seo`
 - Environment variables: see `.env.example` (`POLLS_CSV_URL`, `BUILD_ANKET`); keep secrets and `.env` out of Git.
 
 ## Working rules
 
 - Keep changes surgical and scoped; avoid unnecessary abstractions and justify new dependencies.
 - Verify with real `npx tsc --noEmit`, `npm test`, and `npm run build` output before claiming completion; report anything unverified.
-- When adding archives or party logos, keep `src/utils/seoRoutes.ts`, `worker/index.mjs` (`SEO_LANDING_ROUTES`), `public/sitemap.xml`, `public/logos/`, and `src/data/logoCatalog.ts` in 1-to-1 sync.
+- When adding archives or party logos, update `src/data/seoRoutes.json` and run `npm run build:seo` (keeps `src/utils/seoRoutes.ts`, `worker/seo.mjs`, and `public/sitemap.xml` in sync), and keep `public/logos/` and `src/data/logoCatalog.ts` in 1-to-1 sync.
 - Use `normalizeTr()` from `src/utils/text.ts` for Turkish search/filtering instead of raw `.toLowerCase()`.
 - Update `README.md`, `docs/ARCHITECTURE.md`, and `CHANGELOG.md` when behavior or architecture changes.
 - Keep secrets, tokens, and personal data out of Git.

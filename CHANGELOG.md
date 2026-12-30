@@ -6,11 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- `src/utils/text.ts` shared `normalizeTr()` helper for Turkish diacritic-insensitive search across race tables, defections, and buff selectors.
+- `src/data/seoRoutes.json` single-source SEO route manifest and `scripts/build-seo.mjs` (`npm run build:seo`) sitemap generator.
+- `worker/security.mjs`, `worker/og.mjs`, `worker/polls.mjs`, and `worker/seo.mjs` modular Cloudflare Worker architecture.
+- `src/utils/archiveProjection.ts` extracted pure archive dataset, official comparison, scope-remapping, and local-winner helpers.
+- `src/utils/text.ts` shared `normalizeTr()` and `toAsciiSlug()` helpers for Turkish diacritic-insensitive search and slugification.
 - `src/utils/__tests__/workerAndSeo.test.ts` automated tests covering Cloudflare Worker `/api/share`, `/s/:id`, `/og/:id.svg`, `/api/polls`, origin/rate-limit enforcement, 48-archive SEO/sitemap parity, and Turkish search normalization.
 - `docs/ARCHITECTURE.md`, `.env.example`, `AGENTS.md`, `CLAUDE.md`, and `LICENSE` (`PolyForm-Noncommercial-1.0.0`, noncommercial use only).
 
 ### Changed
+- `tsconfig.json` & `src/`: enabled `noUnusedLocals` and `noUnusedParameters`, removed all remaining `any` usages (48 → 0) by typing `GeoFeature.geometry` as GeoJSON `Geometry`, and cleaned unused imports across store slices.
+- `src/engine/swing.ts` & `src/engine/presidential.ts`: added `@invariant` JSDoc mathematical contracts on core projection functions.
 - `worker/index.mjs`: hardened `POST /api/share` with strict `Origin` requirement, in-memory IP rate limiting (`429 Retry-After`), tighter scenario payload validation, consistent security headers (`X-Frame-Options: DENY`, SVG CSP sandbox), and all 21 previously missing archive routes (`1950–2007` general/senate/referendum/local).
 - `public/sitemap.xml` and `public/_headers`: synced all 48 archive routes and added `X-Frame-Options` / `Permissions-Policy`.
 - `src/App.tsx`, `src/kktc/KktcApp.tsx`, and `src/components/ErrorBoundary.tsx`: localized loading fallbacks, error boundary copy, dynamic `document.title`, and `prefers-reduced-motion` scroll behavior.

@@ -20,3 +20,11 @@ export function normalizeTr(input: string): string {
     .toLowerCase()
     .trim();
 }
+
+/**
+ * Converts a Turkish/Latin string into a lowercase alphanumeric ASCII slug
+ * (used for custom party and candidate identifiers).
+ */
+export function toAsciiSlug(input: string): string {
+  return normalizeTr(input).replace(/[^a-z0-9]/g, '');
+}

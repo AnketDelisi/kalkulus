@@ -218,6 +218,11 @@ function toCandidatePseudoParties(candidates: PresidentialCandidateConfig[]): Pa
   }));
 }
 
+/**
+ * Normalizes a candidate share dictionary to sum to `100`.
+ *
+ * @invariant Every candidate entry is `>= 0` and sums to `100` (uniform split when input sum `<= 0`).
+ */
 function normalizeCandidateVector(
   shares: Record<string, number>,
   candidates: PresidentialCandidateConfig[]
@@ -303,6 +308,11 @@ function hasBackingPartyOverlap(
   return false;
 }
 
+/**
+ * Resolves the first- and second-place candidates and vote/percentage margins for a geographic unit.
+ *
+ * @invariant `marginVotes >= 0` and `marginPct >= 0` (clamped to `0` when `totalValidVotes <= 0`).
+ */
 function resolveLeaderAndRunnerUp(
   votes: Record<string, number>,
   totalValidVotes: number,
@@ -329,6 +339,14 @@ function resolveLeaderAndRunnerUp(
   };
 }
 
+/**
+ * Computes full Round 1 and conditional Round 2 Presidential projections across
+ * ilçeler, provinces, abroad/customs ballots, and national aggregates.
+ *
+ * @invariant `decidedInRound === 1` iff the Round 1 leader strictly exceeds `50%`; otherwise top two advance to Round 2.
+ * @invariant Round 2 redistributes eliminated candidates' votes via `transferMatrix` and mobilization/retention dynamics.
+ * @invariant All unit, province, and national vote counts are non-negative and candidate share vectors sum to `100`.
+ */
 export function computePresidentialProjection(
   input: PresidentialEngineInput
 ): ComputedPresidentialProjection {

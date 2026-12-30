@@ -20,7 +20,7 @@ Tarayıcı
 ## 2. Veri Hattı (`scripts/` → `src/data/` & `public/`)
 
 1. Ham seçim ve sınır kaynakları `scripts/data/` altında saklanır.
-2. `scripts/build-*.mjs` ve `npm run build:data` / `npm run build:topo` betikleri, çalışma zamanı JSON bazlarını (`src/data/baseline*.json`) ve TopoJSON harita katmanlarını (`public/*.topo.json`) üretir.
+2. `scripts/build-*.mjs` ve `npm run build:data` / `npm run build:topo` / `npm run build:seo` betikleri, ortak yardımcıları (`scripts/lib/apportion.mjs`, `scripts/lib/text.mjs`, `scripts/lib/http.mjs`) kullanarak çalışma zamanı JSON bazlarını (`src/data/baseline*.json`), TopoJSON harita katmanlarını (`public/*.topo.json`) ve `public/sitemap.xml` dosyasını üretir. Betik kataloğu için [`scripts/README.md`](../scripts/README.md) dosyasına bakın.
 3. Çalışma zamanında `src/data/baselineCache.ts` ve `src/data/archiveRegistry.ts` tarihsel bazları dinamik `import()` ile tembel yükler; `src/utils/geoDissolve.ts` dönemsel il/çevre/ilçe sınırlarını `polygon-clipping` ile birleştirir.
 
 ## 3. Çekirdek Motor (`src/engine/`) ve Durum Yönetimi (`src/store/`)

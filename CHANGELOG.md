@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `scripts/lib/` (`apportion.mjs`, `text.mjs`, `http.mjs`) shared helpers, `scripts/README.md` pipeline guide, and `src/utils/__tests__/scriptsLib.test.ts` unit tests covering integer apportioning, cycle-safe merge chains, Turkish/HTML parsing, retry logic, and sitemap XML generation.
 - `src/data/seoRoutes.json` single-source SEO route manifest and `scripts/build-seo.mjs` (`npm run build:seo`) sitemap generator.
 - `worker/security.mjs`, `worker/og.mjs`, `worker/polls.mjs`, and `worker/seo.mjs` modular Cloudflare Worker architecture.
 - `src/utils/archiveProjection.ts` extracted pure archive dataset, official comparison, scope-remapping, and local-winner helpers.

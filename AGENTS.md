@@ -9,7 +9,7 @@ Kalkülüs (`kalkulus.org`) is an interactive election simulation, historical ar
 - `src/` — React 18 + TypeScript app (`engine/`, `store/slices/`, `components/`, `data/`, `utils/`, `kktc/`, `i18n/`)
 - `worker/` — Cloudflare Worker router (`index.mjs`) split into `security.mjs`, `og.mjs`, `polls.mjs`, and `seo.mjs` handling `/api/share`, `/api/polls`, `/s/:id`, `/og/:id.{png,svg}`, and 51 SEO landing routes from `src/data/seoRoutes.json`
 - `public/` — Static TopoJSON maps (`*.topo.json`), 68 party SVG logos (`logos/`), `sitemap.xml`, `_headers`, `_redirects`
-- `scripts/` — Data build and TopoJSON generation scripts (`scripts/data/` holds raw source datasets)
+- `scripts/` — Data build, TopoJSON, and SEO scripts (`scripts/lib/` holds shared helpers, `scripts/data/` holds raw source datasets; see [scripts/README.md](scripts/README.md))
 - `docs/` — Architecture documentation (`docs/ARCHITECTURE.md`) and project banner
 
 ## Environment & commands

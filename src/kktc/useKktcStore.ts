@@ -1,5 +1,11 @@
 import { create } from 'zustand';
 import { DistrictOverride } from '../engine/swing';
+import {
+  loadSavedLanguage,
+  loadSavedTheme,
+  saveLanguagePreference,
+  toggleThemePreference,
+} from '../utils/uiPreferences';
 import { runKktcProjection } from './kktcEngine';
 import {
   AbroadVoteConfig,
@@ -336,7 +342,7 @@ export const useKktcStore = create<KktcStoreState>((set, get) => {
     });
 
   return {
-    lang: 'tr',
+    lang: loadSavedLanguage(),
     baselineId: initialBaselineId,
     parties: initialParties,
     alliances: [],
@@ -363,31 +369,16 @@ export const useKktcStore = create<KktcStoreState>((set, get) => {
     lastCoalesceKey: null,
     canUndo: false,
     canRedo: false,
-    theme:
-      typeof window !== 'undefined' &&
-      (() => {
-        try {
-          return window.localStorage.getItem('kalkulus_theme') === 'dark';
-        } catch {
-          return false;
-        }
-      })()
-        ? 'dark'
-        : 'light',
+    theme: loadSavedTheme(),
 
-    setLanguage: (lang) => set({ lang }),
+    setLanguage: (lang) => {
+      saveLanguagePreference(lang);
+      set({ lang });
+    },
     toggleTheme: () =>
-      set((state) => {
-        const next: 'light' | 'dark' = state.theme === 'dark' ? 'light' : 'dark';
-        try {
-          if (typeof window !== 'undefined') {
-            window.localStorage.setItem('kalkulus_theme', next);
-          }
-        } catch {
-          // ignore storage quota / privacy mode errors
-        }
-        return { theme: next };
-      }),
+      set((state) => ({
+        theme: toggleThemePreference(state.theme),
+      })),
 
     setBaselineId: (baselineId) =>
       commit((state) => {

@@ -18,7 +18,11 @@ import {
 export const KALKULUS_AUTOSAVE_KEY = 'kalkulus:autosave:v2';
 export const KALKULUS_AUTOSAVE_ENABLED_KEY = 'kalkulus:autosave_enabled';
 export const KALKULUS_SLOTS_KEY = 'kalkulus:slots:v1';
-export const KALKULUS_THEME_KEY = 'kalkulus:theme';
+export {
+  KALKULUS_THEME_KEY,
+  loadSavedTheme,
+  saveThemePreference,
+} from './uiPreferences';
 
 export interface SavedScenarioSlot {
   id: string;
@@ -140,34 +144,6 @@ export function deleteSavedScenarioSlot(id: string): SavedScenarioSlot[] {
     }
   }
   return next;
-}
-
-export function loadSavedTheme(): 'light' | 'dark' {
-  const s = getStorage();
-  try {
-    const saved = s?.getItem(KALKULUS_THEME_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-    if (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    ) {
-      return 'dark';
-    }
-    return 'light';
-  } catch {
-    return 'light';
-  }
-}
-
-export function saveThemePreference(theme: 'light' | 'dark'): void {
-  const s = getStorage();
-  if (!s) return;
-  try {
-    s.setItem(KALKULUS_THEME_KEY, theme);
-  } catch {
-    // Ignore
-  }
 }
 
 function csvCell(val: string | number): string {

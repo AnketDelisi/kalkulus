@@ -5,7 +5,9 @@ import { InputEditorPanel } from './components/InputEditorPanel';
 import { MapPanel } from './components/MapPanel';
 import { NationalResultsTable, ParliamentHemicycle } from './components/ParliamentHemicycle';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { PanelFallback } from './components/shared/PanelFallback';
 import { useElectionStore } from './store/useElectionStore';
+import { syncDocumentTheme } from './utils/uiPreferences';
 import { ARCHIVE_ELECTIONS } from './data/archiveRegistry';
 import { stepPlateCode } from './utils/plateNavigation';
 import {
@@ -72,12 +74,6 @@ const ElectionNightStudio = lazy(() =>
   }))
 );
 
-const PanelFallback: React.FC<{ lang?: 'tr' | 'en' }> = ({ lang = 'tr' }) => (
-  <div className="bg-white border border-[#090A0F] p-6 text-center font-mono text-xs text-slate-500 uppercase tracking-wider">
-    {lang === 'tr' ? 'Yükleniyor...' : 'Loading...'}
-  </div>
-);
-
 export const App: React.FC = () => {
   const electionMode = useElectionStore((s) => s.electionMode);
   const activeArchiveId = useElectionStore((s) => s.activeArchiveId);
@@ -93,7 +89,7 @@ export const App: React.FC = () => {
 
   // Sync Studio Dark Mode class on <html>
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    syncDocumentTheme(theme);
   }, [theme]);
 
   // Restore shared scenario (/s/:id) or last auto-saved draft once baselines finish loading

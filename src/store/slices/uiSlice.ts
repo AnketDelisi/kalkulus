@@ -1,5 +1,10 @@
 import { isArchiveAbroadUiEnabled, isArchiveIlceDrilldownEnabled } from '../../data/archiveRegistry';
-import { loadSavedTheme, saveThemePreference } from '../../utils/scenarioPersistence';
+import {
+  loadSavedLanguage,
+  loadSavedTheme,
+  saveLanguagePreference,
+  toggleThemePreference,
+} from '../../utils/uiPreferences';
 import type { ElectionStoreState, StoreSliceContext } from '../storeTypes';
 
 type UiKeys =
@@ -30,7 +35,7 @@ type UiKeys =
 
 export function createUiSlice({ set, get }: StoreSliceContext): Pick<ElectionStoreState, UiKeys> {
   return {
-    lang: 'tr',
+    lang: loadSavedLanguage(),
     theme: loadSavedTheme(),
     electionMode: 'parliamentary',
     mapLayer: '87_district',
@@ -41,14 +46,15 @@ export function createUiSlice({ set, get }: StoreSliceContext): Pick<ElectionSto
     multiSelectMode: false,
     customSelection: { provinceIds: [], districtIds: [], ilceIds: [] },
 
-  setLanguage: (lang) => set({ lang }),
+  setLanguage: (lang) => {
+    saveLanguagePreference(lang);
+    set({ lang });
+  },
 
   toggleTheme: () =>
-    set((state) => {
-      const next: 'light' | 'dark' = state.theme === 'dark' ? 'light' : 'dark';
-      saveThemePreference(next);
-      return { theme: next };
-    }),
+    set((state) => ({
+      theme: toggleThemePreference(state.theme),
+    })),
 
   setElectionMode: (mode) => {
     if (get().activeArchiveId !== null) {

@@ -14,11 +14,11 @@ const b99 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1999.js
 const b02 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline2002.json'), 'utf8'));
 const localIlceData = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/tr-1984-2004-local-ilceler.json'), 'utf8'));
 
-// Extract exact 1989-1990 merge & province-override maps directly from historicalElectoralRegions.ts
-const histSrc = fs.readFileSync(path.join(ROOT, 'src/data/historicalElectoralRegions.ts'), 'utf8');
+// Extract exact 1989-1990 merge & province-override maps directly from ilceMergesAndRenames.ts
+const histSrc = fs.readFileSync(path.join(ROOT, 'src/data/historicalRegions/ilceMergesAndRenames.ts'), 'utf8');
 function pickHistObj(name) {
   const m = histSrc.match(new RegExp(`export const ${name}[^=]*=\\s*(\\{[\\s\\S]*?\\});`));
-  if (!m) throw new Error(`Missing ${name} in historicalElectoralRegions.ts`);
+  if (!m) throw new Error(`Missing ${name} in ilceMergesAndRenames.ts`);
   return Function(`return (${m[1]})`)();
 }
 const LAW_3647_1990 = pickHistObj('LAW_3647_1990_MERGES');

@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { ArrowRight, Building2, MapPin, RefreshCw, Search, ZoomIn } from 'lucide-react';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
+import { normalizeTr } from '../utils/text';
 
 type LocalTableTab = 'buyuksehir' | 'il_merkez' | 'flips' | 'closest' | 'ilceler';
 
@@ -47,17 +48,17 @@ export const LocalRacesTable: React.FC<LocalRacesTableProps> = ({ onSelectAndGoT
     else if (tab === 'closest') base = localProjection.closestProvinces;
 
     if (!search.trim()) return base;
-    const q = search.toLowerCase();
+    const q = normalizeTr(search);
     return base.filter(
-      (p) => p.name.toLowerCase().includes(q) || String(p.plateCode).includes(q)
+      (p) => normalizeTr(p.name).includes(q) || String(p.plateCode).includes(q)
     );
   }, [allProvinces, localProjection.closestProvinces, tab, search]);
 
   const filteredIlceler = useMemo(() => {
     const list = Object.values(localProjection.ilceResults);
     if (!search.trim()) return list.slice(0, 120);
-    const q = search.toLowerCase();
-    return list.filter((i) => i.name.toLowerCase().includes(q)).slice(0, 150);
+    const q = normalizeTr(search);
+    return list.filter((i) => normalizeTr(i.name).includes(q)).slice(0, 150);
   }, [localProjection.ilceResults, search]);
 
   return (

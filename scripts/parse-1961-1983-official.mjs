@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { normTr as foldTr } from './lib/text.mjs';
 
 const rawWiki = JSON.parse(fs.readFileSync('scripts/data/wiki_1961_1983_raw.json', 'utf8'));
 const tbmm1983 = JSON.parse(fs.readFileSync('scripts/data/tbmm_1983_wayback.json', 'utf8'));
@@ -20,23 +21,6 @@ function trNum(s) {
   if (!clean || /^[-—•]+$/.test(clean)) return 0;
   const digits = clean.replace(/[.,\s]/g, '').match(/^\d+$/);
   return digits ? Number(digits[0]) : 0;
-}
-
-function foldTr(s) {
-  return String(s || '')
-    .replace(/İ/g, 'i')
-    .replace(/I/g, 'i')
-    .toLowerCase()
-    .replace(/\u0307/g, '')
-    .replace(/[âä]/g, 'a')
-    .replace(/[î]/g, 'i')
-    .replace(/[ûü]/g, 'u')
-    .replace(/ğ/g, 'g')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9]/g, '');
 }
 
 function normalizePartyId(rawLabel, year) {

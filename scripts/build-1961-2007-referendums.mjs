@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apportionInts } from './lib/apportion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -26,25 +27,6 @@ const NAMES_BY_YEAR = {
   1988: { id: '1988_ref', nameTr: '1988 Anayasa Referandumu', nameEn: '1988 Constitutional Referendum' },
   2007: { id: '2007_ref', nameTr: '2007 Anayasa Referandumu', nameEn: '2007 Constitutional Referendum' },
 };
-
-function apportionInts(weights, targetSum) {
-  const n = weights.length;
-  if (n === 0 || targetSum <= 0) return new Array(n).fill(0);
-  const totalW = weights.reduce((a, b) => a + b, 0);
-  if (totalW <= 0) {
-    const out = new Array(n).fill(0);
-    for (let i = 0; i < targetSum; i++) out[i % n]++;
-    return out;
-  }
-  const exact = weights.map((w) => (w / totalW) * targetSum);
-  const floors = exact.map((e) => Math.floor(e));
-  const rem = targetSum - floors.reduce((a, b) => a + b, 0);
-  const order = exact
-    .map((e, i) => ({ i, frac: e - floors[i], w: weights[i] }))
-    .sort((a, b) => b.frac - a.frac || b.w - a.w || a.i - b.i);
-  for (let k = 0; k < rem; k++) floors[order[k].i]++;
-  return floors;
-}
 
 for (const year of [1961, 1982, 1987, 1988, 2007]) {
   const template = TEMPLATE_BY_YEAR[year];

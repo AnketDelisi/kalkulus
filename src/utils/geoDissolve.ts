@@ -638,8 +638,8 @@ export function dissolveGeoFeatures(
 
   const geometry =
     normalized.length === 1
-      ? { type: 'Polygon', coordinates: normalized[0] }
-      : { type: 'MultiPolygon', coordinates: normalized };
+      ? { type: 'Polygon' as const, coordinates: normalized[0] }
+      : { type: 'MultiPolygon' as const, coordinates: normalized };
 
   const outFeature: GeoFeature = {
     type: 'Feature',
@@ -648,7 +648,7 @@ export function dissolveGeoFeatures(
   };
 
   if (normalized.length > 0) {
-    const centroid = geoCentroid(outFeature as unknown as Parameters<typeof geoCentroid>[0]);
+    const centroid = geoCentroid(outFeature);
     if (centroid && Number.isFinite(centroid[0]) && Number.isFinite(centroid[1])) {
       outFeature.properties = {
         ...outFeature.properties,

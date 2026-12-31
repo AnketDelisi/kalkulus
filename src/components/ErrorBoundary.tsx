@@ -42,6 +42,8 @@ export class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback;
       }
       const isChunkError = isChunkLoadError(this.state.error);
+      const isEn =
+        typeof document !== 'undefined' && document.documentElement.lang.toLowerCase().startsWith('en');
       return (
         <div className="min-h-[240px] flex flex-col items-center justify-center p-8 bg-white border border-rose-300 rounded shadow-sm text-center">
           <div className="w-12 h-12 mb-3 text-rose-500 flex items-center justify-center rounded-full bg-rose-50">
@@ -62,17 +64,28 @@ export class ErrorBoundary extends Component<Props, State> {
           </div>
           <h2 className="text-sm font-bold text-slate-800 mb-1">
             {isChunkError
-              ? 'Yeni bir sürüm yayınlandığı için sayfanın yenilenmesi gerekiyor.'
+              ? isEn
+                ? 'A new version was deployed. Please reload the page.'
+                : 'Yeni bir sürüm yayınlandığı için sayfanın yenilenmesi gerekiyor.'
+              : isEn
+              ? 'Something went wrong while rendering this panel'
               : 'Bileşen yüklenirken bir sorun oluştu'}
           </h2>
           <p className="text-xs text-slate-500 max-w-md mb-4 font-mono">
-            {this.state.error?.message || 'Beklenmedik bir hata meydana geldi.'}
+            {this.state.error?.message ||
+              (isEn ? 'An unexpected error occurred.' : 'Beklenmedik bir hata meydana geldi.')}
           </p>
           <button
             onClick={isChunkError ? this.handleReload : this.handleReset}
             className="px-4 py-1.5 bg-[#090A0F] hover:bg-slate-800 text-white text-xs font-semibold rounded transition-colors"
           >
-            {isChunkError ? 'Sayfayı Yenile' : 'Yeniden Dene'}
+            {isChunkError
+              ? isEn
+                ? 'Reload Page'
+                : 'Sayfayı Yenile'
+              : isEn
+              ? 'Try Again'
+              : 'Yeniden Dene'}
           </button>
         </div>
       );

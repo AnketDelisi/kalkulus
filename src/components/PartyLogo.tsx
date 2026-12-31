@@ -1,6 +1,7 @@
 import React from 'react';
 import { isDataImageUrl, resolveAssetUrl } from '../utils/assetUrl';
 import { isSvgDataUrl } from '../utils/svgLogoUtils';
+import { getRelativeLuminance } from '../utils/color';
 
 interface PartyLogoProps {
   logoUrl?: string;
@@ -25,11 +26,12 @@ export const PartyLogo: React.FC<PartyLogoProps> = ({
     const shouldUseMask = isBuiltIn || (isSvgDataUrl(logoUrl) && !preserveColors);
 
     if (shouldUseMask) {
+      const isDarkTone = getRelativeLuminance(color) < 0.08;
       return (
         <span
           role="img"
           aria-label={alt}
-          className={`${className} shrink-0 inline-block`}
+          className={`${className} shrink-0 inline-block${isDarkTone ? ' party-logo-dark-lift' : ''}`}
           style={{
             backgroundColor: color,
             WebkitMaskImage: `url("${resolved}")`,

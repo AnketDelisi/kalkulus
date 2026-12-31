@@ -433,10 +433,10 @@ describe('Milestone 1 Remediation & Quality Suite', () => {
     it('evicts rejected promises from rawPromiseCache so subsequent fetches can retry', async () => {
       clearBaselineCache();
       // Request an invalid baseline year
-      await expect(loadRawBaseline(9999 as any)).rejects.toThrow();
+      await expect(loadRawBaseline(9999 as unknown as Parameters<typeof loadRawBaseline>[0])).rejects.toThrow();
 
       // Second call should also attempt load (and reject cleanly) instead of returning a permanently stuck promise
-      await expect(loadRawBaseline(9999 as any)).rejects.toThrow();
+      await expect(loadRawBaseline(9999 as unknown as Parameters<typeof loadRawBaseline>[0])).rejects.toThrow();
     });
 
     it('setBaselineId updates baselineProjection to synchronize with active baseline', async () => {

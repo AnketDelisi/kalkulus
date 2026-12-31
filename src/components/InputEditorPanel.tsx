@@ -994,8 +994,8 @@ export const InputEditorPanel: React.FC = () => {
               className="group flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 py-2 px-1 hover:bg-slate-50 transition-colors"
             >
               {/* Party Logo + Name (top-left on mobile, left on desktop) */}
-              <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
-                <div className="flex items-center gap-2 w-24 shrink-0">
+              <div className="flex items-center justify-between sm:justify-start gap-1.5 w-full sm:w-auto sm:flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 w-20 shrink-0">
                   <PartyLogo
                     logoUrl={party.logoUrl}
                     color={party.color}
@@ -1013,7 +1013,7 @@ export const InputEditorPanel: React.FC = () => {
                 </div>
 
                 {/* Desktop inline Precision Range Slider */}
-                <div className="hidden sm:flex flex-1 items-center min-w-[60px]">
+                <div className="hidden sm:flex flex-1 items-center min-w-[44px]">
                   <BatchedRangeSlider
                     min={0}
                     max={70}
@@ -1025,10 +1025,10 @@ export const InputEditorPanel: React.FC = () => {
                   />
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   {/* Delta Badge */}
                   <span
-                    className={`w-12 text-right text-micro font-bold shrink-0 ${
+                    className={`w-10 text-right text-micro font-bold shrink-0 ${
                       delta > 0.05
                         ? 'text-emerald-600'
                         : delta < -0.05
@@ -1049,7 +1049,7 @@ export const InputEditorPanel: React.FC = () => {
                       value={val}
                       onChange={(e) => handleShareChange(party.id, parseFloat(e.target.value) || 0)}
                       aria-label={`${party.shortName} %`}
-                      className="w-[74px] studio-input border-[#090A0F] pr-5 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      className="w-[66px] studio-input border-[#090A0F] pr-4 pl-1.5 py-1 text-right text-body font-bold text-[#090A0F] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <span className="absolute right-1.5 text-micro text-slate-400 pointer-events-none">
                       %
@@ -1059,7 +1059,7 @@ export const InputEditorPanel: React.FC = () => {
                   {/* Projected Seats Pill */}
                   {seats !== undefined && (
                     <span
-                      className={`w-14 text-center py-1 text-micro font-bold shrink-0 border ${
+                      className={`w-[54px] text-center py-1 text-micro font-bold whitespace-nowrap shrink-0 border ${
                         seats > 0
                           ? 'bg-[#090A0F] text-white border-[#090A0F]'
                           : 'bg-slate-100 text-slate-400 border-slate-200'

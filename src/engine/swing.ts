@@ -83,8 +83,11 @@ export interface ProjectionEngineInput {
 }
 
 /**
- * Applies per-party (or per-candidate) differential turnout multipliers (0.5..1.5, default 1.0)
- * to an ilce's projected vote shares and effective turnout.
+ * Applies per-party (or per-candidate) differential turnout multipliers (`[0.5, 1.5]`, default `1.0`)
+ * to an ilçe's projected vote shares and effective turnout.
+ *
+ * @invariant Every output share is non-negative and sums to `100` when `totalScaled > 0`.
+ * @invariant Output `turnout` is clamped to `[0, 100]`.
  */
 export function applyTurnoutMultipliers(
   shares: Record<string, number>,
@@ -124,7 +127,9 @@ export function applyTurnoutMultipliers(
 }
 
 /**
- * Helper to normalize a share dictionary so all non-negative values sum to 100.
+ * Normalizes a party share dictionary so all non-negative entries sum to `100`.
+ *
+ * @invariant Output contains every `party.id` with value `>= 0` and sum `100` (uniform split when input sum `<= 0`).
  */
 export function normalizeSharesTo100(
   shares: Record<string, number>,
@@ -186,6 +191,12 @@ function invLogit(x: number): number {
   return 1 / (1 + Math.exp(-x));
 }
 
+/**
+ * Projects a unit's turnout by applying the parent's logit-space delta (`logit(target) - logit(base)`).
+ *
+ * @invariant Output is strictly bounded within `[0, 100]`.
+ * @invariant Identity when `|parentTargetTurnout - parentBaseTurnout| < 1e-6`.
+ */
 export function applyLogOddsTurnout(
   unitBaseTurnout: number,
   parentBaseTurnout: number,
@@ -210,6 +221,9 @@ export interface RakeableUnit {
  * Iterative Proportional Fitting (IPF / RAS raking):
  * Adjusts per-party scaling multipliers across units until the weight-averaged
  * aggregate shares match `targetShares` within `tolerancePp`, preserving local ratios.
+ *
+ * @invariant Mutates each `unit.shares` in-place while preserving non-negativity and `sum === 100`.
+ * @invariant Converges within `maxIterations` or halts early once `max(|agg - target|) <= tolerancePp`.
  */
 export function rakeUnitSharesToTarget(
   units: RakeableUnit[],
@@ -326,6 +340,8 @@ function blendCorridorWithProportional(
  * Applies Uniform Swing (UNS), Proportional Swing (PS), Log-Odds Swing, or
  * Hybrid Corridor Flow (40% Corridor + 60% Proportional) from a base share
  * distribution to a target aggregate share distribution.
+ *
+ * @invariant Across all 4 swing modes, every returned share is `>= 0` and sums to `100`.
  */
 export function swingShareVector(
   unitBaseShares: Record<string, number>,
@@ -506,6 +522,10 @@ export function getEffectiveIlceBaseShares(
  * - 87 Electoral Districts (aggregating domestic ilçe votes + distributing Yurt Dışı & Gümrük votes + running D'Hondt)
  * - 81 Provinces (aggregating districts)
  * - National Summary (total votes, alliances, threshold checks, 600 MP totals, closest races)
+ *
+ * @invariant Lock precedence: `ilceOverrides` > `districtOverrides` > `provinceOverrides` > national swing.
+ * @invariant Total allocated seats equal the sum of `mpCount` across all active electoral districts.
+ * @invariant All unit/district/province/national vote counts are non-negative and share vectors sum to `100`.
  */
 export function runMultiLayerProjection(input: ProjectionEngineInput): ComputedElectionProjection {
   const {

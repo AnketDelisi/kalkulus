@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { normTr, parseIntTr, stripHtmlTags } from './lib/text.mjs';
 
 const API = 'https://tr.wikipedia.org/w/api.php';
 const HEADERS = {
@@ -77,19 +78,6 @@ const NAME_TO_PLATE = new Map([
   ['zonguldak', '67'],
 ]);
 
-function normTr(s) {
-  return String(s || '')
-    .toLocaleLowerCase('tr-TR')
-    .replace(/[ıİ]/g, 'i')
-    .replace(/[şŞ]/g, 's')
-    .replace(/[ğĞ]/g, 'g')
-    .replace(/[üÜ]/g, 'u')
-    .replace(/[öÖ]/g, 'o')
-    .replace(/[çÇ]/g, 'c')
-    .replace(/[âÂîÎûÛ]/g, (m) => ({ â: 'a', Â: 'a', î: 'i', Î: 'i', û: 'u', Û: 'u' }[m]))
-    .replace(/[^a-z0-9]/g, '');
-}
-
 function mapPartyId(abbr, fullName) {
   const a = normTr(abbr);
   const f = normTr(fullName);
@@ -105,23 +93,7 @@ function mapPartyId(abbr, fullName) {
   return 'OTHER';
 }
 
-function parseIntTr(s) {
-  const digits = String(s || '').replace(/[^\d]/g, '');
-  return digits ? parseInt(digits, 10) : 0;
-}
-
-function stripTags(html) {
-  return String(html || '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<span[^>]*style="[^"]*display\s*:\s*none[^"]*"[^>]*>[\s\S]*?<\/span>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&#\d+;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const stripTags = (html) => stripHtmlTags(html, { stripSup: false });
 
 function extractPlateFromTitle(title) {
   const firstPart = title.split(/['’]/)[0].trim();

@@ -1,5 +1,9 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { PanelFallback } from '../components/shared/PanelFallback';
+import { getCommonDict } from '../i18n/common';
+import { getKktcDict } from '../i18n/kktc';
+import { syncDocumentLanguage, syncDocumentTheme } from '../utils/uiPreferences';
 import { KktcHeaderBar, KktcWorkspaceTab } from './KktcHeaderBar';
 import { KktcInputPanel } from './KktcInputPanel';
 import { KktcMapPanel } from './KktcMapPanel';
@@ -19,31 +23,23 @@ const KktcInfographicStudio = lazy(() =>
   import('./KktcInfographicStudio').then((m) => ({ default: m.KktcInfographicStudio }))
 );
 
-const PanelFallback: React.FC = () => (
-  <div className="bg-white border border-[#090A0F] p-6 text-center font-mono text-xs text-slate-500 uppercase tracking-wider">
-    Yükleniyor...
-  </div>
-);
-
 export const KktcApp: React.FC = () => {
   const lang = useKktcStore((s) => s.lang);
   const theme = useKktcStore((s) => s.theme);
+  const c = getCommonDict(lang);
+  const k = getKktcDict(lang);
   const [activeTab, setActiveTab] = useState<KktcWorkspaceTab>('studio');
   const [mobileStudioView, setMobileStudioView] = useState<'map' | 'inputs' | 'summary'>('map');
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
   const [scenarioModalOpen, setScenarioModalOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    syncDocumentTheme(theme);
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title =
-      lang === 'tr'
-        ? "KALKÜLÜS KKTC — Cumhuriyet Meclisi Seçim Simülatörü (50 MV · D'Hondt)"
-        : "KALKÜLÜS TRNC — Parliament Election Simulator (50 MPs · D'Hondt)";
-  }, [lang]);
+    syncDocumentLanguage(lang, k.documentTitle);
+  }, [lang, k.documentTitle]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -75,9 +71,9 @@ export const KktcApp: React.FC = () => {
               <div className="lg:hidden mb-3 grid grid-cols-3 border-[1.5px] border-[#090A0F] bg-white text-micro font-bold sticky top-[88px] z-20 shadow-[2px_2px_0px_rgba(9,10,15,0.12)]">
                 {(
                   [
-                    ['map', lang === 'tr' ? 'Harita' : 'Map'],
-                    ['inputs', lang === 'tr' ? 'Veri Girişi' : 'Inputs'],
-                    ['summary', lang === 'tr' ? 'Meclis & Tablo' : 'Parliament'],
+                    ['map', c.mapTab],
+                    ['inputs', c.inputsTab],
+                    ['summary', c.parliamentTab],
                   ] as const
                 ).map(([viewKey, label], idx) => (
                   <button
@@ -127,7 +123,7 @@ export const KktcApp: React.FC = () => {
           )}
 
           {activeTab === 'tables' && (
-            <Suspense fallback={<PanelFallback />}>
+            <Suspense fallback={<PanelFallback lang={lang} />}>
               <div className="flex flex-col gap-5">
                 <KktcDistrictsTable onSelectAndGoToMap={() => setActiveTab('studio')} />
                 <KktcResultsTable />
@@ -136,7 +132,7 @@ export const KktcApp: React.FC = () => {
           )}
 
           {activeTab === 'infographic' && (
-            <Suspense fallback={<PanelFallback />}>
+            <Suspense fallback={<PanelFallback lang={lang} />}>
               <KktcInfographicStudio />
             </Suspense>
           )}

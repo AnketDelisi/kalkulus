@@ -3,6 +3,7 @@ export default {
   darkMode: 'class',
   content: [
     "./index.html",
+    "./kktc/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

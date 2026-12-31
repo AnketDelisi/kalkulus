@@ -15,6 +15,7 @@ import {
 import { getCachedLocalBaseline } from '../data/baselineCache';
 import { useElectionStore } from '../store/useElectionStore';
 import { getContrastTextColor } from '../utils/color';
+import { normalizeTr } from '../utils/text';
 import { BuffManagerTab } from './BuffManagerTab';
 import { LocalRulesEditor } from './LocalRulesEditor';
 import { StudioModal } from './StudioModal';
@@ -101,12 +102,12 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
   const filteredDefections = localDefections.entries.filter((entry) => {
     if (defFilterKind !== 'all' && entry.kind !== defFilterKind) return false;
     if (!defSearch.trim()) return true;
-    const q = defSearch.trim().toLowerCase();
+    const q = normalizeTr(defSearch);
     return (
-      entry.unitName.toLowerCase().includes(q) ||
-      entry.fromPartyId.toLowerCase().includes(q) ||
-      entry.toPartyId.toLowerCase().includes(q) ||
-      (entry.note || '').toLowerCase().includes(q)
+      normalizeTr(entry.unitName).includes(q) ||
+      normalizeTr(entry.fromPartyId).includes(q) ||
+      normalizeTr(entry.toPartyId).includes(q) ||
+      normalizeTr(entry.note || '').includes(q)
     );
   });
 
@@ -115,8 +116,8 @@ export const LocalDynamicsModal: React.FC<LocalDynamicsModalProps> = ({
   const bonusEntries = Object.entries(localIncumbency.provinceBonuses)
     .filter(([provId]) => {
       if (!searchProv.trim()) return true;
-      const pName = provById[provId]?.name?.toLowerCase() || '';
-      const q = searchProv.trim().toLowerCase();
+      const pName = normalizeTr(provById[provId]?.name || '');
+      const q = normalizeTr(searchProv);
       return pName.includes(q) || provId.includes(q);
     })
     .sort((a, b) => Math.abs(b[1].bonusPp) - Math.abs(a[1].bonusPp));

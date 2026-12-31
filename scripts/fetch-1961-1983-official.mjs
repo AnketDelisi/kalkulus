@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { sleep } from './lib/http.mjs';
+import { normTr as foldTr } from './lib/text.mjs';
 
 const YEARS = [1961, 1965, 1969, 1973, 1977, 1983];
 const API = 'https://tr.wikipedia.org/w/api.php';
@@ -79,10 +81,6 @@ const PROVINCES_67 = [
   ['67', ['Zonguldak']],
 ];
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
 async function apiGet(params) {
   const qs = new URLSearchParams({ format: 'json', formatversion: '2', ...params });
   const url = `${API}?${qs.toString()}`;
@@ -96,23 +94,6 @@ async function apiGet(params) {
     throw new Error(`HTTP ${res.status} for ${url}`);
   }
   throw new Error(`Failed after retries: ${url}`);
-}
-
-function foldTr(s) {
-  return s
-    .replace(/İ/g, 'i')
-    .replace(/I/g, 'i')
-    .toLowerCase()
-    .replace(/\u0307/g, '')
-    .replace(/[âä]/g, 'a')
-    .replace(/[î]/g, 'i')
-    .replace(/[ûü]/g, 'u')
-    .replace(/ğ/g, 'g')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9]/g, '');
 }
 
 async function fetchCategoryOrSearchTitles(year) {

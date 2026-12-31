@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apportionInts, resolveMerge } from './lib/apportion.mjs';
+import { normTr } from './lib/text.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -12,11 +14,11 @@ const b99 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline1999.js
 const b02 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/baseline2002.json'), 'utf8'));
 const localIlceData = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/tr-1984-2004-local-ilceler.json'), 'utf8'));
 
-// Extract exact 1989-1990 merge & province-override maps directly from historicalElectoralRegions.ts
-const histSrc = fs.readFileSync(path.join(ROOT, 'src/data/historicalElectoralRegions.ts'), 'utf8');
+// Extract exact 1989-1990 merge & province-override maps directly from ilceMergesAndRenames.ts
+const histSrc = fs.readFileSync(path.join(ROOT, 'src/data/historicalRegions/ilceMergesAndRenames.ts'), 'utf8');
 function pickHistObj(name) {
   const m = histSrc.match(new RegExp(`export const ${name}[^=]*=\\s*(\\{[\\s\\S]*?\\});`));
-  if (!m) throw new Error(`Missing ${name} in historicalElectoralRegions.ts`);
+  if (!m) throw new Error(`Missing ${name} in ilceMergesAndRenames.ts`);
   return Function(`return (${m[1]})`)();
 }
 const LAW_3647_1990 = pickHistObj('LAW_3647_1990_MERGES');
@@ -28,16 +30,6 @@ const PROV_MERGE_1989 = {
   '74': '67', '73': '56', '72': '56', '71': '06', '70': '42', '69': '29', '68': '51',
 };
 const ILCE_MERGE_1989_FROM_91 = { ...LAW_3647_1990, ...LAW_3644_1990, ...LAW_3578_1989 };
-
-function resolveMerge(id, map) {
-  let cur = id;
-  const seen = new Set();
-  while (map[cur] && !seen.has(cur)) {
-    seen.add(cur);
-    cur = map[cur];
-  }
-  return cur;
-}
 
 function collapseTemplate1989(src) {
   const provinces = src.provinces
@@ -77,19 +69,6 @@ const ILCE_MERGE_1994 = {
   '79-musabeyli': '79-merkez',
   '79-polateli': '79-merkez',
 };
-
-function normTr(s) {
-  return String(s || '')
-    .toLocaleLowerCase('tr-TR')
-    .replace(/[ıİ]/g, 'i')
-    .replace(/[şŞ]/g, 's')
-    .replace(/[ğĞ]/g, 'g')
-    .replace(/[üÜ]/g, 'u')
-    .replace(/[öÖ]/g, 'o')
-    .replace(/[çÇ]/g, 'c')
-    .replace(/[âÂîÎûÛ]/g, (m) => ({ â: 'a', Â: 'a', î: 'i', Î: 'i', û: 'u', Û: 'u' }[m]))
-    .replace(/[^a-z0-9]/g, '');
-}
 
 // Historical ilçe name aliases (modern normalized key -> alternative Wikipedia heading keys)
 const ALIASES = {
@@ -322,25 +301,6 @@ function getTemplate(year) {
   if (year === 1994) return collapseTemplate1994(b95);
   if (year === 1989) return collapseTemplate1989(b91);
   return { provinces: b83.provinces, ilceler: b83.ilceler };
-}
-
-function apportionInts(weights, targetSum) {
-  const n = weights.length;
-  if (n === 0 || targetSum <= 0) return new Array(n).fill(0);
-  const totalW = weights.reduce((a, b) => a + b, 0);
-  if (totalW <= 0) {
-    const out = new Array(n).fill(0);
-    for (let i = 0; i < targetSum; i++) out[i % n]++;
-    return out;
-  }
-  const exact = weights.map((w) => (w / totalW) * targetSum);
-  const floors = exact.map((e) => Math.floor(e));
-  const rem = targetSum - floors.reduce((a, b) => a + b, 0);
-  const order = exact
-    .map((e, i) => ({ i, frac: e - floors[i], w: weights[i] }))
-    .sort((a, b) => b.frac - a.frac || b.w - a.w || a.i - b.i);
-  for (let k = 0; k < rem; k++) floors[order[k].i]++;
-  return floors;
 }
 
 function computeShares(rawPartyVotes, partyKeys, allowedSet) {

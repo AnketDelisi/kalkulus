@@ -8,6 +8,7 @@ import {
 } from '../data/archiveRegistry';
 import { useElectionStore } from '../store/useElectionStore';
 import { formatInt, formatPct } from '../utils/format';
+import { normalizeTr } from '../utils/text';
 import { AbroadRacesTable } from './AbroadRacesTable';
 
 type Tab = 'provinces' | 'closest' | 'ilceler' | 'abroad';
@@ -81,17 +82,17 @@ export const PresidentialProvinceRacesTable: React.FC<PresidentialProvinceRacesT
       (a, b) => (a.plateCode || 0) - (b.plateCode || 0)
     );
     if (!search.trim()) return list;
-    const q = search.toLowerCase();
+    const q = normalizeTr(search);
     return list.filter(
-      (p) => p.name.toLowerCase().includes(q) || String(p.plateCode || '').includes(q)
+      (p) => normalizeTr(p.name).includes(q) || String(p.plateCode || '').includes(q)
     );
   }, [activeRound.provinceResults, search]);
 
   const filteredIlceler = useMemo(() => {
     const list = Object.values(activeRound.ilceResults);
     if (!search.trim()) return list.slice(0, 120);
-    const q = search.toLowerCase();
-    return list.filter((i) => i.name.toLowerCase().includes(q)).slice(0, 150);
+    const q = normalizeTr(search);
+    return list.filter((i) => normalizeTr(i.name).includes(q)).slice(0, 150);
   }, [activeRound.ilceResults, search]);
 
   const displayCands =

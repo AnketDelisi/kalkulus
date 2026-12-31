@@ -21,6 +21,8 @@ import {
 } from '../utils/color';
 import { computeMapSeatLayouts } from '../utils/seatCirclesGeometry';
 import { renderSvgElementToPngBlob } from '../utils/svgExport';
+import { MapLegendBar } from '../components/shared/MapLegendBar';
+import { getKktcDict } from '../i18n/kktc';
 import { KktcMapColorMode, useKktcStore } from './useKktcStore';
 
 const VIEW_W = 860;
@@ -421,7 +423,7 @@ export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) 
             type="button"
             onClick={handleExportPng}
             disabled={!kktcGeo}
-            className="studio-btn px-2.5 py-1 text-micro font-medium disabled:opacity-40"
+            className="px-2.5 py-1 border-[1.5px] border-[#090A0F] bg-white text-[#090A0F] hover:bg-[#090A0F] hover:text-white text-micro font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{lang === 'tr' ? 'PNG indir' : 'Export PNG'}</span>
@@ -681,91 +683,22 @@ export const KktcMapPanel: React.FC<KktcMapPanelProps> = ({ onEditUnitMobile }) 
         />
       )}
 
-      {/* Sharp Monochrome Signal Legend Bar (matches Turkey MapPanel) */}
-      <div className="px-3 sm:px-4 py-2.5 bg-white border-t-[1.5px] border-[#090A0F] flex flex-wrap items-center justify-between gap-2 text-body">
-        {mapColorMode === 'margin' ? (
-          <div className="flex flex-wrap items-center gap-3 text-micro font-mono">
-            <span className="font-bold text-[#090A0F] uppercase">
-              {lang === 'tr' ? 'Fark Ölçeği:' : 'Margin Scale:'}
-            </span>
-            {[
-              ['#DC2626', '<%2 Başa baş'],
-              ['#F59E0B', '%2–5 Kritik'],
-              ['#FDE047', '%5–10 Eğilimli'],
-              ['#64748B', '%10–20 Güçlü'],
-              ['#1E293B', '>%20 Kale'],
-            ].map(([c, lbl]) => (
-              <span key={lbl} className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 border border-[#090A0F]" style={{ backgroundColor: c }} />
-                <span className="font-semibold text-[#090A0F]">{lbl}</span>
-              </span>
-            ))}
-          </div>
-        ) : mapColorMode === 'party_share' && effectiveFocusId ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {focusEntityList.find((e) => e.id === effectiveFocusId)?.shortName || effectiveFocusId}:
-            </span>
-            <span className="text-slate-500">%0</span>
-            <div
-              className="w-32 h-3 border border-[#090A0F]"
-              style={{
-                background: `linear-gradient(90deg, #F1F5F9 0%, ${
-                  partyMap[effectiveFocusId]?.color || '#090A0F'
-                } 100%)`,
-              }}
-            />
-            <span className="text-slate-800 font-bold">%55+</span>
-          </div>
-        ) : mapColorMode === 'swing' && mapFocusPartyId ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {focusEntityList.find((e) => e.id === mapFocusPartyId)?.shortName || mapFocusPartyId}:
-            </span>
-            <span className="text-orange-700 font-bold">-10pp</span>
-            <div
-              className="w-36 h-3 border border-[#090A0F]"
-              style={{
-                background: 'linear-gradient(90deg, #D9480F 0%, #F1F5F9 50%, #0284C7 100%)',
-              }}
-            />
-            <span className="text-sky-700 font-bold">+10pp</span>
-          </div>
-        ) : mapColorMode === 'turnout' ? (
-          <div className="flex flex-wrap items-center gap-2.5 text-micro font-mono">
-            <span className="font-bold text-[#090A0F]">
-              {lang === 'tr' ? 'Katılım:' : 'Turnout:'}
-            </span>
-            <span className="text-slate-500">%40</span>
-            <div
-              className="w-32 h-3 border border-[#090A0F]"
-              style={{ background: 'linear-gradient(90deg, #CBD5E1 0%, #090A0F 100%)' }}
-            />
-            <span className="text-[#090A0F] font-bold">%80+</span>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {mapColorMode === 'runner_up' && (
-              <span className="text-micro font-bold uppercase tracking-wider text-slate-500 mr-1">
-                {lang === 'tr' ? '2. Parti:' : 'Runner-up:'}
-              </span>
-            )}
-            {focusEntityList.map((p) => (
-              <div key={p.id} className="flex items-center gap-1.5">
-                <span
-                  className="w-3 h-3 border border-[#090A0F]"
-                  style={{ backgroundColor: p.color }}
-                />
-                <span className="font-bold text-[#090A0F] text-micro">{p.shortName}</span>
-              </div>
-            ))}
-          </div>
+      {/* Sharp Monochrome Signal Legend Bar (shared with Turkey MapPanel) */}
+      <MapLegendBar
+        lang={lang}
+        mapColorMode={mapColorMode}
+        mapFocusEntityId={mapFocusPartyId}
+        effectiveFocusId={effectiveFocusId}
+        focusEntityList={focusEntityList}
+        focusColorById={Object.fromEntries(
+          focusEntityList.map((p) => [p.id, p.color])
         )}
-
-        <span className="text-micro text-slate-500 hidden sm:inline font-mono">
-          {lang === 'tr' ? 'Tıkla: bölge seç · Esc: Ulusal' : 'Click: select district · Esc: National'}
-        </span>
-      </div>
+        partyShareMaxLabel="%55+"
+        turnoutMinLabel="%40"
+        turnoutMaxLabel="%80+"
+        showEntityChipsInDefault
+        hintText={getKktcDict(lang).legendHint}
+      />
     </div>
   );
 };

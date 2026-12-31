@@ -5,7 +5,10 @@ import { InputEditorPanel } from './components/InputEditorPanel';
 import { MapPanel } from './components/MapPanel';
 import { NationalResultsTable, ParliamentHemicycle } from './components/ParliamentHemicycle';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { PanelFallback } from './components/shared/PanelFallback';
 import { useElectionStore } from './store/useElectionStore';
+import { syncDocumentTheme } from './utils/uiPreferences';
+import { ARCHIVE_ELECTIONS } from './data/archiveRegistry';
 import { stepPlateCode } from './utils/plateNavigation';
 import {
   loadAutoSaveDraft,
@@ -71,12 +74,6 @@ const ElectionNightStudio = lazy(() =>
   }))
 );
 
-const PanelFallback: React.FC = () => (
-  <div className="bg-white border border-[#090A0F] p-6 text-center font-mono text-xs text-slate-500 uppercase tracking-wider">
-    Yükleniyor...
-  </div>
-);
-
 export const App: React.FC = () => {
   const electionMode = useElectionStore((s) => s.electionMode);
   const activeArchiveId = useElectionStore((s) => s.activeArchiveId);
@@ -92,7 +89,7 @@ export const App: React.FC = () => {
 
   // Sync Studio Dark Mode class on <html>
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    syncDocumentTheme(theme);
   }, [theme]);
 
   // Restore shared scenario (/s/:id) or last auto-saved draft once baselines finish loading
@@ -167,19 +164,25 @@ export const App: React.FC = () => {
   }, [baselinesReady]);
 
   useEffect(() => {
+    const getScrollBehavior = (): ScrollBehavior =>
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+        ? 'auto'
+        : 'smooth';
+
     const onFocusMap = () => {
       setActiveTab('studio');
       setMobileStudioView('map');
       requestAnimationFrame(() => {
         const el = document.getElementById('studio-map-panel');
-        el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        el?.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest' });
       });
     };
     window.addEventListener('kalkulus:focus-map', onFocusMap);
 
     const onOpenInfographicSelection = () => {
       setActiveTab('infographic');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     };
     window.addEventListener('kalkulus:open-infographic-selection', onOpenInfographicSelection);
 
@@ -276,18 +279,42 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = 'KALKÜLÜS - Türkiye Seçim Projeksiyonu';
+
+    if (sharedBanner && !sharedBanner.error) {
+      document.title = `${sharedBanner.title} — KALKÜLÜS`;
+    } else if (activeArchiveId && ARCHIVE_ELECTIONS[activeArchiveId]) {
+      const meta = ARCHIVE_ELECTIONS[activeArchiveId];
+      document.title =
+        lang === 'tr'
+          ? `${meta.dateLabelTr} — KALKÜLÜS`
+          : `${meta.dateLabelEn} — KALKÜLÜS`;
+    } else if (electionMode === 'presidential') {
+      document.title =
+        lang === 'tr'
+          ? 'Cumhurbaşkanlığı Seçim Simülatörü — KALKÜLÜS'
+          : 'Presidential Election Simulator — KALKÜLÜS';
+    } else if (electionMode === 'local') {
+      document.title =
+        lang === 'tr'
+          ? 'Yerel Seçim Simülatörü — KALKÜLÜS'
+          : 'Local Election Simulator — KALKÜLÜS';
+    } else {
+      document.title =
+        lang === 'tr'
+          ? 'KALKÜLÜS - Türkiye Seçim Projeksiyonu'
+          : 'KALKÜLÜS - Turkey Election Projection';
+    }
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
         lang === 'tr'
-          ? "Türkiye için interaktif seçim simülatörü: 81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı oylarıyla D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur ve yerel seçim projeksiyonu."
-          : "Interactive Turkey election simulator: 81 provinces, 87 electoral districts, 973 ilçeler and abroad votes with D'Hondt seat allocation, Presidential runoff and local election projections."
+          ? "Türkiye için interaktif seçim simülatörü: 81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı oylarıyla D'Hondt milletvekili dağılımı, Cumhurbaşkanlığı 2. tur, yerel seçim projeksiyonu ve 1950–2024 seçim arşivi."
+          : "Interactive Turkey election simulator: 81 provinces, 87 electoral districts, 973 ilçeler and abroad votes with D'Hondt seat allocation, Presidential runoff, local projections and 1950–2024 election archive."
       );
     }
-  }, [lang]);
+  }, [lang, electionMode, activeArchiveId, sharedBanner]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#090A0F]">
@@ -381,7 +408,7 @@ export const App: React.FC = () => {
                     >
                       <div className={mobileStudioView === 'inputs' ? 'block' : 'hidden lg:block'}>
                         {electionMode === 'presidential' ? (
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <PresidentialInputPanel />
                           </Suspense>
                         ) : (
@@ -390,11 +417,11 @@ export const App: React.FC = () => {
                       </div>
                       <div className={mobileStudioView === 'summary' ? 'block' : 'hidden lg:block'}>
                         {electionMode === 'presidential' ? (
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <PresidentialRunoffCard />
                           </Suspense>
                         ) : electionMode === 'local' ? (
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <LocalMayoralSummaryCard />
                           </Suspense>
                         ) : (
@@ -414,11 +441,11 @@ export const App: React.FC = () => {
                       </div>
                       <div className={mobileStudioView === 'summary' ? 'block' : 'hidden lg:block'}>
                         {electionMode === 'presidential' ? (
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <PresidentialResultsTable />
                           </Suspense>
                         ) : electionMode === 'local' ? (
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <LocalResultsTable />
                           </Suspense>
                         ) : (
@@ -427,7 +454,7 @@ export const App: React.FC = () => {
                       </div>
                       {activeArchiveId && (
                         <div className={mobileStudioView === 'summary' ? 'block' : 'hidden lg:block'}>
-                          <Suspense fallback={<PanelFallback />}>
+                          <Suspense fallback={<PanelFallback lang={lang} />}>
                             <HistoricalTrendCard />
                           </Suspense>
                         </div>
@@ -438,7 +465,7 @@ export const App: React.FC = () => {
               )}
 
               {activeTab === 'tables' && (
-                <Suspense fallback={<PanelFallback />}>
+                <Suspense fallback={<PanelFallback lang={lang} />}>
                   {electionMode === 'presidential' ? (
                     <PresidentialProvinceRacesTable onSelectAndGoToMap={() => setActiveTab('studio')} />
                   ) : electionMode === 'local' ? (
@@ -450,13 +477,13 @@ export const App: React.FC = () => {
               )}
 
               {activeTab === 'infographic' && (
-                <Suspense fallback={<PanelFallback />}>
+                <Suspense fallback={<PanelFallback lang={lang} />}>
                   <InfographicStudio />
                 </Suspense>
               )}
 
               {activeTab === 'night' && (
-                <Suspense fallback={<PanelFallback />}>
+                <Suspense fallback={<PanelFallback lang={lang} />}>
                   <ElectionNightStudio />
                 </Suspense>
               )}

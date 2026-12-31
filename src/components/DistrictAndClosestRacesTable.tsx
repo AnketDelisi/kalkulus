@@ -18,6 +18,7 @@ import { translations } from '../i18n/translations';
 import { useElectionStore } from '../store/useElectionStore';
 import { getContrastTextColor } from '../utils/color';
 import { formatInt, formatPct } from '../utils/format';
+import { normalizeTr } from '../utils/text';
 import { AbroadRacesTable } from './AbroadRacesTable';
 
 type ActiveTab = 'districts' | 'closest' | 'ilceler' | 'abroad';
@@ -74,36 +75,36 @@ export const DistrictAndClosestRacesTable: React.FC<DistrictAndClosestRacesTable
   const filteredDistricts = useMemo(() => {
     const list = Object.values(projection.districtResults);
     if (!search.trim()) return list;
-    const q = search.toLowerCase();
+    const q = normalizeTr(search);
     return list.filter(
-      (d) => d.name.toLowerCase().includes(q) || d.id.toLowerCase().includes(q)
+      (d) => normalizeTr(d.name).includes(q) || normalizeTr(d.id).includes(q)
     );
   }, [projection.districtResults, search]);
 
   const filteredClosest = useMemo(() => {
     const list = projection.closestDistrictRaces;
     if (!search.trim()) return list;
-    const q = search.toLowerCase();
+    const q = normalizeTr(search);
     return list.filter(
       (d) =>
-        d.name.toLowerCase().includes(q) ||
-        d.id.toLowerCase().includes(q) ||
-        d.lastSeatWinnerPartyId.toLowerCase().includes(q) ||
-        d.closestChallengerPartyId.toLowerCase().includes(q)
+        normalizeTr(d.name).includes(q) ||
+        normalizeTr(d.id).includes(q) ||
+        normalizeTr(d.lastSeatWinnerPartyId).includes(q) ||
+        normalizeTr(d.closestChallengerPartyId).includes(q)
     );
   }, [projection.closestDistrictRaces, search]);
 
   const filteredIlceler = useMemo(() => {
     const list = Object.values(projection.ilceResults);
     if (!search.trim()) return list.slice(0, 150);
-    const q = search.toLowerCase();
+    const q = normalizeTr(search);
     return list
       .filter((i) => {
-        const provName = projection.provinceResults[i.ilId]?.name.toLowerCase() || '';
+        const provName = normalizeTr(projection.provinceResults[i.ilId]?.name || '');
         return (
-          i.name.toLowerCase().includes(q) ||
+          normalizeTr(i.name).includes(q) ||
           provName.includes(q) ||
-          i.districtId.toLowerCase().includes(q)
+          normalizeTr(i.districtId).includes(q)
         );
       })
       .slice(0, 200);

@@ -15,7 +15,6 @@ import {
   RotateCcw,
   SlidersHorizontal,
   ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import { ABROAD_COUNTRY_BY_ID } from '../../data/abroadCountries';
 import { ActiveEditorScope } from '../../store/useElectionStore';

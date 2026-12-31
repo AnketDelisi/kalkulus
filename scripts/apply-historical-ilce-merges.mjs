@@ -13,6 +13,7 @@
  */
 
 import fs from 'node:fs';
+import { resolveMerge } from './lib/apportion.mjs';
 import path from 'node:path';
 import {
   CUSTOM_DISTRICTS_1987,
@@ -32,16 +33,7 @@ const GEO_ILCELER = JSON.parse(fs.readFileSync(path.resolve('public/tr-ilceler.g
 const GEO_ILCE_IDS = new Set(GEO_ILCELER.features.map((f) => f.properties.id));
 
 const round4 = (n) => Math.round(n * 10000) / 10000;
-
-function resolveTarget(id, mergeMap) {
-  let cur = id;
-  const seen = new Set([id]);
-  while (mergeMap?.[cur] && !seen.has(mergeMap[cur]) && seen.size < 16) {
-    cur = mergeMap[cur];
-    seen.add(cur);
-  }
-  return cur;
-}
+const resolveTarget = (id, mergeMap) => resolveMerge(id, mergeMap, 16);
 
 function normalizeShares4(shares) {
   const keys = Object.keys(shares);

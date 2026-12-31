@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { apportionInts } from './lib/apportion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -26,25 +27,6 @@ const NAMES_BY_YEAR = {
   1954: { id: '1954_general', nameTr: '1954 Genel Seçimi', nameEn: '1954 General Election' },
   1957: { id: '1957_general', nameTr: '1957 Genel Seçimi', nameEn: '1957 General Election' },
 };
-
-function apportionInts(weights, targetSum) {
-  const n = weights.length;
-  if (n === 0) return [];
-  const totalW = weights.reduce((a, b) => a + b, 0);
-  if (totalW <= 0) {
-    const out = new Array(n).fill(0);
-    for (let i = 0; i < targetSum; i++) out[i % n]++;
-    return out;
-  }
-  const exact = weights.map((w) => (w / totalW) * targetSum);
-  const floors = exact.map((e) => Math.floor(e));
-  const rem = targetSum - floors.reduce((a, b) => a + b, 0);
-  const order = exact
-    .map((e, i) => ({ i, frac: e - floors[i], w: weights[i] }))
-    .sort((a, b) => b.frac - a.frac || b.w - a.w || a.i - b.i);
-  for (let k = 0; k < rem; k++) floors[order[k].i]++;
-  return floors;
-}
 
 for (const year of [1950, 1954, 1957]) {
   const mergeMap = PROV_MERGE_BY_YEAR[year];

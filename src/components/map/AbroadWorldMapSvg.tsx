@@ -1,4 +1,5 @@
 import React from 'react';
+import type { GeoPermissibleObjects } from 'd3-geo';
 import { GeoCollection } from '../../data/geoCache';
 import { ActiveEditorScope } from '../../store/useElectionStore';
 import { Language } from '../../types/election';
@@ -12,7 +13,7 @@ interface AbroadCountryView {
 
 interface AbroadWorldMapSvgProps {
   worldGeo: GeoCollection;
-  worldPathGenerator: (feat: any) => string | null;
+  worldPathGenerator: (feat: GeoPermissibleObjects) => string | null;
   resolveAbroadCountryMapData: (id: string) => AbroadCountryView | null;
   activeScope: ActiveEditorScope;
   isDragging: boolean;
@@ -34,7 +35,7 @@ export const AbroadWorldMapSvg: React.FC<AbroadWorldMapSvgProps> = ({
   <g>
     {worldGeo.features.map((feat, idx) => {
       const id = feat.properties.id;
-      const pathD = worldPathGenerator(feat as any) || '';
+      const pathD = worldPathGenerator(feat) || '';
       if (!pathD) return null;
 
       if (feat.properties.isTurkey) {

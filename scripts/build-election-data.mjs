@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { normTr as foldTr } from './lib/text.mjs';
 
 /**
  * Builds src/data/baseline2023.json and src/data/baseline2024.json directly from
@@ -174,24 +175,6 @@ function slugify(str) {
     .replace(/ç/g, 'c')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-}
-
-function foldTr(s) {
-  return (s || '')
-    .toString()
-    .trim()
-    .toLowerCase()
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/i̇/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/â/g, 'a')
-    .replace(/î/g, 'i')
-    .replace(/û/g, 'u')
-    .replace(/[^a-z0-9]/g, '');
 }
 
 function seededRandom(seedStr) {

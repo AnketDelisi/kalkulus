@@ -2,7 +2,7 @@
 
 # Kalkülüs
 
-**Kalkülüs**, Türkiye (TBMM, Cumhurbaşkanlığı, Yerel Seçimler ve 1961–2024 seçim arşivi) ile **KKTC** (Cumhuriyet Meclisi — 50 MV) için tasarlanmış çok katmanlı, etkileşimli bir seçim simülasyonu ve projeksiyon stüdyosudur.
+**Kalkülüs**, Türkiye (TBMM, Cumhurbaşkanlığı, Yerel Seçimler ve 1950–2024 seçim arşivi) ile **KKTC** (Cumhuriyet Meclisi — 50 MV) için tasarlanmış çok katmanlı, etkileşimli bir seçim simülasyonu ve projeksiyon stüdyosudur.
 
 ---
 
@@ -12,8 +12,8 @@
   - **Genel Milletvekili Seçimleri (TBMM — 600 MV)**: 81 il, 87 seçim çevresi, 973 ilçe ve yurt dışı/gümrük oylarıyla çok katmanlı salınım (**PS** / **UNS**), hiyerarşik kilitleme ve **10 farklı seçim sistemi** (`2022 Parti Bazlı D'Hondt`, `2018 İttifak Havuzlu D'Hondt`, `1987 Kontenjan`, `İl/Çevre Barajı`, `Sainte-Laguë`, `Modifiye Sainte-Laguë`, `Hare / Milli Bakiye`, `Ulusal Oranlı`, `Dar Bölge FPTP`, `Çoğunluk Bonusu`).
   - **Cumhurbaşkanlığı Seçimi (1. & 2. Tur)**: Aday/ittifak eşleştirme, 1. turdan 2. tura oy geçiş matrisi, finalist tutma/mobilizasyon/coğrafi eğilim dinamikleri ve ülke bazlı yurt dışı projeksiyonu.
   - **Yerel Seçimler (Büyükşehir, İl & 973 İlçe)**: Gerçek belediye başkanlığı simülasyonu (`merkez_ilce` ve `province_wide` modları), yerel ittifak kuralları, görevdeki başkan avantajı (incumbency) ve parti değiştirme / kopuş (defection) modellemesi.
-- **27 Tarihsel Seçim Arşivi (1961–2024)**
-  - 1961–2023 Genel Seçimleri, 2014–2023 Cumhurbaşkanlığı, 2009–2024 Yerel Seçimler ve 2010/2017 Referandumları.
+- **48 Tarihsel Seçim Arşivi (1950–2024)**
+  - 1950–2023 Genel Seçimleri, 1961–1979 Cumhuriyet Senatosu, 2014–2023 Cumhurbaşkanlığı, 1984–2024 Yerel Seçimler ve 1961–2017 Referandumları.
   - `polygon-clipping` tabanlı dinamik sınır birleştirme ile dönemsel il/seçim çevresi geometrileri ve çapraz seçim karşılaştırması.
 - **KKTC Cumhuriyet Meclisi Simülatörü (`/kktc/`)**
   - 6 ilçe, 50 milletvekili ve bağımsız senaryo/infografik araçlarıyla ayrı giriş noktası.
@@ -58,5 +58,15 @@ npm run build
 # GeoJSON kaynaklarından TopoJSON harita katmanlarını yeniden üretin
 npm run build:topo
 ```
+
+## Yayın, Yapılandırma ve Dokümantasyon
+
+- **Yayın:** Cloudflare Workers Static Assets + KV (`wrangler.jsonc`, `worker/index.mjs`) üzerinden `kalkulus.org` adresinde servis edilir.
+- **Ortam Değişkenleri:** İsteğe bağlı değişkenler ve açıklamaları [`.env.example`](.env.example) dosyasında listelenmiştir.
+- **Mimari & Yol Haritası:** Sistem mimarisi için [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), güncel özellikler için [`ROADMAP.md`](ROADMAP.md) ve değişiklik geçmişi için [`CHANGELOG.md`](CHANGELOG.md) dosyalarına bakın.
+
+## Lisans
+
+Bu proje **PolyForm Noncommercial License 1.0.0** ile lisanslanmıştır. Kişisel, akademik ve ticari olmayan kullanımlar serbesttir; **ticari kullanım yasaktır**. Ayrıntılar için [`LICENSE`](LICENSE) dosyasına bakın.
 
 ---

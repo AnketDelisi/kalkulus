@@ -5,6 +5,7 @@ import { useElectionStore } from '../store/useElectionStore';
 import { estimateMultiplierFromPp } from '../engine/buffs';
 import type { BuffEffectType, BuffUnitType, LocalBuffRule } from '../types/election';
 import { REGION_ORDER_TURKEY } from '../utils/customProvinces';
+import { normalizeTr } from '../utils/text';
 
 const MULTIPLIER_PRESETS = [0.75, 0.9, 1.15, 1.35];
 
@@ -164,10 +165,10 @@ export const BuffManagerTab: React.FC = () => {
   };
 
   const unitOptions = useMemo(() => {
-    const q = unitSearch.trim().toLowerCase();
+    const q = normalizeTr(unitSearch);
     if (unitType === 'region') {
       return REGION_ORDER_TURKEY.map((reg) => ({ id: reg, label: reg })).filter(
-        (o) => !q || o.label.toLowerCase().includes(q)
+        (o) => !q || normalizeTr(o.label).includes(q)
       );
     }
     if (unitType === 'province') {
@@ -179,13 +180,13 @@ export const BuffManagerTab: React.FC = () => {
           : Object.values(projection.provinceResults);
       return provs
         .map((p) => ({ id: p.id, label: `${p.plateCode} · ${p.name}` }))
-        .filter((o) => !q || o.label.toLowerCase().includes(q))
+        .filter((o) => !q || normalizeTr(o.label).includes(q))
         .sort((a, b) => a.label.localeCompare(b.label, 'tr'));
     }
     if (unitType === 'district' && electionMode === 'parliamentary') {
       return Object.values(projection.districtResults)
         .map((d) => ({ id: d.id, label: `${d.id} · ${d.name}` }))
-        .filter((o) => !q || o.label.toLowerCase().includes(q))
+        .filter((o) => !q || normalizeTr(o.label).includes(q))
         .sort((a, b) => a.label.localeCompare(b.label, 'tr'));
     }
     const ilceler =
@@ -205,7 +206,7 @@ export const BuffManagerTab: React.FC = () => {
         id: i.id,
         label: `${i.name} (${provMap[i.ilId || '']?.name || i.ilId || ''})`,
       }))
-      .filter((o) => !q || o.label.toLowerCase().includes(q))
+      .filter((o) => !q || normalizeTr(o.label).includes(q))
       .sort((a, b) => a.label.localeCompare(b.label, 'tr'))
       .slice(0, 120);
   }, [unitType, unitSearch, electionMode, projection, presidentialProjection, localProjection]);

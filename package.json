@@ -2,6 +2,7 @@
   "name": "kalkulus",
   "private": true,
   "version": "1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run --testTimeout=30000",
     "build:data": "node scripts/build-election-data.mjs",
-    "build:topo": "node scripts/build-topojson.mjs"
+    "build:topo": "node scripts/build-topojson.mjs",
+    "build:seo": "node scripts/build-seo.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

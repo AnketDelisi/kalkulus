@@ -1,13 +1,16 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { sleep } from './lib/http.mjs';
+import { normTr as foldTr } from './lib/text.mjs';
 
 const API = 'https://tr.wikipedia.org/w/api.php';
 const HEADERS = {
-  'User-Agent': 'KalkulusElectionArchiveBot/1.0 (https://github.com/local/kalkulus; contact@example.com)',
+  'User-Agent': 'KalkulusElectionArchiveBot/1.0 (https://kalkulus.org)',
   Accept: 'application/json',
 };
 const RAW_CACHE_PATH =
-  'C:/Users/deneme/.gemini/antigravity/brain/eec03db8-e686-4a64-aebe-13185c80e838/scratch/mp_2023_wiki_raw.json';
+  process.env.MP_2023_CACHE_PATH || path.join(os.tmpdir(), 'kalkulus_mp_2023_wiki_raw.json');
 
 const COUNTRY_META = {
   'Almanya': 'DEU',
@@ -109,10 +112,6 @@ const PROVINCE_NAMES = {
   '81': ['Düzce'],
 };
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
 async function apiGet(params) {
   const qs = new URLSearchParams({ format: 'json', formatversion: '2', ...params });
   const url = `${API}?${qs.toString()}`;
@@ -126,23 +125,6 @@ async function apiGet(params) {
     throw new Error(`HTTP ${res.status} for ${url}`);
   }
   throw new Error(`Failed after retries: ${url}`);
-}
-
-function foldTr(s) {
-  return String(s || '')
-    .replace(/İ/g, 'i')
-    .replace(/I/g, 'i')
-    .toLowerCase()
-    .replace(/\u0307/g, '')
-    .replace(/[âä]/g, 'a')
-    .replace(/[î]/g, 'i')
-    .replace(/[ûü]/g, 'u')
-    .replace(/ğ/g, 'g')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9]/g, '');
 }
 
 function cleanWikiText(raw) {

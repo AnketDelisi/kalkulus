@@ -1,12 +1,9 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
+import { sleep } from './lib/http.mjs';
 
 const TARGET_YEARS = ['1961', '1965', '1969', '1973', '1977', '1983', '1987'];
-
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
 
 function fetchRawBuffer(urlStr) {
   return new Promise((resolve, reject) => {

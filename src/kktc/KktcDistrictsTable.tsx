@@ -144,7 +144,7 @@ export const KktcDistrictsTable: React.FC<{ onSelectAndGoToMap?: () => void }> =
       {activeTab === 'districts' ? (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
+            <thead className="sticky top-0 bg-[#090A0F] text-white studio-dark-surface z-10 text-micro font-medium">
               <tr>
                 <th className="py-2.5 px-3">
                   {lang === 'tr' ? 'İlçe' : 'District'}
@@ -334,7 +334,7 @@ export const KktcDistrictsTable: React.FC<{ onSelectAndGoToMap?: () => void }> =
       ) : (
         <div className="overflow-x-auto max-h-[580px] border-[1.5px] border-[#090A0F]">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-[#090A0F] text-white z-10 text-micro font-medium">
+            <thead className="sticky top-0 bg-[#090A0F] text-white studio-dark-surface z-10 text-micro font-medium">
               <tr>
                 <th className="py-2.5 px-3">#</th>
                 <th className="py-2.5 px-3">

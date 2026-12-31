@@ -31,10 +31,12 @@ Tarayıcı
   - `presidential.ts`, `local.ts`, `abroad.ts`, `buffs.ts`: Cumhurbaşkanlığı 1./2. tur, yerel belediye başkanlığı (defection + incumbency), yurt dışı (73 ülke + gümrük) ve yerel güç çarpanları.
 - **Zustand Store (`src/store/`):** `useElectionStore.ts`, `slices/` altındaki 7 dilimi (`ui`, `archive`, `parliamentary`, `rulesAndParties`, `presidential`, `local`, `scenarioAndHistory`) ve `storeHistory.ts` geri/ileri alma yöneticisini birleştirir. Saf arşiv projeksiyonu ve kapsam eşleme yardımcıları `src/utils/archiveProjection.ts` altında tutulur.
 
-## 4. Arayüz Katmanı (`src/components/` & `src/kktc/`)
+## 4. Arayüz Katmanı (`src/components/`, `src/i18n/` & `src/kktc/`)
 
-- **Ana Stüdyo:** `HeaderBar`, `MapPanel` (+ `map/` alt bileşenleri), `InputEditorPanel`, `ParliamentHemicycle`, mod bazlı özet ve yarış tabloları.
-- **İnfografik & Yayın Stüdyoları:** `components/infographic/` (`InfographicStudio`, `InfographicSvgCanvas`, `infographicData`) ve `components/night/` (`ElectionNightStudio`).
+- **Ana Stüdyo:** `HeaderBar`, `MapPanel` (+ `map/mapEntityResolvers.ts`, `map/MapVectorCanvas.tsx`, `map/MapToolbar.tsx`, `map/MapLegend.tsx`), `InputEditorPanel`, `ParliamentHemicycle`, mod bazlı özet ve yarış tabloları.
+- **İnfografik & Yayın Stüdyoları:** `components/infographic/` (`InfographicStudio` + `studio/` kontrol sekmeleri & önizleme sahnesi, `InfographicSvgCanvas` + `canvas/` şablon alt renderer'ları, `infographicData`) ve `components/night/` (`ElectionNightStudio`).
+- **TR ↔ KKTC Ortak Çekirdek & Merkezi i18n:** Birebir ortak saf yardımcılar `components/shared/` (`PanelFallback`, `MapLegendBar`) ve `utils/uiPreferences.ts` (tema/dil tercihleri ve belge senkronizasyonu) altında paylaşılırken seçim kuralları izole kalır. `src/i18n/` modüler dil sözlüklerini (`common.ts`, `studio.ts`, `infographic.ts`, `night.ts`, `kktc.ts`, `translations.ts`) barındırır.
+- **Tarihsel Seçim Çevreleri:** `src/data/historicalElectoralRegions.ts` barrel'ı `src/data/historicalRegions/` (`ilceMergesAndRenames.ts`, `customDistricts1987.ts`, `customDistricts1991.ts`, `customDistricts1983.ts`) modüllerini birleştirir.
 - **KKTC Modülü:** `src/kktc/` altında kendi Zustand store'u (`useKktcStore.ts`), motoru (`kktcEngine.ts`) ve bileşenleriyle bağımsız çalışır.
 
 ## 5. Doğrulama Sınırları

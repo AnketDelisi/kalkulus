@@ -139,7 +139,7 @@ export const KktcHemicycleCard: React.FC = () => {
         <div className="flex flex-wrap gap-1.5">
           {seatParties.map((p) => {
             const active = coalitionIds.includes(p.id);
-            const fg = active ? getContrastTextColor(p.color) : '#090A0F';
+            const fg = active ? getContrastTextColor(p.color) : undefined;
             return (
               <button
                 key={p.id}
@@ -149,12 +149,20 @@ export const KktcHemicycleCard: React.FC = () => {
                     prev.includes(p.id) ? prev.filter((x) => x !== p.id) : [...prev, p.id]
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-2 py-1 text-micro font-bold border transition-all"
-                style={{
-                  backgroundColor: active ? p.color : '#FFFFFF',
-                  color: fg,
-                  borderColor: active ? p.color : 'rgba(9,10,15,0.28)',
-                }}
+                className={`inline-flex items-center gap-1.5 px-2 py-1 text-micro font-bold border transition-all ${
+                  active
+                    ? ''
+                    : 'bg-white text-[#090A0F] border-[#090A0F]/30 hover:border-[#090A0F]'
+                }`}
+                style={
+                  active
+                    ? {
+                        backgroundColor: p.color,
+                        color: fg,
+                        borderColor: p.color,
+                      }
+                    : undefined
+                }
               >
                 {!active && (
                   <span

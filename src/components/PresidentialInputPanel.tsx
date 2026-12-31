@@ -324,7 +324,7 @@ export const PresidentialInputPanel: React.FC = () => {
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 bg-[#090A0F]" />
+              <span className="inline-block w-2 h-2 bg-[var(--studio-ink)]" />
               <h2 className="text-heading font-semibold text-[#090A0F] tracking-tight">
                 {scopeInfo.title}
               </h2>
@@ -569,7 +569,7 @@ export const PresidentialInputPanel: React.FC = () => {
                     setPresTurnout(v);
                   }
                 }}
-                className="w-full px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
+                className="w-full studio-input px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
               />
             </div>
             <div>
@@ -598,7 +598,7 @@ export const PresidentialInputPanel: React.FC = () => {
                     setPresRegisteredVoters(v);
                   }
                 }}
-                className="w-full px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
+                className="w-full studio-input px-2 py-1 border border-[#090A0F] font-mono font-semibold tabular-nums focus:outline-none"
               />
             </div>
             {abroadUiEnabled && (
@@ -689,7 +689,7 @@ export const PresidentialInputPanel: React.FC = () => {
                     disabled={scopeInfo.type === 'abroad'}
                     value={Number(val.toFixed(2))}
                     onChange={(e) => handleShareChange(cand.id, parseFloat(e.target.value) || 0)}
-                    className="w-full pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-full studio-input pl-2 pr-5 py-1 text-right font-mono font-semibold tabular-nums text-body border border-slate-300 focus:border-[#090A0F] focus:outline-none disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-micro font-mono text-slate-400">
                     %
@@ -790,14 +790,14 @@ export const PresidentialInputPanel: React.FC = () => {
                 placeholder={lang === 'tr' ? 'Aday adı' : 'Candidate name'}
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="col-span-2 px-2 py-1 text-micro border border-slate-300 focus:border-[#090A0F] focus:outline-none"
+                className="col-span-2 studio-input px-2 py-1 text-micro border border-slate-300 focus:border-[#090A0F] focus:outline-none"
               />
               <input
                 type="text"
                 placeholder={lang === 'tr' ? 'Kısa ad' : 'Short'}
                 value={newShort}
                 onChange={(e) => setNewShort(e.target.value)}
-                className="px-2 py-1 text-micro font-mono uppercase border border-slate-300 focus:border-[#090A0F] focus:outline-none"
+                className="studio-input px-2 py-1 text-micro font-mono uppercase border border-slate-300 focus:border-[#090A0F] focus:outline-none"
               />
             </div>
             <div className="flex items-center justify-between gap-2 flex-wrap">

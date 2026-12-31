@@ -230,7 +230,7 @@ export const KktcInputPanel: React.FC = () => {
       </select>
 
       {/* Active Unit Monochrome Banner */}
-      <div className="bg-[#090A0F] text-white p-3 flex items-center justify-between gap-2">
+      <div className="studio-dark-surface bg-[#090A0F] text-white p-3 flex items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />

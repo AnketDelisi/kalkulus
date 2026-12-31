@@ -102,7 +102,7 @@ export const ParliamentHemicycle: React.FC = () => {
             {t.tbmmTitle}
           </h2>
         </div>
-        <span className="px-3 py-1 bg-[#090A0F] text-white text-body font-bold">
+        <span className="px-3 py-1 bg-[#090A0F] text-white text-body font-bold whitespace-nowrap shrink-0">
           {totalSeats} {lang === 'tr' ? 'MV' : 'MPs'}
         </span>
       </div>
